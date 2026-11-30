@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="564" viewBox="0 0 1240 564" role="img" aria-labelledby="accessible-title" font-family="Segoe UI, Arial, sans-serif" fill="#000000">
+  <title id="accessible-title">Diagram that shows four private Azure scale-set VMs pulling requests from a queue and saving quotes to Contoso's order system.</title>
+  <defs>
+    <!-- Azure icon: compute\10021-icon-service-Virtual-Machine.svg -->
+    <symbol id="asset-vm" viewBox="0 0 18 18"><defs><linearGradient id="f34d9569-2bd0-4002-8f16-3d01d8106cb5" x1="8.88" y1="12.21" x2="8.88" y2="0.21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.82" stop-color="#5ea0ef" /></linearGradient><linearGradient id="bdb45a0b-eb58-4970-a60a-fb2ce314f866" x1="8.88" y1="16.84" x2="8.88" y2="12.21" gradientUnits="userSpaceOnUse"><stop offset="0.15" stop-color="#ccc" /><stop offset="1" stop-color="#707070" /></linearGradient></defs><rect x="-0.12" y="0.21" width="18" height="12" rx="0.6" fill="url(#f34d9569-2bd0-4002-8f16-3d01d8106cb5)" /><polygon points="11.88 4.46 11.88 7.95 8.88 9.71 8.88 6.21 11.88 4.46" fill="#50e6ff" /><polygon points="11.88 4.46 8.88 6.22 5.88 4.46 8.88 2.71 11.88 4.46" fill="#c3f1ff" /><polygon points="8.88 6.22 8.88 9.71 5.88 7.95 5.88 4.46 8.88 6.22" fill="#9cebff" /><polygon points="5.88 7.95 8.88 6.21 8.88 9.71 5.88 7.95" fill="#c3f1ff" /><polygon points="11.88 7.95 8.88 6.21 8.88 9.71 11.88 7.95" fill="#9cebff" /><path d="M12.49,15.84c-1.78-.28-1.85-1.56-1.85-3.63H7.11c0,2.07-.06,3.35-1.84,3.63a1,1,0,0,0-.89,1h9A1,1,0,0,0,12.49,15.84Z" fill="url(#bdb45a0b-eb58-4970-a60a-fb2ce314f866)" /></symbol>
+    <!-- Azure icon: compute\10034-icon-service-VM-Scale-Sets.svg -->
+    <symbol id="asset-fleet" viewBox="0 0 18 18"><defs><linearGradient id="b816c8ea-05a2-41fb-ba99-96d84599c9f4" x1="12.74" y1="15.28" x2="12.74" y2="8.52" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.82" stop-color="#5ea0ef" /></linearGradient><linearGradient id="ab373d88-41af-4fc3-b172-d4489f9107a0" x1="12.74" y1="17.89" x2="12.74" y2="15.28" gradientUnits="userSpaceOnUse"><stop offset="0.15" stop-color="#ccc" /><stop offset="1" stop-color="#707070" /></linearGradient></defs><rect x="0.79" y="0.89" width="10.11" height="6.75" rx="0.34" fill="#005ba1" /><polygon points="7.53 3.28 7.53 5.25 5.85 6.23 5.85 4.27 7.53 3.28" fill="#50e6ff" /><polygon points="7.53 3.28 5.85 4.27 4.16 3.28 5.85 2.29 7.53 3.28" fill="#c3f1ff" /><polygon points="5.85 4.27 5.85 6.23 4.16 5.25 4.16 3.28 5.85 4.27" fill="#9cebff" /><rect x="4.76" y="4.76" width="10.11" height="6.75" rx="0.34" fill="#0078d4" /><polygon points="11.5 7.16 11.5 9.12 9.82 10.11 9.82 8.14 11.5 7.16" fill="#50e6ff" /><polygon points="11.5 7.16 9.82 8.14 8.13 7.16 9.82 6.17 11.5 7.16" fill="#c3f1ff" /><polygon points="9.82 8.14 9.82 10.11 8.13 9.12 8.13 7.16 9.82 8.14" fill="#9cebff" /><rect x="7.68" y="8.52" width="10.11" height="6.75" rx="0.34" fill="url(#b816c8ea-05a2-41fb-ba99-96d84599c9f4)" /><polygon points="14.42 10.92 14.42 12.88 12.74 13.87 12.74 11.9 14.42 10.92" fill="#50e6ff" /><polygon points="14.42 10.92 12.74 11.91 11.05 10.92 12.74 9.93 14.42 10.92" fill="#c3f1ff" /><polygon points="12.74 11.91 12.74 13.87 11.05 12.88 11.05 10.92 12.74 11.91" fill="#9cebff" /><polygon points="11.05 12.88 12.74 11.9 12.74 13.87 11.05 12.88" fill="#c3f1ff" /><polygon points="14.42 12.88 12.74 11.9 12.74 13.87 14.42 12.88" fill="#9cebff" /><path d="M14.76,17.32c-1-.16-1-.88-1-2h-2c0,1.16,0,1.88-1,2a.59.59,0,0,0-.5.57h5A.59.59,0,0,0,14.76,17.32Z" fill="url(#ab373d88-41af-4fc3-b172-d4489f9107a0)" /></symbol>
+    <!-- Azure icon: networking\02742-icon-service-Subnet.svg -->
+    <symbol id="asset-subnet" viewBox="0 0 18 18"><defs><linearGradient id="bceb60dd-8b8c-4098-94f8-aeb4db2edaef" x1="9.033" y1="10.305" x2="9.033" y2="7.695" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5e9624" /><stop offset="0.241" stop-color="#6fb02a" /><stop offset="0.501" stop-color="#7cc52f" /><stop offset="0.756" stop-color="#83d232" /><stop offset="1" stop-color="#86d633" /></linearGradient></defs><g id="ac75c21e-2a93-464f-8048-f1518dab8b75"><g><path d="M9.031,7.7A1.305,1.305,0,1,0,10.338,9,1.305,1.305,0,0,0,9.031,7.7Z" fill="url(#bceb60dd-8b8c-4098-94f8-aeb4db2edaef)" /><g><path d="M2.961,7.374h.888a.284.284,0,0,1,.284.284v6.551a.568.568,0,0,1-.568.568H2.677a0,0,0,0,1,0,0V7.659A.284.284,0,0,1,2.961,7.374Z" transform="translate(13.653 16.485) rotate(134.919)" fill="#50e6ff" /><path d="M2.913,3.244H3.8a.284.284,0,0,1,.284.284v7.015a0,0,0,0,1,0,0H3.2a.568.568,0,0,1-.568-.568V3.528a.284.284,0,0,1,.284-.284Z" transform="translate(5.847 -0.358) rotate(44.919)" fill="#1490df" /><path d="M13.867,7.374h.888a.568.568,0,0,1,.568.568v6.551a.284.284,0,0,1-.284.284h-.888a.284.284,0,0,1-.284-.284V7.374a0,0,0,0,1,0,0Z" transform="translate(12.132 -7.079) rotate(45.081)" fill="#50e6ff" /><path d="M14.483,3.244h.888a0,0,0,0,1,0,0v7.015a.284.284,0,0,1-.284.284H14.2a.284.284,0,0,1-.284-.284V3.812a.568.568,0,0,1,.568-.568Z" transform="translate(29.879 1.435) rotate(135.081)" fill="#1490df" /></g></g></g></symbol>
+    <!-- Azure icon: networking\10067-icon-service-Network-Security-Groups.svg -->
+    <symbol id="asset-nsg" viewBox="0 0 18 18"><defs><linearGradient id="fe5ce43f-2823-4617-bb54-57df9e778372" x1="9.01" y1="0.75" x2="9.01" y2="17.25" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5ea0ef" /><stop offset="0.18" stop-color="#559cec" /><stop offset="0.47" stop-color="#3c91e5" /><stop offset="0.84" stop-color="#1380da" /><stop offset="1" stop-color="#0078d4" /></linearGradient></defs><path d="M16.36,8.4c0,4.84-5.85,8.74-7.12,9.53a.46.46,0,0,1-.48,0c-1.27-.79-7.12-4.69-7.12-9.53V2.58a.46.46,0,0,1,.45-.46C6.64,2,5.59,0,9,0s2.36,2,6.91,2.12a.46.46,0,0,1,.45.46Z" fill="#0078d4" /><path d="M15.75,8.45c0,4.44-5.36,8-6.53,8.74a.43.43,0,0,1-.44,0c-1.17-.72-6.53-4.3-6.53-8.74V3.11a.42.42,0,0,1,.41-.42C6.83,2.58,5.87.75,9,.75s2.17,1.83,6.34,1.94a.42.42,0,0,1,.41.42Z" fill="#6bb9f2" /><path d="M9,9V.75c3.13,0,2.17,1.83,6.34,1.94a.43.43,0,0,1,.41.43V8.46a4.89,4.89,0,0,1,0,.54ZM9,9H2.28c.4,4.18,5.38,7.5,6.5,8.19a.39.39,0,0,0,.18.06H9Z" fill="url(#fe5ce43f-2823-4617-bb54-57df9e778372)" /><path d="M2.66,2.69C6.83,2.58,5.87.75,9,.75V9H2.28a4.89,4.89,0,0,1,0-.54V3.12A.43.43,0,0,1,2.66,2.69Z" fill="#50e6ff" /><path d="M15.72,9H9v8.25H9a.39.39,0,0,0,.18-.06C10.34,16.5,15.32,13.18,15.72,9Z" fill="#50e6ff" /></symbol>
+    <!-- Azure icon: networking\10310-icon-service-NAT.svg -->
+    <symbol id="asset-nat" viewBox="0 0 18 18"><defs><linearGradient id="bb278f11-acc5-4f81-a956-3c7e2103f9e0" x1="9" y1="18.17" x2="9" y2="1.506" gradientTransform="translate(9 -3.728) rotate(45)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#238ab0" /><stop offset="0.109" stop-color="#2da4c8" /><stop offset="0.775" stop-color="#3ed3f2" /></linearGradient></defs><g><rect x="2.553" y="2.553" width="12.893" height="12.893" rx="0.591" transform="translate(-3.728 9) rotate(-45)" fill="url(#bb278f11-acc5-4f81-a956-3c7e2103f9e0)" /><polygon points="14.092 10.067 13.734 9.709 13.734 8.33 10.877 8.33 10.877 9.85 12.158 9.85 8.94 13.069 5.721 9.85 7.023 9.85 7.023 8.33 3.885 8.33 3.885 9.85 4.004 9.85 3.788 10.067 8.286 14.565 8.94 13.912 9.593 14.565 14.092 10.067" fill="#9cebff" /><g><ellipse id="e7444779-97d4-41c0-b615-8f20dff7b430" cx="3.977" cy="9.09" rx="1.577" ry="1.585" transform="translate(-5.271 5.494) rotate(-45.121)" fill="#fff" /><ellipse id="f49a3027-2a70-4956-8377-b9fde0692268" cx="3.977" cy="9.09" rx="0.896" ry="0.905" transform="translate(-5.267 5.484) rotate(-45.061)" fill="#86d633" /><ellipse id="a1afee39-6bd9-4799-a876-a587d30d68e2" cx="14.014" cy="9.09" rx="1.577" ry="1.585" transform="translate(-2.316 12.607) rotate(-45.121)" fill="#fff" /><ellipse id="e3be4992-7cb5-4729-a727-b6df3846a260" cx="14.014" cy="9.09" rx="0.896" ry="0.905" transform="translate(-2.319 12.59) rotate(-45.061)" fill="#86d633" /></g><g><path d="M11.04,4.806l-2-2a.15.15,0,0,0-.213,0l-2,2a.15.15,0,0,0,.106.257H8.068a.107.107,0,0,1,.107.107V15.433H9.7V5.17A.107.107,0,0,1,9.8,5.063h1.131A.15.15,0,0,0,11.04,4.806Z" fill="#fff" /><ellipse id="b39a4da1-83b2-4022-9206-dc01785cf428" cx="8.935" cy="14.139" rx="1.577" ry="1.585" transform="translate(-7.388 10.494) rotate(-45.121)" fill="#fff" /><ellipse id="fc8023b8-202d-4292-8ba0-f1db060a36ef" cx="8.935" cy="14.139" rx="0.896" ry="0.905" transform="translate(-7.384 10.477) rotate(-45.061)" fill="#86d633" /></g></g></symbol>
+    <!-- Azure icon: general\10840-icon-service-Storage-Queue.svg -->
+    <symbol id="asset-queue" viewBox="0 0 18 18"><defs><linearGradient id="f6607f9a-6e3a-4339-acc9-d6f3ae1a2c0d" x1="9" y1="15.799" x2="9" y2="5.316" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a67af4" /><stop offset="0.775" stop-color="#b796f9" /></linearGradient></defs><g id="f3784f80-3379-4e66-8e32-fca3fab0f4d7"><g><path d="M.544,5.316H17.456a0,0,0,0,1,0,0v9.918a.565.565,0,0,1-.565.565H1.109a.565.565,0,0,1-.565-.565V5.316A0,0,0,0,1,.544,5.316Z" fill="url(#f6607f9a-6e3a-4339-acc9-d6f3ae1a2c0d)" /><path d="M1.112,2.2H16.888a.565.565,0,0,1,.565.565v2.55a0,0,0,0,1,0,0H.547a0,0,0,0,1,0,0V2.766A.565.565,0,0,1,1.112,2.2Z" fill="#773adc" /><g><rect x="2.625" y="6.435" width="3.683" height="7.933" rx="0.274" fill="#fff" /><rect x="7.158" y="6.435" width="3.683" height="7.933" rx="0.274" fill="#fff" opacity="0.75" /><rect x="11.692" y="6.435" width="3.683" height="7.933" rx="0.274" fill="#fff" opacity="0.5" /></g></g></g></symbol>
+    <symbol id="asset-shop" viewBox="0 0 32 32"><g fill="none" stroke="#396476" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14v13h22V14M3 11l3-7h20l3 7v2a3.25 3.25 0 0 1-6.5 0 3.25 3.25 0 0 1-6.5 0 3.25 3.25 0 0 1-6.5 0A3.25 3.25 0 0 1 3 13Z" fill="#e1eff2"/><path d="M3 11h26M10 11l1-7m10 7-1-7M8 18h7v5H8zm11 9v-9h5v9"/></g></symbol>
+    <symbol id="asset-orders" viewBox="0 0 32 32"><g fill="none" stroke="#396476" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="#f3f8fa" d="M7 3h14l5 5v21H7z"/><path d="M20 3v6h6M11 13h10M11 18h5m-4 5 2 2 6-6"/></g></symbol>
+    <symbol id="asset-internet" viewBox="0 0 32 32"><g fill="none" stroke="#396476" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="13" fill="#edf6fa"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M3 16h26M5 10h22M5 22h22"/></g></symbol>
+    <marker id="flow-head" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 8 4 L 0 8 Z" fill="#344F68"/></marker>
+    <marker id="net-head" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 8 4 L 0 8 Z" fill="#348477"/></marker>
+  </defs>
+  <rect id="background" x="0" y="0" width="1240" height="564" fill="#ffffff"/>
+  <g id="heading">
+  <text id="title-text" x="34" y="53" font-size="31" font-weight="600" text-anchor="start">Contoso Tile quote processing</text>
+  </g>
+  <g id="shops">
+  <rect id="shops-card" x="34" y="118" width="166" height="86" rx="9" stroke="#94A9B6" stroke-width="1.5" fill="#F6F9FB"/>
+  <use id="shops-icon" href="#asset-shop" x="100" y="126" width="34" height="34" aria-hidden="true"/>
+  <text id="shops-label" x="117" y="185" font-size="18" font-weight="600" text-anchor="middle">Flooring shops</text>
+  </g>
+  <g id="submit">
+  <path id="submit-line" class="connector" d="M 117 205 L 117 260" stroke="#344F68" stroke-width="2.2" fill="none" marker-end="url(#flow-head)"/>
+  <text id="submit-label" x="131" y="241" font-size="15" font-weight="400" text-anchor="start">Submit</text>
+  </g>
+  <g id="private-queue">
+  <rect id="queue-card" x="34" y="264" width="166" height="90" rx="9" stroke="#94A9B6" stroke-width="1.5" fill="#F6F9FB"/>
+  <use id="queue-icon" href="#asset-queue" x="99" y="276" width="36" height="36" aria-hidden="true"/>
+  <text id="queue-label" x="117" y="337" font-size="18" font-weight="600" text-anchor="middle">Private queue</text>
+  </g>
+  <g id="network">
+  <rect id="subnet-boundary" x="302" y="89" width="636" height="354" rx="12" stroke="#348477" stroke-width="1.8" fill="none" stroke-dasharray="7 5"/>
+  <use id="subnet-icon" href="#asset-subnet" x="326" y="108" width="32" height="32" aria-hidden="true"/>
+  <text id="subnet-label" x="369" y="132" font-size="21" font-weight="600" text-anchor="start">Private subnet</text>
+  <text id="region" x="526" y="131" font-size="16" font-weight="400" text-anchor="start">East US 2</text>
+  <use id="security-icon" href="#asset-nsg" x="704" y="110" width="27" height="27" aria-hidden="true"/>
+  <text id="security-label" x="741" y="130" font-size="16" font-weight="400" text-anchor="start">Network security group</text>
+  </g>
+  <g id="compute">
+  <rect id="scale-set-boundary" x="325" y="158" width="590" height="260" rx="9" stroke="#2674A8" stroke-width="1.8" fill="none"/>
+  <use id="scale-set-icon" href="#asset-fleet" x="347" y="175" width="38" height="38" aria-hidden="true"/>
+  <text id="scale-set-label" x="399" y="195" font-size="23" font-weight="600" text-anchor="start">Virtual machine scale set</text>
+  <text id="scale-set-mode" x="399" y="219" font-size="16" font-weight="400" text-anchor="start">Uniform orchestration</text>
+  <text id="capacity-range" x="827" y="199" font-size="16" font-weight="600" text-anchor="middle">3 to 5 VMs</text>
+  <text id="model" x="620" y="251" font-size="16" font-weight="400" text-anchor="middle">Shared model: Ubuntu 24.04 LTS, Standard_D2s_v5, managed OS disk</text>
+  <rect id="vm-card-0" x="346" y="271" width="125" height="75" rx="6" stroke="#AAC8DF" stroke-width="1" fill="#EFF6FB"/>
+  <use id="vm-icon-0" href="#asset-vm" x="392" y="280" width="33" height="33" aria-hidden="true"/>
+  <text id="vm-label-0" x="408.5" y="333" font-size="17" font-weight="600" text-anchor="middle">VM 1</text>
+  <rect id="vm-card-1" x="487" y="271" width="125" height="75" rx="6" stroke="#AAC8DF" stroke-width="1" fill="#EFF6FB"/>
+  <use id="vm-icon-1" href="#asset-vm" x="533" y="280" width="33" height="33" aria-hidden="true"/>
+  <text id="vm-label-1" x="549.5" y="333" font-size="17" font-weight="600" text-anchor="middle">VM 2</text>
+  <rect id="vm-card-2" x="628" y="271" width="125" height="75" rx="6" stroke="#AAC8DF" stroke-width="1" fill="#EFF6FB"/>
+  <use id="vm-icon-2" href="#asset-vm" x="674" y="280" width="33" height="33" aria-hidden="true"/>
+  <text id="vm-label-2" x="690.5" y="333" font-size="17" font-weight="600" text-anchor="middle">VM 3</text>
+  <rect id="vm-card-3" x="769" y="271" width="125" height="75" rx="6" stroke="#AAC8DF" stroke-width="1" fill="#EFF6FB"/>
+  <use id="vm-icon-3" href="#asset-vm" x="815" y="280" width="33" height="33" aria-hidden="true"/>
+  <text id="vm-label-3" x="831.5" y="333" font-size="17" font-weight="600" text-anchor="middle">VM 4</text>
+  <text id="deployment" x="620" y="374" font-size="19" font-weight="600" text-anchor="middle">One Quote Worker application per VM</text>
+  <text id="health-gate" x="620" y="400" font-size="16" font-weight="400" text-anchor="middle">Rolling release: one VM per batch, gated by local /health</text>
+  </g>
+  <g id="pull">
+  <path id="pull-line" class="connector" d="M 325 309 L 204 309" stroke="#344F68" stroke-width="2.2" fill="none" marker-end="url(#flow-head)"/>
+  <text id="pull-label" x="250" y="293" font-size="15" font-weight="400" text-anchor="middle">Pull request</text>
+  </g>
+  <g id="save">
+  <path id="save-line" class="connector" d="M 915 309 L 1036 309" stroke="#344F68" stroke-width="2.2" fill="none" marker-end="url(#flow-head)"/>
+  <text id="save-label" x="992" y="293" font-size="15" font-weight="400" text-anchor="middle">Save quote</text>
+  </g>
+  <g id="order-system">
+  <rect id="order-card" x="1040" y="264" width="166" height="90" rx="9" stroke="#94A9B6" stroke-width="1.5" fill="#F6F9FB"/>
+  <use id="order-icon" href="#asset-orders" x="1105" y="276" width="36" height="36" aria-hidden="true"/>
+  <text id="order-label" x="1123" y="337" font-size="18" font-weight="600" text-anchor="middle">Order system</text>
+  </g>
+  <g id="egress">
+  <path id="subnet-egress" class="connector" d="M 570 444 L 570 480" stroke="#348477" stroke-width="2.2" fill="none" marker-end="url(#net-head)"/>
+  <rect id="nat-card" x="480" y="484" width="180" height="56" rx="8" stroke="#86ABA7" stroke-width="1.5" fill="#F1F8F6"/>
+  <use id="nat-icon" href="#asset-nat" x="495" y="495" width="33" height="33" aria-hidden="true"/>
+  <text id="nat-label" x="539" y="518" font-size="17" font-weight="600" text-anchor="start">NAT gateway</text>
+  <path id="internet-egress" class="connector" d="M 661 512 L 825 512" stroke="#348477" stroke-width="2.2" fill="none" marker-end="url(#net-head)"/>
+  <text id="egress-label" x="743" y="498" font-size="15" font-weight="400" text-anchor="middle">Outbound only</text>
+  <rect id="internet-card" x="829" y="484" width="153" height="56" rx="8" stroke="#86ABA7" stroke-width="1.5" fill="#F1F8F6"/>
+  <use id="globe" href="#asset-internet" x="844" y="497" width="30" height="30" aria-hidden="true"/>
+  <text id="internet-label" x="884" y="519" font-size="17" font-weight="600" text-anchor="start">Internet</text>
+  </g>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1168" height="607" viewBox="0 0 1168 607" role="img" aria-labelledby="accessible-title" font-family="Segoe UI, Arial, sans-serif" fill="#000000">
+  <title id="accessible-title">Uniform child VMs and Flexible standard VMs: per-VM APIs differ from whole-profile synchronization. az vmss update-instances selects a numeric Uniform instance ID or a Flexible VM name, not a resource ID; review per-VM differences and CLI/API support first.</title>
+  <defs>
+    <!-- Azure icon: compute\10034-icon-service-VM-Scale-Sets.svg -->
+    <symbol id="asset-fleet" viewBox="0 0 18 18"><defs><linearGradient id="b816c8ea-05a2-41fb-ba99-96d84599c9f4" x1="12.74" y1="15.28" x2="12.74" y2="8.52" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.82" stop-color="#5ea0ef" /></linearGradient><linearGradient id="ab373d88-41af-4fc3-b172-d4489f9107a0" x1="12.74" y1="17.89" x2="12.74" y2="15.28" gradientUnits="userSpaceOnUse"><stop offset="0.15" stop-color="#ccc" /><stop offset="1" stop-color="#707070" /></linearGradient></defs><rect x="0.79" y="0.89" width="10.11" height="6.75" rx="0.34" fill="#005ba1" /><polygon points="7.53 3.28 7.53 5.25 5.85 6.23 5.85 4.27 7.53 3.28" fill="#50e6ff" /><polygon points="7.53 3.28 5.85 4.27 4.16 3.28 5.85 2.29 7.53 3.28" fill="#c3f1ff" /><polygon points="5.85 4.27 5.85 6.23 4.16 5.25 4.16 3.28 5.85 4.27" fill="#9cebff" /><rect x="4.76" y="4.76" width="10.11" height="6.75" rx="0.34" fill="#0078d4" /><polygon points="11.5 7.16 11.5 9.12 9.82 10.11 9.82 8.14 11.5 7.16" fill="#50e6ff" /><polygon points="11.5 7.16 9.82 8.14 8.13 7.16 9.82 6.17 11.5 7.16" fill="#c3f1ff" /><polygon points="9.82 8.14 9.82 10.11 8.13 9.12 8.13 7.16 9.82 8.14" fill="#9cebff" /><rect x="7.68" y="8.52" width="10.11" height="6.75" rx="0.34" fill="url(#b816c8ea-05a2-41fb-ba99-96d84599c9f4)" /><polygon points="14.42 10.92 14.42 12.88 12.74 13.87 12.74 11.9 14.42 10.92" fill="#50e6ff" /><polygon points="14.42 10.92 12.74 11.91 11.05 10.92 12.74 9.93 14.42 10.92" fill="#c3f1ff" /><polygon points="12.74 11.91 12.74 13.87 11.05 12.88 11.05 10.92 12.74 11.91" fill="#9cebff" /><polygon points="11.05 12.88 12.74 11.9 12.74 13.87 11.05 12.88" fill="#c3f1ff" /><polygon points="14.42 12.88 12.74 11.9 12.74 13.87 14.42 12.88" fill="#9cebff" /><path d="M14.76,17.32c-1-.16-1-.88-1-2h-2c0,1.16,0,1.88-1,2a.59.59,0,0,0-.5.57h5A.59.59,0,0,0,14.76,17.32Z" fill="url(#ab373d88-41af-4fc3-b172-d4489f9107a0)" /></symbol>
+    <!-- Azure icon: compute\10021-icon-service-Virtual-Machine.svg -->
+    <symbol id="asset-vm" viewBox="0 0 18 18"><defs><linearGradient id="f34d9569-2bd0-4002-8f16-3d01d8106cb5" x1="8.88" y1="12.21" x2="8.88" y2="0.21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.82" stop-color="#5ea0ef" /></linearGradient><linearGradient id="bdb45a0b-eb58-4970-a60a-fb2ce314f866" x1="8.88" y1="16.84" x2="8.88" y2="12.21" gradientUnits="userSpaceOnUse"><stop offset="0.15" stop-color="#ccc" /><stop offset="1" stop-color="#707070" /></linearGradient></defs><rect x="-0.12" y="0.21" width="18" height="12" rx="0.6" fill="url(#f34d9569-2bd0-4002-8f16-3d01d8106cb5)" /><polygon points="11.88 4.46 11.88 7.95 8.88 9.71 8.88 6.21 11.88 4.46" fill="#50e6ff" /><polygon points="11.88 4.46 8.88 6.22 5.88 4.46 8.88 2.71 11.88 4.46" fill="#c3f1ff" /><polygon points="8.88 6.22 8.88 9.71 5.88 7.95 5.88 4.46 8.88 6.22" fill="#9cebff" /><polygon points="5.88 7.95 8.88 6.21 8.88 9.71 5.88 7.95" fill="#c3f1ff" /><polygon points="11.88 7.95 8.88 6.21 8.88 9.71 11.88 7.95" fill="#9cebff" /><path d="M12.49,15.84c-1.78-.28-1.85-1.56-1.85-3.63H7.11c0,2.07-.06,3.35-1.84,3.63a1,1,0,0,0-.89,1h9A1,1,0,0,0,12.49,15.84Z" fill="url(#bdb45a0b-eb58-4970-a60a-fb2ce314f866)" /></symbol>
+    <marker id="flow-head" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 8 4 L 0 8 Z" fill="#344F68"/></marker>
+    <marker id="net-head" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 8 4 L 0 8 Z" fill="#348477"/></marker>
+  </defs>
+  <rect id="background" x="0" y="0" width="1168" height="607" fill="#ffffff"/>
+  <text id="title-text" x="28" y="43" font-size="29" font-weight="600" text-anchor="start">Azure scale set orchestration modes</text>
+  <text id="creation" x="29" y="72" font-size="17" font-weight="400" text-anchor="start">Choose the mode when you create the scale set. It can't be changed later.</text>
+  <g id="uniform">
+  <text id="uniform-title" x="28" y="115" font-size="23" font-weight="600" text-anchor="start">Uniform</text>
+  <rect id="uniform-set-card" x="28" y="133" width="536" height="154" rx="10" stroke="#2674A8" stroke-width="1.8" fill="none"/>
+  <use id="uniform-set-icon" href="#asset-fleet" x="47" y="151" width="35" height="35" aria-hidden="true"/>
+  <text id="uniform-set-title" x="98" y="176" font-size="21" font-weight="600" text-anchor="start">Scale set: one VM profile</text>
+  <text id="uniform-relationship" x="49" y="211" font-size="17" font-weight="600" text-anchor="start">Child VMs</text>
+  <use id="uniform-vm-0" href="#asset-vm" x="55" y="228" width="33" height="33" aria-hidden="true"/>
+  <text id="uniform-id-0" x="98" y="251" font-size="16" font-weight="400" text-anchor="start">ID 0</text>
+  <use id="uniform-vm-1" href="#asset-vm" x="181" y="228" width="33" height="33" aria-hidden="true"/>
+  <text id="uniform-id-1" x="224" y="251" font-size="16" font-weight="400" text-anchor="start">ID 1</text>
+  <use id="uniform-vm-2" href="#asset-vm" x="307" y="228" width="33" height="33" aria-hidden="true"/>
+  <text id="uniform-id-2" x="350" y="251" font-size="16" font-weight="400" text-anchor="start">ID 2</text>
+  <use id="uniform-vm-3" href="#asset-vm" x="433" y="228" width="33" height="33" aria-hidden="true"/>
+  <text id="uniform-id-3" x="476" y="251" font-size="16" font-weight="400" text-anchor="start">ID 3</text>
+  </g>
+  <g id="flexible">
+  <text id="flexible-title" x="604" y="115" font-size="23" font-weight="600" text-anchor="start">Flexible</text>
+  <rect id="flexible-set-card" x="604" y="151" width="145" height="116" rx="9" stroke="#348477" stroke-width="1.5" fill="#F1F8F5"/>
+  <use id="flexible-set-icon" href="#asset-fleet" x="655" y="165" width="42" height="42" aria-hidden="true"/>
+  <text id="flexible-set-title" x="676.5" y="238" font-size="18" font-weight="600" text-anchor="middle">Scale set</text>
+  <path id="association" class="connector" d="M 751 211 L 811 211" stroke="#348477" stroke-width="2.2" fill="none" marker-end="url(#net-head)"/>
+  <rect id="flexible-members-card" x="816" y="133" width="324" height="154" rx="9" stroke="#348477" stroke-width="1.5" fill="none" stroke-dasharray="7 5"/>
+  <text id="flexible-type" x="835" y="165" font-size="20" font-weight="600" text-anchor="start">Associated standard VMs</text>
+  <text id="flexible-model" x="835" y="195" font-size="16" font-weight="400" text-anchor="start">VM configurations can differ.</text>
+  <use id="flexible-vm-0" href="#asset-vm" x="835" y="222" width="34" height="34" aria-hidden="true"/>
+  <text id="flexible-id-0" x="879" y="245" font-size="16" font-weight="400" text-anchor="start">quote-a</text>
+  <use id="flexible-vm-1" href="#asset-vm" x="982" y="222" width="34" height="34" aria-hidden="true"/>
+  <text id="flexible-id-1" x="1026" y="245" font-size="16" font-weight="400" text-anchor="start">quote-b</text>
+  </g>
+  <g id="mode-detail-0">
+  <rect id="uniform-detail-0-card" x="28" y="306" width="454" height="43" rx="6" stroke="#B3CAD9" stroke-width="1" fill="#F4F8FB"/>
+  <text id="uniform-value-0" x="44" y="333" font-size="16" font-weight="400" text-anchor="start">Scale-set VM API and instance ID</text>
+  <text id="comparison-0" x="584" y="333" font-size="16" font-weight="600" text-anchor="middle">Manage one VM</text>
+  <rect id="flexible-detail-0-card" x="686" y="306" width="454" height="43" rx="6" stroke="#ADCABF" stroke-width="1" fill="#F4F9F6"/>
+  <text id="flexible-value-0" x="702" y="333" font-size="16" font-weight="400" text-anchor="start">Standard VM/extension APIs + VM resource ID</text>
+  </g>
+  <g id="mode-profile-sync">
+  <rect id="uniform-sync-card" x="28" y="359" width="454" height="69" rx="6" stroke="#B3CAD9" stroke-width="1" fill="#F4F8FB"/>
+  <text id="uniform-sync-command" x="44" y="386" font-size="16" font-weight="400" text-anchor="start">az vmss update-instances</text>
+  <text id="uniform-sync-selector" x="44" y="412" font-size="16" font-weight="400" text-anchor="start">--instance-ids 0  (numeric instance ID)</text>
+  <text id="comparison-sync" x="584" y="399" font-size="16" font-weight="600" text-anchor="middle">Sync whole profile</text>
+  <rect id="flexible-sync-card" x="686" y="359" width="454" height="69" rx="6" stroke="#ADCABF" stroke-width="1" fill="#F4F9F6"/>
+  <text id="flexible-sync-command" x="702" y="386" font-size="16" font-weight="400" text-anchor="start">az vmss update-instances</text>
+  <text id="flexible-sync-selector" x="702" y="412" font-size="16" font-weight="400" text-anchor="start">--instance-ids quote-a  (VM name)</text>
+  </g>
+  <g id="mode-detail-1">
+  <rect id="uniform-detail-1-card" x="28" y="438" width="454" height="43" rx="6" stroke="#B3CAD9" stroke-width="1" fill="#F4F8FB"/>
+  <text id="uniform-value-1" x="44" y="465" font-size="16" font-weight="400" text-anchor="start">Application Health extension or load balancer probe</text>
+  <text id="comparison-1" x="584" y="465" font-size="16" font-weight="600" text-anchor="middle">Rolling upgrade health</text>
+  <rect id="flexible-detail-1-card" x="686" y="438" width="454" height="43" rx="6" stroke="#ADCABF" stroke-width="1" fill="#F4F9F6"/>
+  <text id="flexible-value-1" x="702" y="465" font-size="16" font-weight="400" text-anchor="start">Application Health extension required</text>
+  </g>
+  <g id="mode-detail-2">
+  <rect id="uniform-detail-2-card" x="28" y="491" width="454" height="43" rx="6" stroke="#B3CAD9" stroke-width="1" fill="#F4F8FB"/>
+  <text id="uniform-value-2" x="44" y="518" font-size="16" font-weight="400" text-anchor="start">Optional rollback of failed VMs</text>
+  <text id="comparison-2" x="584" y="518" font-size="16" font-weight="600" text-anchor="middle">On policy breach</text>
+  <rect id="flexible-detail-2-card" x="686" y="491" width="454" height="43" rx="6" stroke="#ADCABF" stroke-width="1" fill="#F4F9F6"/>
+  <text id="flexible-value-2" x="702" y="518" font-size="16" font-weight="400" text-anchor="start">No built-in policy-breach rollback</text>
+  </g>
+  <text id="sync-support" x="28" y="561" font-size="17" font-weight="600" text-anchor="start">Flexible profile sync: use a supported CLI/API; review intentional per-VM differences before applying.</text>
+  <text id="sync-risk" x="28" y="585" font-size="16" font-weight="400" text-anchor="start">Whole-profile synchronization can overwrite those differences. VM resource IDs are not sync selectors.</text>
+</svg>
