@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1040" height="402" viewBox="0 0 1040 402" role="img" aria-labelledby="figure-title" font-family="Segoe UI, Arial, sans-serif" fill="#000000">
+<title id="figure-title">Diagram that shows a 4-minute point-to-last-ack gap and 26 minutes from authorization to operational acceptance, not end-to-end business RTO.</title>
+<metadata>{&quot;sourceRoot&quot;:&quot;C:\\Azure-Icons&quot;,&quot;icons&quot;:[&quot;monitor\\00020-icon-service-Metrics.svg&quot;]}</metadata>
+<defs>
+<symbol id="az-metrics" viewBox="0 0 18 18"><defs><linearGradient id="az-metrics-e1d73f47-752a-4159-9841-f0e298db8522" x1="6.57" y1="7.06" x2="6.57" y2="3.76" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#773adc" /><stop offset="1" stop-color="#b77af4" /></linearGradient><linearGradient id="az-metrics-e8c6440a-2701-4507-8d04-c5dedd18bcf2" x1="11.02" y1="11.15" x2="11.02" y2="7.86" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#773adc" /><stop offset="1" stop-color="#b77af4" /></linearGradient><linearGradient id="az-metrics-b40385c6-522c-4b7d-afa0-c8216f314bdf" x1="15.15" y1="3.79" x2="15.15" y2="0.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#773adc" /><stop offset="1" stop-color="#b77af4" /></linearGradient><linearGradient id="az-metrics-a5c9d1e7-33fb-4353-b4bd-5d3732a54634" x1="2.85" y1="11.86" x2="2.85" y2="8.57" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#773adc" /><stop offset="1" stop-color="#b77af4" /></linearGradient></defs><polygon points="14.73 1.62 10.74 8.72 6.52 4.42 2.17 10.06 3.19 10.86 6.64 6.41 11.02 10.88 15.86 2.27 14.73 1.62" fill="#b796f9" /><ellipse cx="6.57" cy="5.41" rx="1.64" ry="1.65" fill="url(#az-metrics-e1d73f47-752a-4159-9841-f0e298db8522)" /><ellipse cx="11.02" cy="9.5" rx="1.64" ry="1.65" fill="url(#az-metrics-e8c6440a-2701-4507-8d04-c5dedd18bcf2)" /><ellipse cx="15.15" cy="2.15" rx="1.64" ry="1.65" fill="url(#az-metrics-b40385c6-522c-4b7d-afa0-c8216f314bdf)" /><ellipse cx="2.85" cy="10.22" rx="1.64" ry="1.65" fill="url(#az-metrics-a5c9d1e7-33fb-4353-b4bd-5d3732a54634)" /><rect x="5.67" y="9.92" width="2.58" height="7.58" rx="0.28" fill="#0078d4" /><rect x="9.78" y="12.54" width="2.58" height="4.96" rx="0.28" fill="#005ba1" /><rect x="13.89" y="7.38" width="2.58" height="10.12" rx="0.28" fill="#005ba1" /><rect x="1.56" y="12.54" width="2.58" height="4.96" rx="0.28" fill="#5ea0ef" /></symbol>
+</defs>
+<rect id="white-background" width="1040" height="402" x="0" y="0" fill="#ffffff"/>
+<use id="heading-icon" href="#az-metrics" xlink:href="#az-metrics" x="27" y="19" width="35" height="35" aria-hidden="true"/>
+<text id="heading" x="76" y="46" text-anchor="start" font-size="27" font-weight="600">One test failover, four different intervals</text>
+<text id="utc" x="28" y="95" text-anchor="start" font-size="16" font-weight="600">Time in UTC</text>
+<path id="axis" data-kind="connector" d="M275 111 L947 111" fill="none" stroke="#acbbc5" stroke-width="1.6" stroke-linecap="round"/>
+<path id="tick-0" data-kind="connector" d="M275 106 L275 117" fill="none" stroke="#637b8e" stroke-width="1.6" stroke-linecap="round"/>
+<text id="tick-label-0" x="275" y="95" text-anchor="middle" font-size="15" font-weight="400">10:00</text>
+<path id="tick-5" data-kind="connector" d="M380 106 L380 117" fill="none" stroke="#637b8e" stroke-width="1.6" stroke-linecap="round"/>
+<text id="tick-label-5" x="380" y="95" text-anchor="middle" font-size="15" font-weight="400">10:05</text>
+<path id="tick-10" data-kind="connector" d="M485 106 L485 117" fill="none" stroke="#637b8e" stroke-width="1.6" stroke-linecap="round"/>
+<text id="tick-label-10" x="485" y="95" text-anchor="middle" font-size="15" font-weight="400">10:10</text>
+<path id="tick-15" data-kind="connector" d="M590 106 L590 117" fill="none" stroke="#637b8e" stroke-width="1.6" stroke-linecap="round"/>
+<text id="tick-label-15" x="590" y="95" text-anchor="middle" font-size="15" font-weight="400">10:15</text>
+<path id="tick-20" data-kind="connector" d="M695 106 L695 117" fill="none" stroke="#637b8e" stroke-width="1.6" stroke-linecap="round"/>
+<text id="tick-label-20" x="695" y="95" text-anchor="middle" font-size="15" font-weight="400">10:20</text>
+<path id="tick-25" data-kind="connector" d="M800 106 L800 117" fill="none" stroke="#637b8e" stroke-width="1.6" stroke-linecap="round"/>
+<text id="tick-label-25" x="800" y="95" text-anchor="middle" font-size="15" font-weight="400">10:25</text>
+<path id="tick-30" data-kind="connector" d="M905 106 L905 117" fill="none" stroke="#637b8e" stroke-width="1.6" stroke-linecap="round"/>
+<text id="tick-label-30" x="905" y="95" text-anchor="middle" font-size="15" font-weight="400">10:30</text>
+<text id="interval-0-label" x="28" y="147" text-anchor="start" font-size="18" font-weight="600" data-group="interval-0">Point-to-last-ack gap</text>
+<text id="interval-0-events" x="28" y="167" text-anchor="start" font-size="14" font-weight="400" data-group="interval-0">Point to last acknowledged receipt</text>
+<rect id="interval-0-bar" x="275" y="142" width="84" height="12" rx="4" fill="#8b5322" stroke="none" stroke-width="0"/>
+<text id="interval-0-value" x="371" y="153" text-anchor="start" font-size="17" font-weight="600" data-group="interval-0">4 min</text>
+<text id="interval-1-label" x="28" y="202" text-anchor="start" font-size="18" font-weight="600" data-group="interval-1">Point age at request</text>
+<text id="interval-1-events" x="28" y="222" text-anchor="start" font-size="14" font-weight="400" data-group="interval-1">Point to authorization</text>
+<rect id="interval-1-bar" x="275" y="197" width="105" height="12" rx="4" fill="#637b8e" stroke="none" stroke-width="0"/>
+<text id="interval-1-value" x="392" y="208" text-anchor="start" font-size="17" font-weight="600" data-group="interval-1">5 min</text>
+<text id="interval-2-label" x="28" y="257" text-anchor="start" font-size="18" font-weight="600" data-group="interval-2">VM startup</text>
+<text id="interval-2-events" x="28" y="277" text-anchor="start" font-size="14" font-weight="400" data-group="interval-2">Authorization to running VM</text>
+<rect id="interval-2-bar" x="380" y="252" width="168" height="12" rx="4" fill="#176398" stroke="none" stroke-width="0"/>
+<text id="interval-2-value" x="560" y="263" text-anchor="start" font-size="17" font-weight="600" data-group="interval-2">8 min</text>
+<text id="interval-3-label" x="28" y="312" text-anchor="start" font-size="18" font-weight="600" data-group="interval-3">Operational validation</text>
+<text id="interval-3-events" x="28" y="332" text-anchor="start" font-size="14" font-weight="400" data-group="interval-3">Authorization to acceptance</text>
+<rect id="interval-3-bar" x="380" y="307" width="546" height="12" rx="4" fill="#187059" stroke="none" stroke-width="0"/>
+<text id="interval-3-value" x="938" y="318" text-anchor="start" font-size="17" font-weight="600" data-group="interval-3">26 min</text>
+<text id="loss-result" x="28" y="371" text-anchor="start" font-size="17" font-weight="400">Receipt comparison: R204 missing ($4,000 deposit).</text>
+<text id="time-result" x="654" y="371" text-anchor="start" font-size="17" font-weight="400">Operational validation target: 45 minutes.</text>
+</svg>

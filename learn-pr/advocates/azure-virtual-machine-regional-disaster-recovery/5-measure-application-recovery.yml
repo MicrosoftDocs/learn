@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-regional-disaster-recovery.measure-application-recovery
+metadata:
+  title: Validate the Application and Measure Recovery
+  description: Compare recovered receipts with independent shop records, reconcile a missing payment record, and measure recovery against the right clock.
+  ms.date: 11/26/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: Validate the application and measure recovery
+durationInMinutes: 12
+content: |
+  [!include[](includes/5-measure-application-recovery.md)]

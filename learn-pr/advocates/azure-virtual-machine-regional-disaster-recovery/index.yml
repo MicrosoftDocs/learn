@@ -1,0 +1,53 @@
+### YamlMime:Module
+uid: learn.devrel.azure-virtual-machine-regional-disaster-recovery
+metadata:
+  title: Azure Virtual Machine Regional Disaster Recovery
+  description: Plan and test regional recovery for an Azure virtual machine, measure application data loss and downtime, and restore replication and backup after failback.
+  ms.date: 11/26/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: module-standard-concept-based
+  ms.service: azure-virtual-machines
+  ai-usage: ai-assisted
+title: Azure virtual machine regional disaster recovery
+summary: |
+  An outage in East US 2 cuts off your finance team's access to its receipt application. Azure Site Recovery has copied disk changes to Central US, but starting the recovered virtual machine doesn't tell you whether it contains the last receipt a shop acknowledged. Decide which receipts survived, when finance can safely issue the next one, and what must return to East US 2 when service moves back.
+abstract: |
+  By the end of this module, you'll be able to:
+
+  - Choose whether to repair the virtual machine, restore an earlier copy from backup, or fail over to another region.
+  - Check that the recovery region has the capacity, networking, permissions, and application dependencies it needs.
+  - Select a recovery point that includes every required disk and test it without affecting the live application.
+  - Measure time to usable service and compare recovered transactions with acknowledged receipts to assess recovery objectives.
+  - Decide when to commit a failover and authorize just one copy of the application to issue receipts.
+  - Plan reverse replication and failback, restore replication in its original direction, and confirm backup covers the active virtual machine.
+prerequisites: |
+  To follow the receipt application scenario, you should be familiar with:
+
+  - Azure virtual machines, managed disks, and virtual networks.
+  - Windows Server administration and private name resolution.
+  - The difference between restoring a backup and starting a replica.
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+- intermediate
+roles:
+- administrator
+- solution-architect
+products:
+- azure-virtual-machines
+- azure-backup
+subjects:
+- infrastructure
+- storage
+units:
+- learn.devrel.azure-virtual-machine-regional-disaster-recovery.introduction
+- learn.devrel.azure-virtual-machine-regional-disaster-recovery.classify-failure-scope
+- learn.devrel.azure-virtual-machine-regional-disaster-recovery.validate-regional-dependencies
+- learn.devrel.azure-virtual-machine-regional-disaster-recovery.test-recovery-point
+- learn.devrel.azure-virtual-machine-regional-disaster-recovery.measure-application-recovery
+- learn.devrel.azure-virtual-machine-regional-disaster-recovery.manage-regional-failover-failback
+- learn.devrel.azure-virtual-machine-regional-disaster-recovery.verify-final-protection
+- learn.devrel.azure-virtual-machine-regional-disaster-recovery.knowledge-check
+- learn.devrel.azure-virtual-machine-regional-disaster-recovery.summary
+badge:
+  uid: learn.devrel.azure-virtual-machine-regional-disaster-recovery.badge

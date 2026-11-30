@@ -1,0 +1,72 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-regional-disaster-recovery.knowledge-check
+metadata:
+  title: Module Assessment
+  description: Choose the recovery source, validate an isolated test, measure elapsed time, and decide when a recovered region can issue receipts.
+  ms.date: 11/26/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+  module_assessment: true
+title: Module assessment
+durationInMinutes: 5
+content: |
+  Choose one answer for each question about the Contoso Kazoos receipt application.
+quiz:
+  questions:
+  - content: "A receipt was accidentally deleted in East US 2. Every available Site Recovery point in Central US also lacks the receipt. Which source should finance use to recover it?"
+    choices:
+    - content: The latest application-consistent Site Recovery point.
+      isCorrect: false
+      explanation: Incorrect. SQLite can open a consistent ledger that already contains the deletion. This point doesn't contain the receipt.
+    - content: A known-good independent backup from before the deletion, restored separately.
+      isCorrect: true
+      explanation: Correct. Finance can reconcile the receipt from the older backup without overwriting newer sales in the live ledger.
+    - content: The latest processed Site Recovery point.
+      isCorrect: false
+      explanation: Incorrect. A processed point is ready to use, but processing doesn't bring back a receipt that was already deleted.
+  - content: "During an isolated test failover, the report shows the expected total, but the test name resolves to the East US 2 production virtual machine. What should the operator do before accepting the result?"
+    choices:
+    - content: Correct the test DNS record, confirm it resolves to the isolated virtual machine's private address, and rerun the report there.
+      isCorrect: true
+      explanation: Correct. The first report came from production. Running it against the isolated Central US copy tests the recovered application without changing shop access.
+    - content: Change the production DNS record to point to the test virtual machine and ask finance to issue its next receipt.
+      isCorrect: false
+      explanation: Incorrect. A test failover doesn't transfer write authority. Shops must continue using the production application in East US 2.
+    - content: Accept the report because its total matches the expected amount.
+      isCorrect: false
+      explanation: Incorrect. A matching total from the primary virtual machine tells finance nothing about the recovered ledger.
+  - content: "Finance authorizes recovery at `10:05`. The virtual machine starts at `10:13`, application checks pass at `10:28`, and the independent reviewer accepts the application at `10:31`. Which elapsed time should finance compare with its 45-minute authorization-to-acceptance target?"
+    choices:
+    - content: 23 minutes, from authorization until the application checks pass.
+      isCorrect: false
+      explanation: Incorrect. Passing the checks is a milestone, but the reviewer hasn't accepted the application yet.
+    - content: 8 minutes, from authorization until the virtual machine starts.
+      isCorrect: false
+      explanation: Incorrect. Startup tells finance when the infrastructure was running, not when the recovered application was accepted.
+    - content: 26 minutes, from authorization until the reviewer accepts the application.
+      isCorrect: true
+      explanation: Correct. The operational interval runs from `10:05` to `10:31`. Measuring the full business outage would also require the outage start and the time shops regained service.
+  - content: "The recovered Central US ledger matches finance's independent receipt record, but Site Recovery couldn't confirm that the East US 2 virtual machine shut down. When may Central US start issuing receipts?"
+    choices:
+    - content: As soon as client DNS points to Central US.
+      isCorrect: false
+      explanation: Incorrect. Changing DNS doesn't prevent a background job or an existing session from writing in East US 2.
+    - content: As soon as the ledger matches finance's record.
+      isCorrect: false
+      explanation: Incorrect. The comparison establishes which receipts survived. It doesn't establish that the original writer has stopped.
+    - content: After the team independently confirms East US 2 can't write, commits the accepted failover point, confirms safe receipt allocation, and obtains owner release.
+      isCorrect: true
+      explanation: Correct. Fencing prevents a second writer, commit makes the point final, and safe allocation prevents reuse of an issued receipt identifier. The owner can then release Central US.
+  - content: "Four minutes before the return window ends, East US 2 boots and produces its report. The return isn't committed. The verified Central US receipt record includes `R205`, but the returned ledger doesn't. What should the operator do?"
+    choices:
+    - content: Keep both writers paused and withhold commit. Try another available point and validate the full receipt record, or escalate the overrun if no point passes.
+      isCorrect: true
+      explanation: Correct. Before commit, the operator can still change points. The returned ledger must account for the receipts Central US issued.
+    - content: Commit and release East US 2 within the window because finance accepted one missing receipt on the outward move.
+      isCorrect: false
+      explanation: Incorrect. Finance accepted a specific discrepancy for `R204` on the outward move. That exception doesn't cover losing `R205` on the return.
+    - content: Restart the Central US writer immediately and switch shop DNS back while the team investigates East US 2.
+      isCorrect: false
+      explanation: Incorrect. Resuming Central US requires a supported recovery path, proof its ledger is complete, and confirmation that East US 2 can't write.

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1040" height="318" viewBox="0 0 1040 318" role="img" aria-labelledby="accessible-title" font-family="Segoe UI, Arial, sans-serif" fill="#000000">
+<title id="accessible-title">Diagram that shows what Site Recovery Contributor and Operator can do in an existing vault.</title>
+<metadata>{&quot;sourceRoot&quot;:&quot;C:\\Azure-Icons&quot;,&quot;icons&quot;:[&quot;identity\\10230-icon-service-Users.svg&quot;,&quot;management + governance\\00017-icon-service-Recovery-Services-Vaults.svg&quot;]}</metadata>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 1L9 5L0 9Z" fill="#516c7d"/></marker>
+<symbol id="az-user" viewBox="0 0 18 18"><defs><linearGradient id="az-user-be92901b-ec33-4c65-adf1-9b0eed06d677" x1="9" y1="6.88" x2="9" y2="20.45" gradientUnits="userSpaceOnUse"><stop offset="0.22" stop-color="#32d4f5" /><stop offset="1" stop-color="#198ab3" /></linearGradient><linearGradient id="az-user-b46fc246-25d8-4398-8779-1042e8cacae7" x1="8.61" y1="-0.4" x2="9.6" y2="11.92" gradientUnits="userSpaceOnUse"><stop offset="0.22" stop-color="#32d4f5" /><stop offset="1" stop-color="#198ab3" /></linearGradient></defs><path d="M15.72,18a1.45,1.45,0,0,0,1.45-1.45.47.47,0,0,0,0-.17C16.59,11.81,14,8.09,9,8.09S1.34,11.24.83,16.39A1.46,1.46,0,0,0,2.14,18H15.72Z" fill="url(#az-user-be92901b-ec33-4c65-adf1-9b0eed06d677)" /><path d="M9,9.17a4.59,4.59,0,0,1-2.48-.73L9,14.86l2.44-6.38A4.53,4.53,0,0,1,9,9.17Z" fill="#fff" opacity="0.8" /><circle cx="9.01" cy="4.58" r="4.58" fill="url(#az-user-b46fc246-25d8-4398-8779-1042e8cacae7)" /></symbol>
+<symbol id="az-vault" viewBox="0 0 18 18"><defs><linearGradient id="az-vault-f1a30f9e-7f48-44e2-9483-6a6db8928977" x1="11.13" y1="10.95" x2="11.13" y2="1.21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.16" stop-color="#1380da" /><stop offset="0.53" stop-color="#3c91e5" /><stop offset="0.82" stop-color="#559cec" /><stop offset="1" stop-color="#5ea0ef" /></linearGradient><linearGradient id="az-vault-b4a5ed8d-a28d-4d26-9aad-a57e6ad0c0b9" x1="7.06" y1="16.79" x2="7.06" y2="6.78" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#198ab3" /><stop offset="0.13" stop-color="#21a0c7" /><stop offset="0.31" stop-color="#28b7db" /><stop offset="0.5" stop-color="#2ec7ea" /><stop offset="0.72" stop-color="#31d1f2" /><stop offset="1" stop-color="#32d4f5" /></linearGradient></defs><path d="M18,7.9a3.09,3.09,0,0,0-2.68-3,3.89,3.89,0,0,0-4-3.72A4,4,0,0,0,7.5,3.81,3.68,3.68,0,0,0,4.26,7.36,3.74,3.74,0,0,0,8.13,11l.34,0h6.26l.17,0A3.13,3.13,0,0,0,18,7.9Z" fill="url(#az-vault-f1a30f9e-7f48-44e2-9483-6a6db8928977)" /><path d="M14.39,5.22,12.56,3.44c-.2-.2-.37-.13-.37.18v.8a.22.22,0,0,1-.23.22c-1.18,0-4.47.31-4.59,4.81a.23.23,0,0,0,.23.23H8.77A.23.23,0,0,0,9,9.43,2.76,2.76,0,0,1,12,6.1a.23.23,0,0,1,.23.23v.74c0,.37.12.43.37.18L14.39,5.6A.23.23,0,0,0,14.39,5.22Z" fill="#fff" /><path d="M14.12,13.66a3.17,3.17,0,0,0-2.75-3.05A4,4,0,0,0,7.25,6.78,4.1,4.1,0,0,0,3.33,9.46,3.78,3.78,0,0,0,0,13.1a3.84,3.84,0,0,0,4,3.69h6.78a.47.47,0,0,0,.17,0A3.21,3.21,0,0,0,14.12,13.66Z" fill="url(#az-vault-b4a5ed8d-a28d-4d26-9aad-a57e6ad0c0b9)" /></symbol>
+</defs>
+<rect id="paper" x="0" y="0" width="1040" height="318" fill="#ffffff"/>
+<text id="heading" x="28" y="40" font-size="26" font-weight="600">Azure role assignments for Site Recovery</text>
+<text id="step-one" x="28" y="84" font-size="18" font-weight="600">1   Identity: who?</text>
+<text id="step-two" x="254" y="84" font-size="18" font-weight="600">2   Role: which actions?</text>
+<text id="step-three" x="720" y="84" font-size="18" font-weight="600">3   Scope: where?</text>
+<rect id="identity" x="28" y="148" width="174" height="64" rx="7" stroke-width="1.5" stroke="#a8bac4" fill="#f8fafb"/>
+<use id="person" href="#az-user" xlink:href="#az-user" x="42" y="164" width="29" height="29" aria-hidden="true"/>
+<text id="identity-label" x="82" y="186" font-size="17" font-weight="400" data-card="identity">Team member</text>
+<rect id="contributor" x="254" y="101" width="392" height="63" rx="7" stroke-width="1.5" stroke="#8bafc8" fill="#eff6fc"/>
+<text id="contributor-name" x="272" y="128" font-size="19" font-weight="600" data-card="contributor">Site Recovery Contributor</text>
+<text id="contributor-action" x="272" y="152" font-size="16" font-weight="400" data-card="contributor">Enable and configure replication.</text>
+<rect id="operator" x="254" y="190" width="392" height="84" rx="7" stroke-width="1.5" stroke="#8bafc8" fill="#eff6fc"/>
+<text id="operator-name" x="272" y="217" font-size="19" font-weight="600" data-card="operator">Site Recovery Operator</text>
+<text id="operator-action" x="272" y="241" font-size="16" font-weight="400" data-card="operator">Run failover, reprotection, and failback.</text>
+<text id="operator-limit" x="272" y="262" font-size="16" font-weight="400" data-card="operator">Can't enable replication.</text>
+<rect id="scope" x="720" y="137" width="292" height="86" rx="7" stroke-width="1.5" stroke="#89b4a5" fill="#eef7f3"/>
+<use id="vault-icon" href="#az-vault" xlink:href="#az-vault" x="738" y="160" width="40" height="40" aria-hidden="true"/>
+<text id="vault-label" x="794" y="174" font-size="18" font-weight="600" data-card="scope">Existing vault</text>
+<text id="vault-type" x="794" y="202" font-size="16" font-weight="400" data-card="scope">Recovery Services vault</text>
+<path id="identity-stem" data-kind="connector" d="M205 180 L228 180" fill="none" stroke="#516c7d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="option-a" data-kind="connector" d="M228 180 L228 133 L249 133" fill="none" stroke="#516c7d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path id="option-b" data-kind="connector" d="M228 180 L228 230 L249 230" fill="none" stroke="#516c7d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path id="from-contributor" data-kind="connector" d="M649 133 L679 133 L679 180" fill="none" stroke="#516c7d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="from-operator" data-kind="connector" d="M649 230 L679 230 L679 180" fill="none" stroke="#516c7d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="target" data-kind="connector" d="M679 180 L715 180" fill="none" stroke="#516c7d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text id="boundary" x="28" y="303" font-size="16" font-weight="400">Neither role permits vault creation or unrestricted access to linked resources.</text>
+</svg>

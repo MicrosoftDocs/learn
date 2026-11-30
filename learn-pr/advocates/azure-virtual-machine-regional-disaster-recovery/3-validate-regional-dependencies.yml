@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-regional-disaster-recovery.validate-regional-dependencies
+metadata:
+  title: Validate Support and Regional Dependencies
+  description: Check disk support, permissions, network isolation, capacity, and the freshness of replication evidence before relying on the recovery region.
+  ms.date: 11/26/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: Validate support and regional dependencies
+durationInMinutes: 12
+content: |
+  [!include[](includes/3-validate-regional-dependencies.md)]

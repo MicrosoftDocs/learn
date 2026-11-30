@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1104" height="353" viewBox="0 0 1104 353" role="img" aria-labelledby="accessible-title" font-family="Segoe UI, Arial, sans-serif" fill="#000000">
+<title id="accessible-title">Diagram that shows why Latest and consistency labels cannot prove the ledger disk or last receipt was recovered.</title>
+<metadata>{&quot;sourceRoot&quot;:&quot;C:\\Azure-Icons&quot;,&quot;icons&quot;:[&quot;CnE_Cloud\\SVG\\Azure Site Recovery _COLOR.svg&quot;,&quot;compute\\10032-icon-service-Disks.svg&quot;,&quot;general\\10800-icon-service-File.svg&quot;]}</metadata>
+<defs>
+<marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 1L9 5L0 9Z" fill="#516c7d"/></marker>
+<symbol id="az-asr" viewBox="0 0 50 50">
+<path fill="#59B4D9" d="M28.4,16.8c6,0,10.9,4.5,11.6,10.2c1.4,1.1,2.5,2.4,3.3,3.8c3.9-1,6.6-4.4,6.6-8.5c0-3.3-1.8-5.9-4.9-7.4
+	c0-0.4,0-0.7,0-1.1c0-5.8-4.8-10.6-10.6-10.6c-3.5,0-6.7,1.7-8.7,4.4c-1.3-0.8-2.7-1.2-4.3-1.2c-4.2,0-7.6,3.2-8,7.2
+	c0.6-0.1,1.3-0.1,2-0.1c3.1,0,6.6,0.5,9.5,3.6L28.4,16.8z"/>
+<path fill="#0072C6" d="M36.5,29l0-0.6c0-4.4-3.6-8-8-8c-1.4,0-2.7,0.4-3.9,1l0,0.1l0-0.1c-0.1,0.1-0.3,0.1-0.4,0.2c0,0,0,0-0.1-0.1
+	c-2.3,1.7-3.3,4.3-3.4,7.1h3.5l-5.3,6.3l-5.4-6.3h3.6c0.1-3.8,1.6-7.4,4.2-9.7c-1.7-1.1-3.7-1.7-5.8-1.7c-5.9,0-10.7,4.7-10.7,10.5
+	c0,0.4,0,0.7,0,1.1C1.8,30.3,0,32.9,0,36.2c0,5,4,8.8,9.2,8.8h22.7c5.2,0,9.2-3.9,9.2-8.8C41.1,33,39.5,30.5,36.5,29z"/>
+</symbol>
+<symbol id="az-disks" viewBox="0 0 18 18"><defs><linearGradient id="az-disks-a3aecb5c-11f5-4ece-99f7-9672f3236156" x1="15.35" y1="13.41" x2="15.37" y2="13.41" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.14" stop-color="#1782da" /><stop offset="0.37" stop-color="#368fe3" /><stop offset="0.59" stop-color="#4c98ea" /><stop offset="0.8" stop-color="#599eee" /><stop offset="0.99" stop-color="#5ea0ef" /></linearGradient><linearGradient id="az-disks-b4dfb3ab-25fe-416c-a6fa-f33fcfbf22dc" x1="5.51" y1="802.5" x2="12.94" y2="810.58" gradientTransform="translate(0 -1278.76) scale(1 1.59)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.02" stop-color="#0d7ed8" /><stop offset="0.08" stop-color="#2b8ae0" /><stop offset="0.15" stop-color="#4194e7" /><stop offset="0.22" stop-color="#519beb" /><stop offset="0.29" stop-color="#5b9fee" /><stop offset="0.4" stop-color="#5ea0ef" /><stop offset="0.55" stop-color="#5b9fee" /><stop offset="0.68" stop-color="#509aeb" /><stop offset="0.8" stop-color="#3f92e6" /><stop offset="0.91" stop-color="#2688df" /><stop offset="0.99" stop-color="#127fd9" /></linearGradient></defs><ellipse cx="8.96" cy="11.82" rx="7.5" ry="3.08" fill="#76bc2d" /><ellipse cx="9.15" cy="11.79" rx="2.49" ry="0.68" fill="#5e9624" /><path d="M15.35,13.4l0,0Z" fill="url(#az-disks-a3aecb5c-11f5-4ece-99f7-9672f3236156)" /><ellipse cx="8.96" cy="4.99" rx="7.5" ry="3.08" fill="url(#az-disks-b4dfb3ab-25fe-416c-a6fa-f33fcfbf22dc)" /><ellipse cx="9.15" cy="4.95" rx="2.49" ry="0.68" fill="#005ba1" /><path d="M9,14.84c4.15,0,7.5-1.38,7.5-3.08h0v1.82h0c-.14,1.65-3.44,3-7.5,3s-7.5-1.38-7.5-3.08V11.76C1.46,13.46,4.82,14.84,9,14.84Z" fill="#5e9624" /><path d="M15.35,13.4l0,0Z" fill="url(#az-disks-a3aecb5c-11f5-4ece-99f7-9672f3236156)" /><path d="M9,8c4.15,0,7.5-1.38,7.5-3.08h0V6.74h0c-.14,1.65-3.44,3-7.5,3s-7.5-1.38-7.5-3.08V4.92C1.46,6.62,4.82,8,9,8Z" fill="#0078d4" /></symbol>
+<symbol id="az-file" viewBox="0 0 18 18"><defs><linearGradient id="az-file-e5371565-cc9b-4729-9e54-9bac135a92bd" x1="9" y1="18" x2="9" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.817" stop-color="#5ea0ef" /></linearGradient></defs><g id="az-file-abc3e3f9-d4db-41ad-8b60-378d1c3348f7"><g><g><path d="M10.023.134H2.362A.605.605,0,0,0,1.757.74V17.26a.605.605,0,0,0,.605.606H15.638a.605.605,0,0,0,.6-.606V6.327a.605.605,0,0,0-.6-.606H11.232a.605.605,0,0,1-.6-.605V.74A.6.6,0,0,0,10.023.134Z" fill="#fff" /><path d="M9.743.908V5.057a1.524,1.524,0,0,0,1.52,1.523h4.18V17.092H2.557V.908H9.743M10.036,0H2.264A.614.614,0,0,0,1.65.615v16.77A.614.614,0,0,0,2.264,18H15.736a.614.614,0,0,0,.614-.615V6.286a.614.614,0,0,0-.614-.614H11.263a.614.614,0,0,1-.613-.615V.615A.614.614,0,0,0,10.036,0Z" fill="url(#az-file-e5371565-cc9b-4729-9e54-9bac135a92bd)" /><path d="M16.116,5.794,10.438.134V4.746a1.041,1.041,0,0,0,1.035,1.048Z" fill="#0078d4" /></g><rect x="4" y="8.196" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef" /><rect x="4" y="10.599" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef" /><rect x="4" y="13.002" width="6.302" height="1.341" rx="0.603" fill="#5ea0ef" /></g></g></symbol>
+</defs>
+<rect id="paper" x="0" y="0" width="1104" height="353" fill="#ffffff"/>
+<text id="heading" x="26" y="42" font-size="27" font-weight="600">What can a recovery point tell you?</text>
+<rect id="arrival" x="26" y="69" width="482" height="158" rx="7" stroke-width="1.5" stroke="#8aadc5" fill="#f0f7fc"/>
+<use id="asr-icon" href="#az-asr" xlink:href="#az-asr" x="43" y="82" width="30" height="30" aria-hidden="true"/>
+<text id="arrival-title" x="86" y="105" font-size="20" font-weight="600" data-card="arrival">1   Latest: did the write reach Site Recovery?</text>
+<text id="arrived" x="45" y="151" font-size="17" font-weight="400" data-card="arrival">Write received</text>
+<path id="arrived-arrow" d="M207 145 L255 145" fill="none" stroke="#516c7d" stroke-width="2" stroke-linecap="round" marker-end="url(#tip)"/>
+<text id="eligible" x="270" y="151" font-size="17" font-weight="600" data-card="arrival">Eligible for Latest</text>
+<text id="not-arrived" x="45" y="197" font-size="17" font-weight="400" data-card="arrival">Write not received</text>
+<path id="missing-arrow" d="M207 191 L255 191" fill="none" stroke="#516c7d" stroke-width="2" stroke-linecap="round" marker-end="url(#tip)"/>
+<text id="ineligible" x="270" y="197" font-size="17" font-weight="600" data-card="arrival">Excluded from Latest</text>
+<rect id="capture" x="533" y="69" width="545" height="158" rx="7" stroke-width="1.5" stroke="#8aadc5" fill="#f0f7fc"/>
+<use id="disks-icon" href="#az-disks" xlink:href="#az-disks" x="551" y="82" width="30" height="30" aria-hidden="true"/>
+<text id="capture-title" x="594" y="105" font-size="20" font-weight="600" data-card="capture">2   Consistency: how were the disks captured?</text>
+<text id="crash" x="552" y="151" font-size="17" font-weight="600" data-card="capture">Crash-consistent</text>
+<text id="crash-meaning" x="731" y="146" font-size="16" font-weight="400" data-card="capture">As after a sudden stop. SQLite may</text>
+<text id="crash-journal" x="731" y="167" font-size="16" font-weight="400" data-card="capture">need its journal to recover.</text>
+<text id="app" x="552" y="204" font-size="17" font-weight="600" data-card="capture">App-consistent</text>
+<text id="app-meaning" x="731" y="204" font-size="16" font-weight="400" data-card="capture">Coordinated with supported applications.</text>
+<path id="arrival-to-evidence" d="M268 231 L268 260" fill="none" stroke="#516c7d" stroke-width="2" stroke-linecap="round" marker-end="url(#tip)"/>
+<path id="capture-to-evidence" d="M806 231 L806 260" fill="none" stroke="#516c7d" stroke-width="2" stroke-linecap="round" marker-end="url(#tip)"/>
+<rect id="proof" x="26" y="264" width="1052" height="70" rx="7" stroke-width="1.5" stroke="#89b4a5" fill="#edf7f3"/>
+<use id="file-icon" href="#az-file" xlink:href="#az-file" x="43" y="284" width="30" height="30" aria-hidden="true"/>
+<text id="proof-title" x="87" y="307" font-size="20" font-weight="600" data-card="proof">3   Verify the ledger</text>
+<text id="proof-scope" x="346" y="292" font-size="17" font-weight="400" data-card="proof">Confirm the ledger disk is present.</text>
+<text id="proof-record" x="346" y="317" font-size="17" font-weight="400" data-card="proof">Match the last acknowledged receipt (R204, $4,000) to the independent record.</text>
+</svg>

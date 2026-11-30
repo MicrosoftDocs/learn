@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1090" height="435" viewBox="0 0 1090 435" role="img" aria-labelledby="accessible-title" font-family="Segoe UI, Arial, sans-serif" fill="#000000">
+<title id="accessible-title">Diagram that shows how finance authenticates a receipt export and identifies a gap in shop acknowledgments.</title>
+<metadata>{&quot;sourceRoot&quot;:&quot;C:\\Azure-Icons&quot;,&quot;icons&quot;:[&quot;storage\\10086-icon-service-Storage-Accounts.svg&quot;,&quot;general\\10800-icon-service-File.svg&quot;,&quot;identity\\10230-icon-service-Users.svg&quot;]}</metadata>
+<defs>
+<marker id="next" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 1L9 5L0 9Z" fill="#516c7d"/></marker>
+<symbol id="az-store" viewBox="0 0 18 18"><defs><linearGradient id="az-store-ad4c4f96-09aa-4f91-ba10-5cb8ad530f74" x1="9" y1="15.83" x2="9" y2="5.79" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b3b3b3" /><stop offset="0.26" stop-color="#c1c1c1" /><stop offset="1" stop-color="#e6e6e6" /></linearGradient></defs><path d="M.5,5.79h17a0,0,0,0,1,0,0v9.48a.57.57,0,0,1-.57.57H1.07a.57.57,0,0,1-.57-.57V5.79A0,0,0,0,1,.5,5.79Z" fill="url(#az-store-ad4c4f96-09aa-4f91-ba10-5cb8ad530f74)" /><path d="M1.07,2.17H16.93a.57.57,0,0,1,.57.57V5.79a0,0,0,0,1,0,0H.5a0,0,0,0,1,0,0V2.73A.57.57,0,0,1,1.07,2.17Z" fill="#37c2b1" /><path d="M2.81,6.89H15.18a.27.27,0,0,1,.26.27v1.4a.27.27,0,0,1-.26.27H2.81a.27.27,0,0,1-.26-.27V7.16A.27.27,0,0,1,2.81,6.89Z" fill="#fff" /><path d="M2.82,9.68H15.19a.27.27,0,0,1,.26.27v1.41a.27.27,0,0,1-.26.27H2.82a.27.27,0,0,1-.26-.27V10A.27.27,0,0,1,2.82,9.68Z" fill="#37c2b1" /><path d="M2.82,12.5H15.19a.27.27,0,0,1,.26.27v1.41a.27.27,0,0,1-.26.27H2.82a.27.27,0,0,1-.26-.27V12.77A.27.27,0,0,1,2.82,12.5Z" fill="#258277" /></symbol>
+<symbol id="az-file" viewBox="0 0 18 18"><defs><linearGradient id="az-file-e5371565-cc9b-4729-9e54-9bac135a92bd" x1="9" y1="18" x2="9" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.817" stop-color="#5ea0ef" /></linearGradient></defs><g id="az-file-abc3e3f9-d4db-41ad-8b60-378d1c3348f7"><g><g><path d="M10.023.134H2.362A.605.605,0,0,0,1.757.74V17.26a.605.605,0,0,0,.605.606H15.638a.605.605,0,0,0,.6-.606V6.327a.605.605,0,0,0-.6-.606H11.232a.605.605,0,0,1-.6-.605V.74A.6.6,0,0,0,10.023.134Z" fill="#fff" /><path d="M9.743.908V5.057a1.524,1.524,0,0,0,1.52,1.523h4.18V17.092H2.557V.908H9.743M10.036,0H2.264A.614.614,0,0,0,1.65.615v16.77A.614.614,0,0,0,2.264,18H15.736a.614.614,0,0,0,.614-.615V6.286a.614.614,0,0,0-.614-.614H11.263a.614.614,0,0,1-.613-.615V.615A.614.614,0,0,0,10.036,0Z" fill="url(#az-file-e5371565-cc9b-4729-9e54-9bac135a92bd)" /><path d="M16.116,5.794,10.438.134V4.746a1.041,1.041,0,0,0,1.035,1.048Z" fill="#0078d4" /></g><rect x="4" y="8.196" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef" /><rect x="4" y="10.599" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef" /><rect x="4" y="13.002" width="6.302" height="1.341" rx="0.603" fill="#5ea0ef" /></g></g></symbol>
+<symbol id="az-reviewer" viewBox="0 0 18 18"><defs><linearGradient id="az-reviewer-be92901b-ec33-4c65-adf1-9b0eed06d677" x1="9" y1="6.88" x2="9" y2="20.45" gradientUnits="userSpaceOnUse"><stop offset="0.22" stop-color="#32d4f5" /><stop offset="1" stop-color="#198ab3" /></linearGradient><linearGradient id="az-reviewer-b46fc246-25d8-4398-8779-1042e8cacae7" x1="8.61" y1="-0.4" x2="9.6" y2="11.92" gradientUnits="userSpaceOnUse"><stop offset="0.22" stop-color="#32d4f5" /><stop offset="1" stop-color="#198ab3" /></linearGradient></defs><path d="M15.72,18a1.45,1.45,0,0,0,1.45-1.45.47.47,0,0,0,0-.17C16.59,11.81,14,8.09,9,8.09S1.34,11.24.83,16.39A1.46,1.46,0,0,0,2.14,18H15.72Z" fill="url(#az-reviewer-be92901b-ec33-4c65-adf1-9b0eed06d677)" /><path d="M9,9.17a4.59,4.59,0,0,1-2.48-.73L9,14.86l2.44-6.38A4.53,4.53,0,0,1,9,9.17Z" fill="#fff" opacity="0.8" /><circle cx="9.01" cy="4.58" r="4.58" fill="url(#az-reviewer-b46fc246-25d8-4398-8779-1042e8cacae7)" /></symbol>
+</defs>
+<rect id="paper" x="0" y="0" width="1090" height="435" fill="#ffffff"/>
+<text id="heading" x="27" y="43" font-size="27" font-weight="600">What does the receipt export prove?</text>
+<rect id="collect" x="27" y="68" width="320" height="136" rx="7" stroke-width="1.5" stroke="#94b3c9" fill="#eff6fb"/>
+<use id="store-icon" href="#az-store" xlink:href="#az-store" x="43" y="80" width="31" height="31" aria-hidden="true"/>
+<text id="collect-title" x="86" y="102" font-size="18" font-weight="600" data-card="collect">1   Finance collector</text>
+<text id="collect-line-0" x="43" y="131" font-size="16" font-weight="400" data-card="collect">Append-only acknowledgments;</text>
+<text id="collect-line-1" x="43" y="154" font-size="16" font-weight="400" data-card="collect">accessible outside East US 2.</text>
+<text id="collect-line-2" x="43" y="177" font-size="16" font-weight="400" data-card="collect">Recovery operator: read-only.</text>
+<path id="collect-next" d="M350 135 L380 135" stroke="#516c7d" stroke-width="2" fill="none" stroke-linecap="round" marker-end="url(#next)"/>
+<rect id="export" x="385" y="68" width="320" height="136" rx="7" stroke-width="1.5" stroke="#94b3c9" fill="#eff6fb"/>
+<use id="file-icon" href="#az-file" xlink:href="#az-file" x="401" y="80" width="31" height="31" aria-hidden="true"/>
+<text id="export-title" x="444" y="102" font-size="18" font-weight="600" data-card="export">2   Versioned export</text>
+<text id="export-line-0" x="401" y="131" font-size="16" font-weight="400" data-card="export">Identify the shops, acknowledgment</text>
+<text id="export-line-1" x="401" y="154" font-size="16" font-weight="400" data-card="export">sequences, and UTC interval.</text>
+<path id="export-next" d="M708 135 L738 135" stroke="#516c7d" stroke-width="2" fill="none" stroke-linecap="round" marker-end="url(#next)"/>
+<rect id="audit" x="743" y="68" width="320" height="136" rx="7" stroke-width="1.5" stroke="#94b3c9" fill="#eff6fb"/>
+<use id="reviewer-icon" href="#az-reviewer" xlink:href="#az-reviewer" x="759" y="80" width="31" height="31" aria-hidden="true"/>
+<text id="audit-title" x="802" y="102" font-size="18" font-weight="600" data-card="audit">3   Separate audit record</text>
+<text id="audit-line-0" x="759" y="131" font-size="16" font-weight="400" data-card="audit">Reviewer records the version and</text>
+<text id="audit-line-1" x="759" y="154" font-size="16" font-weight="400" data-card="audit">SHA-256 of the entire export,</text>
+<text id="audit-line-2" x="759" y="177" font-size="16" font-weight="400" data-card="audit">including metadata.</text>
+<text id="hash-meaning" x="27" y="231" font-size="16" font-weight="400">A matching audit hash identifies the approved file. It does not prove which receipts are in the recovered ledger.</text>
+<text id="coverage-title" x="27" y="271" font-size="20" font-weight="600">4   Check each shop's sequence for gaps</text>
+<text id="planned" x="27" y="296" font-size="16" font-weight="400">Planned move: freeze writes and let outstanding acknowledgments arrive.</text>
+<rect id="ends" x="27" y="312" width="300" height="63" rx="7" stroke-width="1.5" stroke="#89b4a5" fill="#edf7f3"/>
+<text id="ends-title" x="43" y="337" font-size="16" font-weight="400" data-card="ends">Export ends at</text>
+<text id="ends-value" x="43" y="362" font-size="20" font-weight="600" data-card="ends">171</text>
+<rect id="confirmed" x="347" y="312" width="300" height="63" rx="7" stroke-width="1.5" stroke="#95b3c9" fill="#f1f6fa"/>
+<text id="confirmed-title" x="363" y="337" font-size="16" font-weight="400" data-card="confirmed">Shop confirms submission</text>
+<text id="confirmed-value" x="363" y="362" font-size="20" font-weight="600" data-card="confirmed">173</text>
+<path id="comparison" d="M652 344 L684 344" stroke="#516c7d" stroke-width="2" fill="none" stroke-linecap="round" marker-end="url(#next)"/>
+<rect id="gap" x="689" y="312" width="374" height="63" rx="7" stroke-width="1.5" stroke="#c5a176" fill="#fff5e8"/>
+<text id="gap-title" x="706" y="337" font-size="18" font-weight="600" data-card="gap">172 and 173: unverified</text>
+<text id="gap-note" x="706" y="362" font-size="16" font-weight="400" data-card="gap">Not proof of loss or of meeting the limit.</text>
+<text id="outage" x="27" y="409" font-size="16" font-weight="400">Outage: retain the last export that matches the audit record. Log any missing shops or time intervals.</text>
+</svg>
