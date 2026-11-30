@@ -86,6 +86,6 @@ There are two group types:
 
 - Security:  A security group is the most common type of group and it's used to manage user and device access to shared resources. For example, you may create a security group for a specific security policy such as self-service password reset or for use with a conditional access policy. Members of a security group can include users (including external users), devices, other groups, service principals, and agent identities.
 
-- Microsoft 365:  A Microsoft 365 group, which is also often referred to as a distribution group, is used for grouping users according to collaboration needs. For example, you can give members of the group access to a shared mailbox, calendar, files, SharePoint sites, and more. Members of a Microsoft 365 group can only include users, including users outside of your organization.
+- Microsoft 365: A Microsoft 365 group is used for grouping users according to collaboration needs. For example, you can give members of the group access to a shared mailbox, calendar, files, SharePoint sites, and more. Members of a Microsoft 365 group can only include users, including users outside of your organization. A distribution group is a different group type used to distribute email messages to its members. For more information, see [Compare group types](/microsoft-365/admin/create-groups/compare-groups).
 
 Groups can be configured to allow members to be assigned, that is manually selected, or they can be configured for dynamic membership. Dynamic membership uses rules to automatically add and remove identities.
