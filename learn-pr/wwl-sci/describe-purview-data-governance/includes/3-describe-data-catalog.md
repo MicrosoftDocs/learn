@@ -1,6 +1,9 @@
 
 Microsoft Purview Unified Catalog provides a platform for data governance and drives business value creation in your organization. It builds on the metadata captured by Data Map and provides a rich set of features that align to data governance principles. The sections that follow describe some of the key features of Microsoft Purview Unified Catalog.
 
+> [!IMPORTANT]
+> Unified Catalog is on a retirement path. New Purview governance accounts can't be created, and existing governance capabilities are maintained through November 12, 2027 as governance consolidates in Microsoft Fabric. Purview security and compliance aren't retiring. See the [Unified Catalog lifecycle notice](/purview/unified-catalog).
+
 ## Governance domains
 
 Governance domains are a way of organizing your data estate through business concepts, like Marketing or Finance, providing context for your data assets. A governance domain is a boundary that enables the common governance, ownership, and discovery of data products and business concepts like glossary terms, objectives and key results (OKRs), or critical data. You can establish many kinds of boundaries such as:
@@ -39,9 +42,9 @@ For example, a "Customer ID" critical data element can map "CustID" from one tab
 
 Critical data elements are created within governance domains and can have policies set to manage these important pieces of information. By creating CDEs, organizations can allocate resources strategically, focusing governance effort on areas that have the most significant impact on the business.
 
-### OKRs
+### OKRs (preview)
 
-OKRs (objectives and key results) in Microsoft Purview are trackable business objectives tied to governance domains and data products to emphasize the value of business data.
+OKRs (objectives and key results) in Microsoft Purview are a preview feature for tracking business objectives tied to governance domains and data products to emphasize the value of business data. See [OKRs in Unified Catalog](/purview/concept-okr) for availability and requirements.
 
 OKRs link data products directly to real business objectives to cross the gap between the business and the data estate. Data governance isn't just an IT task or engineering best practice—it's a critical part of value generation.
 

@@ -39,14 +39,14 @@ quiz:
       isCorrect: false
       explanation: "Incorrect. Identity Protection helps detect identity-based risks but doesn't directly manage the assignment of privileged roles."
 
-  - content: "Your IT organization recently discovered that several user accounts in the finance department are compromised. The CTO wants a solution to reduce the impact of compromised user accounts. Which Microsoft Entra feature should they recommend?"
+  - content: "Your IT organization needs to detect and investigate risky sign-ins and potentially compromised user accounts in the finance department. Which Microsoft Entra feature provides these identity-risk detection and investigation capabilities?"
     choices:
     - content: "Microsoft Entra ID Protection."
       isCorrect: true
       explanation: "Correct. Microsoft Entra ID Protection helps organizations detect, investigate, and remediate identity-based risks, including user risk and sign-in risk."
     - content: "Conditional Access."
       isCorrect: false
-      explanation: "Incorrect. Conditional Access policies are used to enforce organizational rules for access but don't provide the risk detection and investigation capabilities that Identity Protection does."
+      explanation: "Incorrect. Conditional Access can use Identity Protection risk signals to enforce access controls, but Identity Protection provides the risk detection and investigation capabilities requested here."
     - content: "Entitlement management."
       isCorrect: false
       explanation: "Incorrect. Entitlement management automates access to the applications and data needed for someone to be productive in a particular project or role."

@@ -37,7 +37,7 @@ Digital signatures are used to verify software downloads, authenticate email mes
 
 Data at rest is data stored on a physical device, such as a server hard drive, a database, or a cloud storage account. Encryption of data at rest ensures the data is unreadable without the keys needed to decrypt it.
 
-If an attacker obtained a hard drive with encrypted data and didn't have access to the encryption keys, they would be unable to read the data. This protection remains even if the physical storage media is stolen or the storage account is accessed without authorization.
+If an attacker obtains a hard drive with encrypted data but doesn't have access to the encryption keys, they can't read the data. This protection applies to stolen storage media. However, server-side encryption transparently decrypts data for authorized read requests. An attacker using compromised credentials with read permissions can therefore retrieve plaintext data. Encryption at rest complements access controls; it doesn't replace them. For more information, see [Azure encryption overview](/azure/security/fundamentals/encryption-overview).
 
 ### Encryption for data in transit
 
