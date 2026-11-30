@@ -64,7 +64,7 @@ The benefits of SSO include:
 
 - **Better user experience**: Users don't need to remember separate credentials for each application.
 - **Stronger security**: Fewer credential prompts reduce the opportunities for phishing or password theft. With fewer passwords, there's less risk of reuse.
-- **Centralized control**: Disabling a user account in the identity provider immediately removes their access to all connected applications, making offboarding faster and more reliable.
+- **Centralized control**: Disabling a user account in the identity provider prevents new sign-ins. Existing access tokens or application sessions can remain valid until they expire or are revoked, depending on the application. Offboarding can also require revoking sessions and removing application access. For details, see [Revoke user access in Microsoft Entra ID](/entra/identity/users/users-revoke-access).
 
 SSO can happen within a single identity provider—one sign-in, many apps. When two different identity providers trust each other to authenticate users across boundaries, that's called *federation*, which is explored in the next unit.
 

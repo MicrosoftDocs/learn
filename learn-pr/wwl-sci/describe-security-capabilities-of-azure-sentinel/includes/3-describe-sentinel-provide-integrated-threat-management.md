@@ -26,12 +26,12 @@ Beyond its SIEM capabilities, Microsoft Sentinel provides an extensible security
 
 ### Microsoft Sentinel data lake
 
-Microsoft Sentinel stores security data across two complementary tiers. The **analytics tier** is a Log Analytics workspace that supports real-time alerting, advanced hunting, and incident management—this is where data is ingested first and where analytics rules run. The **data lake tier** is a cost-effective, long-term storage layer purpose-built for security operations. Data from the analytics tier is mirrored to the data lake tier, preserving a single copy of the data in an open format.
+Microsoft Sentinel stores security data across two complementary tiers. The **analytics tier** is a Log Analytics workspace that supports real-time alerting, advanced hunting, and incident management. Analytics rules run against analytics-tier data. The **data lake tier** provides cost-effective, long-term storage for security operations. Supported data can be ingested into the analytics tier and mirrored to the lake, or ingested directly into the lake without first entering the analytics tier. Lake-only data doesn't provide the same real-time analytics-rule capabilities. For details, see [Microsoft Sentinel data lake overview](/azure/sentinel/datalake/sentinel-lake-overview).
 
 Together, these tiers provide a unified data platform with the following capabilities:
 
 - **Unified storage**: Centralizes logs from Microsoft 365, Microsoft Defender, Azure, Microsoft Entra ID, Microsoft Purview, Microsoft Intune, and over 350 connectors including AWS and GCP—eliminating data silos.
-- **Multi-modal analytics**: Query security data using Kusto Query Language (KQL) in the analytics tier, and use graph analytics and AI-powered notebooks on data lake tier data—all on a single copy of open-format data.
+- **Multi-modal analytics**: Query security data using Kusto Query Language (KQL) in the analytics tier or through supported data lake exploration tools. Graph analytics and AI-powered notebooks also support analysis of data lake data.
 - **Cost-efficient retention**: The data lake tier stores large volumes of security data at scale for up to 12 years. Long-term retention enables investigations into persistent threats and the creation of behavioral baselines using months of historical data—without the cost of keeping all data in the analytics tier.
 
 ### Microsoft Sentinel graph
