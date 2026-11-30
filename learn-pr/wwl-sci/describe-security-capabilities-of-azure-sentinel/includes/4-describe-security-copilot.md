@@ -6,7 +6,7 @@ Microsoft Sentinel integrates with Microsoft Security Copilot to bring AI-assist
 The integration between Microsoft Sentinel and Security Copilot works across two experiences:
 
 - **The embedded experience in the Microsoft Defender portal**: Because Microsoft Sentinel incidents are unified with Microsoft Defender XDR incidents in the Defender portal, Security Copilot capabilities are available for any incident—including those that originate in Microsoft Sentinel. Analysts can summarize incidents, analyze scripts, assess suspicious files, and generate reports without leaving the portal.
-- **The standalone Security Copilot experience**: Security Copilot connects to Microsoft Sentinel as a data source through two plugins—**Microsoft Sentinel** and **Natural language to KQL for Microsoft Sentinel**. These plugins allow analysts to ask questions about incidents and data in a conversational, chat-based interface.
+- **The standalone Security Copilot experience**: Security Copilot connects to Microsoft Sentinel as a data source through two preview plugins—**Microsoft Sentinel** and **Natural language to KQL for Microsoft Sentinel**. These plugins allow analysts to ask questions about incidents and data in a conversational, chat-based interface. For availability and requirements, see [Microsoft Sentinel and Security Copilot](/azure/sentinel/sentinel-security-copilot).
 
 :::image type="content" source="../media/copilot-incident-summary.png" lightbox="../media/copilot-incident-summary.png" alt-text="Screen capture of the Security Copilot incident summary for a Microsoft Sentinel incident, shown in the Microsoft Defender portal.":::
 
