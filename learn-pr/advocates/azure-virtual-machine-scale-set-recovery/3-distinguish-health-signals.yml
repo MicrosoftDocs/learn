@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-scale-set-recovery.distinguish-health-signals
+metadata:
+  title: "Separate Traffic Health from Orchestration Health"
+  description: "Distinguish traffic routing from upgrade and repair decisions, interpret binary and rich health reports, and test the quote service."
+  ms.date: 11/27/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Separate traffic health from orchestration health"
+durationInMinutes: 7
+content: |
+  [!include[](includes/3-distinguish-health-signals.md)]
