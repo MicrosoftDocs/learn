@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="374" viewBox="0 0 1080 374" role="img" aria-labelledby="figure-title" font-family="Segoe UI, Arial, sans-serif" fill="#000000">
+<title id="figure-title">Diagram that shows a seven-minute receipt gap between Contoso's warning and escalation decision thresholds, not publication or alert-delivery guarantees.</title>
+<metadata>{&quot;sourceRoot&quot;:&quot;C:\\Azure-Icons&quot;,&quot;icons&quot;:[&quot;monitor\\00001-icon-service-Monitor.svg&quot;]}</metadata>
+<defs>
+<marker id="head" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 1L9 5L0 9Z" fill="#536d7a"/></marker>
+<symbol id="az-monitor" viewBox="0 0 18 18"><defs><radialGradient id="monitor-ac8b32da-30ca-4b92-8d0f-8d2d5ef278a0" cx="5.72" cy="7.45" r="8.42" gradientTransform="translate(3.23 1.51) scale(1.01 1.01)" gradientUnits="userSpaceOnUse"><stop offset="0.18" stop-color="#5ea0ef" /><stop offset="0.56" stop-color="#5c9fee" /><stop offset="0.69" stop-color="#559ced" /><stop offset="0.78" stop-color="#4a97e9" /><stop offset="0.86" stop-color="#3990e4" /><stop offset="0.93" stop-color="#2387de" /><stop offset="0.99" stop-color="#087bd6" /><stop offset="1" stop-color="#0078d4" /></radialGradient><radialGradient id="monitor-a9954820-cb38-4943-9842-f0a568d2b015" cx="28.18" cy="202.29" r="2.7" gradientTransform="translate(-17.77 -185.01) scale(0.95)" gradientUnits="userSpaceOnUse"><stop offset="0.19" stop-color="#8c8e90" /><stop offset="0.35" stop-color="#848688" /><stop offset="0.6" stop-color="#6e7071" /><stop offset="0.91" stop-color="#4a4b4c" /><stop offset="1" stop-color="#3e3f3f" /></radialGradient></defs><ellipse cx="9" cy="9" rx="8.5" ry="8.47" fill="url(#monitor-ac8b32da-30ca-4b92-8d0f-8d2d5ef278a0)" /><ellipse cx="9" cy="9" rx="7.4" ry="7.37" fill="#fff" /><path d="M2.72,9.44a6.24,6.24,0,0,0,1.82,4l2-2a3.53,3.53,0,0,1-1-2Z" fill="#9cebff" /><path d="M13.13,4.27A6.25,6.25,0,0,0,9.44,2.74V5.53a3.41,3.41,0,0,1,1.71.7Z" fill="#32bedd" /><path d="M4.87,4.27l2,2a3.41,3.41,0,0,1,1.71-.7V2.74A6.25,6.25,0,0,0,4.87,4.27Z" fill="#32bedd" /><path d="M11.78,6.85a3.6,3.6,0,0,1,.71,1.71h2.79a6.16,6.16,0,0,0-1.53-3.67Z" fill="#32bedd" /><path d="M6.22,6.85l-2-2A6.16,6.16,0,0,0,2.72,8.56H5.51A3.6,3.6,0,0,1,6.22,6.85Z" fill="#50e6ff" /><path d="M14.14,7a.45.45,0,0,0-.57-.25L9.45,8.41l.32.81,4.12-1.63A.44.44,0,0,0,14.14,7Z" fill="#f04049" /><ellipse cx="9" cy="9" rx="1.2" ry="1.2" fill="url(#monitor-a9954820-cb38-4943-9842-f0a568d2b015)" /></symbol>
+</defs>
+<rect id="paper" x="0" y="0" width="1080" height="374" fill="#ffffff"/>
+<use id="monitor-icon" href="#az-monitor" xlink:href="#az-monitor" x="30" y="21" width="39" height="39" aria-hidden="true"/>
+<text id="heading" x="82" y="48" text-anchor="start" font-size="27" font-weight="600">When does a receipt gap need attention?</text>
+<text id="intro" x="30" y="85" text-anchor="start" font-size="17" font-weight="400">Contoso decision thresholds, not recovery-point publication or alert-delivery guarantees.</text>
+<text id="point-time" x="70" y="127" text-anchor="start" font-size="18" font-weight="600">10:00  |  Recovery point</text>
+<text id="receipt-time" x="437" y="127" text-anchor="start" font-size="18" font-weight="600">10:07  |  Acknowledged receipt</text>
+<path id="initial-marker" data-kind="connector" d="M70 137 L70 158" stroke="#536d7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path id="observed-marker" data-kind="connector" d="M560 137 L560 162" stroke="#536d7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" marker-end="url(#head)"/>
+<rect id="normal" x="70" y="167" width="350" height="43" rx="0" fill="#ecf5fb" stroke="none" stroke-width="1.6"/>
+<text id="normal-text" x="245" y="195" text-anchor="middle" font-size="17" font-weight="600" data-card="normal">Monitor</text>
+<rect id="warn" x="420" y="167" width="350" height="43" rx="0" fill="#fff2dc" stroke="none" stroke-width="1.6"/>
+<text id="warn-text" x="595" y="195" text-anchor="middle" font-size="17" font-weight="600" data-card="warn">Investigate</text>
+<rect id="escalate" x="770" y="167" width="238" height="43" rx="0" fill="#f5edf6" stroke="none" stroke-width="1.6"/>
+<text id="escalate-text" x="889" y="195" text-anchor="middle" font-size="17" font-weight="600" data-card="escalate">Escalate to finance</text>
+<path id="zero-tick" data-kind="connector" d="M70 212 L70 222" stroke="#536d7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text id="zero-caption" x="70" y="250" text-anchor="middle" font-size="16" font-weight="400">0 min</text>
+<path id="five-tick" data-kind="connector" d="M420 212 L420 222" stroke="#536d7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text id="five-caption" x="420" y="250" text-anchor="middle" font-size="16" font-weight="400">5 min: early warning</text>
+<path id="ten-tick" data-kind="connector" d="M770 212 L770 222" stroke="#536d7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text id="ten-caption" x="770" y="250" text-anchor="middle" font-size="16" font-weight="400">Over 10 min: limit exceeded</text>
+<rect id="outcome" x="30" y="276" width="1020" height="74" rx="8" fill="#f6f9fb" stroke="#b7cbd9" stroke-width="1.6"/>
+<text id="outcome-a" x="48" y="304" text-anchor="start" font-size="18" font-weight="600" data-card="outcome">At 7 minutes, compare receipt IDs. The time gap does not tell you how many are missing.</text>
+<text id="outcome-b" x="48" y="331" text-anchor="start" font-size="16" font-weight="400" data-card="outcome">If a required disk or current evidence is missing, escalate without waiting for the time limit.</text>
+</svg>
