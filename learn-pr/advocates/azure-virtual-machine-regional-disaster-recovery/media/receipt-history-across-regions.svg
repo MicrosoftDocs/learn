@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1060" height="377" viewBox="0 0 1060 377" role="img" aria-labelledby="figure-title" font-family="Segoe UI, Arial, sans-serif" fill="#000000">
+<title id="figure-title">Diagram that shows how missing receipt R204 changes the ledger totals.</title>
+<metadata>{&quot;sourceRoot&quot;:&quot;C:\\Azure-Icons&quot;,&quot;icons&quot;:[&quot;general\\10800-icon-service-File.svg&quot;]}</metadata>
+<defs>
+<symbol id="az-file" viewBox="0 0 18 18"><defs><linearGradient id="az-file-e5371565-cc9b-4729-9e54-9bac135a92bd" x1="9" y1="18" x2="9" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.817" stop-color="#5ea0ef" /></linearGradient></defs><g id="az-file-abc3e3f9-d4db-41ad-8b60-378d1c3348f7"><g><g><path d="M10.023.134H2.362A.605.605,0,0,0,1.757.74V17.26a.605.605,0,0,0,.605.606H15.638a.605.605,0,0,0,.6-.606V6.327a.605.605,0,0,0-.6-.606H11.232a.605.605,0,0,1-.6-.605V.74A.6.6,0,0,0,10.023.134Z" fill="#fff" /><path d="M9.743.908V5.057a1.524,1.524,0,0,0,1.52,1.523h4.18V17.092H2.557V.908H9.743M10.036,0H2.264A.614.614,0,0,0,1.65.615v16.77A.614.614,0,0,0,2.264,18H15.736a.614.614,0,0,0,.614-.615V6.286a.614.614,0,0,0-.614-.614H11.263a.614.614,0,0,1-.613-.615V.615A.614.614,0,0,0,10.036,0Z" fill="url(#az-file-e5371565-cc9b-4729-9e54-9bac135a92bd)" /><path d="M16.116,5.794,10.438.134V4.746a1.041,1.041,0,0,0,1.035,1.048Z" fill="#0078d4" /></g><rect x="4" y="8.196" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef" /><rect x="4" y="10.599" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef" /><rect x="4" y="13.002" width="6.302" height="1.341" rx="0.603" fill="#5ea0ef" /></g></g></symbol>
+<marker id="head-176398" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0 1L9 5L0 9Z" fill="#176398"/></marker>
+<marker id="head-665088" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0 1L9 5L0 9Z" fill="#665088"/></marker>
+</defs>
+<rect id="white-background" width="1060" height="377" x="0" y="0" fill="#ffffff"/>
+<use id="heading-icon" href="#az-file" xlink:href="#az-file" x="27" y="19" width="35" height="35" aria-hidden="true"/>
+<text id="heading" x="76" y="46" text-anchor="start" font-size="27" font-weight="600">Track the same receipt history across both moves</text>
+<text id="stage-0" x="360.5" y="93" text-anchor="middle" font-size="17" font-weight="600">Accepted at failover</text>
+<text id="location-0" x="360.5" y="115" text-anchor="middle" font-size="15" font-weight="400">Central US</text>
+<text id="stage-1" x="637.5" y="93" text-anchor="middle" font-size="17" font-weight="600">After R205 (+$50)</text>
+<text id="location-1" x="637.5" y="115" text-anchor="middle" font-size="15" font-weight="400">Central US</text>
+<text id="stage-2" x="914.5" y="93" text-anchor="middle" font-size="17" font-weight="600">After R206 (+$60)</text>
+<text id="location-2" x="914.5" y="115" text-anchor="middle" font-size="15" font-weight="400">Returned East US 2</text>
+<text id="full-label" x="28" y="171" text-anchor="start" font-size="18" font-weight="600">All receipts survive</text>
+<text id="full-scope" x="28" y="194" text-anchor="start" font-size="15" font-weight="400">No approved loss</text>
+<rect id="full-0" x="245" y="139" width="231" height="78" rx="7" fill="#eff7fc" stroke="#86acc6" stroke-width="1.6"/>
+<text id="full-0-sum" x="360.5" y="173" text-anchor="middle" font-size="23" font-weight="600" data-group="full-0">$4,060</text>
+<text id="full-0-count" x="360.5" y="199" text-anchor="middle" font-size="16" font-weight="400" data-group="full-0">4 receipts</text>
+<path id="full-0-next" data-kind="connector" d="M480 178 L517 178" fill="none" stroke="#176398" stroke-width="2.4" stroke-linecap="round" marker-end="url(#head-176398)"/>
+<rect id="full-1" x="522" y="139" width="231" height="78" rx="7" fill="#eff7fc" stroke="#86acc6" stroke-width="1.6"/>
+<text id="full-1-sum" x="637.5" y="173" text-anchor="middle" font-size="23" font-weight="600" data-group="full-1">$4,110</text>
+<text id="full-1-count" x="637.5" y="199" text-anchor="middle" font-size="16" font-weight="400" data-group="full-1">5 receipts</text>
+<path id="full-1-next" data-kind="connector" d="M757 178 L794 178" fill="none" stroke="#176398" stroke-width="2.4" stroke-linecap="round" marker-end="url(#head-176398)"/>
+<rect id="full-2" x="799" y="139" width="231" height="78" rx="7" fill="#eff7fc" stroke="#86acc6" stroke-width="1.6"/>
+<text id="full-2-sum" x="914.5" y="173" text-anchor="middle" font-size="23" font-weight="600" data-group="full-2">$4,170</text>
+<text id="full-2-count" x="914.5" y="199" text-anchor="middle" font-size="16" font-weight="400" data-group="full-2">6 receipts</text>
+<text id="loss-label" x="28" y="269" text-anchor="start" font-size="18" font-weight="600">R204 missing</text>
+<text id="loss-scope" x="28" y="292" text-anchor="start" font-size="15" font-weight="400">Only this loss approved</text>
+<rect id="loss-0" x="245" y="237" width="231" height="78" rx="7" fill="#f5f1f9" stroke="#b7a9c9" stroke-width="1.6"/>
+<text id="loss-0-sum" x="360.5" y="271" text-anchor="middle" font-size="23" font-weight="600" data-group="loss-0">$60</text>
+<text id="loss-0-count" x="360.5" y="297" text-anchor="middle" font-size="16" font-weight="400" data-group="loss-0">3 receipts</text>
+<path id="loss-0-next" data-kind="connector" d="M480 276 L517 276" fill="none" stroke="#665088" stroke-width="2.4" stroke-linecap="round" marker-end="url(#head-665088)"/>
+<rect id="loss-1" x="522" y="237" width="231" height="78" rx="7" fill="#f5f1f9" stroke="#b7a9c9" stroke-width="1.6"/>
+<text id="loss-1-sum" x="637.5" y="271" text-anchor="middle" font-size="23" font-weight="600" data-group="loss-1">$110</text>
+<text id="loss-1-count" x="637.5" y="297" text-anchor="middle" font-size="16" font-weight="400" data-group="loss-1">4 receipts</text>
+<path id="loss-1-next" data-kind="connector" d="M757 276 L794 276" fill="none" stroke="#665088" stroke-width="2.4" stroke-linecap="round" marker-end="url(#head-665088)"/>
+<rect id="loss-2" x="799" y="237" width="231" height="78" rx="7" fill="#f5f1f9" stroke="#b7a9c9" stroke-width="1.6"/>
+<text id="loss-2-sum" x="914.5" y="271" text-anchor="middle" font-size="23" font-weight="600" data-group="loss-2">$170</text>
+<text id="loss-2-count" x="914.5" y="297" text-anchor="middle" font-size="16" font-weight="400" data-group="loss-2">5 receipts</text>
+<text id="exception" x="28" y="350" text-anchor="start" font-size="16" font-weight="400">Both histories must include R205 on return. The $4,000 exception for R204 never covers a later receipt.</text>
+</svg>

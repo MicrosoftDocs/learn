@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="411" viewBox="0 0 1080 411" role="img" aria-labelledby="diagram-title" font-family="Segoe UI, Arial, sans-serif" fill="#000000">
+<title id="diagram-title">Diagram that shows how to reconcile the kazoo deposit without charging the musician twice.</title>
+<metadata>{&quot;sourceRoot&quot;:&quot;C:\\Azure-Icons&quot;,&quot;icons&quot;:[&quot;general\\10800-icon-service-File.svg&quot;]}</metadata>
+<defs>
+<marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L9 5L0 9Z" fill="#577180"/></marker>
+<symbol id="sym-file" viewBox="0 0 18 18"><defs><linearGradient id="icon-file-e5371565-cc9b-4729-9e54-9bac135a92bd" x1="9" y1="18" x2="9" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.817" stop-color="#5ea0ef" /></linearGradient></defs><g id="icon-file-abc3e3f9-d4db-41ad-8b60-378d1c3348f7"><g><g><path d="M10.023.134H2.362A.605.605,0,0,0,1.757.74V17.26a.605.605,0,0,0,.605.606H15.638a.605.605,0,0,0,.6-.606V6.327a.605.605,0,0,0-.6-.606H11.232a.605.605,0,0,1-.6-.605V.74A.6.6,0,0,0,10.023.134Z" fill="#fff" /><path d="M9.743.908V5.057a1.524,1.524,0,0,0,1.52,1.523h4.18V17.092H2.557V.908H9.743M10.036,0H2.264A.614.614,0,0,0,1.65.615v16.77A.614.614,0,0,0,2.264,18H15.736a.614.614,0,0,0,.614-.615V6.286a.614.614,0,0,0-.614-.614H11.263a.614.614,0,0,1-.613-.615V.615A.614.614,0,0,0,10.036,0Z" fill="url(#icon-file-e5371565-cc9b-4729-9e54-9bac135a92bd)" /><path d="M16.116,5.794,10.438.134V4.746a1.041,1.041,0,0,0,1.035,1.048Z" fill="#0078d4" /></g><rect x="4" y="8.196" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef" /><rect x="4" y="10.599" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef" /><rect x="4" y="13.002" width="6.302" height="1.341" rx="0.603" fill="#5ea0ef" /></g></g></symbol>
+</defs>
+<rect id="paper" x="0" y="0" width="1080" height="411" fill="#ffffff"/>
+<text id="heading" x="28" y="43" font-size="27" font-weight="600">R204 is missing, but the musician has paid the deposit</text>
+<text id="context" x="28" y="75" font-size="17" font-weight="400">Use the approved writer after release. Never collect the $4,000 platinum kazoo deposit again.</text>
+<rect id="inputs" x="76" y="98" width="396" height="91" rx="8" stroke="#88acc7" stroke-width="1.6" fill="#eff7fc"/>
+<use id="inputs-icon" href="#sym-file" xlink:href="#sym-file" x="91" y="110" width="28" height="28" aria-hidden="true"/>
+<text id="inputs-heading" x="130" y="130" font-size="18" font-weight="600" data-card="inputs">1   Match independent evidence</text>
+<text id="inputs-line-0" x="93" y="158" font-size="16" font-weight="400" data-card="inputs">Kazoo order, receipt ID and payment reference.</text>
+<rect id="lookup" x="562" y="98" width="442" height="91" rx="8" stroke="#88acc7" stroke-width="1.6" fill="#eff7fc"/>
+<text id="lookup-heading" x="579" y="130" font-size="18" font-weight="600" data-card="lookup">2   Look for the deposit</text>
+<text id="lookup-line-0" x="579" y="158" font-size="16" font-weight="400" data-card="lookup">Search the live ledger and pending shop submissions.</text>
+<path id="match-to-lookup" data-kind="connector" d="M476 143 L557 143" fill="none" stroke="#577180" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head)"/>
+<path id="lookup-to-rail" data-kind="connector" d="M783 193 L783 219" fill="none" stroke="#577180" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path id="decision-rail" data-kind="connector" d="M187 219 L893 219" fill="none" stroke="#577180" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path id="branch-found" data-kind="connector" d="M187 219 L187 244" fill="none" stroke="#577180" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head)"/>
+<rect id="found" x="28" y="249" width="318" height="100" rx="8" stroke="#a5b5c1" stroke-width="1.6" fill="#f7f9fb"/>
+<text id="found-heading" x="45" y="281" font-size="18" font-weight="600" data-card="found">Already recorded</text>
+<text id="found-line-0" x="45" y="309" font-size="16" font-weight="400" data-card="found">Link the evidence.</text>
+<text id="found-line-1" x="45" y="332" font-size="16" font-weight="400" data-card="found">Do not credit the deposit again.</text>
+<path id="branch-absent" data-kind="connector" d="M540 219 L540 244" fill="none" stroke="#577180" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head)"/>
+<rect id="absent" x="381" y="249" width="318" height="100" rx="8" stroke="#87b6a9" stroke-width="1.6" fill="#eff8f5"/>
+<text id="absent-heading" x="398" y="281" font-size="18" font-weight="600" data-card="absent">Absent; evidence agrees</text>
+<text id="absent-line-0" x="398" y="309" font-size="16" font-weight="400" data-card="absent">Post one approved correction.</text>
+<text id="absent-line-1" x="398" y="332" font-size="16" font-weight="400" data-card="absent">Preserve the original loss record.</text>
+<path id="branch-conflict" data-kind="connector" d="M893 219 L893 244" fill="none" stroke="#577180" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#head)"/>
+<rect id="conflict" x="734" y="249" width="318" height="100" rx="8" stroke="#c49b6f" stroke-width="1.6" fill="#fff6e9"/>
+<text id="conflict-heading" x="751" y="281" font-size="18" font-weight="600" data-card="conflict">Evidence conflicts</text>
+<text id="conflict-line-0" x="751" y="309" font-size="16" font-weight="400" data-card="conflict">Keep the $4,000 exception open.</text>
+<text id="conflict-line-1" x="751" y="332" font-size="16" font-weight="400" data-card="conflict">Send it to the finance owner.</text>
+<text id="review" x="28" y="385" font-size="16" font-weight="400">After resolution, a second reviewer checks the total and marks the submission reconciled to prevent replay.</text>
+</svg>
