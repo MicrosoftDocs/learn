@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-scale-set-recovery.compare-model-instance-state
+metadata:
+  title: "Compare Model Intent and Instance State"
+  description: "Compare the desired scale-set model with the image, extensions, release, and health of each running instance."
+  ms.date: 11/27/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Compare model intent and instance state"
+durationInMinutes: 7
+content: |
+  [!include[](includes/2-compare-model-instance-state.md)]

@@ -5,7 +5,7 @@ metadata:
   zone_pivot_groups: video-or-text
   title: Identify Azure Databricks Workloads
   description: "Identify Azure Databricks workloads"
-  ms.date: 10/26/2026
+  ms.date: 11/26/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit
