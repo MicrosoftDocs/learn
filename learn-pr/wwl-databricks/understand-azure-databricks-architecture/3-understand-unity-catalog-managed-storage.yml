@@ -2,13 +2,14 @@
 uid: learn.wwl.understand-azure-databricks-architecture.understand-unity-catalog-managed-storage
 title: Understand Unity Catalog managed storage
 metadata:
+  zone_pivot_groups: video-or-text
   title: Understand Unity Catalog Managed Storage
   description: Learn how Unity Catalog uses managed storage locations to organize and isolate data across catalogs and schemas, and understand the storage hierarchy resolution.
-  ms.date: 10/12/2026
+  ms.date: 11/30/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit
   ai-usage: ai-generated
-durationInMinutes: 8
+durationInMinutes: 5
 content: |
   [!include[](includes/3-understand-unity-catalog-managed-storage.md)]
