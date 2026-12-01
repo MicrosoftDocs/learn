@@ -1,34 +1,54 @@
-When you deploy Azure Databricks workspaces, you typically need to configure cloud storage accounts, set up access credentials, and manage storage permissions. **Default storage** in Azure Databricks simplifies this process by providing ready-to-use, fully managed storage that's automatically available in serverless workspaces.
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=b6872fef-7265-4b6c-9fd4-acc288d1a70d]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
+For the sales-data scenario, developers need a serverless environment without separate cloud storage setup. **Default storage** provides ready-to-use storage for managed tables and volumes, but workspace type and compute type determine how you create and access its catalogs.
 
 ## What is default storage?
 
 Default storage is a fully managed object storage platform built into Azure Databricks. It provides immediate storage capabilities without requiring you to configure external cloud storage accounts or manage access credentials.
 
-Default storage is used across **both classic and serverless workspaces** for internal Azure Databricks features. Capabilities such as Data Classification, Anomaly detection, Clean Rooms, and Knowledge Assistant all store their operational data in default storage regardless of workspace type.
+Some internal Azure Databricks features use default storage in **both classic and serverless workspaces**. That feature use is separate from creating catalogs in default storage.
 
-In **serverless workspaces**, default storage also serves as the primary storage for workspace system data and for the catalogs you create. When you create a serverless workspace, Azure Databricks automatically provisions a default catalog that uses default storage. You can also create additional catalogs that use either default storage or your own cloud object storage, giving you flexibility in how you organize your data.
+In **serverless workspaces**, default storage holds workspace system data and backs the automatically provisioned default catalog. Additional catalogs can use default storage or your own cloud object storage.
 
-## Where is default storage available?
+## Which workspaces can create or access default-storage catalogs?
 
-**Creating new catalogs in default storage** is available exclusively in serverless workspaces. Classic workspaces can access catalogs stored in default storage when the catalog is bound to them, but only when using serverless compute.
+Keep **creating a catalog** separate from **accessing an existing catalog**:
 
-Serverless workspaces use default storage for three key areas. First, they use it for internal workspace operations and workspace system data. Second, they store workspace-level files and artifacts there. Third, catalogs you create can use default storage to store managed tables and volumes.
+| Operation | Serverless workspace | Classic workspace |
+| --- | --- | --- |
+| Create a catalog in default storage | Supported with the required privileges | Unsupported |
+| Access a catalog in default storage | Requires serverless compute and data privileges | Requires catalog binding, serverless compute, and data privileges |
+| Use default storage for internal features | Supported by specific features | Supported by specific features |
 
-This means you can share data across workspace types while maintaining the requirement for serverless compute when accessing default storage catalogs.
+Catalogs in default storage are bound to their creating workspace by default. To grant access from another workspace, configure catalog binding as well as Unity Catalog permissions.
+
+How can a classic workspace access a catalog in default storage? Trace the workspace and compute access paths in the following diagram.
 
 :::image type="content" source="../media/workspace-storage-access.png" alt-text="Diagram explaining workspace storage access." border="false" lightbox="../media/workspace-storage-access.png":::
 
-## Default storage benefits and considerations
+The key takeaway is that a classic workspace needs catalog binding, serverless compute, and data privileges to access an existing default-storage catalog directly.
 
-The following table summarizes the key benefits and considerations when using default storage:
+## Which storage fits your workload?
 
-| Feature                       | Benefits                                                                                                                                                                                                                  | Considerations                                                                                                                                                                                                  |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Configuration and setup**   | No need to create separate cloud storage accounts, configure access credentials, or manage storage permissions. Azure Databricks handles infrastructure automatically, enabling immediate data access.                    | Only available in serverless workspaces. Not suitable for organizations that require full control over storage infrastructure.                                                                |
-| **Compute requirements**      | Serverless compute provides instant, scalable resources without provisioning. Consistent compute model across all default storage access.                                                                                 | All access requires serverless compute. Classic compute clusters cannot read from or write to catalogs on default storage. Existing classic compute workloads need migration.                                   |
-| **Governance and security**   | Catalogs integrate with Unity Catalog's privilege model. Manage access using SQL GRANT statements instead of cloud storage RBAC (Role Based Access Control), creating a consistent security model across all data assets. | Access control limited to Unity Catalog mechanisms. Organizations requiring cloud-native RBAC integration should use external storage.                                                                          |
-| **Workspace isolation**       | Catalogs are only accessible from the workspace where they were created by default. Provides natural isolation for development, testing, and production environments.                                                     | Cross-workspace access requires explicit catalog binding configuration. Plan workspace architecture carefully to ensure data accessibility where needed.                                                        |
-| **Data lifecycle management** | Automatic cleanup of underlying data files when you drop managed tables or volumes. Prevents orphaned data and reduces storage costs over time.                                                                           | Only applies to managed tables and volumes. External tables must still manage their own storage lifecycle.                                                                                                      |
-| **External access**           | BI tools like Power BI and Tableau can access data through Azure Databricks ODBC and JDBC drivers.                                                                                                                        | External tools that directly read Delta Lake or Iceberg metadata files cannot access default storage. Direct file access not supported. External data pipelines that read files directly need external storage. |
+Default storage fits the development requirement when the team uses serverless compute and doesn't need to choose an Azure storage account. Unity Catalog manages the data lifecycle and permissions for the managed tables and volumes stored there.
 
-Default storage works best for new serverless workloads, development environments, and features that specifically require it. For production workloads with external access requirements or those using classic compute, external storage provides more flexibility.
+For the production reporting tables, use managed storage in your own cloud storage because the scenario requires a designated production container. This choice still lets Unity Catalog manage the table lifecycle.
+
+Use external tables for the existing sales files. The source team retains control of those files and their lifecycle.
+
+External access doesn't always require your own storage. Business intelligence tools can query default-storage tables through Azure Databricks drivers.
+
+However, external Delta Lake or Iceberg clients can't directly read the underlying table files in default storage. If another system needs that direct file access, use your own cloud storage and choose managed or external tables based on lifecycle ownership and supported access patterns.
+
+The key questions are: **Who chooses the storage location? Who manages the files? Which compute and clients need access?** For detailed access requirements and limitations, see [Default storage in Databricks](/azure/databricks/storage/default-storage).
+
+::: zone-end

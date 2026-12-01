@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 10/12/2026
+  ms.date: 11/30/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit
@@ -16,58 +16,58 @@ durationInMinutes: 5
 quiz:
   title: "Check your knowledge"
   questions:
-  - content: "Which component in Azure Databricks handles job scheduling and cluster management?"
+  - content: "A company needs its data processing compute to run in its own Azure subscription so that it can control the workspace virtual network. Which architecture meets this requirement?"
     choices:
-    - content: "The compute plane"
+    - content: "Serverless compute with Databricks-managed infrastructure"
       isCorrect: false
-      explanation: "Incorrect. The compute plane is where data processing happens, not where orchestration and scheduling occur."
-    - content: "The control plane"
+      explanation: "Serverless compute runs in Databricks-managed infrastructure rather than the company's Azure subscription."
+    - content: "Classic compute with resources in the company's subscription"
       isCorrect: true
-      explanation: "Correct. The control plane includes backend services that handle orchestration, job scheduling, and cluster management."
-    - content: "The workspace storage account"
+      explanation: "Classic compute places processing resources in the company's Azure subscription, where it has control over networking. The control plane continues to handle orchestration."
+    - content: "Control plane services with the company's storage account"
       isCorrect: false
-      explanation: "Incorrect. The workspace storage account stores workspace system data and catalogs, not orchestration components."
-  - content: "What is the relationship between storage credentials and external locations in Unity Catalog?"
+      explanation: "Control plane services orchestrate workloads. Choosing a storage account doesn't place data processing compute in the company's subscription."
+  - content: "A data engineering team analyzes existing lake files that another system also uses. The source team must retain responsibility for file cleanup when a table is dropped. Which approach meets this requirement?"
     choices:
-    - content: "Each external location requires a unique storage credential"
-      isCorrect: false
-      explanation: "Incorrect. Multiple external locations can reference the same storage credential if they access storage in the same security boundary."
-    - content: "Storage credentials provide authentication while external locations specify the cloud storage path"
+    - content: "Register an external table through an external location"
       isCorrect: true
-      explanation: "Correct. Storage credentials encapsulate authentication mechanisms, and external locations combine these credentials with specific cloud storage paths."
-    - content: "External locations and storage credentials are the same Unity Catalog object"
+      explanation: "An external table governs access from Azure Databricks while leaving the underlying files and their lifecycle under the source team's control. Dropping the table leaves those files in place."
+    - content: "Create a managed table in a cloud storage location"
       isCorrect: false
-      explanation: "Incorrect. Storage credentials and external locations are separate Unity Catalog objects with different purposes."
-  - content: "How does Unity Catalog determine where to store data for a managed table when no schema-level storage location is defined?"
+      explanation: "Unity Catalog manages the file lifecycle of a managed table, even when its files reside in the team's own cloud storage."
+    - content: "Create a managed table in a default storage catalog"
+      isCorrect: false
+      explanation: "A managed table in default storage gives Unity Catalog responsibility for its file lifecycle rather than leaving that responsibility with the source team."
+  - content: "A production catalog has a managed storage location in the required production container. Its reporting schema has no managed storage location. Where does Unity Catalog store a new managed table in that schema?"
     choices:
-    - content: "It creates a new storage account in your Azure subscription"
+    - content: "In the workspace's storage account"
       isCorrect: false
-      explanation: "Incorrect. Unity Catalog follows a resolution hierarchy that checks catalog-level and metastore-level storage locations."
-    - content: "It checks the catalog-level storage location, then falls back to the metastore-level location"
+      explanation: "Workspace storage isn't the fallback when the containing catalog has a managed storage location."
+    - content: "In the metastore's storage location"
+      isCorrect: false
+      explanation: "Metastore-level storage is a fallback when neither the schema nor the catalog has a managed storage location."
+    - content: "In the catalog's storage location"
       isCorrect: true
-      explanation: "Correct. Unity Catalog follows a hierarchy: schema level first, then catalog level, and finally metastore level as the fallback."
-    - content: "It stores the data in the workspace storage account"
-      isCorrect: false
-      explanation: "Incorrect. Managed tables use Unity Catalog managed storage locations, not the workspace storage account."
-  - content: "Which statement about default storage in Azure Databricks is accurate?"
+      explanation: "A schema without its own managed storage location inherits the containing catalog's location for new managed tables and volumes."
+  - content: "A team must store new reporting tables in a designated Azure storage container and wants Unity Catalog to manage file cleanup. Which storage design meets both requirements?"
     choices:
-    - content: "Classic compute clusters can access catalogs stored in default storage"
+    - content: "External tables registered at a path in the designated container"
       isCorrect: false
-      explanation: "Incorrect. All access to catalogs in default storage requires serverless compute. Classic compute cannot read from or write to catalogs on default storage."
-    - content: "Default storage is used only in serverless workspaces and is unavailable in classic workspaces"
+      explanation: "External tables preserve the team's responsibility for file cleanup, so they don't meet the lifecycle requirement."
+    - content: "Managed tables in a catalog configured to use default storage"
       isCorrect: false
-      explanation: "Incorrect. Default storage is used by both workspace types for internal Azure Databricks features such as Data Classification, Anomaly detection, and Clean Rooms. The restriction is that creating new catalogs in default storage requires a serverless workspace."
-    - content: "Default storage is fully managed by Azure Databricks and requires no external storage configuration"
+      explanation: "Default storage is Databricks-managed storage rather than the designated container in the team's Azure account."
+    - content: "Managed tables in a catalog with managed storage in that container"
       isCorrect: true
-      explanation: "Correct. Default storage is a fully managed platform built into Azure Databricks that provides immediate storage without requiring you to configure cloud storage accounts or manage access credentials."
-  - content: "What happens to the underlying data files when a managed table in Unity Catalog is dropped?"
+      explanation: "A catalog-level managed storage location selects the container for table data while Unity Catalog manages the file lifecycle, including cleanup after retention."
+  - content: "An analyst in a classic workspace needs to query a catalog created in default storage by a serverless workspace. The analyst already has the required Unity Catalog data privileges. What else is required for direct workspace access to the catalog?"
     choices:
-    - content: "The data files are immediately deleted from cloud storage"
+    - content: "Bind the catalog to the classic workspace and use classic compute"
       isCorrect: false
-      explanation: "Incorrect. Unity Catalog retains the files for a 7-day recovery window before an asynchronous purge permanently deletes them."
-    - content: "The data files are retained for a 7-day recovery window and then permanently deleted"
+      explanation: "Catalog binding permits access from the workspace, but classic compute can't directly query a catalog backed by default storage."
+    - content: "Bind the catalog to the classic workspace and use serverless compute"
       isCorrect: true
-      explanation: "Correct. When you drop a managed table, Unity Catalog retains the underlying data files for 7 days so you can recover the table, and then an asynchronous purge process permanently deletes them."
-    - content: "The data files remain in cloud storage and must be manually deleted"
+      explanation: "A classic workspace can query an existing default-storage catalog when it is bound to that workspace and the analyst uses serverless compute with the required privileges."
+    - content: "Keep the catalog bound only to its creating workspace and use serverless compute"
       isCorrect: false
-      explanation: "Incorrect. Unity Catalog manages the lifecycle of managed table data, including automatic cleanup."
+      explanation: "Serverless compute doesn't bypass catalog workspace bindings. The querying workspace also needs access to the catalog."
