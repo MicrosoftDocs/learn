@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-scale-set-recovery.restore-approved-release
+metadata:
+  title: "Contain a Failed Rollout and Restore the Release"
+  description: "Stop a failed rollout, restore the approved release in the model, and reconcile affected instances without losing quote requests."
+  ms.date: 11/27/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Contain a failed rollout and restore the release"
+durationInMinutes: 12
+content: |
+  [!include[](includes/4-restore-approved-release.md)]

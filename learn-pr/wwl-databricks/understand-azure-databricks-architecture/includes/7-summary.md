@@ -1,5 +1,32 @@
-Azure Databricks architecture provides a flexible foundation for data engineering workloads through its hierarchical organization and separation of **control and compute planes**. Throughout this module, you explored how accounts organize resources across workspaces and metastores, how **Unity Catalog** governs data centrally, and how different compute models serve specific needs. The **control plane** handles orchestration while **compute planes**—whether **serverless** or **classic**—process your data in isolated, secure environments.
+::: zone pivot="video"
 
-Storage patterns in Azure Databricks have evolved to address different scenarios. **Default storage** simplifies development by providing fully managed storage in serverless workspaces without configuration overhead, though it requires serverless compute for access. **External locations** bridge Unity Catalog with your existing cloud storage, enabling governance over data managed outside Azure Databricks while maintaining security through storage credentials. **Unity Catalog managed storage** gives you control over data placement at catalog and schema levels while Unity Catalog handles the complete lifecycle, including automatic cleanup of managed tables and volumes.
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=362c4079-4cfe-4106-a5a7-0bf5ef73f014]
 
-Understanding these architectural components helps you design Azure Databricks environments that align with organizational requirements. The **account hierarchy** provides clear governance boundaries, the separation of planes enables secure scaling, and the storage options let you balance convenience with control. As you implement Azure Databricks solutions, consider how each component serves your specific use cases, evaluate security implications of different storage patterns, and use Unity Catalog's governance capabilities to maintain data quality and access control across your organization.
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
+Azure Databricks architecture separates workload execution, data governance, and storage choices. These distinctions help you choose components that meet your organization's requirements.
+
+## How are workloads organized and governed?
+
+The **account hierarchy** organizes workspaces and metastores. **Unity Catalog** governs data centrally across attached workspaces.
+
+The **control plane** coordinates jobs and manages configurations. The **compute plane** processes data using serverless infrastructure or classic compute in your Azure subscription.
+
+## How do the storage options differ?
+
+**Default storage** provides Databricks-managed storage without separate cloud storage setup. Creating catalogs there requires a serverless workspace, and direct workspace access to those catalogs requires serverless compute.
+
+**External locations** connect Unity Catalog to cloud storage paths through storage credentials. External tables and volumes leave the underlying file lifecycle under your team's or another system's control.
+
+**Unity Catalog managed storage** lets you select data placement at the catalog or schema level. Unity Catalog manages the data lifecycle, including cleanup after retention, even when the files reside in your own cloud storage.
+
+## Which requirements guide your choices?
+
+Consider where compute must run, where data must reside, and who manages the files. Check the permissions, workspace bindings, and client access requirements for each choice.
+
+::: zone-end

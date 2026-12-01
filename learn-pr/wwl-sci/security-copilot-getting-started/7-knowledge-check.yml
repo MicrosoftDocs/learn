@@ -20,17 +20,17 @@ content: |
 quiz:
   title: "Check your knowledge"
   questions:
-  - content: What are the steps required to onboard organizations and users to Microsoft Security Copilot?
+  - content: An organization isn't eligible for automatically provisioned Microsoft Security Copilot capacity and uses manual onboarding. What steps must an admin complete?
     choices:
     - content: Enable Copilot plugins, and procure Microsoft Entra Premium 1 licensing.
       isCorrect: false
-      explanation: Incorrect. To onboard the organization and users, an admin must Provision SCUs, set up the default environment, and assign role permission.  
+      explanation: Incorrect. For manual onboarding, an admin provisions and allocates security compute units (SCUs), sets up the default environment, and assigns role permissions.
     - content: Procure Microsoft Entra Premium 1 licensing.
       isCorrect: false
-      explanation: Incorrect. Microsoft Entra Premium 1 licensing isn't required. To onboard the organization and users to Copilot, the admin must provision and allocate security compute units (SCUs), set up the default environment, and assign role permissions to user.
-    - content: Provision SCUs, set up the default environment, and assign role permission.
+      explanation: Incorrect. Microsoft Entra Premium 1 licensing isn't required. Manual onboarding requires provisioning and allocating SCUs, setting up the default environment, and assigning role permissions.
+    - content: Provision and allocate SCUs, set up the default environment, and assign role permissions.
       isCorrect: true
-      explanation: Correct. The admin must provision and allocate security compute units (SCUs), set up the default environment, and assign role permissions to user.
+      explanation: Correct. These are the manual onboarding steps. Eligible customers with automatically provisioned capacity follow a different onboarding workflow.
   - content: A security analyst is crafting a prompt to investigate an incident involving the Pearl Sleet actor. Which prompt yields the most comprehensive results?
     choices:
     - content: Can you give me information about Pearl Sleet activity, including a list of known indicators of compromise and tools, tactics, and procedures (TTPs)?

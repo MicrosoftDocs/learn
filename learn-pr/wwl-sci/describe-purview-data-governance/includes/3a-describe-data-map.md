@@ -5,6 +5,9 @@ Microsoft Purview data governance involves two primary solutions: Data Map and U
 
 Microsoft Purview Data Map provides the foundation for data discovery and data governance. It captures metadata about data present in analytics, software as a service (SaaS), and operational systems across hybrid, on-premises, and multicloud environments. Data Map keeps itself up to date through its built-in scanning and classification system.
 
+> [!IMPORTANT]
+> New Purview governance accounts can't be created. Existing governance capabilities are maintained through November 12, 2027 as governance consolidates in Microsoft Fabric. Purview security and compliance aren't retiring. See the [Data Map lifecycle notice](/purview/data-map).
+
 Think of Data Map as an automated inventory of your organization's data. Just as a library catalog records every book and its location, Data Map records every data asset and its characteristics. The key difference is that Data Map does this automatically by scanning your connected data sources.
 
 > [!NOTE]
@@ -45,6 +48,6 @@ Data Map and Unified Catalog are the two primary components of Microsoft Purview
 1. **Data Map scans and captures metadata.** It connects to your data sources, discovers assets, and classifies sensitive information. The result is a comprehensive inventory of metadata that describes your entire data estate.
 2. **Unified Catalog curates and governs.** It builds on the metadata that Data Map captures and provides tools for organizing data into governance domains, creating data products, defining glossary terms, managing data quality, and granting access to users.
 
-In other words, Data Map provides the raw materials—the metadata—and Unified Catalog provides the tools to make that metadata meaningful, discoverable, and governed. Without Data Map scanning your sources, Unified Catalog wouldn't have the data inventory it needs to support governance activities.
+In other words, Data Map provides the raw materials—the metadata—and Unified Catalog provides the tools to make that metadata meaningful, discoverable, and governed. Configured scans are a primary way to capture metadata and apply automatic classifications, but aren't universally required for discovery. [Live view (preview)](/purview/data-gov-live-view) makes supported assets visible without configuring scans. Automatic classification still requires scans.
 
 This separation of concerns means that your technical teams can focus on connecting and scanning data sources in Data Map, while your business teams and data stewards focus on curating and governing data in Unified Catalog.

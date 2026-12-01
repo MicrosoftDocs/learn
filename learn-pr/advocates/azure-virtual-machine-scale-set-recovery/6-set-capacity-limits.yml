@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-scale-set-recovery.set-capacity-limits
+metadata:
+  title: "Bound Scaling and Capacity Headroom"
+  description: "Use queue progress, CPU thresholds, cooldown, and quota to decide when to change scale-set capacity."
+  ms.date: 11/27/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Bound scaling and capacity headroom"
+durationInMinutes: 6
+content: |
+  [!include[](includes/6-set-capacity-limits.md)]

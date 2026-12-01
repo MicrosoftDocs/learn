@@ -1,0 +1,72 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-scale-set-recovery.knowledge-check
+metadata:
+  title: "Module Assessment"
+  description: "Assess your ability to interpret scale-set health, restore a release, choose a repair, evaluate autoscale, and confirm quote recovery."
+  ms.date: 11/27/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+  module_assessment: true
+title: "Module assessment"
+durationInMinutes: 5
+content: |
+  Choose one answer for each question about Contoso Tile's scale set.
+quiz:
+  questions:
+  - content: "Contoso stops the rollout after one VM installs `v2-bad`. The operator restores `v1` in the scale-set model in Manual mode but hasn't updated any VMs. Which release would a new VM get, and which release is still on the affected VM?"
+    choices:
+    - content: "New VM: `v2-bad`. Affected VM: `v2-bad`."
+      isCorrect: false
+      explanation: "Incorrect. A new VM gets its release from the current model, which now specifies `v1`."
+    - content: "New VM: `v1`. Affected VM: `v1`."
+      isCorrect: false
+      explanation: "Incorrect. Manual mode doesn't apply the restored model to existing VMs. The affected VM still runs `v2-bad`."
+    - content: "New VM: `v1`. Affected VM: `v2-bad`."
+      isCorrect: true
+      explanation: "Correct. A new VM uses the restored model. In Manual mode, the affected VM keeps running `v2-bad` until the operator applies the restored configuration to it."
+  - content: "A VM uses the Application Health extension's rich health mode (`2.0`), and the extension has already left `Initializing`. Its `/health` endpoint consistently returns HTTP 503 with an empty body. Which state does the extension report once the configured probe threshold is met?"
+    choices:
+    - content: "`Unknown`"
+      isCorrect: true
+      explanation: "Correct. After initialization, consistent HTTP 503 responses produce `Unknown` once the configured probe threshold is met. To explicitly report `Unhealthy`, the endpoint must return a 2xx response with `ApplicationHealthState` set to `Unhealthy`."
+    - content: "`Initializing`"
+      isCorrect: false
+      explanation: "Incorrect. The extension has already left initialization. Repeated 503 responses don't put it back into `Initializing`."
+    - content: "`Unhealthy`"
+      isCorrect: false
+      explanation: "Incorrect. In rich health mode, the endpoint must return a 2xx response with `ApplicationHealthState` set to `Unhealthy` to report that state."
+  - content: "The quote service runs an approved release, but one VM's OS disk needs to be rebuilt. The operator must preserve the VM's identity, private IP address, and managed data disks. Which repair action fits?"
+    choices:
+    - content: "Restart"
+      isCorrect: false
+      explanation: "Incorrect. Restart preserves the VM, but it doesn't rebuild the OS disk."
+    - content: "Replace"
+      isCorrect: false
+      explanation: "Incorrect. Replace creates a new VM from the current model. It doesn't preserve the original VM's identity and disks."
+    - content: "Reimage"
+      isCorrect: true
+      explanation: "Correct. Reimage rebuilds the OS disk while preserving the VM identity, private IP, and managed data disks. Restart doesn't rebuild the disk; Replace creates a new VM."
+  - content: "Contoso has five VMs running, a default capacity of four, and a minimum of three. CPU metrics stop arriving after the cooldown ends. What should autoscale do based on the missing data alone?"
+    choices:
+    - content: "Keep all five VMs running."
+      isCorrect: true
+      explanation: "Correct. Missing metrics aren't evidence of low CPU usage. The default can bring capacity up from below four when metrics are unavailable; it doesn't bring five VMs down to four."
+    - content: "Remove one VM to return to the default of four."
+      isCorrect: false
+      explanation: "Incorrect. The default can raise capacity when metrics are missing, but it won't reduce five VMs to four."
+    - content: "Reduce capacity to three because there's no reported CPU load."
+      isCorrect: false
+      explanation: "Incorrect. Missing metrics aren't a zero CPU reading. They're not a reason to scale in."
+  - content: "All four VMs report healthy after recovery. Which evidence shows both that every VM runs the approved quote service and that a shop's request can complete through the normal order path?"
+    choices:
+    - content: "Confirm that every VM applied the `v1` model and that the Activity log records a successful deployment."
+      isCorrect: false
+      explanation: "Incorrect. A successful deployment confirms configuration, not the running application's release, calculation, or access to the order system."
+    - content: "Confirm that `/work` returns `v1` and 49 tiles on each VM, then match a fresh queued request's ID to its 49-tile quote in the order system."
+      isCorrect: true
+      explanation: "Correct. The per-VM checks establish the running release and calculation. Matching a fresh request ID proves the queue-to-order path works. Four successful queued requests could all have been processed by the same VM."
+    - content: "Submit four requests through the queue and confirm that the order system records a 49-tile quote for each request."
+      isCorrect: false
+      explanation: "Incorrect. One VM could process all four queued requests. The results don't establish which release runs on every VM."

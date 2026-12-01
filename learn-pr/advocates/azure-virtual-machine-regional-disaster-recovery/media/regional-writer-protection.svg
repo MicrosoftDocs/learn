@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1030" height="535" viewBox="0 0 1030 535" role="img" aria-labelledby="figure-title" font-family="Segoe UI, Arial, sans-serif" fill="#000000">
+<title id="figure-title">Diagram that shows which region issues receipts and which receives replica disks.</title>
+<metadata>{&quot;sourceRoot&quot;:&quot;C:\\Azure-Icons&quot;,&quot;icons&quot;:[&quot;CnE_Cloud\\SVG\\Azure Site Recovery _COLOR.svg&quot;,&quot;compute\\10021-icon-service-Virtual-Machine.svg&quot;]}</metadata>
+<defs>
+<symbol id="az-asr" viewBox="0 0 50 50">
+<path fill="#59B4D9" d="M28.4,16.8c6,0,10.9,4.5,11.6,10.2c1.4,1.1,2.5,2.4,3.3,3.8c3.9-1,6.6-4.4,6.6-8.5c0-3.3-1.8-5.9-4.9-7.4
+	c0-0.4,0-0.7,0-1.1c0-5.8-4.8-10.6-10.6-10.6c-3.5,0-6.7,1.7-8.7,4.4c-1.3-0.8-2.7-1.2-4.3-1.2c-4.2,0-7.6,3.2-8,7.2
+	c0.6-0.1,1.3-0.1,2-0.1c3.1,0,6.6,0.5,9.5,3.6L28.4,16.8z"/>
+<path fill="#0072C6" d="M36.5,29l0-0.6c0-4.4-3.6-8-8-8c-1.4,0-2.7,0.4-3.9,1l0,0.1l0-0.1c-0.1,0.1-0.3,0.1-0.4,0.2c0,0,0,0-0.1-0.1
+	c-2.3,1.7-3.3,4.3-3.4,7.1h3.5l-5.3,6.3l-5.4-6.3h3.6c0.1-3.8,1.6-7.4,4.2-9.7c-1.7-1.1-3.7-1.7-5.8-1.7c-5.9,0-10.7,4.7-10.7,10.5
+	c0,0.4,0,0.7,0,1.1C1.8,30.3,0,32.9,0,36.2c0,5,4,8.8,9.2,8.8h22.7c5.2,0,9.2-3.9,9.2-8.8C41.1,33,39.5,30.5,36.5,29z"/>
+</symbol>
+<symbol id="az-vm" viewBox="0 0 18 18"><defs><linearGradient id="az-vm-f34d9569-2bd0-4002-8f16-3d01d8106cb5" x1="8.88" y1="12.21" x2="8.88" y2="0.21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.82" stop-color="#5ea0ef" /></linearGradient><linearGradient id="az-vm-bdb45a0b-eb58-4970-a60a-fb2ce314f866" x1="8.88" y1="16.84" x2="8.88" y2="12.21" gradientUnits="userSpaceOnUse"><stop offset="0.15" stop-color="#ccc" /><stop offset="1" stop-color="#707070" /></linearGradient></defs><rect x="-0.12" y="0.21" width="18" height="12" rx="0.6" fill="url(#az-vm-f34d9569-2bd0-4002-8f16-3d01d8106cb5)" /><polygon points="11.88 4.46 11.88 7.95 8.88 9.71 8.88 6.21 11.88 4.46" fill="#50e6ff" /><polygon points="11.88 4.46 8.88 6.22 5.88 4.46 8.88 2.71 11.88 4.46" fill="#c3f1ff" /><polygon points="8.88 6.22 8.88 9.71 5.88 7.95 5.88 4.46 8.88 6.22" fill="#9cebff" /><polygon points="5.88 7.95 8.88 6.21 8.88 9.71 5.88 7.95" fill="#c3f1ff" /><polygon points="11.88 7.95 8.88 6.21 8.88 9.71 11.88 7.95" fill="#9cebff" /><path d="M12.49,15.84c-1.78-.28-1.85-1.56-1.85-3.63H7.11c0,2.07-.06,3.35-1.84,3.63a1,1,0,0,0-.89,1h9A1,1,0,0,0,12.49,15.84Z" fill="url(#az-vm-bdb45a0b-eb58-4970-a60a-fb2ce314f866)" /></symbol>
+<marker id="head-176398" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" viewBox="0 0 10 10"><path d="M0 1L9 5L0 9Z" fill="#176398"/></marker>
+</defs>
+<rect id="white-background" width="1030" height="535" x="0" y="0" fill="#ffffff"/>
+<use id="heading-icon" href="#az-asr" xlink:href="#az-asr" x="27" y="19" width="35" height="35" aria-hidden="true"/>
+<text id="heading" x="76" y="46" text-anchor="start" font-size="27" font-weight="600">Write authority and replication are separate decisions</text>
+<text id="stage-heading" x="29" y="94" text-anchor="start" font-size="17" font-weight="600">Stage</text>
+<use id="east-icon" href="#az-vm" xlink:href="#az-vm" x="300" y="70" width="28" height="28" aria-hidden="true"/>
+<text id="east-heading" x="340" y="93" text-anchor="start" font-size="19" font-weight="600">East US 2</text>
+<text id="middle-heading" x="612.5" y="92" text-anchor="middle" font-size="16" font-weight="600">Direction or decision</text>
+<use id="central-icon" href="#az-vm" xlink:href="#az-vm" x="769" y="70" width="28" height="28" aria-hidden="true"/>
+<text id="central-heading" x="808" y="93" text-anchor="start" font-size="19" font-weight="600">Central US</text>
+<text id="stage-0" x="29" y="139" text-anchor="start" font-size="17" font-weight="600">1  Normal operation</text>
+<rect id="east-0" x="297" y="113" width="179" height="40" rx="6" fill="#edf7f3" stroke="#83b6a8" stroke-width="1.6"/>
+<text id="east-0-text" x="386.5" y="139" text-anchor="middle" font-size="17" font-weight="600" data-group="east-0">Sole writer</text>
+<rect id="central-0" x="751" y="113" width="179" height="40" rx="6" fill="#eff7fc" stroke="#86acc6" stroke-width="1.6"/>
+<text id="central-0-text" x="840.5" y="139" text-anchor="middle" font-size="17" font-weight="400" data-group="central-0">Replica</text>
+<path id="replicate-0" data-kind="connector" d="M482 133 L745 133" fill="none" stroke="#176398" stroke-width="2.4" stroke-linecap="round" marker-end="url(#head-176398)"/>
+<text id="stage-1" x="29" y="191" text-anchor="start" font-size="17" font-weight="600">2  Failover in progress</text>
+<rect id="east-1" x="297" y="165" width="179" height="40" rx="6" fill="#f7f9fa" stroke="#acbbc5" stroke-width="1.6"/>
+<text id="east-1-text" x="386.5" y="191" text-anchor="middle" font-size="17" font-weight="400" data-group="east-1">Fenced</text>
+<rect id="central-1" x="751" y="165" width="179" height="40" rx="6" fill="#f7f9fa" stroke="#acbbc5" stroke-width="1.6"/>
+<text id="central-1-text" x="840.5" y="191" text-anchor="middle" font-size="17" font-weight="400" data-group="central-1">Not released</text>
+<text id="action-1" x="612" y="191" text-anchor="middle" font-size="16" font-weight="400">Validate and commit</text>
+<text id="stage-2" x="29" y="243" text-anchor="start" font-size="17" font-weight="600">3  Central US released</text>
+<rect id="east-2" x="297" y="217" width="179" height="40" rx="6" fill="#f7f9fa" stroke="#acbbc5" stroke-width="1.6"/>
+<text id="east-2-text" x="386.5" y="243" text-anchor="middle" font-size="17" font-weight="400" data-group="east-2">Fenced</text>
+<rect id="central-2" x="751" y="217" width="179" height="40" rx="6" fill="#edf7f3" stroke="#83b6a8" stroke-width="1.6"/>
+<text id="central-2-text" x="840.5" y="243" text-anchor="middle" font-size="17" font-weight="600" data-group="central-2">Sole writer</text>
+<text id="action-2" x="612" y="243" text-anchor="middle" font-size="16" font-weight="400">Reprotect pending</text>
+<text id="stage-3" x="29" y="295" text-anchor="start" font-size="17" font-weight="600">4  Reverse protection</text>
+<rect id="east-3" x="297" y="269" width="179" height="40" rx="6" fill="#eff7fc" stroke="#86acc6" stroke-width="1.6"/>
+<text id="east-3-text" x="386.5" y="295" text-anchor="middle" font-size="17" font-weight="400" data-group="east-3">Replica</text>
+<rect id="central-3" x="751" y="269" width="179" height="40" rx="6" fill="#edf7f3" stroke="#83b6a8" stroke-width="1.6"/>
+<text id="central-3-text" x="840.5" y="295" text-anchor="middle" font-size="17" font-weight="600" data-group="central-3">Sole writer</text>
+<path id="replicate-3" data-kind="connector" d="M745 289 L482 289" fill="none" stroke="#176398" stroke-width="2.4" stroke-linecap="round" marker-end="url(#head-176398)"/>
+<text id="stage-4" x="29" y="347" text-anchor="start" font-size="17" font-weight="600">5  Failback in progress</text>
+<rect id="east-4" x="297" y="321" width="179" height="40" rx="6" fill="#f7f9fa" stroke="#acbbc5" stroke-width="1.6"/>
+<text id="east-4-text" x="386.5" y="347" text-anchor="middle" font-size="17" font-weight="400" data-group="east-4">Not released</text>
+<rect id="central-4" x="751" y="321" width="179" height="40" rx="6" fill="#f7f9fa" stroke="#acbbc5" stroke-width="1.6"/>
+<text id="central-4-text" x="840.5" y="347" text-anchor="middle" font-size="17" font-weight="400" data-group="central-4">Fenced</text>
+<text id="action-4" x="612" y="347" text-anchor="middle" font-size="16" font-weight="400">Validate and commit</text>
+<text id="stage-5" x="29" y="399" text-anchor="start" font-size="17" font-weight="600">6  East US 2 released</text>
+<rect id="east-5" x="297" y="373" width="179" height="40" rx="6" fill="#edf7f3" stroke="#83b6a8" stroke-width="1.6"/>
+<text id="east-5-text" x="386.5" y="399" text-anchor="middle" font-size="17" font-weight="600" data-group="east-5">Sole writer</text>
+<rect id="central-5" x="751" y="373" width="179" height="40" rx="6" fill="#f7f9fa" stroke="#acbbc5" stroke-width="1.6"/>
+<text id="central-5-text" x="840.5" y="399" text-anchor="middle" font-size="17" font-weight="400" data-group="central-5">Fenced</text>
+<text id="action-5" x="612" y="399" text-anchor="middle" font-size="16" font-weight="400">Reprotect pending</text>
+<text id="stage-6" x="29" y="451" text-anchor="start" font-size="17" font-weight="600">7  Protection restored</text>
+<rect id="east-6" x="297" y="425" width="179" height="40" rx="6" fill="#edf7f3" stroke="#83b6a8" stroke-width="1.6"/>
+<text id="east-6-text" x="386.5" y="451" text-anchor="middle" font-size="17" font-weight="600" data-group="east-6">Sole writer</text>
+<rect id="central-6" x="751" y="425" width="179" height="40" rx="6" fill="#eff7fc" stroke="#86acc6" stroke-width="1.6"/>
+<text id="central-6-text" x="840.5" y="451" text-anchor="middle" font-size="17" font-weight="400" data-group="central-6">Replica</text>
+<path id="replicate-6" data-kind="connector" d="M482 445 L745 445" fill="none" stroke="#176398" stroke-width="2.4" stroke-linecap="round" marker-end="url(#head-176398)"/>
+<text id="key" x="29" y="502" text-anchor="start" font-size="16" font-weight="400">Arrows show healthy disk replication. During validation and commit, neither region issues receipts.</text>
+</svg>

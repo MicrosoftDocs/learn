@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-scale-set-recovery.select-repair-action
+metadata:
+  title: "Coordinate Repair Without Hiding the Cause"
+  description: "Choose between restart, reimage, and replace. Use repair grace periods, protection flags, and service state to explain a delayed repair."
+  ms.date: 11/27/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Coordinate repair without hiding the cause"
+durationInMinutes: 6
+content: |
+  [!include[](includes/5-select-repair-action.md)]
