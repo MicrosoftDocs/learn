@@ -6,9 +6,9 @@ The key steps to handle missing data include evaluating the amount of missing da
 
 ## Identify missing data
 
-To identify if there's any missing data in your dataset, you can use the functions `isnull()` or `isna()` from Pandas.
+To identify missing data in a pandas DataFrame, use `isnull()` or its equivalent, `isna()`.
 
-```Python
+```python
 import pandas as pd
 import numpy as np
 
@@ -26,28 +26,30 @@ print(df.isnull())
 
 **Results:**
 
-```
+```text
        A      B      C
 0  False  False  False
 1  False   True  False
 2   True   True  False
 ```
-This outputs a DataFrame of the same size as df, but with **True** at the positions where values are missing (NaN), and **False** elsewhere.
+This outputs a DataFrame of the same size as `df`, with **True** where values are missing (`NaN`) and **False** elsewhere.
 
-To get the total number of missing values in the dataframe, you can use `df.isnull().sum()`. This returns the number of missing values for each column.
+To count missing values in each column, use `df.isnull().sum()`. This returns per-column counts, not a single total for the whole DataFrame.
 
-```Python
+```python
 df.isnull().sum()
 ```
 
 **Results:**
 
-```
+```text
 A    1
 B    2
 C    0
 dtype: int64
 ```
+
+For the percentage missing in each column, use `df.isna().mean() * 100`. In this sample, column B has two missing values out of three, or about 66.7%. Compare both counts and percentages before deciding whether a column is usable.
 
 ## Evaluate the nature of missing values
 
@@ -55,24 +57,26 @@ In a data science project, missing values can occur for various reasons and unde
 
 Here are some types of missing values:
 
-- **Missing Completely at Random (MCAR)**: The missingness of data isn't related to any other variable's values and is random. This is the ideal scenario, but it's often not the case in real-world data.
+- **Missing completely at random (MCAR)**: Missingness is unrelated to observed or unobserved values. For example, assume a random transmission failure loses records independently of their contents.
 
-- **Missing at Random (MAR)**: The missingness of data is related to some other variables' values but not the missing data itself. For example, if women are more likely to disclose their number of daily steps than men, then the daily steps data is MAR.
+- **Missing at random (MAR)**: After accounting for observed variables, missingness doesn't depend on the missing value itself. For example, delivery times might be missing more often for older scanner models. Under a MAR assumption, scanner model explains this difference rather than the unrecorded delivery time.
 
-- **Missing Not at Random (MNAR)**: The missingness of data is related to the values of the missing data itself. For example, people with higher salaries might be less likely to disclose their income. Removing these records could introduce bias into the model, preventing it from accurately reflecting the complete information contained in the data.
+- **Missing not at random (MNAR)**: Missingness still depends on the unobserved value after accounting for observed variables. For example, a sensor might fail to record measurements above its upper limit. Removing those records hides the highest values.
 
-Understanding the nature of missing values in your dataset can guide you on how to handle them. For MCAR and MAR, you might opt for deletion or imputation methods. For MNAR, these methods could introduce bias, so it might be better to gather more data or use model-based methods that can handle missing values.
+These mechanisms are assumptions to investigate using knowledge of data collection, not labels you can reliably assign from missing-value counts alone. Deletion or simple imputation can introduce bias, particularly when missingness depends on other variables or on the missing values themselves.
 
 ## Decide how to handle missing data
 
 The approach to handling missing data can significantly impact the results of your analysis and the performance of your model. Here are some strategies you might consider.
 
-- **Ignore:** If only a small amount of data is missing, it might not have a significant impact on your model's performance.
+- **Retain missing values:** Consider this only when the downstream method supports them and validation shows that the approach is appropriate. A small missing percentage alone doesn't justify ignoring the issue.
 
-- **Remove:** If a particular row or column has many missing values, it might be best to remove it entirely.
+- **Remove rows or columns:** Evaluate how much information you lose and whether deletion changes the population represented in the data.
 
-- **Impute:** Fill in the missing values with a specified value or estimate (like mean, median, mode, or using a machine learning algorithm like [K-Nearest Neighbors (KNN)](https://en.wikipedia.org/wiki/K-nearest_neighbors_algorithm?azure-portal=true)).
+- **Impute values:** Replace missing values with a justified estimate, such as a median for a numeric feature or a frequent category for a categorical feature. Compare alternatives rather than treating one method as universally correct.
 
-- **Use it as a new feature:** Sometimes, the fact that a value is missing can be used as information itself. For example, in a product survey, unanswered questions about recommending the product could indicate customer dissatisfaction. In this case, the nonresponse can be a new feature indicating a likelihood of customer dissatisfaction.
+- **Add a missingness indicator:** Record whether a value is missing as an additional feature when the absence itself might be informative. Don't assume that nonresponse proves a particular cause.
 
-There’s no one-size-fits-all solution for handling missing data. The best approach depends on the specifics of your dataset and the question you’re trying to answer.
+When preparing a predictive model, calculate imputation statistics from the training data only and apply the same fitted transformation to validation and test data. This prevents information from those datasets from leaking into training.
+
+There's no one-size-fits-all solution for handling missing data. Document your assumptions and compare the effect of the chosen strategy on data quality and model evaluation.

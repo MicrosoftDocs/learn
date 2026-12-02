@@ -3,10 +3,10 @@ uid: learn-wwl.explore-data-for-data-science-microsoft-fabric.load-data-for-expl
 title: Load data for exploration
 metadata:
   title: Load data for exploration
-  description: Learn how to load data for data exploration purposes in Microsoft Fabric.
+  description: Load lakehouse data into Spark DataFrames and choose when to convert a bounded result to pandas for exploration.
   author: JulianePadrao
   ms.author: jupadrao
-  ms.date: 5/15/2025
+  ms.date: 12/01/2026
   ms.topic: unit
   ms.collection:
     - wwl-ai-copilot

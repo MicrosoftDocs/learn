@@ -2,11 +2,11 @@
 uid: learn-wwl.explore-data-for-data-science-microsoft-fabric.visualize-data-with-plots-and-charts
 title: Visualize charts in notebooks
 metadata:
-  title: Visualize data in notebooks
-  description: Learn how to visualize charts .
+  title: Visualize charts in notebooks
+  description: Inspect notebook chart previews and use Python plots to explore distributions, outliers, and relationships.
   author: JulianePadrao
   ms.author: jupadrao
-  ms.date: 5/15/2025
+  ms.date: 12/01/2026
   ms.topic: unit
   ms.collection:
     - wwl-ai-copilot

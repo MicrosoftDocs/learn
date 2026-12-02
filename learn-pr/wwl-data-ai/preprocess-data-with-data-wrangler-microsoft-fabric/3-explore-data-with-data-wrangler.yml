@@ -3,10 +3,10 @@ uid: learn-wwl.preprocess-data-with-data-wrangler-microsoft-fabric.explore-data-
 title: Perform data exploration
 metadata:
   title: Perform data exploration
-  description: Learn how to perform data exploration in Data Wrangler.
+  description: Interpret sample-based profiles, group data, and verify generated exploration code in Data Wrangler.
   author: JulianePadrao
   ms.author: jupadrao
-  ms.date: 1/24/2025
+  ms.date: 12/01/2026
   ms.topic: unit
   ms.collection:
     - wwl-ai-copilot
