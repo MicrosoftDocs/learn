@@ -1,0 +1,50 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-deployment-models.model-selection
+title: Choose deployment models for workload requirements
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Choose deployment models for workload requirements
+  description: Build an evidence-backed recommendation with measurable requirements, model comparisons, trade-offs, and residual-risk acceptance.
+  ms.date: 11/18/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/06-model-selection.md)]
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: A risk board receives a cloud diagram and cost estimate without acceptance tests or named owners. What addition best supports approval?
+    choices:
+    - content: A provider feature list and a general statement that all systems are sovereign.
+      isCorrect: false
+      explanation: Feature lists and labels don't demonstrate which workload obligations are satisfied.
+    - content: A requirement-to-control record with evidence, accountable owners, and residual-risk decisions.
+      isCorrect: true
+      explanation: Approval needs a traceable connection between requirements, implemented controls, responsibilities, and evidence.
+    - content: A standard decision to use the same environment for every system in the organization.
+      isCorrect: false
+      explanation: Uniform placement doesn't resolve different workload requirements or missing evidence.
+  - content: When should a team evaluate Sovereign Private Cloud instead of relying on its public cloud baseline?
+    choices:
+    - content: When required local operation or continuity can't be met sufficiently by the public cloud design.
+      isCorrect: true
+      explanation: Demonstrated operational-independence or continuity gaps justify assessing a supported private operating model.
+    - content: Whenever the workload includes regulated data, regardless of available controls.
+      isCorrect: false
+      explanation: Regulated data creates specific obligations, not an automatic private-cloud placement rule.
+    - content: Whenever an architecture team prefers familiar hardware over shared infrastructure.
+      isCorrect: false
+      explanation: A preference alone doesn't demonstrate that mandatory public cloud controls are insufficient.
+  - content: A customer asks for the most sovereign environment without specifying workload requirements. What should the team do first?
+    choices:
+    - content: Select the most isolated model, then retrofit controls to the customer's services.
+      isCorrect: false
+      explanation: Selecting a model before understanding requirements can add burden without meeting the decisive obligation.
+    - content: Classify sensitivity, obligations, access, key authority, jurisdiction, and continuity needs.
+      isCorrect: true
+      explanation: Workload classification and measurable requirements establish the basis for comparing suitable models.
+    - content: Standardize every workload on the model used by another organization in the same sector.
+      isCorrect: false
+      explanation: Sector membership doesn't establish identical workload requirements or operating constraints.
