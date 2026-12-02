@@ -6,7 +6,7 @@ metadata:
   description: GitHub Copilot is an AI-powered pair programmer that helps you write, understand, and improve code as you work. You can interact with GitHub Copilot through inline code suggestions, natural language comments, or conversational chat to generate new code, explain existing code, refactor logic, fix bugs, and write tests—directly from your development environment.
   author: a-a-ron
   ms.author: aastewar
-  ms.date: 09/12/2024
+  ms.date: 11/27/2026
   ms.update-cycle: 180-days
   ms.topic: unit
   ms.collection:

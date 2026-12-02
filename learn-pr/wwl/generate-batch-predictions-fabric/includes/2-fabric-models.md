@@ -1,111 +1,80 @@
-When you've trained a model, you want to use the model to generate new predictions. Imagine, for example,  that you've trained a forecasting model. Each week, you apply the model to historical sales data to generate the sales forecast of the coming week.
+To generate batch predictions in Microsoft Fabric, you need a saved model and a clear description of the data it accepts. A model signature connects your training workflow to the new data you score.
 
-In Microsoft Fabric, you can use a saved model and apply it to your data to generate and save the new predictions. The model takes the new data as input, performs the necessary transformations, and outputs the predictions.
+## Describe the model's inputs and outputs
 
-The information about the model's expected inputs and outputs is stored in the model artifacts that are created during model training. While tracking your model with MLflow, you can change the model's expected behavior during batch scoring.
+MLflow packages a model with an `MLmodel` metadata file, the model artifacts, and environment information. The **signature** in the metadata describes the expected inputs and outputs. A column-based signature records the names and types of tabular features. A tensor-based signature describes arrays.
 
-> [!Tip]
-> Learn more about [training and tracking machine learning models with MLflow in Microsoft Fabric](/training/modules/train-track-model-fabric/?azure-portal=true).
+For batch scoring with [PREDICT](/fabric/data-science/model-scoring-predict), you need a registered, MLflow-formatted model with a populated signature and a supported model flavor. For example, PREDICT supports scikit-learn models. It doesn't support models with multi-tensor inputs or outputs.
 
-## Customize the model's behavior
+The signature describes a model's interface. It doesn't change the model's calculations or add data transformations. If you train on standardized features, you need the same standardization at scoring time. Log a fitted preprocessing-and-model pipeline when you want those transformations to travel with the model.
 
-To apply a trained model to new data, the model needs to know what the shape is of the expected data input, and how to output the predictions. The information about expected inputs and outputs is stored, together with other metadata, in the `MLmodel` file.
+Autologging behavior depends on the framework and configuration. Rather than assume that every model has the signature you need, inspect the logged signature and provide one explicitly when appropriate.
 
-When you track a machine learning model with MLflow in Microsoft Fabric, the expected inputs and outputs of the model are inferred. With MLflow's autologging, the `model` folder and the `MLmodel` file are automatically created for you.
+## Log a named regression signature
 
-Whenever you want to change the model's expected inputs or outputs, you can change how the `MLmodel` file is created when the model is tracked within the Microsoft Fabric workspace. The schema of the data input and output is defined in the model **signature**.
+Consider a model that predicts a numeric measure of diabetes progression. The following example uses the scikit-learn sample dataset as a pandas DataFrame. Its ten lowercase feature columns contain standardized double-precision values. The regression target is separate from the features.
 
-### Create the model signature
+Run the examples in this unit and the following two units in order in the same Fabric notebook. Use an attached default lakehouse for the table operations.
 
-After tracking a model with MLflow during model training, you can find the `MLmodel` file in the `model` folder, stored with the experiment run:
-
-:::image type="content" source="../media/model-file.png" alt-text="Screenshot of the model folder with the MLmodel file selected and opened.":::
-
-As you explore the example `MLmodel` file, you notice that the expected inputs and outputs are defined as tensors. When you apply the model through the wizard, only one input column is shown, as the input data is expected to be an array.
-
-:::image type="content" source="../media/tensor-input.png" alt-text="Screenshot of apply model wizard showing one input column.":::
-
-To change how the model should be applied, you can define the various expected input and output columns.
-
-Let's explore an example of when you train a model with scikit-learn and you use MLflow's autologging to log all other parameters and metrics. To manually log a model, you can set `log_models=False`.
-
-To define the input schema, you use MLflow's `Schema` class. You can specify the expected input columns, their data types, and their names. Similarly, you can define the output schema, which commonly consists of one column that represents the target variable.
-
-Finally, you create the model signature object by using MLflow's `ModelSignature` class.
+These examples are self-contained. They don't reuse a model from another module: you train and register the model here, then score the version returned by this registration. The name `diabetes-model` alone doesn't identify that version.
 
 ```python
+import mlflow
+import mlflow.sklearn
+import pandas as pd
+from mlflow.models import infer_signature
+from sklearn.datasets import load_diabetes
+from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeRegressor
-from mlflow.models.signature import ModelSignature
-from mlflow.types.schema import Schema, ColSpec
 
-with mlflow.start_run():
-   # Use autologging for all other parameters and metrics
-   mlflow.autolog(log_models=False)
+data = load_diabetes(as_frame=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    data.data, data.target, test_size=0.30, random_state=0
+)
+feature_columns = X_train.columns.tolist()
 
-   model = DecisionTreeRegressor(max_depth=5)
-
-   # When you fit the model, all other information will be logged 
-   model.fit(X_train, y_train)
-
-   # Create the signature manually
-   input_schema = Schema([
-   ColSpec("integer", "AGE"),
-   ColSpec("integer", "SEX"),
-   ColSpec("double", "BMI"),
-   ColSpec("double", "BP"),
-   ColSpec("integer", "S1"),
-   ColSpec("double", "S2"),
-   ColSpec("double", "S3"),
-   ColSpec("double", "S4"),
-   ColSpec("double", "S5"),
-   ColSpec("integer", "S6"),
-   ])
-
-   output_schema = Schema([ColSpec("integer")])
-
-   # Create the signature object
-   signature = ModelSignature(inputs=input_schema, outputs=output_schema)
-
-   # Manually log the model
-   mlflow.sklearn.log_model(model, "model", signature=signature)
+mlflow.set_experiment("batch-diabetes-example")
+mlflow.sklearn.autolog(log_models=False)
+with mlflow.start_run() as run:
+    regressor = DecisionTreeRegressor(max_depth=5, random_state=0)
+    regressor.fit(X_train, y_train)
+    signature = infer_signature(
+        X_train,
+        pd.DataFrame({"prediction": regressor.predict(X_train)}),
+    )
+    model_info = mlflow.sklearn.log_model(
+        regressor,
+        artifact_path="model",
+        signature=signature,
+        input_example=X_train.head(3),
+    )
 ```
 
-As a result, the `MLmodel` file that is stored in the `model` output folder looks like:
+You disable automatic model logging so that you log one model with the intended signature yourself. Autologging still captures training information, such as parameters and metrics.
 
-:::image type="content" source="../media/custom-model.png" alt-text="Screenshot of a customized MLmodel file.":::
+Because you train with a named DataFrame, `infer_signature` records the feature names: `age`, `sex`, `bmi`, `bp`, and `s1` through `s6`. All ten features have the MLflow type `double`. You infer the output from `regressor.predict`, rather than from the training labels, to describe what the model actually returns. Wrapping those predictions in a named DataFrame produces a column-based output signature instead of a tensor-based one.
 
-When applying the model through the wizard, you can find the input columns to be clearly defined and easier to align with the dataset you want to generate predictions for.
+This regressor returns a one-dimensional array for a batch, with one double-precision number for each row. Its column-based output signature is a single `double`, not an integer or an array-valued column. The batch array doesn't mean that each row's prediction is itself an array.
 
-:::image type="content" source="../media/custom-wizard.png" alt-text="Screenshot of model wizard for a custom model.":::
+If you define a signature manually with `Schema`, `ColSpec`, and `ModelSignature`, use these same names and types. Changing only the metadata to accept different features doesn't retrain the model.
 
-## Save the model to the Microsoft Fabric workspace
+## Register the exact model artifact
 
-After training and tracking a machine learning model with MLflow in Microsoft Fabric, you can inspect the contents of the `model` output folder in the experiment run. By exploring the `MLmodel` file specifically, you can decide whether your model is going to behave as expected during batch scoring.
+A logged model belongs to the training workflow. Register it to create an ML model in the workspace or add a new version to an existing ML model. You can save the model from the experiment interface or use the MLflow API.
 
-To use a tracked model for generating batch predictions, you need to save it. When you save a model in Microsoft Fabric, you can:
-
-- Create a new model.
-- Add a new version to an existing model.
-
-To save a model, you need to specify the `model` output folder, as that folder contains all the necessary information about how the model should behave during batch scoring, and the model artifacts themselves. Commonly, the trained model is stored as a `pickle` file in the same folder.
-
-You can easily save a model by navigating to the respective experiment run in the user interface.
-
-Alternatively, you can save a model through code:
+Use the URI returned by the logging call so that you register the intended artifact:
 
 ```python
-# Get the experiment by name
-exp = mlflow.get_experiment_by_name(experiment_name)
-
-# List the last experiment run
-last_run = mlflow.search_runs(exp.experiment_id, order_by=["start_time DESC"], max_results=1)
-
-# Retrieve the run ID of the last experiment run
-last_run_id = last_run.iloc[0]["run_id"]
-
-# Create a path to the model output folder of the last experiment run
-model_uri = "runs:/{}/model".format(last_run_id)
-
-# Register or save the model by specifying the model folder and model name
-mv = mlflow.register_model(model_uri, "diabetes-model")
+registered_model = mlflow.register_model(
+    model_uri=model_info.model_uri,
+    name="diabetes-model",
+)
+print(registered_model.name, registered_model.version)
 ```
+
+Keep the returned version for scoring. Don't assume that the version is `1`, because registering the model again creates another version. Avoid selecting the most recent experiment run by timestamp when you already have the exact model URI. Another notebook might create a newer run in the same experiment.
+
+Inspect the registered version's signature and model files before you score new data. For more information about versions and model metadata, see [Machine learning models in Microsoft Fabric](/fabric/data-science/machine-learning-model).
+
+> [!NOTE]
+> These examples use MLflow 2-compatible logging. Existing MLflow 2 notebooks remain supported. MLflow 3 features require an upgraded tracking workspace and the documented notebook packages, but you don't need that upgrade just to complete this batch scoring workflow. See [MLflow 3 in Fabric Data Science](/fabric/data-science/mlflow-3-overview).

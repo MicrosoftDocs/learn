@@ -1,114 +1,126 @@
-While many operators in Data Wrangler are intuitive and easy to use, others require a deeper understanding to fully use them.
+Feature transformations change how a model represents and compares data. Use the pandas examples in this unit to inspect categorical encodings and numerical scaling before you export the generated code.
 
 ## Use one-hot encoding operator
 
-Some machine learning models, such as linear regression, require all input and output variables to be numeric and don't support categorical variables. Categorical data refers to variables that are divided into multiple categories which don't carry a numerical value or order.
+Many estimators require numerical input features. One-hot encoding represents categories with indicator columns without imposing an artificial numerical order on nominal values such as pet types.
 
-In [one-hot encoding](/dotnet/machine-learning/how-to-guides/prepare-data-ml-net#work-with-categorical-data?azure-portal=true), each category in a feature is represented as a binary vector of 1's and 0's. 
+In [one-hot encoding](/dotnet/machine-learning/how-to-guides/prepare-data-ml-net#work-with-categorical-data), each category has an indicator column containing a one when the category is present and a zero otherwise.
 
-For example, if you have a **pet** variable with the values *dog*, *cat*, and *bird*, three new variables are created (one for each pet type). For each data point, it marks **1** for the pet it represents and **0** for the others. So, if a data point represents a *dog*, it's encoded as [1, 0, 0]. If it’s a *cat*, it's [0, 1, 0], and if it’s a *bird*, it's [0, 0, 1].
+For example, with columns ordered as *dog*, *cat*, and *bird*, the corresponding vectors are `[1, 0, 0]`, `[0, 1, 0]`, and `[0, 0, 1]`. Inspect the actual generated column names and order rather than assuming this illustrative order.
 
 :::image type="content" border="false" source="../media/5-one-hot-encoding.png" alt-text="Diagram representing the one-hot encoding process.":::
 
-> [!Note]
+> [!NOTE]
 > One-hot encoding can lead to increased dimensionality, which is when the number of features in the dataset becomes very large. This is particularly the case when the categorical variable has many unique values.
 
-Let's create a dataframe based on the **pet** example above, and use Data Wrangler to generate the code for one-hot encoding.
+Create a DataFrame and use Data Wrangler to generate the encoding:
 
 ```python
 import pandas as pd
 
-# Sample dataset with 50 data points, including duplicates
 data = {'pet': ['dog', 'dog', 'cat', 'cat', 'bird', 'bird']*8 + ['bird', 'cat']}
-df = pd.DataFrame(data)
+pets = pd.DataFrame(data)
 
-print(df.head(10))
+print(pets.head(10))
 ```
 
 The following steps show how to use the one-hot encode operator for the `pet` variable.
 
-1. Launch Data Wrangler from a Microsoft Fabric notebook for the `df` dataframe.
+1. Open **Data Wrangler** from the notebook **Home** tab and select `pets`.
 
 1. Select the `pet` variable.
 
-1. On the **Operations** panel, select **Formulas**, and then **One-hot encode**.
+1. In the **Operations** panel, search for **One-hot encode**.
 
     :::image type="content" border="false" source="../media/5-one-hot-encoding-operator.png" alt-text="Screenshot showing how to apply a one-hot encode operator in Data Wrangler.":::
 
 1. Select **Apply**.
 
-1. Select **+ Add code to notebook** in the toolbar above the Data Wrangler grid. This generates a function that you can then execute in your data pipeline.
+1. Select **Add code to notebook**, review the generated function, and run the new cell.
+
+Use this equivalent pandas calculation to inspect the indicator columns:
+
+```python
+encoded_pets = pd.get_dummies(pets, columns=["pet"], dtype=int)
+print(encoded_pets.head())
+```
+
+The result has 50 rows and three indicator columns. `dtype=int` explicitly requests numeric zero and one values for this check.
 
 ## Use the multi-label binarizer operator
 
-One-hot encoding is used when each data point belongs to exactly one category. On the other hand, the multi-label binarizer operator is used when each data point can belong to multiple categories.
+For a single categorical feature, one-hot encoding represents one category per row. Use a multi-label encoding when a row contains several labels.
 
 The multi-label binarizer operator allows you to split categorical data into a new column for each category using a text split delimiter, where each new column contains a one in rows that match that category, and 0 otherwise.
 
-For training purposes, let's create a dataframe about food category, and use Data Wrangler to generate the code for multi-label binarizer.
+Create a small pandas DataFrame in which a pipe character separates multiple labels:
 
 ```python
 import pandas as pd
 
-#Sample data
 data = {
     'food': ['Pasta', 'Burger', 'Ice Cream', 'Salad'],
     'category': ['Italian|Fine dining', 'American|Fast Food', 'Dessert', 'Healthy']
 }
 
-# Create DataFrame
 restaurant = pd.DataFrame(data)
 ```
 
 Then, the following steps show how to use the multi-label binarizer operator for the `category` variable.
 
-1. Launch Data Wrangler from a Microsoft Fabric notebook for the `restaurant` dataframe.
+1. Open **Data Wrangler** from **Home** and select `restaurant`.
 
 1. Select the `category` variable.
 
-1. On the **Operations** panel, select **Formulas**, and then **Multi-label binarizer**.
+1. In the **Operations** panel, search for **Multi-label binarizer**.
 
-1. Type **|** as the delimeter.
+1. Enter `|` as the delimiter.
 
     :::image type="content" border="false" source="../media/5-multi-label.png" alt-text="Screenshot showing how to apply a multi-label binarizer operator in Data Wrangler.":::
 
-    The result is a dataframe with variables for each category like *American*, *Dessert*, *Fast Food*, *Healthy*, and *Italian*. Each food item is marked with 1's or 0's in these columns to show which categories it belongs to. For instance, both **Pizza** and **Burger** fall under multiple categories.
+    The result has indicator columns for *American*, *Dessert*, *Fast Food*, *Fine dining*, *Healthy*, and *Italian*. Both **Pasta** and **Burger** have two active labels.
 
 1. Select **Apply**.
 
-1. Select **+ Add code to notebook** in the toolbar above the Data Wrangler grid. This generates a function that you can then execute in your preprocessing pipeline.
+1. Select **Add code to notebook**, inspect the generated function, and run the new cell.
+
+To check the expected six indicator columns with pandas:
+
+```python
+category_indicators = restaurant["category"].str.get_dummies(sep="|")
+print(category_indicators)
+```
+
+For a Spark DataFrame, the corresponding delimiter-based operation is named **One-hot encode with delimiter**. Review the exported PySpark code instead of assuming the pandas and Spark operator labels are identical.
 
 ## Use min-max scaling operator
 
-[Min-max scaling or min-max normalization](/dotnet/machine-learning/how-to-guides/prepare-data-ml-net#min-max-normalization?azure-portal=true) is the process of transforming a numerical feature. This process scales the range of your data while preserving the shape of the original distribution and the relationships among variables.
+[Min-max scaling](/dotnet/machine-learning/how-to-guides/prepare-data-ml-net#min-max-normalization) changes a numerical feature's range. It doesn't make a skewed distribution normal.
 
-It ensures that the significance of a feature is determined by its relative value, not its absolute value. In other words, features are not considered more important simply because they have larger scales.
+For a nonconstant feature and an output range from zero to one, subtract the minimum and divide by the range: `(value - minimum) / (maximum - minimum)`.
 
-It takes each value in your data, subtracts the minimum value of that data, and then divides by the range of the data (the maximum value minus the minimum value).
+Scaling can reduce the effect of different units and ranges on distance-based calculations. It doesn't guarantee that all features are equally predictive.
 
-The result is that your data is rescaled to a range of 0 to 1 typically, which can be useful for certain types of machine learning algorithms, particularly those that use distance measures like [K-Nearest Neighbors](https://en.wikipedia.org/wiki/K-nearest_neighbors_algorithm?azure-portal=true).
-
-Let's consider a dataframe that represents the grades of students in a class. The dataframe has three columns: `Student`, `Math_Grade`, `English_Grade`, and `Hours_Studied`.
+Create a DataFrame with four columns: `Student`, `Math_Grade`, `English_Grade`, and `Hours_Studied`.
 
 ```python
 import pandas as pd
 
-# Sample data
 data = {
     'Student': ['Bob', 'Mark', 'Anna', 'David', 'Sam'],
     'Math_Grade': [85, 90, 78, 92, 88],
     'English_Grade': [80, 85, 92, 88, 90],
-    'Hours_Studied': [250, 500, 355, 245, 199] 
+    'Hours_Studied': [250, 500, 355, 245, 199]
 }
 
-df = pd.DataFrame(data)
+students = pd.DataFrame(data)
 
-print(df)
+print(students)
 ```
 
 The output is:
 
-```
+```text
   Student  Math_Grade  English_Grade  Hours_Studied
 0     Bob          85             80            250
 1    Mark          90             85            500
@@ -117,14 +129,34 @@ The output is:
 4     Sam          88             90            199
 ```
 
-Now, let's apply min-max scaler to the `Math_Grade`, `English_Grade`, and `Hours_Studied` variables using Data Wrangler. For this, you need to use the **Scale min/max values** operator under the **Numeric** category.
+Open `students` in Data Wrangler. Select `Math_Grade`, `English_Grade`, and `Hours_Studied`, find **Scale min/max values** in **Operations**, and set the output range from zero to one.
 
 :::image type="content" border="false" source="../media/5-min-max-scaler.png" alt-text="Screenshot showing how to apply min-max scaler operator in Data Wrangler.":::
 
-In the above, the grades are scaled to fall within the range of `[0, 1]`, with the minimum grade mapped to **0** and the maximum grade mapped to **1**. Other grades are scaled proportionally within this range. You can also adjust the minimum and maximum range.
+For this sample, the minimum in each selected column maps to zero and the maximum maps to one. Other values fall proportionally between them. Don't scale the `Student` identifier.
 
-If you use features like `Math_Grade`, `English_Grade`, and `Hours_Studied` in a distance-based machine learning algorithm such as [K-Nearest Neighbors](https://en.wikipedia.org/wiki/K-nearest_neighbors_algorithm?azure-portal=true) without first scaling them, you might encounter some issues. 
+Use this equivalent calculation to check the selected nonconstant columns:
 
-The `Hours_Studied` feature could potentially dominate the other features due to its larger range of values. This could lead to a model that heavily relies on `Hours_Studied`, while ignoring `Math_Grade` and `English_Grade`. So, it’s important to scale your data in those cases to ensure all features are given equal importance.
+```python
+numeric_columns = ["Math_Grade", "English_Grade", "Hours_Studied"]
+minimums = students[numeric_columns].min()
+ranges = students[numeric_columns].max() - minimums
+scaled_students = students.copy()
+scaled_students[numeric_columns] = (students[numeric_columns] - minimums) / ranges
+print(scaled_students)
+```
 
-To learn more about data normalization for machine learning models, see [Data transformations](/dotnet/machine-learning/resources/transforms#normalization-and-scaling?azure-portal=true).
+Select **Apply**, then export and review the code before you run it in the notebook.
+
+## Reuse transformations consistently
+
+Generated code is a starting point for a modeling pipeline, not a guarantee of valid evaluation. Before you use it for training and scoring:
+
+- Determine imputation values, scaling parameters, and category mappings from training data only.
+- Reuse those fitted parameters and the same output column schema for validation, test, and scoring data.
+- Define how to handle constant numerical columns, missing categories, and previously unseen categories.
+- Check that exported code doesn't independently infer a different set of encoded columns for every batch.
+
+A value outside the training range can scale below zero or above one when you reuse training minimums and maximums. Don't recompute those parameters on each scoring batch merely to force all results into the interval.
+
+For more about fitted transformations, see [Data transformations](/dotnet/machine-learning/resources/transforms#normalization-and-scaling).

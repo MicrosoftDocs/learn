@@ -1,35 +1,42 @@
-Data is the cornerstone of data science, particularly when aiming to train a machine learning model for achieving artificial intelligence. Typically, models exhibit enhanced performance as the training dataset size increases. In addition to the quantity of data, the quality of the data is equally crucial.
+Before you train a sales-forecasting model, you need to understand the available sales data and prepare it for analysis. Microsoft Fabric supports both code-first and visual approaches to this work.
 
-To guarantee both the quality and quantity of your data, using Microsoft Fabric's robust data ingestion and processing engines is worthwhile. You have the flexibility to opt for either a low-code or code-first approach when establishing the essential data ingestion, exploration, and transformation pipelines.
+## Access data through a lakehouse
 
-## Ingest your data into Microsoft Fabric
+A **lakehouse** provides a location for tables and files that you use in a data science project. You can ingest data from local or cloud sources, or use data that other teams already make available in Fabric.
 
-To work with data in Microsoft Fabric, you first need to ingest data. You can ingest data from multiple sources, both local and cloud data sources. For example, you can ingest data from a CSV file stored on your local machine or in an Azure Data Lake Storage (Gen2).
+You don't always need to copy data into a new location. **OneLake shortcuts** reference data in other supported locations, so you can access that data through a lakehouse without duplicating it. Your access still depends on the permissions configured for the data.
 
-> [!Tip]
-> Learn more about how to [ingest and orchestrate data from various sources with Microsoft Fabric](/training/paths/ingest-data-with-microsoft-fabric/?azure-portal=true).
+For example, a data engineer might prepare sales tables in a lakehouse. You can attach that lakehouse to a notebook and explore the data instead of creating another ingestion process. For more information, see [data discovery and preprocessing in Fabric](/fabric/data-science/data-science-overview#data-discovery-and-preprocessing).
 
-After connecting to a data source, you can save the data into a Microsoft Fabric **lakehouse**. You can use the lakehouse as a central location to store any structured, semi-structured, and unstructured files. You can then easily connect to the lakehouse whenever you want to access your data for exploration or transformation.
+## Choose a notebook kernel
 
-## Explore and transform your data
+A **notebook** combines explanatory text, visualizations, and executable code. Its **kernel** determines how that code runs. For data science, two common choices are Python and Spark:
 
-As a data scientist, you may be most familiar with writing and executing code in **notebooks**. Microsoft Fabric offers a familiar notebook experience, powered by Spark compute.
+| Kernel | Compute model | Example use |
+| --- | --- | --- |
+| **Python** | Runs Python on a single machine, without distributed execution. | Explore a dataset that fits in memory with pandas, or train a model with a Python library. |
+| **Spark** | Uses Apache Spark compute for distributed data processing. Supports PySpark, Spark SQL, Scala, and SparkR. | Prepare large datasets with PySpark, or build a workflow that uses Spark-native capabilities. |
 
-**Apache Spark** is an open source parallel processing framework for large-scale data processing and analytics.
+**Apache Spark** is an open-source framework for parallel data processing. In a Spark notebook, running Spark code starts a Spark session. A Python notebook uses its own kernel rather than starting a Spark session.
 
-Notebooks are automatically attached to Spark compute. When you run a cell in a notebook for the first time, a new Spark session starts. The session persists when you run subsequent cells. The Spark session will automatically stop after some time of inactivity to save costs. You can also manually stop the session.
+Choose a kernel based on the libraries, data size, and processing capabilities your workflow needs. Python isn't automatically the cheaper option for every small dataset. Compute configuration also affects cost and performance. For a detailed comparison, see [Choose a notebook kernel in Microsoft Fabric](/fabric/data-engineering/fabric-notebook-selection-guide).
 
-When you're working in a notebook, you can choose the language you want to use. For data science workloads, you're likely to work with PySpark (Python) or SparkR (R).
+The exercise in this module uses Spark and PySpark. Keep that kernel for the exercise, even when individual training cells use Python libraries.
 
-:::image type="content" source="../media/notebooks.png" alt-text="Screenshot of a notebook in Microsoft Fabric.":::
+### Configure a reusable Spark environment
 
-Within the notebook, you can explore your data using your preferred library, or with any of the built-in visualization options. If necessary, you can transform your data and save the processed data by writing it back to the lakehouse.
+For Spark notebooks, a Fabric **Environment** item defines settings such as the Spark runtime, compute configuration, and libraries. Attach an environment to a notebook, or use an environment that your administrator sets as the workspace default.
 
-### Prepare your data with the Data Wrangler
+This approach helps you use consistent dependencies across notebooks. An environment item isn't required just to start a notebook. For more information, see [Create, configure, and use an environment in Fabric](/fabric/data-engineering/create-and-use-environment).
 
-To help you explore and transform your data more quickly, Microsoft Fabric offers the easy-to-use **Data Wrangler**.
+## Prepare data with Data Wrangler
 
-After launching the Data Wrangler, you'll get a descriptive overview of the data you're working with. You can view the summary statistics of your data to find any issues like missing values.
+**Data Wrangler** is a visual tool in Fabric notebooks for exploring and transforming pandas and Spark DataFrames. A DataFrame represents tabular data as rows and columns. Data Wrangler displays summary statistics and previews, and generates code for the operations you select.
 
-To clean your data, you can choose any of the built-in data-cleaning operations. When you select an operation, a preview of the result and the associated code is automatically generated for you. When you have selected all necessary operations, you can export the transformations to code and execute it on your data.
+For your sales data, you might inspect missing quantities, correct column types, or group records by store and week. To open Data Wrangler, select a loaded DataFrame from the **Data Wrangler** dropdown on the notebook's **Home** tab after the current cell finishes running. You can also use the **Open in Data Wrangler** prompt on supported DataFrame cell outputs.
 
+Review the preview for each operation before you apply it. After you select the preparation steps, export the generated code to your notebook and run it to transform your data. Applying a step in the Data Wrangler preview doesn't modify the original DataFrame in the notebook.
+
+When you open a Spark DataFrame, Data Wrangler uses a pandas sample for the interactive preview and exports PySpark code. The preview statistics describe that sample, so check the results on the full dataset when you run the generated code. Custom-code operations in Data Wrangler currently support only pandas DataFrames.
+
+For walkthroughs, see [Data Wrangler in Fabric](/fabric/data-science/data-wrangler) and [Data Wrangler on Spark DataFrames](/fabric/data-science/data-wrangler-spark).

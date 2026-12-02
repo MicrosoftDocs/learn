@@ -6,44 +6,42 @@ Before you can start using GitHub Copilot, you need to sign in with a GitHub acc
 
 To get started, select your GitHub profile photo, and then select **Settings**. Copilot is on the left menu under **Code, planning, and automation**.
 
-After you sign up, you need to install an extension for your preferred environment. GitHub Copilot supports GitHub.com (which doesn't need an extension), VS Code, Visual Studio, JetBrains IDEs, and Neovim as an unobtrusive extension.
+After you sign up, you can use GitHub Copilot in your preferred environment. GitHub.com doesn't need an extension. GitHub Copilot is built into VS Code, so you don't need to install an extension manually. Visual Studio 2022 version 17.10 and later includes Copilot by default. For JetBrains IDEs, Eclipse, Xcode, and Neovim, you install the GitHub Copilot extension or plugin for that environment. You can also use Copilot in your terminal with GitHub Copilot CLI and on your desktop with the GitHub Copilot app.
 
-For this module, you'll just review extensions and configurations for VS Code. The exercise that you'll complete in the next unit uses VS Code.
+The exercise that you'll complete in the next unit uses VS Code.
 
 If you're using a different environment, you can find specific links to set up other environments in the "References" section at the end of this module.
 
 ## Configure GitHub Copilot in VS Code
 
-### Add the VS Code extension for GitHub Copilot
+### Set up GitHub Copilot in VS Code
 
-1. In Visual Studio Marketplace, go to the [GitHub Copilot extension page](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot) and select **Install**.
-1. A popup dialog asks you to open VS Code. Select **Open**.
-1. In VS Code, on the **Extension: GitHub Copilot** tab, select **Install**.
-1. If you didn't previously authorize VS Code in your GitHub account, you're prompted to sign in to GitHub in VS Code. Select **Sign in to GitHub**.
+If you're using Copilot in VS Code for the first time, follow these steps:
 
-GitHub Copilot can autocomplete code as you type when you use VS Code. After installation, you can enable or disable GitHub Copilot, and you can configure advanced settings within VS Code.
+1. Open VS Code. In the Status Bar at the bottom of the window, hover over the Copilot icon, and then select **Use AI Features**.
+1. Choose a sign-in method and follow the prompts to sign in to your GitHub account. If your organization provides Copilot, use the account associated with that organization.
 
-### Enable or disable GitHub Copilot in VS Code
+   If your Copilot subscription is associated with a GitHub Enterprise (GHE) account, choose **Continue with GHE.com**, and then enter your GHE instance URL and credentials.
 
-1. On the bottom pane of the VS Code window, select the status icon, and then select **Enable** or **Disable**.
+   If your account already has a Copilot subscription, VS Code uses it. Otherwise, eligible accounts are signed up for Copilot Free, which provides a monthly allowance of inline suggestions and AI credits.
 
-    :::image type="content" source="../media/status-icon-visual-studio-code.png" alt-text="Screenshot of the status icon for GitHub Copilot in Visual Studio Code. When GitHub Copilot is enabled, the background color matches the color of the status bar." border="false":::
+1. Open a project and use the Chat view to ask Copilot to explain some of your code. Check the response against your code.
 
-1. When you're disabling GitHub Copilot, VS Code asks whether you want to disable completions globally or for the language of the file that you're currently editing.
-
-   - To disable GitHub Copilot completions globally, select **Disable completions**.
-   - To disable GitHub Copilot completions for a specified language, select **Disable completions for LANGUAGE**.
+For more information, see [Set up GitHub Copilot in VS Code](https://code.visualstudio.com/docs/setup/copilot).
 
 ### Enable or disable inline suggestions in VS Code
 
-1. On the **File** menu, select **Preferences** > **Settings**.
+After setup, you can control ghost text suggestions (code completions as you type) and next edit suggestions from the Copilot menu.
 
-    :::image type="content" source="../media/vsc-settings.png" alt-text="Screenshot of the File menu in Visual Studio Code. The Preferences dropdown submenu is open with the Settings command selected." border="false":::
+1. In the VS Code Status Bar, select the Copilot icon.
 
-1. On the left-side pane of the **Settings** tab, select **Extensions**, and then select **GitHub Copilot**.
-1. Under **Editor: Enable Auto Completions**, select or clear the checkbox to enable or disable inline suggestions.
+    :::image type="content" source="../media/status-icon-visual-studio-code.png" alt-text="Screenshot of the GitHub Copilot status icon in the Visual Studio Code status bar when Copilot is enabled." border="false":::
 
-Additionally, you can choose to enable or disable inline suggestions and specify for which languages you want to enable or disable GitHub Copilot.
+1. Under **Inline Suggestions**, select or clear **Ghost text suggestions** to enable or disable code completions.
+1. To control completions for the active editor's language, use the language-specific checkbox, such as **Ghost text suggestions for Markdown**.
+1. Select or clear **Next edit suggestions** to enable or disable suggestions for related code edits.
+
+You can also configure inline suggestions for specific languages by using the `github.copilot.enable` setting in the Settings editor.
 
 ## Troubleshoot GitHub Copilot in VS Code
 
