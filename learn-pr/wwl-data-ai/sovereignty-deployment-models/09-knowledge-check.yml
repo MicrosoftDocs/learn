@@ -1,0 +1,71 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-deployment-models.check
+title: Module assessment
+metadata:
+  title: Module assessment
+  description: Assess workload placement, model selection, shared responsibility, and support decisions across Microsoft Sovereign Cloud options.
+  ms.date: 11/16/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+  module_assessment: true
+  ai_generated_module_assessment: false
+durationInMinutes: 5
+quiz:
+  title: Check what you learned
+  questions:
+  - content: A benefits portal's public cloud baseline meets its regional data, access, key, and recovery requirements with evidence. Which recommendation is proportionate?
+    choices:
+    - content: Move it to disconnected infrastructure because benefits information is sensitive.
+      isCorrect: false
+      explanation: Sensitivity alone doesn't establish a requirement for disconnected infrastructure.
+    - content: Keep the verified baseline and review the decision when requirements or capabilities change.
+      isCorrect: true
+      explanation: The minimum sufficient model meets mandatory requirements with evidence and ongoing review.
+    - content: Move it to a national partner because partner operation always provides greater sovereignty.
+      isCorrect: false
+      explanation: National partner operation addresses particular ownership and authority requirements, not a universal maturity level.
+  - content: A local emergency application needs new operator sign-ins and administrative recovery during prolonged Azure connectivity loss. Which review best supports approval?
+    choices:
+    - content: Confirm local disks and existing sessions remain available during a brief outage.
+      isCorrect: false
+      explanation: Existing sessions and local data don't establish authentication, administration, or recovery without external services.
+    - content: Confirm its connected deployment shares management tools with global Azure environments.
+      isCorrect: false
+      explanation: Shared tools don't establish a supported disconnected control plane or independent dependencies.
+    - content: Verify supported disconnected services and test identity, keys, management, and recovery.
+      isCorrect: true
+      explanation: The requirement spans both workload execution and essential control-plane and recovery dependencies.
+  - content: A connected registry must have national ownership and independent local operation. Which candidate and evidence best address that requirement?
+    choices:
+    - content: A National Partner Cloud assessed through ownership, operating agreements, and service scope.
+      isCorrect: true
+      explanation: National partner evaluation addresses the operator and ownership condition independently of connectivity.
+    - content: A nearby commercial Azure region assessed through latency and regional storage settings.
+      isCorrect: false
+      explanation: Proximity and residency don't establish the required ownership or independent operation.
+    - content: A disconnected customer platform assessed only through the absence of internet connections.
+      isCorrect: false
+      explanation: Connectivity evidence doesn't establish whether the procurement rule's ownership and operator conditions are met.
+  - content: A team compares viable public and private options for a regulated analytics workload. Which decision record best supports accountable approval?
+    choices:
+    - content: A preferred architecture diagram with a provider presentation and an estimated monthly bill.
+      isCorrect: false
+      explanation: Those artifacts don't establish control effectiveness, responsibility, or accepted residual risk.
+    - content: A requirement-to-control mapping with test evidence, responsibilities, trade-offs, and accepted residual risks.
+      isCorrect: true
+      explanation: This connects the chosen model to measurable obligations and accountable operational decisions.
+    - content: An industry label with a standard rule that all regulated analytics uses private infrastructure.
+      isCorrect: false
+      explanation: Industry context doesn't replace workload-specific requirements or evidence.
+  - content: A national operator escalates an outage and requests a diagnostic export containing personal data. Which customer response best preserves sovereignty controls?
+    choices:
+    - content: Permit unrestricted export because the operator already meets a national ownership requirement.
+      isCorrect: false
+      explanation: Ownership evidence doesn't authorize every support access or diagnostic data transfer.
+    - content: Delegate every incident decision because the operator owns the cloud infrastructure.
+      isCorrect: false
+      explanation: The customer retains responsibility for its requirements, authorized handling, and applicable risk decisions.
+    - content: Follow the agreed escalation route, authorize appropriate diagnostic handling, and retain activity evidence.
+      isCorrect: true
+      explanation: Support arrangements need explicit responsibilities, data boundaries, and evidence as well as technical restoration.
