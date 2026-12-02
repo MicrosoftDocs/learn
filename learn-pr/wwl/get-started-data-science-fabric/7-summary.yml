@@ -4,14 +4,10 @@ title: Summary
 metadata:
   title: Summary
   description: "Summary"
-  ms.date: 11/25/2024
+  ms.date: 12/01/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
-  ms.custom:
-  - build-2023
-  - build-2023-dataai
-  - build-2023-fabric
 durationInMinutes: 1
 content: |
   [!include[](includes/7-summary.md)]

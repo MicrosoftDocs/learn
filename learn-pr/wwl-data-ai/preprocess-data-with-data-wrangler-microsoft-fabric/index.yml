@@ -3,7 +3,7 @@ uid: learn-wwl.preprocess-data-with-data-wrangler-microsoft-fabric
 metadata:
   gs-content.levels: 100
   gs-content.locale: en-us
-  gs-duration: 70
+  gs-duration: 72
   gs-last.refresh.date: null
   gs-modality: module
   gs-products:
@@ -27,10 +27,10 @@ metadata:
   gs-solution.area: "Cloud & AI Platforms"
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/preprocess-data-with-data-wrangler-microsoft-fabric/index.yml
   title: Preprocess data with Data Wrangler in Microsoft Fabric
-  description: Explore the process of preparing data for machine learning models using the Data Wrangler tool in Microsoft Fabric notebooks.
+  description: Profile pandas and Spark data with Data Wrangler, handle missing values, transform features, and review generated preprocessing code in Microsoft Fabric notebooks.
   author: JulianePadrao
   ms.author: jupadrao
-  ms.date: 1/24/2025
+  ms.date: 12/01/2026
   ms.service: fabric
   ms.topic: module-standard-task-based
   ms.collection:
@@ -38,15 +38,18 @@ metadata:
 
     - ai-learning-hub
 title: Preprocess data with Data Wrangler in Microsoft Fabric
-summary: Data Wrangler serves as a comprehensive tool for preprocessing data. It enables users to clean data, handle missing values, and transform features to build machine learning models.
+summary: Use Data Wrangler in Microsoft Fabric notebooks to profile data samples, handle missing values, encode categories, scale numerical features, and generate reusable preprocessing code.
 abstract: |
-  In this module, you'll:
-  - Learn Data Wrangler features, and its role in the data science workflow.
-  - Perform different types of preprocessing operations in data science.
-  - Learn how to handle missing values, and imputation strategies.
-  - Use one-hot encoding and other techniques to convert categorical data into a format suitable for machine learning algorithms.
+  In this module, you learn how to:
+  - Open pandas and Spark DataFrames in Data Wrangler.
+  - Interpret sample-based profiles and choose preprocessing operations.
+  - Handle missing values and verify the effects of cleaning.
+  - Encode categorical features and scale numerical features.
+  - Export generated code and reuse transformations consistently for modeling.
 prerequisites: |
-  Before starting this module, you should be familiar with the basic principles of machine learning.
+  - Familiarity with Python, DataFrames, and the basic principles of machine learning.
+  - Familiarity with Microsoft Fabric notebooks and lakehouses.
+  - For the exercise, access to a workspace on a Fabric paid or trial capacity, with permission to create notebooks and a lakehouse.
 iconUrl: /training/achievements/generic-badge.svg
 levels:
 - beginner

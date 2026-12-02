@@ -3,10 +3,10 @@ uid: learn-wwl.preprocess-data-with-data-wrangler-microsoft-fabric.handle-missin
 title: Handle missing data
 metadata:
   title: Handle missing data
-  description: Learn how to handle missing data in Data Wrangler.
+  description: Inspect missing values, choose a cleaning strategy, and verify exported transformations from Data Wrangler.
   author: JulianePadrao
   ms.author: jupadrao
-  ms.date: 1/24/2025
+  ms.date: 12/01/2026
   ms.topic: unit
   ms.collection:
     - wwl-ai-copilot

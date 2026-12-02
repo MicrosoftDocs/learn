@@ -26,25 +26,28 @@ metadata:
   gs-solution.area: "Cloud & AI Platforms"
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/explore-data-for-data-science-microsoft-fabric/index.yml
   title: Explore data for data science with notebooks in Microsoft Fabric
-  description: Discover how to perform data exploration for data science using Microsoft Fabric notebooks.
+  description: Explore lakehouse data with Microsoft Fabric notebooks, assess data quality and distributions, and investigate relationships with statistics and visualizations.
   author: JulianePadrao
   ms.author: jupadrao
-  ms.date: 5/15/2025
+  ms.date: 12/01/2026
   ms.service: fabric
   ms.topic: module-standard-task-based
   ms.collection:
     - wwl-ai-copilot
 
 title: Explore data for data science with notebooks in Microsoft Fabric
-summary: Microsoft Fabric notebooks serve as a comprehensive tool for data exploration, enabling users to uncover hidden patterns and relationships in their datasets.
+summary: Use Microsoft Fabric notebooks to load and explore data, investigate missing values and distributions, and visualize relationships before building machine learning models.
 abstract: |
-  In this module, you'll:
-  - Load data and perform initial data exploration.
-  - Gain knowledge about different types of data distributions.
-  - Understand the concept of missing data, and strategies to handle missing data effectively.
-  - Visualize data using various data visualization techniques and libraries. 
+  In this module, you learn how to:
+  - Choose a notebook kernel and load lakehouse data for exploration.
+  - Interpret data distributions and distinguish skewness from drift.
+  - Identify missing data and select an appropriate handling strategy.
+  - Use correlation and PCA to explore relationships between features.
+  - Visualize data with built-in notebook charts and Python libraries.
 prerequisites: |
-  Before starting this module, you should be familiar with the basic principles of machine learning.
+  - Familiarity with Python and the basic principles of machine learning.
+  - Familiarity with Microsoft Fabric workspaces and lakehouses.
+  - For the exercise, access to a workspace on a Fabric paid or trial capacity, with permission to create notebooks and a lakehouse.
 iconUrl: /training/achievements/generic-badge.svg
 levels:
 - beginner

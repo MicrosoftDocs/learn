@@ -3,10 +3,10 @@ uid: learn-wwl.preprocess-data-with-data-wrangler-microsoft-fabric.understand-da
 title: Understand Data Wrangler
 metadata:
   title: Understand Data Wrangler
-  description: Learn how Data Wrangler works in Microsoft Fabric and how it can be used for preprocessing purposes.
+  description: Open pandas and Spark DataFrames in Data Wrangler, choose a sample, and export generated preprocessing code.
   author: JulianePadrao
   ms.author: jupadrao
-  ms.date: 1/24/2025
+  ms.date: 12/01/2026
   ms.topic: unit
   ms.collection:
     - wwl-ai-copilot

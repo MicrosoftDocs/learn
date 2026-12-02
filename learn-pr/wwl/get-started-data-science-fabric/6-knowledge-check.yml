@@ -4,49 +4,67 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 11/25/2024
+  ms.date: 12/01/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
-  ms.custom:
-  - build-2023
-  - build-2023-dataai
-  - build-2023-fabric
   module_assessment: true
-durationInMinutes: 3
+durationInMinutes: 4
 quiz:
   title: ""
   questions:
-  - content: "You have access to a historical dataset that contains the monthly expenses of the marketing department. You want to generate predictions of the expenses for the coming month. What task do you need to perform to predict the expenses for the coming month?"
+  - content: "A supermarket needs to predict next week's bread sales from historical weekly sales. Which machine learning task best matches this requirement?"
     choices:
     - content: "Classification"
       isCorrect: false
-      explanation: "Incorrect. Classification is used when you want to predict a categorical value."
+      explanation: "Incorrect. Classification predicts categories rather than future values in a time series."
     - content: "Regression"
       isCorrect: false
-      explanation: "Incorrect. Regression is used when you want to predict numerical values."
+      explanation: "Incorrect. Regression predicts numerical values, but forecasting specifically addresses future values based on time-series observations."
     - content: "Forecasting"
       isCorrect: true
-      explanation: "Correct. Forecasting is used when you want to predict future numerical values based on time-series data."
-  - content: "Which feature in Microsoft Fabric should you use to review the results of MLflow's tracking through a user interface?"
+      explanation: "Correct. Forecasting uses time-series observations to predict future sales."
+  - content: "A data scientist trains several models with different settings and needs to compare their logged evaluation metrics. Which Fabric item organizes the related runs for this comparison?"
     choices:
     - content: "Notebooks"
       isCorrect: false
-      explanation: "Incorrect. You can use MLflow in a notebook to review tracked metrics. However, when working with notebooks you need to write code and don't use a user interface."
+      explanation: "Incorrect. Notebooks execute training code and can retrieve tracking data, but they aren't the tracking item that organizes related runs."
     - content: "Experiments"
       isCorrect: true
-      explanation: "Correct. Microsoft Fabric's experiments offers a visual user interface to explore the metrics."
+      explanation: "Correct. Experiments organize related runs and provide an interface for comparing their parameters and metrics."
     - content: "Models"
       isCorrect: false
-      explanation: "Incorrect. Metrics are only shown when a model is saved."
-  - content: "Which feature in Microsoft Fabric should you use to accelerate data exploration and cleansing?"
+      explanation: "Incorrect. Registered models manage model versions for consumption rather than organize a collection of training runs."
+  - content: "A data scientist needs to visually inspect a Spark DataFrame and generate reusable PySpark code to clean it. Which Fabric tool best meets this need?"
     choices:
     - content: "Dataflows"
       isCorrect: false
-      explanation: "Incorrect. Dataflows are used for data ingestion and transformation."
+      explanation: "Incorrect. Dataflows provide a separate data preparation experience rather than generate PySpark cleaning code from a notebook's active DataFrame."
     - content: "Data Wrangler"
       isCorrect: true
-      explanation: "Correct. Use Data Wrangler to visualize and clean your data."
+      explanation: "Correct. Data Wrangler previews Spark DataFrames through pandas samples and exports the selected cleaning steps as PySpark code."
     - content: "Lakehouse"
       isCorrect: false
-      explanation: "Incorrect. Store your files in the lakehouse."
+      explanation: "Incorrect. A lakehouse stores or references data. It doesn't generate cleaning code from a notebook's active DataFrame."
+  - content: "A data scientist wants Fabric to compare models for a selected prediction task and generate a training notebook that can be customized. Which approach best meets this need?"
+    choices:
+    - content: "Use low-code AutoML to generate a training notebook."
+      isCorrect: true
+      explanation: "Correct. The AutoML interface generates a configurable notebook that trains models and tracks the results with MLflow."
+    - content: "Use Data Wrangler to generate data preparation code."
+      isCorrect: false
+      explanation: "Incorrect. Data Wrangler generates data exploration and transformation code rather than a model-training search."
+    - content: "Use a model endpoint to generate online predictions."
+      isCorrect: false
+      explanation: "Incorrect. An endpoint serves predictions from an existing model rather than compare models during training."
+  - content: "Store managers need a forecast for all stores once a week in a Power BI report. A compatible model is already registered in Fabric. Which approach best matches this requirement?"
+    choices:
+    - content: "Activate a model endpoint for online scoring."
+      isCorrect: false
+      explanation: "Incorrect. An endpoint serves application requests in real time, which isn't required for a weekly dataset used in reporting."
+    - content: "Create an MLflow experiment for metric tracking."
+      isCorrect: false
+      explanation: "Incorrect. An experiment records training results. It doesn't generate and save forecasts for new data."
+    - content: "Use PREDICT in a scheduled batch-scoring notebook."
+      isCorrect: true
+      explanation: "Correct. A scheduled notebook can generate batch predictions and save them in a lakehouse table for reporting without activating an online endpoint."

@@ -1,67 +1,60 @@
-Data Wrangler facilitates the exploration of your data with an easy-to-use grid interface that dynamically present summary statistics of your data.
-
-Through the visual exploration of summary statistics, data scientists are able to select the appropriate statistical or machine learning models that best fit the data. For example, some models assume that the data is normally distributed and may not perform well if this assumption is violated.
-
-> [!Tip]
-> To learn more about the fundamentals of data exploration using notebooks, see [Explore data for data science with notebooks in Microsoft Fabric](/training/modules/explore-data-for-data-science-microsoft-fabric?azure-portal=true).
+Data Wrangler displays summary statistics and column distributions for the selected sample. Use these results to investigate data quality and plan transformations, rather than assuming a sample describes the whole dataset.
 
 ## View summary statistics
 
-For demonstration purposes, let’s generate some random data to simulate a hypothetical scenario involving house prices in a particular neighborhood.
+Generate 500 simulated house records for this example. The values illustrate data exploration, not a validated relationship between house features and prices.
 
 ```python
 import pandas as pd
 import numpy as np
 
-# Set the seed
 np.random.seed(0)
-
-# Define the size of the dataset
 size = 500
 
-# Generate random data
 data = {
-    'Size': np.random.randint(1000, 4001, size, dtype=int) // 10 * 10, # any integer value between 1000 and 4000, with multiple of 10
+    'Size': np.random.randint(1000, 4001, size, dtype=int) // 10 * 10,
     'Bedrooms': np.random.choice([2, 4, 3, 2, 1], size),
-    'YearBuilt': np.random.randint(1980, 2021, size), # any integer value between 1980 and 2020
-    'Price': np.random.normal(loc=110000, scale=20000, size=size), # normally distributed prices
-    'Type': np.random.choice(['Single Family', 'Townhouse', 'Condo', 'Duplex'], size) # type of the house
+    'YearBuilt': np.random.randint(1980, 2021, size),
+    'Price': np.random.normal(loc=110000, scale=20000, size=size),
+    'Type': np.random.choice(['Single Family', 'Townhouse', 'Condo', 'Duplex'], size)
 }
 
-# Create a DataFrame
 df = pd.DataFrame(data)
 ```
 
-To view summary statistics for the `df` dataframe, select **Data** in the notebook ribbon, and then choose **Launch Data Wrangler** for the `df` dataframe. 
+After the cell finishes, open **Data Wrangler** from the notebook **Home** tab and select `df`.
 
-:::image type="content" border="false" source="../media/3-summary-statistics.png" alt-text="Screenshot of the summary statistics in Data Wrangler." lightbox="../media/3-summary-statistics.png":::
-
-For numerical variables, the grid displays a histogram, counts of missing and unique values, as well as the minimum and maximum values. When it comes to categorical variables, the grid offers insights into the proportion of each category within the variable.
+For numerical columns, inspect the histogram, missing-value counts, unique values, and minimum and maximum values. For categorical columns, inspect the distribution of categories. Column statistics and visualizations depend on the data type, so check that numeric measurements aren't stored as text.
 
 The **Summary** panel provides detailed descriptive statistics and dynamically updates as you select different columns in the grid.
 
-##	Group and aggregate data
+All 500 rows in this example fit in the default sample. For a larger DataFrame, use **Choose custom sample** to compare samples. A sample with no missing values doesn't prove that the full dataset has none.
 
-Alternatively, you can apply aggregation in your data using the **Group by and aggregate** operator in the operator panel.
+For Spark inputs, the grid profiles a pandas sample. Validate full-data counts and aggregates in Spark before you make decisions about the whole population.
 
-For our house prices scenario, imagine that we need the average of house price by type.
+## Group and aggregate data
 
-:::image type="content" border="false" source="../media/3-aggregation.png" alt-text="Screenshot of the group by and aggregate operator in Data Wrangler." lightbox="../media/3-aggregation.png":::
+To compare average prices by house type, find **Group by column and aggregate** in the **Operations** panel. Group by `Type`, choose `Price` as the value column, and select the mean aggregation.
 
-In just a few seconds, we can configure the group by and aggregate operator, where the code is automatically generated for you. Also, the grid shows the new data in green, and the columns to be removed in red.
+Inspect the preview and the generated code. Aggregation changes the level of detail: instead of one row per house, the result has one row per house type. Don't substitute that result for the original house-level training records unless the modeling problem calls for it.
 
-Once the operator is applied, this is how your final grid should appear.
+Select **Apply** to add the operation to **Cleaning steps** and update the grid.
 
-:::image type="content" border="false" source="../media/3-aggregation-grid.png" alt-text="Screenshot of the results after applying the group by and aggregate operator in Data Wrangler." lightbox="../media/3-aggregation-grid.png":::
+Use this equivalent pandas calculation in the notebook to check the four group means:
 
-At this point, you can decide to generate the code or download the transformed dataframe as a comma-separated values (CSV) file.
+```python
+average_prices = df.groupby("Type", as_index=False)["Price"].mean()
+print(average_prices)
+```
+
+In a larger dataset, an aggregate computed from the Data Wrangler sample can differ from the same operation on the full DataFrame.
 
 ## Generate code
 
-In Data Wrangler, when you use any built-in or custom operators, the dataframe isn't changed until you add and execute the generated code in your notebook.
+An operation applied in Data Wrangler changes its working preview, not the original `df` variable in the notebook.
 
-Once you've applied all the operators to transform the data, select **+ Add code to notebook** in the toolbar above the Data Wrangler grid. This generates a function that you can then execute in your data pipeline.
+After you finish the transformations, select **Add code to notebook**. This exports a function and closes Data Wrangler. Review the function and its call before you run the cell. Keep a separate variable for the transformed result if you need to preserve the original records.
 
-:::image type="content" border="false" source="../media/3-generate-code.gif" alt-text="Screenshot of how to generate code for the operators from Data Wrangler.":::
+The pandas experience also offers a CSV download of the cleaned data. For a Spark input, review the exported PySpark function and run it against the intended Spark DataFrame rather than treating the interactive sample as the full result.
 
-This feature simplifies the data exploration and preprocessing tasks in your data science workflow.
+For more exploration concepts, see [Explore data for data science with notebooks](/training/modules/explore-data-for-data-science-microsoft-fabric).

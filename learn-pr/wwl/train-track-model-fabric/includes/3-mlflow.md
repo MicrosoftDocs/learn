@@ -1,99 +1,115 @@
-Anytime you train a model, you want the results to be reproducible. By tracking and logging your work, you can review your work at any time and decide what the best approach is to train a model.
+You use MLflow to record how you train a model and how it performs. Fabric integrates MLflow tracking with experiment items in your workspace.
 
-**MLflow** is an open-source library for tracking and managing your machine learning experiments. In particular, **MLflow Tracking** is a component of MLflow that logs everything about the model you're training, such as **parameters**, **metrics**, and **artifacts**.
+## Organize training with experiments and runs
 
-MLflow is already installed when you open a notebook in Microsoft Fabric. To use MLflow to track your models, you only need to import the library (with `import mlflow`) and start logging.
+An **experiment** groups related training attempts for a prediction task. A **run** records one execution of your code, including its parameters, metrics, and output files, which are called artifacts. You control run boundaries with `mlflow.start_run()`.
 
-## Create an experiment
-
-Whenever you want to track your work in Microsoft Fabric, you first need to create an **experiment**. Each time you train a model, it's tracked as an experiment **run** in your workspace. You can create an experiment using the user interface (UI), or by running the following code:
+Fabric notebook runtimes include MLflow and configure tracking for your workspace. Set an experiment before you start the runs that you want to compare:
 
 ```python
-mlflow.set_experiment("<EXPERIMENT_NAME>")
-```
-
-When you run `set_experiment()`, you set the given experiment as the active experiment. If an experiment with the provided name doesn't exist, a new experiment is created.
-
-After the experiment is set, you can start tracking your work with MLflow by using:
-
-- **Autologging**: Automatically logs metrics, parameters, and models without the need for explicit log statements.
-- **Custom logging**: Explicitly log any metrics, parameters, models, or artifacts you create during model training.
-
-When you want to track any custom parameters, metrics, or artifacts, you can use logging functions like:
-
-- `mlflow.log_param()`: Logs a single key-value parameter. Use this function for an input parameter you want to log.
-- `mlflow.log_metric()`: Logs a single key-value metric. Value must be a number. Use this function for any output you want to store with the run.
-- `mlflow.log_artifact()`: Logs a file. Use this function for any plot you want to log, save as image file first.
-- `mlflow.log_model()`: Logs a model. Use this function to create an MLflow model, which may include a custom signature, environment, and input examples.
-
-> [!Tip]
-> Learn more about how to track models with MLflow by exploring the [official MLflow documentation](https://www.mlflow.org/docs/latest/tracking.html?azure-portal=true).
-
-To use the logging functions in a notebook, start a run with `mlflow.start_run()` and log any metric you want:
-
-```python
-from xgboost import XGBClassifier
-from sklearn.metrics import accuracy_score
 import mlflow
+import mlflow.sklearn
 
-with mlflow.start_run():
-    model = XGBClassifier(use_label_encoder=False, eval_metric="logloss")
-    model.fit(X_train, y_train, eval_set=[(X_test, y_test)], verbose=False)
-    y_pred = model.predict(X_test)
-
-    accuracy = accuracy_score(y_test, y_pred)
-    mlflow.log_metric("accuracy", accuracy)
+experiment_name = "diabetes-training"
+experiment = mlflow.set_experiment(experiment_name)
 ```
 
-Whenever you train and track a model, a new experiment run is created within an experiment. When you train multiple models that you want to compare, it's recommended to group them under the same experiment name.
+`set_experiment()` selects an existing experiment or creates it if the name doesn't exist. Group models for the same task under one experiment so you can compare their results. For more information, see [Machine learning experiments in Fabric](/fabric/data-science/machine-learning-experiment).
 
-## Retrieve metrics with MLflow in a notebook
+## Choose automatic or explicit logging
 
-To review experiment runs and compare models, you can use the UI or use the MLflow library in a notebook.
+Fabric enables **autologging** by default unless your workspace or session configuration disables it. Supported framework integrations record parameters, metrics, and model packages when you train a model. The exact values depend on the framework and its supported version.
 
-You can get all the active experiments in the workspace using MLFlow:
+When you combine autologging with runs that you create explicitly, set `mlflow.autolog(exclusive=False)` so automatic logging also captures information in those runs. Alternatively, disable autologging and log the information explicitly, as in the following example. See [Autologging in Data Science](/fabric/data-science/mlflow-autologging) for configuration details.
+
+Use the appropriate API for each kind of information:
+
+- `mlflow.log_param()` or `mlflow.log_params()` records configuration values, such as an algorithm name or maximum tree depth.
+- `mlflow.log_metric()` or `mlflow.log_metrics()` records numeric evaluation results.
+- `mlflow.log_artifact()` uploads a local file, such as a saved chart.
+- A framework-specific method, such as `mlflow.sklearn.log_model()`, logs the trained model package. There isn't a generic top-level `mlflow.log_model()` function for these models.
+
+Continue with the data split from the previous unit. This example trains two regressors in separate runs, logs their held-out scores, and keeps the model URIs returned by MLflow:
+
+```python
+from mlflow.models import infer_signature
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+from sklearn.tree import DecisionTreeRegressor
+
+mlflow.autolog(disable=True)
+candidates = []
+estimators = [
+    ("LinearRegression", LinearRegression()),
+    ("DecisionTreeRegressor", DecisionTreeRegressor(max_depth=5, random_state=0)),
+]
+
+for estimator_name, model in estimators:
+    with mlflow.start_run(run_name=estimator_name) as run:
+        model.fit(X_train, y_train)
+        predictions = model.predict(X_test)
+        test_r2 = r2_score(y_test, predictions)
+
+        mlflow.log_param("estimator", estimator_name)
+        mlflow.log_params(model.get_params())
+        mlflow.log_metric("test_r2", test_r2)
+        model_info = mlflow.sklearn.log_model(
+            sk_model=model,
+            artifact_path="model",
+            signature=infer_signature(X_train, model.predict(X_train)),
+            input_example=X_train.head(3),
+        )
+        candidates.append(
+            {"model_uri": model_info.model_uri, "test_r2": test_r2}
+        )
+```
+
+The **signature** describes the expected input and output schema. The input example illustrates that schema. Only log examples that you're authorized to store, because these rows become part of the model package.
+
+`test_r2` measures performance on held-out data, unlike a training metric. Both runs use the same split, so the scores provide a consistent comparison. The `candidates` list retains the exact model URIs for registration in the next unit.
+
+## Search and compare tracked runs
+
+Use the Fabric experiment page to inspect runs, or query them in a notebook. For example, list up to two active experiments and retrieve your experiment by name:
 
 ```python
 experiments = mlflow.search_experiments(max_results=2)
 for exp in experiments:
     print(exp.name)
-```
 
-To retrieve a specific experiment, you can run:
-
-```python
 exp = mlflow.get_experiment_by_name(experiment_name)
-print(exp)
+print(exp.experiment_id)
 ```
 
-> [!Tip]
-> Explore the documentation on how to [search experiments with MLflow](https://mlflow.org/docs/latest/search-experiments.html?azure-portal=true)
-
-### Retrieve runs
-
-MLflow allows you to search for runs inside of any experiment. You need either the experiment ID or the experiment name.
-
-For example, when you want to retrieve the metrics of a specific run:
+Search runs in that experiment, ranked by the held-out metric:
 
 ```python
-mlflow.search_runs(exp.experiment_id)
-```
-
-By default, experiments are ordered descending by `start_time`, which is the time the experiment was queued in Microsoft Fabric. However, you can change this default by using the parameter `order_by`.
-
-For example, if you want to sort by start time and only show the last two results:
-
-```python
-mlflow.search_runs(exp.experiment_id, order_by=["start_time DESC"], max_results=2)
-```
-
-You can also look for a run with a specific combination in the hyperparameters:
-
-```python
-mlflow.search_runs(
-    exp.experiment_id, filter_string="params.num_boost_round='100'", max_results=2
+runs = mlflow.search_runs(
+    experiment_ids=[exp.experiment_id],
+    order_by=["metrics.test_r2 DESC"],
+    max_results=10,
 )
+print(runs[["run_id", "params.estimator", "metrics.test_r2"]])
 ```
 
-> [!Tip]
-> Explore the documentation on how to [search runs with MLflow](https://mlflow.org/docs/latest/search-runs.html?azure-portal=true)
+This query returns up to ten runs, with higher held-out R-squared scores first. You choose acceptance criteria for your task. By default, `search_runs()` orders runs by their start time in descending order, not by model quality.
+
+To find a particular algorithm, filter a parameter that the example actually logs:
+
+```python
+tree_runs = mlflow.search_runs(
+    experiment_ids=[exp.experiment_id],
+    filter_string="params.estimator = 'DecisionTreeRegressor'",
+    order_by=["start_time DESC"],
+    max_results=2,
+)
+print(tree_runs[["run_id", "metrics.test_r2"]])
+```
+
+## Recognize the MLflow 3 tracking experience
+
+MLflow 3 adds a **LoggedModel** entity linked to a source run. In an upgraded Fabric workspace, use the **ML experiment** view for these traditional machine learning workflows. The experiment's **Logged Models** section and the run's **Logged models** tab expose these entities.
+
+MLflow 3 requires the enhanced workspace tracking experience and compatible MLflow and Fabric integration packages. Follow the current [MLflow 3 prerequisites](/fabric/data-science/mlflow-3-overview#prerequisites) and [tracking system upgrade guidance](/fabric/data-science/mlflow-upgrade) if you choose to adopt it.
+
+Existing compatible MLflow 2 notebooks and runs remain supported. The example uses `artifact_path="model"` for compatibility with MLflow 2. MLflow 3 also accepts this parameter, although `name` is preferred for new MLflow 3 code. An upgrade isn't a prerequisite for the existing exercise, and a LoggedModel isn't the same as a registered model version.

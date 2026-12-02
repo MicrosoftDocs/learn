@@ -3,7 +3,7 @@ uid: learn.wwl.get-started-data-science-fabric
 metadata:
   gs-content.levels: 200
   gs-content.locale: en-us
-  gs-duration: 46
+  gs-duration: 52
   gs-last.refresh.date: null
   gs-modality: module
   gs-products:
@@ -29,25 +29,24 @@ metadata:
   gs-solution.area: "Cloud & AI Platforms"
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl/get-started-data-science-fabric/index.yml
   title: Get started with data science in Microsoft Fabric
-  description: "Get started with data science in Microsoft Fabric by learning how to train a model in a notebook, and track your metrics with MLflow and experiments."
-  ms.date: 11/25/2024
+  description: "Explore data preparation, notebook and AutoML training, MLflow tracking, and batch and real-time predictions in Microsoft Fabric."
+  ms.date: 12/01/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: module-standard-task-based
-  ms.custom:
-  - build-2023
-  - build-2023-dataai
-  - build-2023-fabric
   ms.service: fabric
 title: Get started with data science in Microsoft Fabric
-summary: In Microsoft Fabric, data scientists can manage data, notebooks, experiments, and models while easily accessing data from across the organization and collaborating with their fellow data professionals.
+summary: Explore how Microsoft Fabric supports the data science process with notebooks, Data Wrangler, AutoML, MLflow experiments, and models.
 abstract: |
-  In this module, you'll learn how to:
-  - Understand the data science process
-  - Train models with notebooks in Microsoft Fabric
-  - Track model training metrics with MLflow and experiments
+  In this module, you learn how to:
+  - Describe the data science process.
+  - Choose notebook and data preparation tools in Microsoft Fabric.
+  - Compare code-first training with low-code AutoML.
+  - Explain how MLflow experiments, runs, and models support model tracking.
+  - Choose between batch predictions and real-time model endpoints.
 prerequisites: |
-  Before starting this module, you should be familiar with the basic principles of machine learning.
+  - You should be familiar with the basic principles of machine learning.
+  - For the hands-on exercise, you need access to a Microsoft Fabric paid or trial capacity.
 iconUrl: /training/achievements/get-started-data-science-fabric.svg
 levels:
 - beginner
