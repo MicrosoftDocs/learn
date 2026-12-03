@@ -4,7 +4,7 @@ title: Install a package
 metadata:
   title: Install a Package
   description: "Learn how to install packages from GitHub Packages by configuring package managers, authenticating with PATs, and consuming packages in projects."
-  ms.date: 10/13/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

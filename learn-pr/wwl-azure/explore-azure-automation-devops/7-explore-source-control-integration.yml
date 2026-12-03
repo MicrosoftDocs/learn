@@ -4,7 +4,7 @@ title: Explore source control integration
 metadata:
   title: Explore Source Control Integration
   description: "Integrate Azure Automation with GitHub, Azure DevOps Git, and Team Foundation Version Control. Learn how to manage runbooks through version control, enable collaboration, and implement CI/CD workflows."
-  ms.date: 10/08/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

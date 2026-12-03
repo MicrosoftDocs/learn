@@ -4,7 +4,7 @@ title: What Is Azure CLI?
 metadata:
   title: What Is Azure CLI?
   description: "Understand Azure CLI architecture including core vs. extension commands, reference patterns, and execution methods for interactive and scripted automation."
-  ms.date: 10/08/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

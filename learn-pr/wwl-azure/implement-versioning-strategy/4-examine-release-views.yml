@@ -4,7 +4,7 @@ title: Examine release views
 metadata:
   title: Examine Release Views
   description: "Examine Azure Artifacts feed views (@Local, @Prerelease, @Release), how they filter packages by quality level, and how to use view-specific URIs for consuming packages."
-  ms.date: 10/13/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

@@ -4,7 +4,7 @@ title: Examine considerations for multiple stage builds
 metadata:
   title: Examine considerations for multiple stage builds
   description: "Evaluate when and how to implement multi-stage builds effectively"
-  ms.date: 09/26/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

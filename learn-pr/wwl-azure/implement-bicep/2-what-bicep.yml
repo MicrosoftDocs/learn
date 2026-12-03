@@ -4,7 +4,7 @@ title: What is Bicep?
 metadata:
   title: What Is Bicep?
   description: "Learn about Bicep as a domain-specific language for Azure, its benefits over JSON templates, and how it simplifies infrastructure as code."
-  ms.date: 10/08/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

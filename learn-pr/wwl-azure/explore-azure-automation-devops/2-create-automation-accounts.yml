@@ -4,7 +4,7 @@ title: Create automation accounts
 metadata:
   title: Create Automation Accounts
   description: "Learn how to create and configure Azure Automation accounts to store runbooks, jobs, and automation assets. Understand account requirements, permissions, and best practices for managing multiple environments."
-  ms.date: 10/08/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

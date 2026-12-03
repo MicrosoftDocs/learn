@@ -4,7 +4,7 @@ title: Explore Desired State Configuration (DSC)
 metadata:
   title: Explore Desired State Configuration (DSC)
   description: "Explore DSC components including configurations, resources, and Local Configuration Manager (LCM), plus push and pull deployment modes."
-  ms.date: 10/08/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

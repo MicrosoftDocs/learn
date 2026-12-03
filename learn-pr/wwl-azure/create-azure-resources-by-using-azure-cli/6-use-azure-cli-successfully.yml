@@ -4,7 +4,7 @@ title: Tips to Use the Azure CLI Successfully
 metadata:
   title: Tips to Use the Azure CLI Successfully
   description: "Learn Azure CLI troubleshooting with --debug parameter, understand scripting language syntax differences, and learn to find help using az find, --help, and documentation indexes."
-  ms.date: 10/08/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

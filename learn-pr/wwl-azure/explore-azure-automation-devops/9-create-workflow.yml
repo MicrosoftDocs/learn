@@ -4,7 +4,7 @@ title: Create a workflow
 metadata:
   title: Create a Workflow
   description: "Learn how to create PowerShell Workflow runbooks in Azure Automation. Understand the workflow keyword, parameters, InlineScript blocks, and best practices for workflow development."
-  ms.date: 10/08/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit
