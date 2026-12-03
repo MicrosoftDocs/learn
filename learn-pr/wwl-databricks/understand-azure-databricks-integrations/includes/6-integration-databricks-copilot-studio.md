@@ -1,57 +1,50 @@
-Azure Databricks integrates with Microsoft Copilot Studio to bring governed lakehouse data into conversational AI agents. The **Azure Databricks connector** enables two integration patterns: **knowledge sources** for semantic search and question answering, and **Genie spaces** as intelligent analytical tools. Both approaches preserve Unity Catalog governance, ensuring users access only authorized data.
+::: zone pivot="video"
 
-:::image type="content" source="../media/databricks-copilot-studio.svg" alt-text="Diagram explaining the Azure Databricks integration with Copilot Studio." border="false" lightbox="../media/databricks-copilot-studio.svg":::
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=8659af33-3b16-40de-9b05-12ccf6b33e74]
 
-## Use tables as knowledge sources
+> [!TIP]
+> See the **Text and images** tab for more details!
 
-Copilot Studio agents access Azure Databricks tables as **knowledge sources** to ground responses in your organization's data. Users ask questions in natural language, and the agent retrieves relevant information to provide data-driven answers.
+::: zone-end
 
-Configure knowledge sources by connecting Copilot Studio to Azure Databricks using OAuth authentication or a service principal. Select a catalog and specific tables for your agent. The agent queries tables directly through the SQL warehouse without copying data, ensuring Unity Catalog enforces all governance controls including row-level security and column masking.
+::: zone pivot="text"
 
-:::image type="content" source="../media/use-table-as-knowledge-sources.svg" alt-text="Screenshot of Copilot Studio, using tables as knowledge sources." border="false" lightbox="../media/use-table-as-knowledge-sources.svg":::
+The retailer wants an agent that answers sales and inventory questions in natural language. Copilot Studio provides the conversational experience, while Databricks supplies business data or an analytical capability.
 
-OAuth authentication passes each user's identity to Azure Databricks, where Unity Catalog evaluates permissions in real time. Service principal authentication runs all queries with consistent permissions, useful for uniform data access or cross-tenant scenarios.
+## What is the difference between knowledge and a tool?
 
-The agent performs **semantic search** by translating natural language into SQL, retrieving relevant rows, and synthesizing conversational responses. This enables business users to explore data without writing SQL or understanding the data model.
+A **knowledge source** supplies information that helps ground an agent's answers. Databricks tables can serve as knowledge for a Copilot Studio agent, connecting its responses to selected business data.
 
-> [!NOTE]
-> Knowledge sources work best with tables that have descriptive column names and well-structured data. Consider creating curated views or aggregated tables specifically for agent consumption.
+A **tool** provides a capability the agent can invoke. **Genie** is a Databricks analytical capability that interprets natural-language questions using curated data and business context. Connecting Genie as a tool lets the agent delegate analytical questions rather than treating every source as general knowledge.
 
-## Connect Genie spaces as tools
+| Role | Contribution to the agent | Retail example |
+| --- | --- | --- |
+| Databricks knowledge source | Information that grounds an answer | Selected inventory reference data |
+| Genie analytical tool | A capability that answers analytical questions | Comparing weekly sales using agreed metric definitions |
 
-Copilot Studio agents can interact with **Genie spaces** as intelligent tools. Genie is Azure Databricks' AI-powered analytics interface that understands natural language questions. The integration uses **Model Context Protocol (MCP)**, enabling your agent to orchestrate between conversation management and analytical queries.
+Both support natural-language experiences. The distinction is whether the integration supplies information or delegates an analytical task.
 
-:::image type="content" source="../media/connect-genie-as-tools.svg" alt-text="Screenshot of Copilot Studio, connecting Genie as tool." border="false" lightbox="../media/connect-genie-as-tools.svg":::
+## What does each platform do?
 
-To set up Genie integration, enable **Managed MCP Servers** preview in your Azure Databricks workspace, then connect Genie in Copilot Studio using the Genie Space ID. The agent can then send analytical questions to Genie and return results conversationally.
+Copilot Studio manages the business agent's conversation and determines when to use a tool. Genie handles the analytical request using its Databricks data and business context. The agent incorporates the returned result into its response.
 
-Genie differs from knowledge sources: instead of semantic search and data retrieval, Genie performs complex analytics, generates visualizations, aggregates data, and explains trends through its specialized analytics engine.
+:::image type="content" source="../media/connect-genie-as-tools.svg" alt-text="Screenshot showing an Azure Databricks Genie tool configured in Copilot Studio." border="false" lightbox="../media/connect-genie-as-tools.svg":::
 
-> [!IMPORTANT]
-> Genie integration is currently in Public Preview and requires enabling the Managed MCP Servers preview in your workspace. Not all Azure Databricks features in preview are recommended for production workloads.
+The Genie tool integration uses **Model Context Protocol (MCP)**, a standard for communication between agents and tools. MCP connects the capabilities; it doesn't define what the retailer means by net sales or how returns affect a comparison. Those meanings belong to the analytical context.
 
-## Integration scenarios
+For the retailer, reusing curated Genie analytics helps different conversations rely on the same business definitions instead of recreating them in each agent.
 
-**Customer support agents** answer questions about order history, inventory, or shipping status using Azure Databricks tables as knowledge sources. Unity Catalog ensures each representative sees only authorized orders and customers.
+## Does an agent automatically inherit each user's data access?
 
-**Executive analytics agents** connect to Genie spaces for business insights. When asked "What drove the increase in customer churn last quarter?", the agent invokes Genie to analyze trends, identify factors, and present findings conversationally.
+No. Databricks evaluates the identity associated with the data or tool request. A shared application connection represents that application, not automatically the person chatting with the agent.
 
-**Data literacy agents** help employees understand datasets by answering questions like "What tables contain customer demographic data?" or "How is revenue calculated in the sales fact table?".
+Conversational access also doesn't guarantee a correct analytical answer. The source data, business definitions, and the agent's interpretation all affect the result. Governance and answer quality remain important even when the interface is natural language.
 
-**Compliance and audit agents** query Unity Catalog metadata to answer questions about data lineage, access patterns, or governance policies, helping teams respond efficiently to audit requests.
+## Which concept fits the retailer's question?
 
-These scenarios combine conversational AI with governed data access—users interact through natural language while Unity Catalog enforces security, audit logging, and access controls.
+1. The business already maintains Genie analytics with agreed sales definitions. Which integration reuses that capability?
+2. Does calling a tool over MCP define what the retailer means by net sales?
 
-## Considerations and limitations
+**Reasoning:** A Genie tool reuses the analytical capability. MCP provides a communication standard, while business definitions come from the curated analytical context.
 
-The connector **doesn't support government clouds** (GCC, GCC High, China Cloud).
-
-Agent performance depends on **table structure and data quality**. Use clear column names, consistent data types, and appropriate indexes. Consider creating dedicated views for agent consumption rather than exposing complex schemas with many joins.
-
-The connector requires a **SQL warehouse**—serverless or pro only (classic warehouses aren't supported for Genie). Size appropriately for many small queries and configure auto-scaling and auto-stop for cost optimization.
-
-**Genie integration** is in Public Preview. Enable Managed MCP Servers in workspace settings and consider stability requirements before production deployment.
-
-**Service principal authentication** executes all queries with the principal's permissions, providing consistent access but preventing user-level row security. OAuth enables user-specific governance but requires users to have Azure Databricks permissions and both platforms in the same Microsoft Entra tenant.
-
-Power Platform **throttling limits** apply: 100 API calls per 60 seconds. Design agents to batch operations and cache frequently accessed information.
+::: zone-end
