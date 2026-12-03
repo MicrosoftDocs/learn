@@ -6,11 +6,11 @@ Deploying a Windows Server Failover Cluster (WSFC) in Azure is similar to config
 
 One of the most critical components is the witness resource, which is essential for the quorum mechanism that keeps the WSFC operational. If quorum is lost, the WSFC goes down, taking any Availability Group (AG) or Failover Cluster Instance (FCI) with it. The witness resource can be a disk, file share (SMB 2.0 or later), or cloud witness. It's recommended to use a cloud witness, especially for solutions spanning multiple Azure regions or hybrid environments, as it's fully Azure-based. The cloud witness feature is available in Windows Server 2016 and later.
 
-Another consideration is the Microsoft Distributed Transaction Coordinator (DTC or MSDTC). While not all applications use DTC, those that do require it to be clustered if deploying an AG or FCI. Clustering DTC necessitates a shared disk, even if one isn't otherwise required, as in the case of an AG.
+Another consideration is the Microsoft Distributed Transaction Coordinator (DTC or MSDTC). Applications that use distributed transactions need a supported MSDTC configuration, which depends on the Windows Server version and storage configuration. For example, Azure VMs support MSDTC on Windows Server 2019 with Clustered Shared Volumes and Azure Standard Load Balancer. Check the [MSDTC support requirements](/azure/azure-sql/virtual-machines/windows/hadr-windows-server-failover-cluster-overview#msdtc) before deployment.
 
 Most WSFC deployments require both Active Directory Domain Services (AD DS) and DNS; FCIs always do. AGs can be configured without AD DS but still need DNS. In Windows Server 2016, there's a variant called a Workgroup Cluster, which can be used with AGs only.
 
-The WSFC itself needs a unique name in the domain (and DNS) and requires an object in AD DS called the cluster name object (CNO). Any named entity created within the WSFC needs a unique name and at least one IP address. If the configuration remains within a single region, IP addresses are in a single subnet. If the WSFC spans multiple regions, multiple IP addresses are associated with the WSFC and any AGs that are part of it.
+A domain-joined WSFC needs a unique name in the domain (and DNS) and uses an object in AD DS called the cluster name object (CNO). Cluster resources that use a virtual network name need an IP address in each subnet where they can run. A WSFC can span multiple subnets within one Azure region or across regions.
 
 A typical Azure-based WSFC will only require a single virtual network card (vNIC). Unlike on-premises setups, the IP address for the vNIC must be configured in Azure, not within the VM. Inside the VM, it appears as a dynamic (DHCP) address, which is expected. However, cluster validation generates a warning that can be safely ignored.
 
@@ -66,12 +66,12 @@ For a Workgroup Cluster that will only use DNS, the syntax is also slightly diff
 New-Cluster -Name MyWSFC -Node Node1,Node2,…,NodeN -StaticAddress w.x.y.z -NoStorage -AdministrativeAccessPoint DNS
 ```
 
-A distributed network name is one that creates just a network name, but the IP address is tied to the underlying nodes. You no longer need to specify an IP address as shown above if it isn't needed or necessary. A distributed network name is for the WSFC’s name only; it can't be used with the name of an AG or FCI.
+A distributed network name is one that creates just a network name, but the IP address is tied to the underlying nodes. You no longer need to specify an IP address as shown above if it isn't needed or necessary. A DNN used for the WSFC administrative name is separate from a DNN configured for an AG listener or FCI. SQL Server also supports those DNN configurations on supported versions, as described in the [DNN overview](/azure/azure-sql/virtual-machines/windows/hadr-windows-server-failover-cluster-overview#distributed-network-name-dnn).
 
-The WSFC creation mechanism detects if it's running in Azure or not and will create the cluster using a distributed network name unless you specify it differently. However, there are cases you may want to consider deploying a WSFC traditionally using PowerShell. For this, you need to add one more option: `-ManagementPointNetwork` with a value of `Singleton`. An example would look like this:
+Starting with Windows Server 2019, the WSFC creation mechanism detects if it's running in Azure and creates the cluster using a distributed network name unless you specify it differently. However, there are cases you may want to consider deploying a WSFC traditionally using PowerShell. For this, you need to add one more option: `-ManagementPointNetworkType` with a value of `Singleton`. An example would look like this:
 
 ```powershell
-New-Cluster -Name MyWSFC -Node Node1,Node2,…,NodeN -StaticAddress w.x.y.z -NoStorage -ManagementPointNetwork Singleton
+New-Cluster -Name MyWSFC -Node Node1,Node2,…,NodeN -StaticAddress w.x.y.z -NoStorage -ManagementPointNetworkType Singleton
 ```
 
 For a Workgroup Cluster, you need to ensure the name and IP address are in DNS for any name or IP address created in the context of the WSFC such as the WSFC itself, an FCI name and IP address, and an AG listener name and IP address.

@@ -1,8 +1,8 @@
-Actual versus estimated execution plans can be confusing. The difference is that the actual plan includes runtime statistics that aren't captured in the estimated plan. The operators used and the order of execution will be the same as the estimated plan in nearly all cases. Another consideration is that capturing an actual execution plan requires the query to be executed, which can be time-consuming or not possible. For example, an `UPDATE` statement can only be run once. However, if you need to see query results and the plan, you need to use one of the actual plan options.
+Actual versus estimated execution plans can be confusing. The difference is that the actual plan includes runtime statistics that aren't captured in the estimated plan. The operators used and the order of execution will be the same as the estimated plan in nearly all cases. Another consideration is that capturing an actual execution plan requires the query to be executed, which can be time-consuming or unsafe. For example, executing an `UPDATE` statement to capture its actual plan changes data. However, if you need to see query results and the plan, you need to use one of the actual plan options.
 
 :::image type="content" source="../media/module-55-optimize-queries-final-01.png" alt-text="Screenshot of an estimated execution plan generated in SQL Server Management Studio.":::
 
-As shown, you can generate an estimated plan in SSMS by selecting the button indicated by the estimated query plan box (or using the keyboard command **Control+L**). You can generate the actual plan by selecting the icon shown (or using the keyboard command **Control+M**), and then executing the query. The two option buttons work differently. The *Include Estimated Query Plan* button responds immediately to any query highlighted (or the entire workspace, if nothing is highlighted), whereas the *Include Actual Query Plan* button requires the query to be executed.
+As shown, you can generate an estimated plan in SSMS by selecting the button indicated by the estimated query plan box (or using the keyboard command **Control+L**). You can generate the actual plan by selecting the icon shown (or using the keyboard command **Control+M**), and then executing the query. The two option buttons work differently. The **Display Estimated Execution Plan** button responds immediately to any query highlighted (or the entire workspace, if nothing is highlighted), whereas the **Include Actual Execution Plan** button requires the query to be executed.
 
 There's overhead to both executing a query and generating an estimated execution plan, so viewing execution plans should be done carefully in a production environment.
 
@@ -32,26 +32,26 @@ The flow of execution in an execution plan is from right to left, and top to bot
 
 :::image type="content" source="../media/module-55-optimize-queries-final-03.png" alt-text="Screenshot of a tooltip for the Clustered Index Scan operation on the StockItems table.":::
 
-The tooltip highlights the cost and estimates for the estimated plan, and for an actual plan, it includes comparisons to the actual rows and costs. Each operator also has properties that provide more details than the tooltip. By right-clicking on a specific operator, you can select the Properties option from the context menu to see the full property list. This option opens a separate Properties pane in SQL Server Management Studio, which by default is on the right side. Once the Properties pane is open, selecting any operator populates the **Properties** list with details for that operator. Alternatively, you can open the Properties pane by selecting on **View** in the main SQL Server Management Studio menu and choosing **Properties**.
+The tooltip highlights estimated costs and row counts. An actual plan also includes runtime information, such as actual row counts, but the operator costs remain estimates. Each operator also has properties that provide more details than the tooltip. By right-clicking on a specific operator, you can select the Properties option from the context menu to see the full property list. This option opens a separate Properties pane in SQL Server Management Studio, which by default is on the right side. Once the Properties pane is open, selecting any operator populates the **Properties** list with details for that operator. Alternatively, you can open the Properties pane by selecting on **View** in the main SQL Server Management Studio menu and choosing **Properties**.
 
 :::image type="content" source="../media/module-55-optimize-queries-final-04.png" alt-text="Screenshot of the properties for the operator.":::
 
-The Properties pane includes additional information and shows the output list, detailing the columns being passed to the next operator. These columns may indicate that a nonclustered index is needed to improve query performance when analyzed with a clustered index scan. Since a clustered index scan operation reads the entire table, a nonclustered index on the *StockItemID* column in each table could be more efficient in this scenario.
+The Properties pane includes additional information and shows the output list, detailing the columns being passed to the next operator. These columns can help you evaluate whether a covering nonclustered index might reduce reads. In this example, both tables already have clustered primary keys on *StockItemID*, so adding another index on that column alone doesn't necessarily improve the query. Evaluate any proposed index against the query and workload.
 
 ## Lightweight query profiling
 
-When you generate actual execution plans, whether using SSMS or the Extended Events monitoring infrastructure, it can introduce significant overhead. Therefore, this process is typically reserved for live site troubleshooting efforts. Observer overhead, as it's known, is the cost of monitoring a running application. In some scenarios, this cost can be just a few percentage points of CPU utilization, but in other cases, like capturing actual execution plans, it can significantly slow down individual query performance. The legacy profiling in SQL Server’s engine could produce up to 75% overhead for capturing query information, whereas the lightweight profiling has a maximum overhead of around 2%.
+When you generate actual execution plans, whether using SSMS or the Extended Events monitoring infrastructure, it can introduce significant overhead. Therefore, this process is typically reserved for live site troubleshooting efforts. Observer overhead, as it's known, is the cost of monitoring a running application. Lightweight profiling reduces this overhead compared with standard profiling, but the impact depends on the workload and capture method.
 
-In the first version of lightweight profiling, it collected row count and I/O utilization information (the number of logical and physical reads and writes performed by the database engine to satisfy a given query). Additionally, a new extended event called *query_thread_profile* was introduced to allow data from each operator in a query plan to be inspected. In the initial version of lightweight profiling, using the feature requires trace flag 7412 to be enabled globally.
+In the first version of lightweight profiling, it collected row count and I/O utilization information (the number of logical and physical reads and writes performed by the database engine to satisfy a given query). Additionally, a new extended event called *query_thread_profile* was introduced to allow data from each operator in a query plan to be inspected. On supported versions before SQL Server 2019, trace flag 7412 can enable lightweight profiling globally. In SQL Server 2019 and later, lightweight profiling is enabled by default and trace flag 7412 has no effect.
 
 If lightweight profiling isn't enabled globally, you can use the `USE HINT` query hint with `QUERY_PLAN_PROFILE` to enable lightweight profiling at the query level. When a query with this hint completes execution, a *query_plan_profile* extended event is generated, providing an actual execution plan. Here's an example of a query with this hint:
 
 ```tsql
 SELECT [stockItemName]
  ,[UnitPrice] * [QuantityPerOuter] AS CostPerOuterBox
- ,[ QuantityonHand]
+ ,[QuantityOnHand]
 FROM [Warehouse].[StockItems] s
-    JOIN [Warehouse].[StockItems] sh ON s.StockItemID = sh.StockItemID
+    JOIN [Warehouse].[StockItemHoldings] sh ON s.StockItemID = sh.StockItemID
 ORDER BY CostPerOuterBox 
 OPTION(USE HINT ('QUERY_PLAN_PROFILE'));
 ```
@@ -79,4 +79,3 @@ This functionality lets you quickly identify the runtime stats for the last exec
 As you can see from the properties of the *Columnstore Index Scan* in the following image, the plan retrieved from the cache has actual number of rows retrieved in the query.
 
 [![Screenshot of the execution plan retrieved showing the cache has actual number of rows retrieved in the query.](../media/module-55-optimize-queries-final-06.png)](../media/module-55-optimize-queries-final-06.png#lightbox)
-

@@ -36,28 +36,35 @@ Here's a quick comparison of some commonly used commands in both their CLI and P
 |:---------------------------:|:----------------------------:|:---------------------------:|
 | Sign in with Web Browser    | az login                     | Connect-AzAccount           |
 | Get available subscriptions | az account list              | Get-AzSubscription          |
-| Set Subscription            | az account set –subscription | Set-AzContext -Subscription |
+| Set Subscription            | az account set --subscription | Set-AzContext -Subscription |
 | List all virtual machines   | az vm list                   | Get-AzVM                    |
 | Create a new server     | az sql server create         | New-AzSqlServer             |
 
 ## Deploying SQL Database using Azure CLI
 
-Here's an example of how to deploy an SQL Database and create a firewall rule to allow access from Azure services using Azure CLI:
+Here's an example of how to deploy an SQL Database and create a firewall rule to allow access from Azure services using Azure CLI. Run this example in Bash, such as Azure Cloud Shell, after you sign in and select your subscription. Specify an existing resource group and a strong SQL administrator password when prompted:
 
 ```azurecli
 let "randomIdentifier=$RANDOM*$RANDOM"
 
-$resourceGroup = "<your resource group>"
-$location = "<your location preference>"
-$server = "dp300-sql-server-$randomIdentifier"
-$login = "sqladmin"
-$password = "Pa$$w0rD-$randomIdentifier"
+resourceGroup="<your resource group>"
+location="<your location preference>"
+server="dp300-sql-server-$randomIdentifier"
+database="SampleDB"
+login="sqladmin"
+read -rsp "Enter the SQL administrator password: " password
+echo
 
-az sql server create --name $server --resource-group $resourceGroup --location "$location" --admin-user $login --admin-password $password
+az sql server create --name "$server" --resource-group "$resourceGroup" --location "$location" --admin-user "$login" --admin-password "$password"
 
-az sql server firewall-rule create --resource-group $resourceGroup --server $server -n AllowYourIp --start-ip-address 0.0.0.0 --end-ip-address 0.0.0.0
+az sql server firewall-rule create --resource-group "$resourceGroup" --server "$server" -n AllowYourIp --start-ip-address 0.0.0.0 --end-ip-address 0.0.0.0
+
+az sql db create --resource-group "$resourceGroup" --server "$server" --name "$database" --service-objective S0
 
 ```
+
+> [!IMPORTANT]
+> A firewall rule with both addresses set to `0.0.0.0` permits connections from Azure resources in any customer's subscription, not just your own. For restricted access, use the appropriate client IP address or private connectivity instead.
 
 To learn more about all the Azure SQL CLI commands available, see [Azure SQL CLI commands.](/cli/azure/sql)
 

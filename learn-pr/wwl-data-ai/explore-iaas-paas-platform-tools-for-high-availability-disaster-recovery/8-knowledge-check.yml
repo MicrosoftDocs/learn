@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 08/10/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -17,7 +17,7 @@ content: |
 quiz:
   title: "Check your knowledge"
   questions:
-  - content: "What component in Azure needs to be configured for the listener in an AG to work properly?"
+  - content: "What Azure component routes client connections to a virtual network name AG listener in a single-subnet deployment without a DNN?"
     choices:
     - content: "The NIC"
       isCorrect: false
@@ -27,18 +27,18 @@ quiz:
       explanation: "Incorrect. The NSG allows traffic, but doesn't affect the listener."
     - content: "A load balancer"
       isCorrect: true
-      explanation: "Correct. The listener requires the creation of an Azure load balancer and has some other configuration in the WSFC related to the load balancer."
-  - content: "What tool can be used to create a WSFC in Azure for AGs and FCIs?"
+      explanation: "Correct. A single-subnet deployment using a virtual network name listener requires an Azure Standard Load Balancer and associated WSFC configuration. Multi-subnet and supported DNN deployments don't require a load balancer."
+  - content: "Which PowerShell cmdlet creates a WSFC with explicit static IP addresses?"
     choices:
-    - content: "Wizard in Failover Cluster Manager"
+    - content: "Install-WindowsFeature"
       isCorrect: false
-      explanation: "Incorrect. The Failover Cluster feature can be enabled using Server Manager, or via PowerShell."
-    - content: "PowerShell"
+      explanation: "Incorrect. Install-WindowsFeature enables the Failover Clustering feature but doesn't create the cluster."
+    - content: "New-Cluster"
       isCorrect: true
-      explanation: "Correct. The Failover Cluster feature can be created using Server Manager, or via PowerShell."
-    - content: "WMI"
+      explanation: "Correct. The New-Cluster PowerShell cmdlet creates the WSFC and accepts explicit static IP addresses."
+    - content: "Test-Cluster"
       isCorrect: false
-      explanation: "Incorrect. The Failover Cluster feature can be enabled using Server Manager, or via PowerShell."
+      explanation: "Incorrect. Test-Cluster validates a cluster configuration but doesn't create the cluster."
   - content: "What Azure feature for testing disaster recovery without bringing the production system down?"
     choices:
     - content: "Azure Site Recovery"
@@ -50,18 +50,18 @@ quiz:
     - content: "Azure Load Balancer"
       isCorrect: false
       explanation: "Incorrect. One major benefit of Azure Site Recovery is that you can test disaster recovery without needing to bring down production."
-  - content: "What feature creates a replica of the database in another region that is asynchronously kept up to date?"
+  - content: "Which Azure SQL Database feature configures asynchronous replication for an individual database without providing a failover-group listener?"
     choices:
     - content: "Failover group"
       isCorrect: false
-      explanation: "Incorrect. Active geo-replication creates a replica of the database in another region that is asynchronously kept up to date."
+      explanation: "Incorrect. A failover group manages replication and failover for a group of databases and provides listener endpoints."
     - content: "Secondary replica that is readable"
       isCorrect: false
-      explanation: "Incorrect. Active geo-replication creates a replica of the database in another region that is asynchronously kept up to date."
+      explanation: "Incorrect. A readable secondary is a replica, not the feature that configures the replication relationship."
     - content: "Active geo-replication"
       isCorrect: true
       explanation: "Correct. Active geo-replication creates a replica of the database in another region that is asynchronously kept up to date."
-  - content: "What setting for auto-failover groups must be changed to ensure a low RPO?"
+  - content: "Which setting controls the minimum wait before a Microsoft-managed forced failover of a failover group?"
     choices:
     - content: "RPOZero"
       isCorrect: false
@@ -71,4 +71,4 @@ quiz:
       explanation: "Incorrect. Configuring GracePeriodWithDataLossHours controls how long Azure waits before failing over."
     - content: "GracePeriodWithDataLossHours"
       isCorrect: true
-      explanation: "Correct. Configuring GracePeriodWithDataLossHours controls how long Azure waits before failing over."
+      explanation: "Correct. GracePeriodWithDataLossHours sets the minimum wait before Azure initiates a Microsoft-managed forced failover. It doesn't guarantee a particular RPO."

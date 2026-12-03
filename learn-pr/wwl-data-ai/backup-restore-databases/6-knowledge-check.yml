@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 08/10/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -28,17 +28,17 @@ quiz:
     - content: "As a pointer"
       isCorrect: false
       explanation: "Incorrect. A pointer isn't used in the backup process."
-  - content: "What is the default redundancy option for Azure SQL databases?"
+  - content: "What is the default backup storage redundancy for an Azure SQL database created with the Production workload environment?"
     choices:
     - content: "Locally redundant backup storage (LRS)"
       isCorrect: false
-      explanation: "Incorrect. Locally redundant backup storage isn't the default redundancy option for Azure SQL databases."
+      explanation: "Incorrect. The Development workload environment selects locally redundant backup storage, but the Production environment defaults to geo-redundant storage."
     - content: "Zone-redundant backup storage (ZRS)"
       isCorrect: false
-      explanation: "Incorrect. Zone-redundant backup storage isn't the default redundancy option for Azure SQL databases."
+      explanation: "Incorrect. The Production workload environment defaults to geo-redundant backup storage, not zone-redundant storage."
     - content: "Geo-redundant backup storage"
       isCorrect: true
-      explanation: "Correct. Geo-redundant backup storage is the default redundancy option for Azure SQL databases."
+      explanation: "Correct. The Production workload environment selects geo-redundant backup storage by default."
   - content: "Which option should you use to geographic failover instances of SQL Managed Instance?"
     choices:
     - content: "Auto-failover groups"
