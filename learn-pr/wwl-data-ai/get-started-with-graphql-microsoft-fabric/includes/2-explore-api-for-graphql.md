@@ -5,7 +5,7 @@ The API for GraphQL in Microsoft Fabric supports two types of operations: querie
 - **Mutations:** Enable you to modify data, making them suitable for write operations. 
 
 > [!NOTE]
-> When you work with warehouses and SQL Databases, you must define a primary key for mutations to be automatically generated. This step ensures that the data is accurately identified and modified.
+> Every table or view exposed through API for GraphQL must have a primary key. Schema generation fails for keyless objects. For a SQL database in Fabric, the object's schema must first be available on its SQL analytics endpoint. SQL analytics endpoint sources support queries only, not mutations. See [Supported data sources](/fabric/data-engineering/api-graphql-overview#supported-data-sources) and [Data source operations](/fabric/data-engineering/api-graphql-limits#data-source-operations).
 
 ## GraphQL schema
 

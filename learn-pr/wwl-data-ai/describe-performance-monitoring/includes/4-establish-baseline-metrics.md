@@ -4,7 +4,7 @@ With any type of application workload, it's imperative to establish a working ba
 
 ## Correlating SQL Server and operating system performance
 
-When deploying SQL Server on an Azure virtual machine, it’s critical to correlate the performance of SQL Server with the performance of the underlying operating system. If you're using Linux as the operating system, you need to install *InfluxDB*, *Collectd*, and *Grafana* to capture data similar to Windows Performance Monitor. These services collect data from SQL Server and provide a graphical interface to review the data. Utilizing these tools on Linux or Performance Monitor on Windows can be used in conjunction looking at SQL Server-specific data such as SQL Server wait statistics. Using these tools together allow you to identify bottlenecks in hardware or code. The following Performance Monitor counters are a sampling of useful Windows metrics, and can allow you to capture a good baseline for a SQL Server workload:
+When deploying SQL Server on an Azure virtual machine, it’s critical to correlate the performance of SQL Server with the performance of the underlying operating system. On Linux, use operating-system monitoring tools and SQL Server dynamic management views to collect performance data. On either operating system, correlate these measurements with SQL Server-specific data such as wait statistics to identify bottlenecks in hardware or code. The following Performance Monitor counters are a sampling of useful Windows metrics, and can allow you to capture a good baseline for a SQL Server workload:
 
 **Processor(_Total)\% Processor Time** - This counter measures the CPU utilization of all of the processors on the server. It's a good indication of the overall workload, and when used with other counters, this counter can identify problems with query performance.
 
@@ -12,7 +12,7 @@ When deploying SQL Server on an Azure virtual machine, it’s critical to correl
 
 **PhysicalDisk(_Total)\Avg. Disk sec/Read and Avg. Disk sec/Write** - This counter provides a good metric for how the storage subsystem is working. Your latency values in most cases shouldn't be above 20 ms, and with Premium Storage you should see values less than 10 ms.
 
-**System\Processor Queue Length** - This number indicates the number of threads that are waiting for the time on the processor. If it's greater than zero, it indicates CPU pressure, indicating your workload could benefit from more CPUs.
+**System\Processor Queue Length** - This counter indicates the number of threads waiting for processor time. A nonzero value alone doesn't establish CPU pressure. Compare sustained queue growth with CPU utilization, processor capacity, and your workload baseline before deciding whether more CPUs are needed.
 
 **SQLServer:Buffer Manager\Page life expectancy** - Page life expectancy indicates how long SQL Server expects a page to live in memory. There's no proper value for this setting. Older documentation refers to 300 seconds as proper, but that was written in a 32-bit era when servers had far less RAM. You should monitor this value over time, and evaluate sudden drops. Such drops in the counter's value could indicate poor query patterns, external memory pressure (for example, the server running a large SSIS package) or could just be normal system processing like running a consistency check on a large database.
 

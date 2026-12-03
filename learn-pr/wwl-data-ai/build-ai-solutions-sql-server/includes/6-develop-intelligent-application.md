@@ -45,9 +45,9 @@ BEGIN
     
     DECLARE @response NVARCHAR(MAX);
     EXEC sp_invoke_external_rest_endpoint
-        @url = N'https://myopenai.openai.azure.com/openai/deployments/gpt-4/chat/completions?api-version=2024-02-15-preview',
+        @url = N'https://myopenai.openai.azure.com/openai/deployments/gpt-4/chat/completions?api-version=2024-10-21',
         @method = 'POST',
-        @credential = [MyAzureOpenAICredential],
+        @credential = [https://myopenai.openai.azure.com/],
         @payload = @request,
         @response = @response OUTPUT;
     
@@ -61,9 +61,9 @@ This [stored procedure](/sql/relational-databases/stored-procedures/stored-proce
 
 ### Implement safety guardrails
 
-Safety guardrails prevent AI-generated SQL queries from performing incorrect operations like deleting or modifying data, ensuring only read-only access to your database.
+Treat AI-generated SQL as untrusted input. Enforce read-only access through a dedicated database principal with `SELECT` only on approved tables or views, no write or DDL permissions, and no broad role membership. Validate a single approved query structure with a parser or application allowlist, and apply execution time and resource limits.
 
-Add validation to ensure generated SQL is safe:
+The keyword filter below is only an additional check, not a security boundary: keyword filtering can't prove that SQL is read-only. Run this procedure under the restricted caller's identity, without `EXECUTE AS OWNER`, and validate the generated statement before execution.
 
 ```sql
 CREATE PROCEDURE sp_SafeConversationalQuery
@@ -89,7 +89,7 @@ BEGIN
         RETURN;
     END;
     
-    -- Execute the query safely (read-only)
+    -- Execute only after validation, subject to the restricted caller's permissions
     BEGIN TRY
         EXEC sp_executesql @sql_query;
     END TRY
@@ -102,7 +102,7 @@ BEGIN
 END;
 ```
 
-This wrapper adds security checks to prevent destructive operations, ensuring users can only query data, not modify it.
+This wrapper rejects some obvious operations. Database permissions, query validation, and resource controls provide the actual protection; the filter alone doesn't make generated SQL safe.
 
 ### Create multi-turn conversations
 
@@ -120,6 +120,7 @@ CREATE TABLE conversation_history (
     timestamp DATETIME2 DEFAULT GETDATE(),
     PRIMARY KEY (conversation_id, turn_number)
 );
+GO
 
 CREATE PROCEDURE sp_ConversationalChat
     @conversation_id UNIQUEIDENTIFIER,
@@ -132,27 +133,29 @@ BEGIN
     DECLARE @history NVARCHAR(MAX);
     
     SELECT @history = STRING_AGG(
-        JSON_OBJECT(
-            'role': CASE WHEN turn_number % 2 = 1 THEN 'user' ELSE 'assistant' END,
-            'content': CASE WHEN turn_number % 2 = 1 THEN user_message ELSE assistant_message END
-        ),
+        CAST(JSON_OBJECT('role': m.message_role, 'content': m.message_text) AS NVARCHAR(MAX)),
         ','
-    )
-    FROM conversation_history
-    WHERE conversation_id = @conversation_id
-    ORDER BY turn_number;
+    ) WITHIN GROUP (ORDER BY h.turn_number, m.message_order)
+    FROM conversation_history AS h
+    CROSS APPLY (VALUES
+        (1, 'user', h.user_message),
+        (2, 'assistant', h.assistant_message)
+    ) AS m(message_order, message_role, message_text)
+    WHERE h.conversation_id = @conversation_id
+      AND h.user_id = @user_id;
     
     -- Build messages array with history
-    DECLARE @messages NVARCHAR(MAX) = CONCAT('[', @history, ',', 
+    DECLARE @messages NVARCHAR(MAX) = CONCAT(
+        '[', CASE WHEN @history IS NULL THEN '' ELSE @history + ',' END,
         JSON_OBJECT('role': 'user', 'content': @user_message), ']');
     
     -- Call GPT-4 with conversation context
-    DECLARE @chat_request NVARCHAR(MAX) = JSON_OBJECT('messages': @messages);
+    DECLARE @chat_request NVARCHAR(MAX) = JSON_OBJECT('messages': JSON_QUERY(@messages));
     
     EXEC sp_invoke_external_rest_endpoint
-        @url = N'https://myopenai.openai.azure.com/openai/deployments/gpt-4/chat/completions?api-version=2024-02-15-preview',
+        @url = N'https://myopenai.openai.azure.com/openai/deployments/gpt-4/chat/completions?api-version=2024-10-21',
         @method = 'POST',
-        @credential = [MyAzureOpenAICredential],
+        @credential = [https://myopenai.openai.azure.com/],
         @payload = @chat_request,
         @response = @response OUTPUT;
     
@@ -178,7 +181,7 @@ SQL Server 2025 integrates with modern development tools to accelerate AI applic
 The [MSSQL extension for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=ms-mssql.mssql) includes [GitHub Copilot](https://github.com/features/copilot) integration, providing AI-powered assistance for database development.
 
 > [!NOTE]
-> GitHub Copilot integration with the MSSQL extension is currently in preview. Features and functionality might change. For the latest information, see [MSSQL extension documentation](/sql/tools/visual-studio-code/mssql-extensions?azure-portal=true).
+> Check the [GitHub Copilot integration documentation](/sql/tools/visual-studio-code-extensions/github-copilot/overview) for feature-specific status. For example, Query Store performance investigation through agent tools is in preview; this doesn't make every Copilot capability a preview feature.
 
 The GitHub Copilot integration provides code assistance for database development tasks:
 
@@ -224,7 +227,7 @@ END;
 
 [Entity Framework Core](/ef/core/?azure-portal=true) can be used to build AI applications with SQL Server. You can use raw SQL queries to work with SQL Server's VECTOR data type and AI functions:
 
-Since Entity Framework Core doesn't natively support the VECTOR data type, this example uses `FromSqlRaw` to execute T-SQL directly while benefiting from EF Core's async operations and object mapping. The method serializes a query embedding to JSON, executes a vector similarity search using `VECTOR_DISTANCE`, and returns products with similar embeddings—ideal for recommendation systems and semantic search.
+EF Core 10 introduces native SQL Server vector support. This example keeps the raw SQL approach, which also lets compatible earlier EF Core versions execute vector queries while benefiting from asynchronous operations and object mapping. The method serializes a query embedding to JSON, executes a vector similarity search using `VECTOR_DISTANCE`, and returns products with similar embeddings—ideal for recommendation systems and semantic search.
 
 ```csharp
 using Microsoft.EntityFrameworkCore;
@@ -250,11 +253,11 @@ public async Task<List<Product>> FindSimilarProducts(float[] queryEmbedding, int
     
     var similarProducts = await _context.Products
         .FromSqlRaw(@"
-            SELECT TOP {0} 
-                product_id, 
-                product_name, 
-                description, 
-                price
+            SELECT TOP ({0})
+                product_id AS ProductId,
+                product_name AS ProductName,
+                description AS Description,
+                price AS Price
             FROM products
             WHERE VECTOR_DISTANCE('cosine', CAST({1} AS VECTOR(1536)), embedding) < 0.5
             ORDER BY VECTOR_DISTANCE('cosine', CAST({1} AS VECTOR(1536)), embedding)
@@ -275,7 +278,7 @@ Diagram showing SQL Server 2025 database mirroring to Microsoft Fabric. On the l
 
 ### Configure Fabric Mirroring
 
-Fabric Mirroring is configured through the Microsoft Fabric portal using a visual interface. The mirroring feature continuously replicates your data to Fabric's [OneLake](/fabric/onelake/onelake-overview?azure-portal=true) in Delta Lake format, making it available for analytics without impacting your operational workloads.
+Fabric Mirroring is configured through the Microsoft Fabric portal. It continuously replicates data to [OneLake](/fabric/onelake/onelake-overview?azure-portal=true) in Delta Lake format. Snapshots and change capture consume source resources, so monitor their impact on operational workloads.
 
 > [!NOTE]
 > For step-by-step configuration instructions, see [Tutorial: Configure Microsoft Fabric mirrored databases from SQL Server](/fabric/database/mirrored-database/sql-server-tutorial?azure-portal=true).
@@ -287,7 +290,7 @@ Some of the benefits of Fabric mirroring are:
 - **Open data format:** Data is stored in Delta Lake format in OneLake for broad tool compatibility
 - **AI-ready analytics:** Direct integration with Fabric's AI and machine learning capabilities
 - **SQL analytics endpoint:** Query mirrored data using familiar T-SQL syntax
-- **No operational impact:** Mirroring uses change tracking without affecting production workloads
+- **Managed source impact:** SQL Server 2025 uses Fabric mirroring change feed, and Resource Governor can help manage its resource use
 
 ### Optimize mirroring performance
 
@@ -305,37 +308,19 @@ WITH (
     MAX_MEMORY_PERCENT = 20
 );
 
--- Create workload group for mirroring
-CREATE WORKLOAD GROUP FabricMirrorGroup
-WITH (
-    IMPORTANCE = MEDIUM
-)
-USING FabricMirrorPool;
-
--- Apply classifier function
-CREATE FUNCTION dbo.FabricMirrorClassifier()
-RETURNS SYSNAME
-WITH SCHEMABINDING
-AS
-BEGIN
-    DECLARE @workload_group SYSNAME = 'default';
-    
-    IF APP_NAME() LIKE '%Fabric Mirror%'
-        SET @workload_group = 'FabricMirrorGroup';
-    
-    RETURN @workload_group;
-END;
-
--- Enable resource governor
-ALTER RESOURCE GOVERNOR 
-WITH (CLASSIFIER_FUNCTION = dbo.FabricMirrorClassifier);
+-- Use the reserved workload group names required by Fabric mirroring
+CREATE WORKLOAD GROUP [x_ms_reserved_changefeed_snapshot_group] USING FabricMirrorPool;
+CREATE WORKLOAD GROUP [x_ms_reserved_changefeed_capture_group] USING FabricMirrorPool;
+CREATE WORKLOAD GROUP [x_ms_reserved_changefeed_publish_group] USING FabricMirrorPool;
+CREATE WORKLOAD GROUP [x_ms_reserved_changefeed_commit_group] USING FabricMirrorPool;
+CREATE WORKLOAD GROUP [x_ms_reserved_changefeed_notification_group] USING FabricMirrorPool;
 
 ALTER RESOURCE GOVERNOR RECONFIGURE;
 ```
 
-In the example, the resource pool `FabricMirrorPool` restricts mirroring to use between 5-20% of CPU and memory, preventing it from impacting production workloads. A classifier function identifies mirroring sessions based on the application name and routes them to the dedicated workload group, ensuring consistent resource allocation and predictable performance for both operational and analytics workloads.
+The [Fabric mirroring workload groups](/fabric/mirroring/sql-server-performance#resource-governor-for-sql-server-mirroring) require the reserved names shown above. `MAX_CPU_PERCENT` limits average CPU use under contention; it isn't a hard CPU cap. Memory percentages govern query execution memory, not all SQL Server memory. Tune these settings for your workload.
 
-Resource governor ensures Fabric mirroring doesn't affect your operational workloads.
+Resource Governor helps control mirroring's resource consumption; it doesn't eliminate its effect on operational workloads.
 
 ## Optimize AI application performance
 
@@ -347,24 +332,18 @@ Use query hints and index optimization:
 
 Optimizing vector search performance is critical for production AI applications where response time directly impacts user experience. 
 
-The following example demonstrates two key optimization techniques: creating filtered [vector indexes](/sql/t-sql/statements/create-vector-index-transact-sql?azure-portal=true) that target specific data subsets (like product categories), and using [query hints](/sql/t-sql/queries/hints-transact-sql-query?azure-portal=true) to control execution behavior. 
-
-The filtered index `idx_electronics_embedding` accelerates searches within the Electronics category by indexing only relevant vectors, reducing search space and improving query speed. The `MAXDOP 4` hint limits parallel processing to four threads, balancing performance with resource consumption—essential for preventing vector searches from monopolizing server resources and impacting other workloads.
+The following exact-search example filters products by category and uses a [query hint](/sql/t-sql/queries/hints-transact-sql-query) to limit parallelism. `CREATE VECTOR INDEX` doesn't support a filtered-index `WHERE` clause, and `VECTOR_DISTANCE` doesn't use a DiskANN index. Use `VECTOR_SEARCH` for approximate indexed search.
 
 ```sql
--- Create filtered vector index for specific categories
-CREATE VECTOR INDEX idx_electronics_embedding 
-ON products(embedding)
-WHERE category = 'Electronics';
-
 -- Use query hints for better performance
+DECLARE @user_query NVARCHAR(MAX) = N'wireless headphones';
 DECLARE @query_embedding VECTOR(1536) = AI_GENERATE_EMBEDDINGS(@user_query USE MODEL Ada2Embeddings);
 
 SELECT TOP 10
     product_id,
     product_name,
     VECTOR_DISTANCE('cosine', @query_embedding, embedding) AS score
-FROM products WITH (INDEX(idx_electronics_embedding))
+FROM products
 WHERE category = 'Electronics'
 ORDER BY score
 OPTION (MAXDOP 4);

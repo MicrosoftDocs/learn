@@ -55,7 +55,7 @@ The following steps use the Azure portal, but with the appropriate Azure Logic A
 
 1. In the Azure portal, open your blank logic app workflow in the designer.
 
-1. Find and select the managed SQL Server connector trigger that you want to use. Under the designer search box, select **All**.
+1. Select **Add a trigger** to open the trigger picker.
 
 1. In the designer search box, enter *sql server*.
 
@@ -67,7 +67,7 @@ The following steps use the Azure portal, but with the appropriate Azure Logic A
 
 1. In the trigger properties, specify the interval and frequency for how often the trigger checks the table.
 
-1. To add other properties available for this trigger, open the **Add new parameter** list and select those properties.
+1. To add other properties available for this trigger, open the **Advanced parameters** list and select those properties.
 
 	>[!NOTE]
     > This trigger returns only one row from the selected table, and nothing else. To perform other tasks, continue by adding either a SQL Server connector action or >another action that performs the next task that you want in your logic app workflow.
@@ -82,13 +82,9 @@ The following steps use the Azure portal. In this example, the logic app workflo
 
 1. In the Azure portal, open your logic app workflow in the designer.
 
-1. Find and select the managed SQL Server connector action that you want to use. This example uses the action named **Get row**.
+1. Under the trigger or action where you want to add the SQL action, select the plus sign (**+**), and then select **Add an action**.
 
-1. Under the trigger or action where you want to add the SQL action, select **New step**.
-
-1. In the **Choose an operation** box, under the designer search box, select **All**.
-
-1. In the designer search box, enter *sql server*.
+1. In the **Add an action** pane, enter *sql server* in the search box.
 
 1. From the actions list, select the SQL Server action that you want. This example uses the **Get row** action, which gets a single record.
 

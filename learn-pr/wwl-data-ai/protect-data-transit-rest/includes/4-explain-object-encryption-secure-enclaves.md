@@ -1,4 +1,4 @@
-In addition to supporting encryption at rest, SQL Server supports encrypting data within columns using Always Encrypted. Once data is encrypted, the application accessing the database must have the correct certificate in order to view the plain text values of the data.
+In addition to supporting encryption at rest, SQL Server supports encrypting data within columns using Always Encrypted. Once data is encrypted, the application accessing the database must have access to the column master key in order to view the plain text values of the data.
 
 ## Always Encrypted
 
@@ -18,7 +18,7 @@ Here’s an example of enabling Always Encrypted. You can see that *NationalIDNu
 
  :::image type="content" source="../media/module-33-security-final-06.png" alt-text="Query from Unencrypted table for Always Encrypted.":::
 
-The next few images show you how we can encrypt both of these columns using Always Encrypted. The encryption could be done using T-SQL, but in this example, we use the wizard from SQL Server Management Studio. You can reach the wizard by right-clicking on the table name in Object Explorer as shown below.
+The next few images show you how we can encrypt both of these columns using Always Encrypted. Without secure enclaves, a client-side tool performs the encryption. In this example, we use the wizard from SQL Server Management Studio. You can reach the wizard by right-clicking on the table name in Object Explorer as shown below.
 
 :::image type="content" source="../media/module-33-security-final-07.png" alt-text="Launching the Encryption Wizard in SQL Server Management Studio.":::
 
@@ -32,9 +32,9 @@ Select **Next** to choose the columns you want to encrypt.
 
 There are two different types of encryption specified. The *NationalIDNumber* column is encrypted with **Deterministic** encryption, and the *BirthDate* column is encrypted using **Randomized** encryption.
 
-Randomized encryption is more secure than deterministic encryption but comes with limitations. Once a column is created, you can't change its encryption type. It's recommended to use randomized encryption for columns with a few well-known distinct values that could be guessed by someone with access to the encrypted data, such as a three-digit credit card verification code.
+Randomized encryption is more secure than deterministic encryption but comes with limitations. Changing a column's encryption type requires re-encrypting its data. It's recommended to use randomized encryption for columns with a few well-known distinct values that could be guessed by someone with access to the encrypted data, such as a three-digit credit card verification code.
 
-Always Encrypted with randomized encryption is limited because the same value is encrypted differently each time. This means you can only return these columns in your results. In contrast, deterministic encryption always encodes a value the same way, allowing for comparisons using equality and inequality operators, as well as joins, grouping, and indexing.
+Always Encrypted without secure enclaves limits operations on randomized encrypted columns because the same value is encrypted differently each time. These columns can be returned in query results but can't be searched, grouped, indexed, or joined. In contrast, deterministic encryption always encodes a value the same way, allowing for equality comparisons and equality joins, grouping, and indexing.
 
 Also, the wizard generates a column encryption key, which performs the data encryption. Each encrypted column can have its own key, or you can use the same key for multiple columns.
 
@@ -44,7 +44,7 @@ After identifying the columns you're encrypting, you can select **Next** and you
 
 In this screen, you create the column master key, which is used to encrypt the column encryption keys. You can supply your own key, if you're using T-SQL to encrypt the columns. This key must be stored in a key store such as the Windows Certificate Store, Azure Key Vault, or a hardware security module. The database engine never stores the column master key, and only contains the metadata about where it's stored. Not storing the master key protects data access from users who have full access to the database.
 
-For the highest level of security, the key should be stored within a third-party key store such as Azure Key Vault. Never generate the keys on the server hosting your database, as the key could potentially be extracted from memory on that server.
+For the highest level of security, the key should be stored within an external key store such as Azure Key Vault. Never generate the keys on the server hosting your database, as the key could potentially be extracted from memory on that server.
 
 In the example, the key is being stored in Azure Key Vault. On the next screen, the wizard will provide you with the option to either finish the encryption process now, or to generate a PowerShell script. Once you complete the process, the data appears as encrypted to anyone querying the data without the key.
 
@@ -56,10 +56,10 @@ In order to decrypt data from an Always Encrypted column, your application needs
 1. The application then retrieves the data
 1. Data that is written back to the database is encrypted at the client through the driver
 
-In addition to the driver, the application’s connection string needs to have the setting **Column Encryption Setting=enabled** provided. This setting causes a metadata lookup to be made for each column that is used by the application.
+In a .NET application, you can enable Always Encrypted for the connection with `Column Encryption Setting=enabled` in the connection string, or enable it for individual queries. The driver retrieves the encryption metadata it needs to encrypt query parameters and decrypt results. For details, see [Use Always Encrypted with the .NET Data Provider](/sql/connect/ado-net/sql/sqlclient-support-always-encrypted).
 
  > [!NOTE]
- >To minimize metadata lookups, the application needs to update the *SqlCommandColumnEncryptionSetting* on the *SqlConnection* objects within the .NET application. These settings must be set for each database query that the application submits.
+ >The .NET driver caches query encryption metadata by default. To avoid unnecessary metadata lookups for commands that don't access encrypted columns, use *SqlCommandColumnEncryptionSetting.Disabled* on the corresponding *SqlCommand*, not on *SqlConnection*.
 
 ### Secure enclaves
 

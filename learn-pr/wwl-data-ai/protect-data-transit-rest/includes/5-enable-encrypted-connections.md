@@ -35,7 +35,9 @@ You can configure a SQL Server instance to use encrypted connections by followin
 
 1. Restart the SQL Server service.
 
-Once the necessary configuration is in place, you can test the connection through SQL Server Management Studio:
+Once the necessary configuration is in place, you can test the connection through SQL Server Management Studio. In current versions, select **Mandatory** for the connection encryption setting and leave **Trust Server Certificate** cleared.
+
+In SQL Server Management Studio 19 and earlier, use the following steps, shown in the screenshot:
 
 1. In the **Connect to Server** dialog box, complete the connection information, and then select **Options**.
 

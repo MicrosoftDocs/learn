@@ -1,0 +1,53 @@
+### YamlMime:Module
+uid: learn.devrel.azure-virtual-machine-update-strategy
+metadata:
+  title: "Manage Azure IaaS VM Fleet Updates with Azure Update Manager"
+  description: "Use Azure Update Manager to verify patch targets, cancel unsafe runs, and confirm workload recovery before approving the next wave."
+  ms.date: 11/30/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: module-standard-concept-based
+  ms.service: azure-virtual-machines
+  ai-usage: ai-assisted
+title: "Manage Azure IaaS VM fleet updates with Azure Update Manager"
+summary: |
+  You manage a fleet of 16 Azure virtual machines running either Windows Server 2025 or Ubuntu Linux. They host six business workloads: customer orders, supplier payments, payroll, the HR system, compliance tests, and analysis. You start patching with one customer orders VM. Azure Update Manager reports success after the restart, but order lookups on that VM time out. How will you know when it's safe to patch the second orders VM? What should each of the other five workload owners check before patching begins?
+
+  A successful patch installation answers one question: did the guest install the selected updates? It doesn't tell you whether the right virtual machines (VMs) were patched, whether a required restart finished, or whether the application can serve customers again. Those are separate decisions, with different evidence and owners.
+abstract: |
+  This module explains how to:
+
+  - Confirm that each VM can reach its update source, its patch settings support the schedule, the application is healthy, and the team can restore service if patching fails.
+  - Compare the VMs approved for each patch wave with the VMs the run actually targets. Identify any missing or unexpected VMs.
+  - Explicitly cancel a run when a precheck fails and confirm what happened.
+  - Distinguish event-handler, installation, reboot, and application outcomes.
+  - Use the latest health results from the first patched VM to decide whether to approve the next group of VMs.
+  - Close a campaign with reconciled results and an owner for each exception.
+prerequisites: |
+  Before you start, you should have:
+
+  - Familiarity with Azure virtual machines, virtual networks, and role-based access control.
+  - Basic knowledge of Windows Server and Ubuntu package updates and restarts.
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+- advanced
+roles:
+- administrator
+- solution-architect
+products:
+- azure-virtual-machines
+subjects:
+- infrastructure
+units:
+- learn.devrel.azure-virtual-machine-update-strategy.introduction
+- learn.devrel.azure-virtual-machine-update-strategy.environmental-prerequisites
+- learn.devrel.azure-virtual-machine-update-strategy.establish-patch-recovery-readiness
+- learn.devrel.azure-virtual-machine-update-strategy.define-independent-wave-approvals
+- learn.devrel.azure-virtual-machine-update-strategy.validate-dynamic-scope-membership
+- learn.devrel.azure-virtual-machine-update-strategy.handle-maintenance-events
+- learn.devrel.azure-virtual-machine-update-strategy.assess-canary-promotion
+- learn.devrel.azure-virtual-machine-update-strategy.reconcile-campaign-results
+- learn.devrel.azure-virtual-machine-update-strategy.knowledge-check
+- learn.devrel.azure-virtual-machine-update-strategy.summary
+badge:
+  uid: learn.devrel.azure-virtual-machine-update-strategy.badge

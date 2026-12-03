@@ -22,7 +22,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/migrate-sql-workloads-azure-managed-instances/index.yml
   title: Migrate SQL Server workloads to Azure SQL Managed Instance
   description: "Migrate SQL Server workloads to Azure SQL Managed Instance"
-  ms.date: 11/13/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: module
@@ -35,7 +35,7 @@ abstract: |
   - Learn how Log Replay Service works to migrate to Azure SQL Managed Instance.
   - Understand how Managed Instance link feature works in a migration scenario.
   - Load and move data to and from Azure SQL Managed Instance.
-  - Explore several other methods for migrating SQL Server databases to Azure SQL Database.
+  - Explore several other methods for migrating SQL Server databases to Azure SQL Managed Instance.
 prerequisites: |
   The following prerequisites should be completed:
   - Experience in administering SQL Server databases.
@@ -67,4 +67,3 @@ units:
 - learn-wwl.migrate-sql-workloads-azure-managed-instances.summary
 badge:
   uid: learn-wwl.migrate-sql-workloads-to-azure-managed-instances.badge
-

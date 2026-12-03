@@ -25,7 +25,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/sqlserver/introduction-sql-server-t-sql-enhancements/index.yml
   title: Transform Development Workflows with T-SQL in SQL Server 2025
   description: "Explore the new T-SQL enhancements in SQL Server 2025, including AI integration, pattern matching, JSON aggregation, and more."
-  ms.date: 08/11/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: module

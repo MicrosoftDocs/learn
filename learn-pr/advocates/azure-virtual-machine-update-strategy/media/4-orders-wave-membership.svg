@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="318" viewBox="0 0 1024 318" role="img" aria-labelledby="membership-title"
+     font-family="Segoe UI, Arial, sans-serif" fill="#172b3b">
+  <title id="membership-title">Diagram that shows orders-01 as the canary, orders-02 in a separately approved wave, and 14 VMs outside both waves.</title>
+  <defs>
+    <!-- Azure-Icons: compute/10021-icon-service-Virtual-Machine.svg -->
+    <linearGradient id="screen" x1="8.88" y1="12.21" x2="8.88" y2=".21" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0078d4"/><stop offset=".82" stop-color="#5ea0ef"/>
+    </linearGradient>
+    <linearGradient id="stand" x1="8.88" y1="16.84" x2="8.88" y2="12.21" gradientUnits="userSpaceOnUse">
+      <stop offset=".15" stop-color="#ccc"/><stop offset="1" stop-color="#707070"/>
+    </linearGradient>
+    <symbol id="vm" viewBox="0 0 18 18">
+      <rect x="-.12" y=".21" width="18" height="12" rx=".6" fill="url(#screen)"/>
+      <polygon points="11.88 4.46 11.88 7.95 8.88 9.71 8.88 6.21 11.88 4.46" fill="#50e6ff"/>
+      <polygon points="11.88 4.46 8.88 6.22 5.88 4.46 8.88 2.71 11.88 4.46" fill="#c3f1ff"/>
+      <polygon points="8.88 6.22 8.88 9.71 5.88 7.95 5.88 4.46 8.88 6.22" fill="#9cebff"/>
+      <polygon points="5.88 7.95 8.88 6.21 8.88 9.71 5.88 7.95" fill="#c3f1ff"/>
+      <polygon points="11.88 7.95 8.88 6.21 8.88 9.71 11.88 7.95" fill="#9cebff"/>
+      <path d="M12.49,15.84c-1.78-.28-1.85-1.56-1.85-3.63H7.11c0,2.07-.06,3.35-1.84,3.63a1,1,0,0,0-.89,1h9A1,1,0,0,0,12.49,15.84Z" fill="url(#stand)"/>
+    </symbol>
+  </defs>
+  <rect x="0" y="0" width="1024" height="318" fill="#ffffff"/>
+  <text x="32" y="49" font-size="29" font-weight="600">Orders rollout: 2 of 16 VMs in scope</text>
+
+  <g id="canary">
+    <rect x="32" y="76" width="286" height="214" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="52" y="108" font-size="19" font-weight="600">Wave 1: Canary</text>
+    <use xlink:href="#vm" x="52" y="131" width="37" height="37"/>
+    <text x="103" y="158" font-size="23" font-weight="600">orders-01</text>
+    <text x="52" y="197" font-size="17">First replica to receive the patch.</text>
+    <text x="52" y="241" font-size="17">Patch operator acts under the</text>
+    <text x="52" y="265" font-size="17">initial change approval.</text>
+  </g>
+  <g id="later">
+    <rect x="338" y="76" width="286" height="214" rx="8" fill="#f7f4fb" stroke="#baabcd"/>
+    <text x="358" y="108" font-size="19" font-weight="600">Wave 2: Later</text>
+    <use xlink:href="#vm" x="358" y="131" width="37" height="37"/>
+    <text x="409" y="158" font-size="23" font-weight="600">orders-02</text>
+    <text x="358" y="197" font-size="17">Serves orders during wave 1.</text>
+    <text x="358" y="241" font-size="17">Orders owner approves after</text>
+    <text x="358" y="265" font-size="17">reviewing canary health.</text>
+  </g>
+  <g id="excluded">
+    <rect x="656" y="76" width="336" height="214" rx="8" fill="#f6f7f9" stroke="#bcc8cf" stroke-dasharray="6 4"/>
+    <text x="677" y="108" font-size="19" font-weight="600">Excluded from both waves</text>
+    <g aria-hidden="true">
+      <use xlink:href="#vm" x="678" y="124" width="23" height="23"/><use xlink:href="#vm" x="716" y="124" width="23" height="23"/>
+      <use xlink:href="#vm" x="754" y="124" width="23" height="23"/><use xlink:href="#vm" x="792" y="124" width="23" height="23"/>
+      <use xlink:href="#vm" x="830" y="124" width="23" height="23"/><use xlink:href="#vm" x="868" y="124" width="23" height="23"/>
+      <use xlink:href="#vm" x="906" y="124" width="23" height="23"/>
+      <use xlink:href="#vm" x="678" y="151" width="23" height="23"/><use xlink:href="#vm" x="716" y="151" width="23" height="23"/>
+      <use xlink:href="#vm" x="754" y="151" width="23" height="23"/><use xlink:href="#vm" x="792" y="151" width="23" height="23"/>
+      <use xlink:href="#vm" x="830" y="151" width="23" height="23"/><use xlink:href="#vm" x="868" y="151" width="23" height="23"/>
+      <use xlink:href="#vm" x="906" y="151" width="23" height="23"/>
+    </g>
+    <text x="677" y="199" font-size="18" font-weight="600">14 VMs across five workloads</text>
+    <text x="677" y="230" font-size="17">Includes payments-01.</text>
+    <text x="677" y="265" font-size="17">No orders patch assignment.</text>
+  </g>
+</svg>

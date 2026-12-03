@@ -4,7 +4,7 @@ title: Use Azure Static Web Apps with a data API
 metadata:
   title: Use Azure Static Web Apps with a data API
   description: "Learn how to use Azure Static Web Apps as a front end that consumes a Data API builder endpoint hosted in Azure Container Apps or Azure App Service."
-  ms.date: 08/11/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit

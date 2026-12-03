@@ -27,7 +27,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/implement-transactions-transact-sql/index.yml
   title: Implement transactions with Transact-SQL
   description: "Implement transactions with Transact-SQL"
-  ms.date: 08/11/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: module-standard-task-based

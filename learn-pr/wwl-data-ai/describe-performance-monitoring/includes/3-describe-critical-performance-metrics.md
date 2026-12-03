@@ -24,9 +24,9 @@ The following example demonstrates creating an alert for a virtual machine named
 
 Regardless the scope of the alert, the creation process is the same.
 
-From the alerts screen, select **New Alert Rule**. If an alert is created from within the scope of a resource, the resource values should be populated for you. You can see that the resource is the *SQL2019* virtual machine, the subscription is *Dev-Test-Lab* and the resource group in which it resides is *SQLPlayground*.
+From the alerts screen, select **Create** > **Alert rule**. If you create an alert from a resource, its scope is prepopulated. In this example, the resource is the *SQL2019* virtual machine, the subscription is *Dev-Test-Lab*, and the resource group is *SQLPlayground*.
 
-Under the Condition section, select **Add**:
+On the **Condition** tab, select the signal to monitor:
 
 :::image type="content" source="../media/module-44-optimize-resources-final-06.png" alt-text="A screenshot of the create rule page on Azure portal":::
 
@@ -44,15 +44,15 @@ Both types of alerts offer Booleans operators such as the 'greater than' or 'les
 
 After you create the alert, in order to notify administrators or launch an automation process, an action group needs to be configured.
 
-Defining an action group is optional, and if one isn't configured the alert will just log the notification to storage with no further action. You can create a new action group from the metrics screen, by selecting **Add** next to Action Groups. 
+Defining an action group is optional. Without one, the alert appears in Azure Monitor, but no notifications or automated actions run. On the **Actions** tab, select an existing action group or create one.
 
 :::image type="content" source="../media/module-44-optimize-resources-final-09.png" alt-text="A screenshot of where the create action group option is located when creating a new alert":::
 
-Once you select **Create Action Group**, you see the following screen. You name the action group and define an alert and the response. In this example, the administrator receives an email notification if the alert condition is triggered.
+When you create an action group, provide its name and configure its notifications and actions. In this example, the administrator receives an email notification if the alert condition is triggered.
 
 :::image type="content" source="../media/module-44-optimize-resources-final-10.png" alt-text="A screenshot of add action group page when creating a new alert":::
 
- You can configure the email or SMS details by selecting **Edit Details** under **Configure**, or by adding a new action, which will also bring up the configuration screen.
+On the action group's **Notifications** tab, select **Email/SMS message/Push/Voice** and configure the notification details.
 
 :::image type="content" source="../media/module-44-optimize-resources-final-11.png" alt-text="A screenshot of email/SMS message/push/voice page used for notification preferences when creating a new alert":::
 
@@ -79,4 +79,4 @@ You're also able to select a smaller window of time such as the last 30 minutes,
 
 ## SQL Server metrics that matter
 
-Microsoft SQL Server is a well instrumented piece of software that collects a great deal of performance metadata. The database engine has metrics that can be monitored to help identify and improve performance-related issues. Some operating system metrics are only viewable from within performance monitor while others can be accessed through T-SQL queries, in particular, by selecting from the dynamic management views (DMVs). There are some metrics that are exposed in both locations so knowing where to identify specific metrics is important. One example of data that can only be captured from DMVs is data and transaction log file read/write latency as exposed in `sys.dm_os_volume_stats`. On the other hand, an example of an OS metric that isn't available directly through SQL Server is the seconds per disk read and write for the disk volume. Combining these two metrics can help you gain better understand if a performance issue is related to database structure or a physical storage bottleneck.
+Microsoft SQL Server is a well instrumented piece of software that collects a great deal of performance metadata. The database engine has metrics that can be monitored to help identify and improve performance-related issues. Some operating system metrics are only viewable from within performance monitor while others can be accessed through T-SQL queries, in particular, by selecting from the dynamic management views (DMVs). There are some metrics that are exposed in both locations so knowing where to identify specific metrics is important. For example, use the read/write counts and I/O stall times from [`sys.dm_io_virtual_file_stats`](/sql/relational-databases/system-dynamic-management-views/sys-dm-io-virtual-file-stats-transact-sql) to calculate average read/write latency for data and transaction log files. Performance Monitor provides average seconds per disk read and write for the disk volume. Combining file-level and volume-level measurements helps determine whether a performance issue is related to database activity or the underlying storage.

@@ -2,7 +2,7 @@
 
 ## Optimize query processing with IQP
 
-SQL Server 2025 takes [Intelligent Query Processing (IQP)](/sql/relational-databases/performance/intelligent-query-processing) to the next level by combining traditional plan optimization with AI-driven insights and support for modern data types. These enhancements allow the engine to adapt dynamically to workload patterns, optimize queries involving JSON and RegEx, and even fine-tune execution strategies using machine learning. For developers and DBAs, this means faster queries, better concurrency, and improved performance for real-time analytics and semi-structured data—all without manual tuning.
+SQL Server 2025 expands [Intelligent Query Processing (IQP)](/sql/relational-databases/performance/intelligent-query-processing) with features that use runtime feedback and multiple query plans to adapt to workload patterns. These query optimization features don't require an external AI model.
 
 The query processor optimizes execution plans based on workload patterns and system resources. Key improvements include:
 
@@ -27,13 +27,13 @@ Query Store capabilities in SQL Server 2025 include:
    - Support for Always On availability groups
    - Consistent monitoring in distributed environments
 
-- **Automatic query optimization**
+- **Query plan management**
    - Detection and correction of query regressions
-   - Index recommendations based on query patterns
-   - Plan improvement suggestions
+   - Comparison of execution plans and runtime statistics
+   - Plan forcing to address regressions
 
-- **Distributed workload insights**
-   - Cross-database query monitoring
+- **Per-database workload insights**
+   - Query history within each enabled database
    - Performance tracking across replicas
    - Resource usage analysis
 
@@ -61,7 +61,7 @@ New capabilities that aim to boost reliability, speed, and ease of maintenance, 
 Together, these features deliver greater efficiency and resilience for modern data environments.
 
 - **Tempdb space resource governance:** Control and limit tempdb space usage per workload group, preventing runaway queries from consuming excessive temporary storage
-- **Accelerated Database Recovery (ADR) in tempdb:** Fast recovery of tempdb after unexpected shutdowns, reducing database downtime and improving system availability
+- **Accelerated Database Recovery (ADR) in tempdb:** Supports faster transaction rollback and aggressive log truncation in tempdb; tempdb is still recreated when SQL Server starts
 - **Support for tempdb in Linux:** Use memory-backed temporary file systems in Linux for improved tempdb performance and reduced I/O latency
 - **Columnstore index maintenance improvements:** Enhanced maintenance operations for columnstore indexes, including better compression and more efficient segment elimination
 - **Automated change tracking cleanup:** Automatic maintenance of change tracking tables, reducing manual overhead and ensuring optimal performance

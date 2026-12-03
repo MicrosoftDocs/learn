@@ -1,10 +1,10 @@
 ### YamlMime:ModuleUnit
 uid: learn.wwl.create-stored-procedures-table-valued-functions.use-dynamic-sql-exec-sp-execute-sql
-title: Use dynamic SQL with EXEC and sp-execute-sql
+title: Use dynamic SQL with EXEC and sp_executesql
 metadata:
-  title: Use dynamic SQL with EXEC and sp-execute-sql
-  description: "Use dynamic SQL with EXEC and sp-execute-sql"
-  ms.date: 08/11/2026
+  title: Use dynamic SQL with EXEC and sp_executesql
+  description: "Use dynamic SQL with EXEC and sp_executesql"
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit

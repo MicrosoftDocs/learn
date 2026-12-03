@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 08/05/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -28,17 +28,17 @@ quiz:
     - content: "Third normal form"
       isCorrect: false
       explanation: "That's incorrect. Third normal form wouldn't be a good fit for a data warehouse structure."
-  - content: "What is the minimum number of rows you need to bulk insert into a columnstore index?"
+  - content: "What is the minimum bulk-load batch size that can load directly into a compressed rowgroup in a clustered columnstore index?"
     choices:
     - content: "102,400"
       isCorrect: true
-      explanation: "That's correct. 102,400 is the minimum number of rows to bulk insert into a columnstore index, fewer rows will use a normal insert operation."
+      explanation: "That's correct. A batch of at least 102,400 rows can load directly into a compressed rowgroup. Smaller batches load into delta rowgroups."
     - content: "1,000,000"
       isCorrect: false
-      explanation: "That's incorrect. While this row count would be bulk inserted, it's well above the minimum."
+      explanation: "That's incorrect. This batch can load directly into a compressed rowgroup, but it's larger than the minimum."
     - content: "1000"
       isCorrect: false
-      explanation: "That's incorrect. This row count wouldn't be bulk loaded."
+      explanation: "That's incorrect. A bulk-load batch this small goes to a delta rowgroup rather than directly to a compressed rowgroup."
   - content: "Which index type is recommended for queries that run large aggregation workloads?"
     choices:
     - content: "Columnstore index"

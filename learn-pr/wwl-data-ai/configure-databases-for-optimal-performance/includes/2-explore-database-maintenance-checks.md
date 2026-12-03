@@ -14,19 +14,19 @@ A reorganization of an index is an online operation that will defrag the leaf le
 
 A rebuild can be either online or offline depending on the command executed or the edition of SQL Server being utilized. An offline rebuild process will drop and re-create the index itself. If you can do so online, a new index is built in parallel to the existing index. Once the new index has been built, the existing one is dropped and then the new one will be renamed to match the old index name. Keep in mind that the online version requires more space as the new index is built in parallel to the existing index.
 
-The common guidance for index maintenance is:
+Historical starting points for evaluating index maintenance are:
 
 - **> 5% but < 30%** - Reorganize the index
 
 - **`>` 30%** - Rebuild the index
 
-Use these numbers as general recommendations. Depending on your workload and data, you may need to be more assertive, or in some cases you may be able to defer index maintenance for databases that mostly perform queries that seek specific pages.
+Don't use these percentages alone to schedule maintenance. Measure the effect of fragmentation and page density on your workload, and compare any improvement with the CPU, I/O, log, and storage costs of maintenance. For example, databases that mostly seek specific pages might not benefit from defragmentation. See [Optimize index maintenance](/sql/relational-databases/indexes/reorganize-and-rebuild-indexes).
 
 The SQL Server and Azure SQL platforms offer DMVs that allow you to detect fragmentation in your objects. The most commonly used DMVs for this purpose are `sys.dm_db_index_physical_stats` for b-tree indexes, and `sys.dm_db_column_store_row_group_physical_stats` for columnstore indexes.
 
 One other thing to note is that index rebuilds cause the statistics on the index to be updated, which can further help performance. Index reorganization doesn't update statistics.
 
-Microsoft introduced resumable rebuild index operations with SQL Server 2017. Resumable rebuild index operations option provides more flexibility in controlling how much time a rebuild operation might impose on a given instance. With SQL Server 2019, the ability to control an associated maximum degree of parallelism was introduced further providing more granular control to database administrators.
+Microsoft introduced resumable online index rebuilds in SQL Server 2017 so administrators can pause and resume supported rebuild operations. SQL Server 2019 adds resumable online index creation. The `MAXDOP` option controls the degree of parallelism for supported index operations; it isn't a SQL Server 2019-only capability.
 
 ## Statistics
 
@@ -53,7 +53,7 @@ WHERE user_created = 1
 
 ### Create statistics
 
-When you have `AUTO_CREATE_STATISTICS` option to `ON`, the query optimizer creates statistics on the indexed column by default. The query optimizer also creates statistics for single columns in query predicates.
+Creating an index creates statistics on its key columns, independently of `AUTO_CREATE_STATISTICS`. When `AUTO_CREATE_STATISTICS` is `ON`, the query optimizer also creates single-column statistics for query predicate columns that don't already have a histogram in an existing statistics object.
 
 These methods provide high-quality query plans for most queries. At times, you may need to create more statistics using `CREATE STATISTICS` statement to improve specific query plans.
 

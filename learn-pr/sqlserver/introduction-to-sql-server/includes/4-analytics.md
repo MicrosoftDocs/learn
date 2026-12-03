@@ -7,7 +7,7 @@ SQL Server 2025 enhances analytics capabilities for reporting, analysis, and dat
 
 Database mirroring is like having a real-time copy of your database running on a separate server. Think of it as creating an exact mirror image that stays synchronized with your main database. In SQL Server 2025's context, this mirroring specifically focuses on creating copies for analytical purposes in Microsoft Fabric, rather than just for backup and failover.
 
-The following diagram illustrates SQL Server 2025's modern mirroring architecture. On the left, you see the source SQL Server database where your operational data resides. The Change Feed technology (shown in the middle) - a new feature in SQL Server 2025 that replaces the traditional [Change Data Capture](/sql/relational-databases/track-changes/about-change-data-capture-sql-server) - continuously monitors for any data changes in your source database. When changes occur, they're captured and streamed directly to Microsoft Fabric's OneLake storage. The Resource Governor, represented by the gears icon, ensures this process runs smoothly by managing system resources. Blue arrows indicate the data flow path, demonstrating how your data moves from the source system to the analytics platform while maintaining near real-time synchronization.
+The following diagram illustrates SQL Server 2025's modern mirroring architecture. On the left, you see the source SQL Server database where your operational data resides. The change feed technology (shown in the middle) captures changes for Fabric mirroring in SQL Server 2025. Mirroring from SQL Server 2016 through 2022 uses [Change Data Capture](/sql/relational-databases/track-changes/about-change-data-capture-sql-server) instead; CDC remains a separate SQL Server feature. Changes are streamed directly to Microsoft Fabric's OneLake storage. Resource Governor, represented by the gears icon, helps manage resource usage. Blue arrows indicate the data flow while maintaining near real-time synchronization.
 
 :::image type="content" source="../media/sql-2005-mirroring.png" alt-text="Diagram showing SQL Server 2025's mirroring architecture with data flow from SQL Server through Change Feed to Microsoft Fabric's OneLake." :::
 
@@ -64,16 +64,16 @@ The following table outlines key reporting capabilities in Power BI Report Serve
 |---------|-------------|---------------|
 | Unified reporting | Create and manage paginated and interactive reports in one platform | [Paginated reports](/power-bi/paginated-reports/paginated-reports-report-builder-power-bi) |
 | Data modeling | Build reusable semantic models for consistent reporting | [Data modeling guide](/power-bi/transform-model/desktop-modeling-view) |
-| Power BI integration | Use Power BI features including visualizations and AI capabilities | [Prepare your data for AI](/power-bi/create-reports/copilot-prepare-data-ai) |
+| Power BI reports | Host supported interactive Power BI reports on-premises; cloud features such as Copilot aren't available in Report Server | [Compare Report Server and the Power BI service](/power-bi/report-server/compare-report-server-service) |
 | Cloud migration | Migrate to cloud services while preserving existing reports | [Migration guide](/power-bi/report-server/migrate-report-server) |
 
 > [!NOTE]
-> SQL Server 2025 licenses include Power BI Report Server at no extra cost.
+> SQL Server 2025 Standard and Enterprise licenses include Power BI Report Server rights. Review the applicable licensing terms before deployment.
 
 > [!IMPORTANT]
 > [SQL Server Reporting Services (SSRS)](/sql/reporting-services/create-deploy-and-manage-mobile-and-paginated-reports) transitions to [Power BI Report Server](/power-bi/report-server/get-started) as the default reporting solution in SQL Server 2025.
 
-For organizations currently using SQL Server Reporting Services (SSRS), Microsoft continues to provide support for both SQL Server 2025 and all in-market versions. The migration from SSRS to [Power BI Report Server](/power-bi/report-server/get-started) is designed to be straightforward, with most RDL report assets being fully compatible with the new platform.
+SQL Server 2025 doesn't include a new SSRS release. Existing in-market SSRS versions remain supported according to their lifecycles. Review the migration guidance when moving existing reports to [Power BI Report Server](/power-bi/report-server/get-started).
 
 ## Optimize Analysis Services performance
 

@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 08/11/2026
+  ms.date: 12/02/2026
   author: jupadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -35,17 +35,17 @@ quiz:
     - content: It's no longer dependent on the volume of data in the database.
       isCorrect: true
       explanation: Correct. The time needed to create database backups or to scale up or down with Hyperscale isn't dependent on the volume of data in the database.
-  - content: What is the main difference between geo-replication and auto-failover groups in terms of replication type?
+  - content: Which replication type do active geo-replication and failover groups use?
     choices:
     - content: Geo-replication uses synchronous replication, while auto-failover groups use asynchronous replication.
       isCorrect: false
-      explanation: Incorrect. Geo-replication uses asynchronous replication, while auto-failover groups use synchronous replication.
+      explanation: Incorrect. Both active geo-replication and failover groups use asynchronous replication.
     - content: Both geo-replication and auto-failover groups use asynchronous replication.
-      isCorrect: false
-      explanation: Incorrect. Geo-replication uses asynchronous replication, while auto-failover groups use synchronous replication.
-    - content: Geo-replication uses asynchronous replication, while auto-failover groups use synchronous replication.
       isCorrect: true
-      explanation: Correct. Geo-replication uses asynchronous replication that can cause data lag, while auto-failover groups use synchronous replication ensuring the secondary database is always in sync with the primary.
+      explanation: Correct. Failover groups use active geo-replication, which replicates asynchronously and can lose data during a forced failover.
+    - content: Geo-replication uses asynchronous replication, while auto-failover groups use synchronous replication.
+      isCorrect: false
+      explanation: Incorrect. Failover groups also use asynchronous replication, so a secondary database can lag behind the primary.
   - content: What is the main function of Microsoft Copilot in Azure SQL Database?
     choices:
     - content: It allows database administrators to manage developers' tasks.

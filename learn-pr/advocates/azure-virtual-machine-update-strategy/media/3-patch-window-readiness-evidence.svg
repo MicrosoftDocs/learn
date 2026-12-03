@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="452" viewBox="0 0 1024 452" role="img" aria-labelledby="readiness-title"
+     font-family="Segoe UI, Arial, sans-serif" fill="#172b3b">
+  <title id="readiness-title">Diagram that shows six readiness checks used to approve or hold a VM patch window.</title>
+  <defs>
+    <!-- Azure-Icons: compute/10021-icon-service-Virtual-Machine.svg -->
+    <linearGradient id="screen" x1="8.88" y1="12.21" x2="8.88" y2=".21" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0078d4"/><stop offset=".82" stop-color="#5ea0ef"/>
+    </linearGradient>
+    <linearGradient id="stand" x1="8.88" y1="16.84" x2="8.88" y2="12.21" gradientUnits="userSpaceOnUse">
+      <stop offset=".15" stop-color="#ccc"/><stop offset="1" stop-color="#707070"/>
+    </linearGradient>
+    <symbol id="vm" viewBox="0 0 18 18">
+      <rect x="-.12" y=".21" width="18" height="12" rx=".6" fill="url(#screen)"/>
+      <polygon points="11.88 4.46 11.88 7.95 8.88 9.71 8.88 6.21 11.88 4.46" fill="#50e6ff"/>
+      <polygon points="11.88 4.46 8.88 6.22 5.88 4.46 8.88 2.71 11.88 4.46" fill="#c3f1ff"/>
+      <polygon points="8.88 6.22 8.88 9.71 5.88 7.95 5.88 4.46 8.88 6.22" fill="#9cebff"/>
+      <polygon points="5.88 7.95 8.88 6.21 8.88 9.71 5.88 7.95" fill="#c3f1ff"/>
+      <polygon points="11.88 7.95 8.88 6.21 8.88 9.71 11.88 7.95" fill="#9cebff"/>
+      <path d="M12.49,15.84c-1.78-.28-1.85-1.56-1.85-3.63H7.11c0,2.07-.06,3.35-1.84,3.63a1,1,0,0,0-.89,1h9A1,1,0,0,0,12.49,15.84Z" fill="url(#stand)"/>
+    </symbol>
+  </defs>
+  <rect x="0" y="0" width="1024" height="452" fill="#ffffff"/>
+  <use xlink:href="#vm" x="32" y="23" width="41" height="41"/>
+  <text x="88" y="54" font-size="29" font-weight="600">Evidence for each VM before patching</text>
+
+  <g id="guest">
+    <rect x="32" y="86" width="304" height="124" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="51" y="121" font-size="21" font-weight="600">1. Guest support</text>
+    <text x="51" y="156" font-size="17">Supported image and region</text>
+    <text x="51" y="184" font-size="17">Agent ready; no extension errors</text>
+  </g>
+  <g id="source">
+    <rect x="360" y="86" width="304" height="124" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="379" y="121" font-size="21" font-weight="600">2. Update source</text>
+    <text x="379" y="156" font-size="17">Fresh, successful source scan</text>
+    <text x="379" y="184" font-size="17">Eligible updates recorded</text>
+  </g>
+  <g id="orchestration">
+    <rect x="688" y="86" width="304" height="124" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="707" y="121" font-size="21" font-weight="600">3. Scheduled patching</text>
+    <text x="707" y="156" font-size="17">VM settings confirm</text>
+    <text x="707" y="184" font-size="17">Customer Managed Schedules</text>
+  </g>
+  <g id="restart">
+    <rect x="32" y="228" width="304" height="124" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="51" y="263" font-size="21" font-weight="600">4. Restart state</text>
+    <text x="51" y="298" font-size="17">Guest and Update Manager agree</text>
+    <text x="51" y="326" font-size="17">No unresolved pending restart</text>
+  </g>
+  <g id="capacity">
+    <rect x="360" y="228" width="304" height="124" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="379" y="263" font-size="21" font-weight="600">5. Health and capacity</text>
+    <text x="379" y="298" font-size="17">Order lookup works on the canary</text>
+    <text x="379" y="326" font-size="17">Other replicas can carry the load</text>
+  </g>
+  <g id="recovery">
+    <rect x="688" y="228" width="304" height="124" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="707" y="263" font-size="21" font-weight="600">6. Recovery and access</text>
+    <text x="707" y="298" font-size="17">Tested restore meets owner limits</text>
+    <text x="707" y="326" font-size="17">Private access without VM Agent</text>
+  </g>
+  <g id="approve">
+    <rect x="32" y="376" width="468" height="52" rx="8" fill="#eff8f4" stroke="#96b9ac"/>
+    <text x="51" y="409" font-size="19" font-weight="600">All six confirmed: approve the window.</text>
+  </g>
+  <g id="hold">
+    <rect x="524" y="376" width="468" height="52" rx="8" fill="#fff8ef" stroke="#cda474"/>
+    <text x="543" y="409" font-size="19" font-weight="600">Any failed or unknown: hold the change.</text>
+  </g>
+</svg>

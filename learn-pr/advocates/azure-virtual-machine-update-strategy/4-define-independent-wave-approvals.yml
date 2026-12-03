@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-update-strategy.define-independent-wave-approvals
+metadata:
+  title: "Define Independent Wave Approvals"
+  description: "Choose a canary, separate patch schedules, and set workload-specific approval criteria for each wave."
+  ms.date: 11/30/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Define independent wave approvals"
+durationInMinutes: 8
+content: |
+  [!include[](includes/4-define-independent-wave-approvals.md)]

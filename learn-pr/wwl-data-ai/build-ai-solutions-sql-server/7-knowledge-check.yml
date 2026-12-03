@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 08/11/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -56,7 +56,6 @@ quiz:
     - content: "Allow all generated queries to execute without validation"
       isCorrect: false
       explanation: "Incorrect. Allowing all queries without validation could result in destructive operations like deleting or modifying data."
-    - content: "Validate generated SQL to ensure only read-only operations are permitted"
+    - content: "Enforce least-privilege database permissions and validate generated SQL"
       isCorrect: true
-      explanation: "Correct. Safety guardrails should validate AI-generated SQL queries to prevent operations like DROP, DELETE, UPDATE, INSERT, ALTER, and CREATE, ensuring users can only query data, not modify it."
-
+      explanation: "Correct. Use a restricted database principal, structural query validation, and resource limits. A keyword blocklist alone doesn't enforce read-only access."

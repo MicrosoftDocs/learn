@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 08/11/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -27,7 +27,7 @@ quiz:
     choices:
     - content: It's used to create a backup of the database for recovery purposes.
       isCorrect: false
-      explanation: Incorrect. While DACPAC can be used for backup, its primary purpose is to package database changes for deployment.
+      explanation: Incorrect. A DACPAC packages the database schema for deployment, not a database backup for recovery.
     - content: It simplifies the process of deploying database changes by packaging them into a data-tier Application Component (DAC) package.
       isCorrect: true
       explanation: Correct. DACPAC deployment packages database changes, ensuring consistency and reliability in database deployments.
@@ -45,5 +45,4 @@ quiz:
     - content: Azure Pipelines are used to store the data of the application.
       isCorrect: false
       explanation: Incorrect. Azure Pipelines don't store data, they build, test, and deploy code.
-
 

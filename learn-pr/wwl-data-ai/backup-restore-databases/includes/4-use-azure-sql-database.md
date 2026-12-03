@@ -1,5 +1,5 @@
 
-Back up and restore on SQL Server PaaS offering work differently than on IaaS. Backups are generated automatically for Azure SQL Database, and Azure SQL Managed Instance. A full backup is created once a week, a differential every 12 hours, and transaction log backups every 5 to 10 minutes. All backups are located in read-access, geo-redundant (RA-GRS) blobs replicated to a datacenter that is paired based on Azure rules. That means backups are safe from an outage in a single data center.
+Back up and restore on SQL Server PaaS offering work differently than on IaaS. Backups are generated automatically for Azure SQL Database, and Azure SQL Managed Instance. For SQL Managed Instance and non-Hyperscale SQL Database tiers, full backups are generally created weekly, differential backups every 12 or 24 hours, and transaction log backups approximately every 10 minutes, depending on activity and compute size. Hyperscale uses storage snapshots for backups. Geo-redundant backup storage is the default, but you can select other supported redundancy options. Locally redundant backups don't protect against the loss of their storage location, and locally redundant or zone-redundant backups don't support geo-restore. For service-specific details, see automated backups for [SQL Database](/azure/azure-sql/database/automated-backups-overview) and [SQL Managed Instance](/azure/azure-sql/managed-instance/automated-backups-overview).
 
 ## Database backup and restore for SQL Database
 
@@ -9,12 +9,12 @@ SQL Database can assist you to be compliant with mandatory backups for regulator
 
 :::image type="content" source="../media/module-77-high-availability-final-16.png" alt-text="Configuring automated backups for Azure SQL Database":::
 
-If the server containing the database is deleted, all backups are deleted at the same time, and there's no way to recover them. If the server isn't deleted but the database is, you can restore the database normally.
+If the logical server containing the database is deleted, its databases and point-in-time restore backups are also deleted. However, previously configured long-term retention (LTR) backups remain available for restoring databases to another server. After server deletion, use Azure CLI or PowerShell to view and restore those LTR backups. If only the database is deleted, you can restore it within its backup retention period. See [Restore a database from a backup](/azure/azure-sql/database/recovery-using-backups).
 
 Both SQL Database, and SQL Managed Instance have a feature called Accelerated Database Recovery (ADR). This feature is enabled by default, and its purpose is to decrease the time it takes to deal with long running transactions so they don't affect the recovery time. Although Accelerated Database Recovery was developed for Azure and was originally an Azure-based feature, ADR was implemented in SQL Server 2019 as well.
 
 > [!NOTE]
-> You can't restore SQL Database Azure SQL Managed Instance backups on SQL Database.
+> You can't restore Azure SQL Managed Instance backups to Azure SQL Database.
 
 Automated database backups are also avaialable on [Azure SQL Managed Instance](/azure/azure-sql/managed-instance/automated-backups-overview). SQL Server Database Engine backups are automatically managed by Microsoft, and stored on Microsoft-managed Azure Storage accounts.
 
@@ -26,7 +26,7 @@ To restore a database to a specific point in time on SQL Database, you can use e
 
 The following image shows the SQL Database restore page on Azure portal, where you can restore a database to a specific point in time.
 
-Restore in place isn't supported on SQL Database, and SQL Managed Instance. You need to make sure the database doesn't exist before attempting the restore operation. By default, point in time retention policy is set to seven days, and you can change it to up to 35-days.
+Restore in place isn't supported on SQL Database, and SQL Managed Instance. You need to make sure the destination database name doesn't already exist before attempting the restore operation. By default, point-in-time retention is seven days, and you can configure it from one to 35 days. Basic databases in SQL Database support one to seven days.
 
 ### Restore a deleted database
 
@@ -42,7 +42,7 @@ Azure manages backups for databases in SQL Managed Instance automatically, and t
 
 You can also manually back up, and restore databases with SQL Managed Instance using the same backup to URL/restore from URL functionality found in SQL Server covered earlier. That requires the use of credentials to access the Azure Blob Storage container. SQL Database doesn't support this feature.
 
-You can only generate a `COPY_ONLY` backup since SQL Managed Instance is maintaining the log chain. A sample backup statement would look like:
+You can only generate a `COPY_ONLY` backup since SQL Managed Instance is maintaining the log chain. Manual `COPY_ONLY` backups aren't supported for databases encrypted with service-managed transparent data encryption (TDE). Use automatic backups and point-in-time restore, or use customer-managed TDE for manual backups. See the [SQL Managed Instance backup restrictions](/azure/azure-sql/managed-instance/transact-sql-tsql-differences-sql-server#backup). For a database that meets these requirements, a sample backup statement is:
 
 ```sql
 BACKUP DATABASE contoso
@@ -51,4 +51,4 @@ WITH COPY_ONLY
 ```
 
 > [!NOTE]
-> You can't restore SQL Database SQL Managed Instance backups on SQL Database.
+> You can't restore Azure SQL Managed Instance backups to Azure SQL Database.

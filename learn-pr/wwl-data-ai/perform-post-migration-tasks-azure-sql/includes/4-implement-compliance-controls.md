@@ -99,6 +99,6 @@ Data masking is a simple and lightweight feature, and it's ideal for many scenar
 
 ### Import and export data
 
-Copying data from a masked column to another table using `SELECT INTO` or `INSERT INTO` results in masked data in the target table.
+Copying data from a masked column to another table using `SELECT INTO` or `INSERT INTO` results in masked data in the target table when the user doesn't have `UNMASK` permission.
 
-When a user without `UNMASK` privilege runs SQL Server Import and Export, the exported data file contains masked data, and the imported database will contain inactively masked data.
+When a user without `UNMASK` privilege runs SQL Server Import and Export, the exported data file contains masked data, and the imported database contains statically masked data.

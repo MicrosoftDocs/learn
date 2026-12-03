@@ -67,18 +67,18 @@ Azure provides seamless backup and restore capabilities for SQL Database. Here a
 
 ### Continuous backup
 
-Azure SQL Database ensures regular backups, continuously copying them to read-access geo-redundant storage (RA-GRS). Full backups occur weekly, differential backups every 12 to 24 hours, and transaction log backups every 5 to 10 minutes.
+Azure SQL Database creates automated backups using geo-redundant storage by default, with other backup storage redundancy options available. For service tiers other than Hyperscale, full backups occur weekly, differential backups every 12 to 24 hours, and transaction log backups approximately every 10 minutes. Hyperscale uses storage snapshots for backups.
 
 ### Geo-Restore
 
 With geo-redundant backups by default, you can easily restore databases to different regions, useful for less strict disaster recovery scenarios. Backup storage is billed separately but created at no extra cost with the maximum size of the selected data tier. Geo-restore duration depends on database size, transaction logs, and simultaneous restore requests.
 
 > [!NOTE]
-> Geo-restore is available when the backup storage redundancy property is set to ***geo-redundant backup storage***.
+> Geo-restore is available when backup storage redundancy is set to **geo-redundant** or **geo-zone-redundant** storage.
 
 ### Point-in-Time Restore (PITR)
 
-Allows you to configure a specific point-in-time retention policy for each database, ranging from 1 to 35 days (default is seven days). You can also restore databases to a specific point in time within the same server using Azure portal, PowerShell, CLI, or REST API.
+Allows you to configure a specific point-in-time retention policy for each database, ranging from 1 to 35 days (default is seven days). For Basic databases, the range is 1 to 7 days. You can also restore databases to a specific point in time within the same server using Azure portal, PowerShell, CLI, or REST API.
 
 ### Long-Term Retention (LTR)
 
@@ -94,12 +94,11 @@ Automatic tuning is a powerful built-in feature that applies machine learning to
 
 Currently, automatic tuning includes the following features:
 
-- Identifying Expensive Queries
 - Forcing the Last Good Execution Plan
 - Adding Indexes
 - Removing Indexes
 
-Azure services use advanced algorithms to determine the best indexes for your query patterns. These indexes are initially tested on a copy of your database before being applied to the live environment, ensuring minimal disruption.
+Azure services analyze your workload to identify index recommendations. Automatic tuning applies enabled recommendations to your database, monitors their effect on performance, and reverts changes that don't improve performance.
 
 All databases inherit their configuration from the parent server, and you can easily disable this feature if needed. This flexibility allows developers to maintain control while benefiting from automated performance enhancements.
 
@@ -125,6 +124,9 @@ The [elastic job](/azure/azure-sql/database/elastic-jobs-overview) feature serve
 With elastic jobs, you can execute T-SQL commands across various target deployments, including SQL Databases, SQL Database elastic pools, and SQL Databases in shard maps. These database resources can span different Azure subscriptions and regions. The parallel execution capability is useful for automating database maintenance tasks, ensuring efficiency and consistency across your deployments.
 
 ## Move data using SQL Data Sync
+
+> [!IMPORTANT]
+> SQL Data Sync retires on September 30, 2027. Plan to migrate existing synchronization workloads to an alternative solution. For guidance, see [SQL Data Sync retirement](/azure/azure-sql/database/sql-data-sync-retirement-migration).
 
 [SQL Data Sync](/azure/azure-sql/database/sql-data-sync-data-sql-server-sql-database) enables incremental synchronization of data across multiple databases, whether they're running on SQL Database or on-premises SQL Server. This feature is useful for offloading intensive production workloads to a separate database for analytics or unplanned operations.
 

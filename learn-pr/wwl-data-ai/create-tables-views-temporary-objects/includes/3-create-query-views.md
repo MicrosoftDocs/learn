@@ -1,6 +1,6 @@
-Views are saved queries that you can create in your databases. A single view can reference one or more tables. And, just like a table, a view consists of rows and columns of data. You can use views as a source for your queries in much the same way as tables. However, views don't persistently store data; the definition of your view is unpacked at runtime and the source objects are queried.
+Views are saved queries that you can create in your databases. A single view can reference one or more tables. And, just like a table, a view consists of rows and columns of data. You can use views as a source for your queries in much the same way as tables. However, nonindexed views don't persistently store data; the definition of your view is unpacked at runtime and the source objects are queried.
 
-The apparent similarity between a table and a view provides an important benefit. Your applications can be written to use views instead of the underlying tables, shielding the application from making changes to the tables. This provides you with an additional layer of security for your data.
+The apparent similarity between a table and a view provides an important benefit. Your applications can be written to use views instead of the underlying tables, shielding the application from changes to the tables. With appropriate permissions, views also let you grant access to selected data without granting direct access to the underlying tables.
 
 As long as the view continues to present the same structure to the calling application, the application will also receive consistent results.  This way, views can be considered an application programming interface (API) to a database for purposes of retrieving data.
 
@@ -30,7 +30,7 @@ The `WITH` clause supports the following view attributes:
 | `VIEW_METADATA` | Returns view metadata (rather than base-table metadata) to client APIs. |
 
 > [!NOTE]
-> The `ORDER BY` clause is not permitted in a view definition unless the view uses a TOP, OFFSET/FETCH, or FOR XML element.
+> In a view definition, `ORDER BY` can determine which rows `TOP` or `OFFSET/FETCH` selects. It doesn't guarantee the order of query results. To sort results, use `ORDER BY` in the query that reads the view.
 
 
 For example, to create a view named **Sales.CustOrders** based on a custom `SELECT` statement that encompasses multiple tables, you could write the following query:

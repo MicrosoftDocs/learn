@@ -31,8 +31,8 @@ Before starting the migration, ensure you have:
 
 1. **Azure CLI installed** with the `datamigration` extension
 2. **Azure Database Migration Service** created in your subscription
-3. **Target Azure SQL Database** provisioned with the schema already deployed
-4. **Self-hosted integration runtime** configured for connectivity to your source SQL Server
+3. **Target Azure SQL Database** provisioned, with the schema migrated before you copy data
+4. **Self-hosted integration runtime** registered with your migration service and configured for connectivity to your source and target
 
 To install the Azure CLI datamigration extension, run:
 
@@ -47,8 +47,8 @@ First, create an Azure Database Migration Service to orchestrate your migration 
 ```azurecli
 # Create the Azure Database Migration Service
 az datamigration sql-service create \
-    --resource-group "<YourResourceGroup>" \              # Name of your Azure resource group
-    --sql-migration-service-name "<YourMigrationService>" \  # Name for the migration service
+    --resource-group "<YourResourceGroup>" \
+    --sql-migration-service-name "<YourMigrationService>" \
     --location "<YourLocation>"                            # Azure region (e.g., eastus2, westus)
 ```
 
@@ -71,20 +71,20 @@ Create a new database migration to copy data from the source to target:
 ```azurecli
 # Create a database migration to Azure SQL Database
 az datamigration sql-db create \
-    --resource-group "<YourResourceGroup>" \            # Name of your Azure resource group
-    --sqldb-instance-name "<YourTargetServer>" \        # Name of the target Azure SQL Database server
-    --target-db-name "<YourTargetDB>" \                 # Name of the target database
-    --source-database-name "<YourSourceDB>" \           # Name of the source database
+    --resource-group "<YourResourceGroup>" \
+    --sqldb-instance-name "<YourTargetServer>" \
+    --target-db-name "<YourTargetDB>" \
+    --source-database-name "<YourSourceDB>" \
     --source-sql-connection authentication="SqlAuthentication" \
-        data-source="<YourSourceServer>" \              # Source SQL Server hostname or IP
-        user-name="<YourSourceUser>" \                  # Source SQL Server username
-        password="<YourSourcePassword>" \               # Source SQL Server password
+        data-source="<YourSourceServer>" \
+        user-name="<YourSourceUser>" \
+        password="<YourSourcePassword>" \
         encrypt-connection=true \
         trust-server-certificate=true \
     --target-sql-connection authentication="SqlAuthentication" \
-        data-source="<YourTargetServer>.database.windows.net" \  # Target Azure SQL Database server
-        user-name="<YourTargetUser>" \                  # Target database username
-        password="<YourTargetPassword>" \               # Target database password
+        data-source="<YourTargetServer>.database.windows.net" \
+        user-name="<YourTargetUser>" \
+        password="<YourTargetPassword>" \
         encrypt-connection=true \
         trust-server-certificate=true \
     --scope "/subscriptions/<YourSubscription>/resourceGroups/<YourResourceGroup>/providers/Microsoft.Sql/servers/<YourTargetServer>" \
@@ -114,7 +114,7 @@ az datamigration sql-db create \
         password="<YourTargetPassword>" \
         encrypt-connection=true \
         trust-server-certificate=true \
-    --table-list "[Person].[Person]" "[Person].[EmailAddress]" "[Sales].[Customer]" \  # Specify tables to migrate
+    --table-list "[Person].[Person]" "[Person].[EmailAddress]" "[Sales].[Customer]" \
     --scope "/subscriptions/<YourSubscription>/resourceGroups/<YourResourceGroup>/providers/Microsoft.Sql/servers/<YourTargetServer>" \
     --migration-service "/subscriptions/<YourSubscription>/resourceGroups/<YourResourceGroup>/providers/Microsoft.DataMigration/sqlMigrationServices/<YourMigrationService>"
 ```
@@ -151,18 +151,20 @@ az datamigration sql-db show \
 
 This command returns detailed information about the migration, including the current status and any errors encountered.
 
-### Wait for migration completion
+### Wait for migration resource creation
 
-You can use the `wait` command to pause script execution until the migration completes:
+You can use the `wait` command to pause script execution until the migration resource is provisioned:
 
 ```azurecli
-# Wait for the migration to complete before continuing
+# Wait for the migration resource to be provisioned
 az datamigration sql-db wait \
     --resource-group "<YourResourceGroup>" \
     --sqldb-instance-name "<YourTargetServer>" \
     --target-db-name "<YourTargetDB>" \
-    --created                                           # Wait until migration is created/completed
+    --created
 ```
+
+The `--created` condition checks that the resource's provisioning state is `Succeeded`. It doesn't confirm that data copying has finished. Continue checking `az datamigration sql-db show` until the migration status is `Succeeded`, then validate the target database before cutover.
 
 ### Cancel a migration
 
@@ -212,19 +214,19 @@ $targetPass = ConvertTo-SecureString "<YourTargetPassword>" -AsPlainText -Force
 
 # Start the database migration to Azure SQL Database
 New-AzDataMigrationToSqlDb `
-    -ResourceGroupName "<YourResourceGroup>" `              # Name of your Azure resource group
-    -SqlDbInstanceName "<YourTargetServer>" `               # Name of the target Azure SQL Database server
+    -ResourceGroupName "<YourResourceGroup>" `
+    -SqlDbInstanceName "<YourTargetServer>" `
     -Kind "SqlDb" `
-    -TargetDbName "<YourTargetDB>" `                        # Name of the target database
-    -SourceDatabaseName "<YourSourceDB>" `                  # Name of the source database
+    -TargetDbName "<YourTargetDB>" `
+    -SourceDatabaseName "<YourSourceDB>" `
     -SourceSqlConnectionAuthentication SQLAuthentication `
-    -SourceSqlConnectionDataSource "<YourSourceServer>" `   # Source SQL Server hostname or IP
-    -SourceSqlConnectionUserName "<YourSourceUser>" `       # Source SQL Server username
+    -SourceSqlConnectionDataSource "<YourSourceServer>" `
+    -SourceSqlConnectionUserName "<YourSourceUser>" `
     -SourceSqlConnectionPassword $sourcePass `
     -Scope "/subscriptions/<YourSubscription>/resourceGroups/<YourResourceGroup>/providers/Microsoft.Sql/servers/<YourTargetServer>" `
     -TargetSqlConnectionAuthentication SQLAuthentication `
     -TargetSqlConnectionDataSource "<YourTargetServer>.database.windows.net" `
-    -TargetSqlConnectionUserName "<YourTargetUser>" `       # Target database username
+    -TargetSqlConnectionUserName "<YourTargetUser>" `
     -TargetSqlConnectionPassword $targetPass `
     -MigrationService "/subscriptions/<YourSubscription>/resourceGroups/<YourResourceGroup>/providers/Microsoft.DataMigration/SqlMigrationServices/<YourMigrationService>"
 ```
@@ -248,7 +250,7 @@ New-AzDataMigrationToSqlDb `
     -TargetSqlConnectionDataSource "<YourTargetServer>.database.windows.net" `
     -TargetSqlConnectionUserName "<YourTargetUser>" `
     -TargetSqlConnectionPassword $targetPass `
-    -TableList "[Person].[Person]", "[Person].[EmailAddress]" `  # Specify tables to migrate
+    -TableList "[Person].[Person]", "[Person].[EmailAddress]" `
     -MigrationService "/subscriptions/<YourSubscription>/resourceGroups/<YourResourceGroup>/providers/Microsoft.DataMigration/SqlMigrationServices/<YourMigrationService>"
 ```
 

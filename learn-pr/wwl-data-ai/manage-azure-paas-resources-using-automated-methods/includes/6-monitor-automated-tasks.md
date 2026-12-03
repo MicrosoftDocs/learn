@@ -34,8 +34,8 @@ Alternatively, you can specify a dimension. For example, you can define that an 
 
 Next, configure an action group. An action group is a collection of actions that you can use across multiple alerts, including email notifications, runbooks, webhooks, and more.
 
->[NOTE] 
->You can combine Azure Automation with Azure Alerts action groups to initiate an Automation runbook when an alert is raised.
+> [!NOTE]
+> You can combine Azure Automation with Azure Alerts action groups to initiate an Automation runbook when an alert is raised.
 
 ### Activity log
 

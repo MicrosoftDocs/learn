@@ -22,7 +22,7 @@ The keywords `BEGIN TRANSACTION` and either `COMMIT` or `ROLLBACK` start and end
 
 ## Implicit transactions
 
-Implicit transaction mode is opt-in via `SET IMPLICIT_TRANSACTIONS ON`. When enabled, SQL Server automatically starts a new transaction as soon as the previous one completes—no explicit `BEGIN TRANSACTION` is required, but each transaction must still be explicitly ended with `COMMIT` or `ROLLBACK`. Implicit transaction mode is uncommon in new code and most often shows up when `SET ANSI_DEFAULTS ON` is active.
+Implicit transaction mode is opt-in via `SET IMPLICIT_TRANSACTIONS ON`. When enabled, SQL Server automatically starts a new transaction when a qualifying statement runs and no transaction is active—no explicit `BEGIN TRANSACTION` is required, but each transaction must still be explicitly ended with `COMMIT` or `ROLLBACK`. Implicit transaction mode is uncommon in new code and most often shows up when `SET ANSI_DEFAULTS ON` is active.
 
 ## ACID characteristics
 Online Transactional Processing (OLTP) systems require transactions to meet "ACID" characteristics:

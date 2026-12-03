@@ -4,7 +4,7 @@ title: Examine checkpoint and parallel processing
 metadata:
   title: Examine Checkpoint and Parallel Processing
   description: "Learn how to implement checkpoints for workflow resilience and parallel processing for improved performance in PowerShell Workflow runbooks. Understand Checkpoint-Workflow and Parallel keywords."
-  ms.date: 10/08/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="500" viewBox="0 0 1024 500" role="img" aria-labelledby="outcomes-title"
+     font-family="Segoe UI, Arial, sans-serif" fill="#172b3b">
+  <title id="outcomes-title">Diagram that shows six patch campaign outcomes and distinguishes known unfinished work from missing or conflicting evidence.</title>
+  <defs>
+    <!-- Azure-Icons: compute/10021-icon-service-Virtual-Machine.svg -->
+    <symbol id="vm" viewBox="0 0 18 18">
+      <defs>
+        <linearGradient id="screen" x1="8.88" y1="12.21" x2="8.88" y2=".21" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#0078d4"/><stop offset=".82" stop-color="#5ea0ef"/>
+        </linearGradient>
+        <linearGradient id="stand" x1="8.88" y1="16.84" x2="8.88" y2="12.21" gradientUnits="userSpaceOnUse">
+          <stop offset=".15" stop-color="#ccc"/><stop offset="1" stop-color="#707070"/>
+        </linearGradient>
+      </defs>
+      <rect x="-.12" y=".21" width="18" height="12" rx=".6" fill="url(#screen)"/>
+      <polygon points="11.88 4.46 11.88 7.95 8.88 9.71 8.88 6.21 11.88 4.46" fill="#50e6ff"/>
+      <polygon points="11.88 4.46 8.88 6.22 5.88 4.46 8.88 2.71 11.88 4.46" fill="#c3f1ff"/>
+      <polygon points="8.88 6.22 8.88 9.71 5.88 7.95 5.88 4.46 8.88 6.22" fill="#9cebff"/>
+      <polygon points="5.88 7.95 8.88 6.21 8.88 9.71 5.88 7.95" fill="#c3f1ff"/>
+      <polygon points="11.88 7.95 8.88 6.21 8.88 9.71 11.88 7.95" fill="#9cebff"/>
+      <path d="M12.49,15.84c-1.78-.28-1.85-1.56-1.85-3.63H7.11c0,2.07-.06,3.35-1.84,3.63a1,1,0,0,0-.89,1h9A1,1,0,0,0,12.49,15.84Z" fill="url(#stand)"/>
+    </symbol>
+  </defs>
+  <rect x="0" y="0" width="1024" height="500" fill="#ffffff"/>
+  <use xlink:href="#vm" x="32" y="19" width="42" height="42"/>
+  <text x="89" y="48" font-size="29" font-weight="600">Classify each VM's patch attempt</text>
+  <text x="89" y="76" font-size="17">Use the campaign evidence, not the installation status alone.</text>
+
+  <g id="successful">
+    <rect x="32" y="98" width="470" height="118" rx="8" fill="#eff8f4" stroke="#96b9ac"/>
+    <text x="52" y="131" font-size="22" font-weight="600">Successful</text>
+    <text x="52" y="159" font-size="17">Right target; selected updates accounted for.</text>
+    <text x="52" y="181" font-size="17">Required reboots complete; handlers passed;</text>
+    <text x="52" y="203" font-size="17">the owner accepts workload health.</text>
+  </g>
+  <g id="failed">
+    <rect x="522" y="98" width="470" height="118" rx="8" fill="#fff5f3" stroke="#d19b96"/>
+    <text x="542" y="131" font-size="22" font-weight="600">Failed</text>
+    <text x="542" y="161" font-size="17">A required action or workload check failed.</text>
+    <text x="542" y="191" font-size="17">Stop promotion and assign someone to fix it.</text>
+  </g>
+  <g id="canceled">
+    <rect x="32" y="230" width="470" height="118" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="52" y="263" font-size="22" font-weight="600">Canceled</text>
+    <text x="52" y="291" font-size="17">Save the Cancelled response for the timely request.</text>
+    <text x="52" y="315" font-size="17">Confirm in each target's history that installation</text>
+    <text x="52" y="337" font-size="17">never started for this run.</text>
+  </g>
+  <g id="skipped-or-excluded">
+    <rect x="522" y="230" width="470" height="118" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="542" y="263" font-size="22" font-weight="600">Skipped or excluded</text>
+    <text x="542" y="293" font-size="17">Record why the VM or update was not patched:</text>
+    <text x="542" y="323" font-size="17">outside scope, ineligible, or skipped by the run.</text>
+  </g>
+  <g id="pending">
+    <rect x="32" y="362" width="470" height="118" rx="8" fill="#fff8ef" stroke="#bc915a"/>
+    <text x="52" y="395" font-size="22" font-weight="600">Pending</text>
+    <text x="52" y="425" font-size="17">Known work remains, such as a required reboot.</text>
+    <text x="52" y="455" font-size="17">Assign an owner and a deadline.</text>
+  </g>
+  <g id="unknown">
+    <rect x="522" y="362" width="470" height="118" rx="8" fill="#f4f7f9" stroke="#b6c4ce"/>
+    <text x="542" y="395" font-size="22" font-weight="600">Unknown</text>
+    <text x="542" y="423" font-size="17">Evidence is missing or contradictory.</text>
+    <text x="542" y="447" font-size="17">A missing row or absent handler output proves</text>
+    <text x="542" y="469" font-size="17">neither success nor a skip.</text>
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+A patch wave is a group of VMs that receives updates at the same stage of a rollout. For Contoso's orders service, put the two replicas in different waves so one can keep serving customers while the other restarts. Agree with the orders owner on the evidence needed to start the second wave and who can stop it.
+
+Keep the canary and later waves in **separate maintenance configurations**. List the VMs proposed for the next wave in the change record. Don't schedule them until the application owner reviews the canary results and approves patching those VMs. A start time tomorrow isn't an approval gate: the schedule can run even if nobody reviews today's results.
+
+:::image type="content" source="../media/4-orders-wave-approval.svg" alt-text="Diagram that shows orders-02 serving customers while orders-01 is patched. The orders owner tests the canary before scheduling orders-02.":::
+
+The customer orders campaign covers only `orders-01` and `orders-02`. Approval to patch `orders-01` doesn't authorize patching `orders-02`. The other 14 VMs remain outside its scope; their workload owners approve their own windows. In the change record, use full Azure resource IDs, expected counts, and named owners. The short names identify each replica's role in this example:
+
+| Wave | Membership and purpose | Execution authority |
+|---|---|---|
+| Canary | `orders-01`; the first replica to receive the change | Patch operator, under the initial change approval |
+| Later | `orders-02`; carries traffic while the canary is unavailable | Application owner approves promotion after reviewing canary health |
+| Excluded | All 14 VMs hosting the other five workloads, including `payments-01` for supplier payments | No assignment from the orders campaign |
+
+:::image type="content" source="../media/4-orders-wave-membership.svg" alt-text="Diagram that shows orders-01 in the canary wave, orders-02 in a later wave, and the other 14 VMs outside the orders campaign.":::
+
+Either the patch operator or the application owner can stop promotion. Agree on the release criteria **before** patching: every selected installation accounted for, required reboots completed, the patched instance returned to service with owner approval and serving requests, and sufficient capacity on the other instances. For example, the owner might require five healthy canary observations one minute apart, with zero failed samples, unknown targets, or unexplained errors.
+
+Approve the software change as well as the VM list. For each workload and relevant OS baseline, record the configured update source, classification filters, explicit KB or package selections, exclusions, and the KBs or package versions actually installed on its canary. The customer orders canary doesn't validate payroll, another OS family, or a materially different baseline.
+
+Before approving a later wave, compare its freshly assessed candidate updates with the change exercised on the canary. Update Manager assesses again during installation, so identical classification settings don't guarantee identical updates across runs. A new KB, a different package version, a changed source, or an unexplained difference in applicability needs review. Don't treat a later update as canary-tested merely because the VM list and classification name match.
+
+If approval requires a repeatable update set, use appropriate source approval or snapshot/version controls and confirm that the required updates remain available. A fresh assessment is evidence, not a lock on repository contents. When repeatability can't be established, hold a promotion that depends on it; obtain representative validation and explicit approval for the revised change instead of claiming the original canary already tested it. Different OS baselines can legitimately need different updates; document those differences rather than requiring identical patch lists across the fleet.
+
+:::image type="content" source="../media/4-canary-promotion-criteria.svg" alt-text="Diagram that shows the orders owner checking update outcomes, restarts, capacity, and five healthy samples before releasing the next wave.":::
+
+For an approved canary change, use this scheduling procedure:
+
+1. In **Azure Update Manager > Schedule updates**, create the canary maintenance configuration with scope **Guest**. Record its full ID, time zone, start, duration, recurrence, and end date. UTC avoids ambiguity between the schedule and the event logs.
+1. Allow time to configure the handler and inspect membership. For a `15:00` to `17:00` UTC patch window, creating the schedule by `13:30` gives the operator 90 minutes before installation. If the schedule uses pre-events, finish schedule setup and target-assignment changes before `14:20` (more than 40 minutes before the start). When editing or rescheduling an existing maintenance configuration, especially its trigger time, Microsoft recommends updating it at least one hour before the scheduled run because cached old policies can retain an earlier trigger time. For this `15:00` run, make that change by `14:00` or earlier. The Guest window has an upper limit of 3 hours 55 minutes; a two-hour window doesn't guarantee that all selected updates finish. Reserve time outside it for pre-events and application checks.
+1. Select the approved update classifications, explicit KBs or Linux packages, exclusions, and reboot policy. Reconcile the selected reboot option with any explicit VM-model override before approval. Classifications and explicit inclusions are additive: adding one KB while leaving **Security** selected doesn't restrict the run to that KB. If approval covers only explicitly listed updates, clear the classification selections and add the approved KBs or packages. If approval instead covers the applicable updates in a classification, keep that classification and understand that explicit inclusions can add updates outside it. Review exclusions deliberately and inspect the resulting selection before approval. Update Manager doesn't install driver updates. If approval covers only one occurrence, set the end date before another recurrence can run.
+1. Don't assign production VMs to the schedule until the actual published handler has parsed delivered events and completed its approved checks, cancellation, and post-event actions using a separately approved nonproduction configuration. Endpoint reachability or a queued job alone isn't enough. A named on-call operator must also be available to cancel the run if needed. Add only the approved assignment, confirm the preview, and check that no extra static or subscription-scoped assignment was created. Keep the later configuration unscheduled.
+
+The one-hour advice for changing an existing maintenance configuration is a known-issue mitigation recommendation, not an API minimum, propagation guarantee, or replacement for the more-than-40-minute pre-event assignment freeze. Don't extend it into a universal one-hour requirement for initial creation, every tag change, VM start, or health check.
+
+Inspect the planned occurrences and retain the configuration and run evidence. If the old and new trigger times leave the actual occurrence uncertain, don't assume an edit moved or canceled a pending run. The operator must independently identify the approved occurrence and, when cancellation is required and still timely, request it before the earlier of the event cutoff and ten minutes before the verified start, then confirm `Cancelled`. Hold later waves if timing or cancellation remains unconfirmed.
+
+For example, suppose an assessment shows two applicable Security updates, labeled A and B. Selecting Security and explicitly including A still selects both A and B. To select only A, clear the classification selection and explicitly include A. These labels aren't real KB identifiers. On Linux, select packages by name and check which versions the VM's configured repositories offer. An explicitly selected package can have dependencies, so compare the packages and versions actually installed with the approved change.
+
+:::image type="content" source="../media/4-canary-maintenance-schedule.svg" alt-text="Diagram that shows how the operator creates a Guest schedule, selects updates, and assigns only orders-01 before the patch window.":::
+
+Ensure that permissions are kept separate. The deployment administrator manages configurations and assignments within the approved scope; an authorized role administrator grants access. The patch operator needs assessment, installation, and settings rights on the intended VMs. **Virtual Machine Contributor** includes broad VM operations, so limit its scope if used. The event-subscription creator needs Event Grid event-subscription write access on the configuration. None of these tasks calls for subscription-wide Owner.
+
+:::image type="content" source="../media/4-canary-patch-permissions.svg" alt-text="Diagram that shows which roles can manage assignments, grant access, patch the canary, or subscribe to maintenance events.":::
+
+Update Manager adds no service charge for patching these 16 Azure VMs. Budget for VM compute, disks, private connectivity or Bastion, Automation jobs, Event Grid, recovery capacity, and evidence storage. Deallocation stops VM compute charges, not disk or network resource charges. Don't assume the same Update Manager pricing applies to Azure Arc-enabled servers; charges depend on the machine type and subscription benefits.
+
+:::image type="content" source="../media/4-patch-rollout-costs.svg" alt-text="Diagram that shows no extra Update Manager fee for the 16 Azure VMs and the disk and network costs that can continue after deallocation.":::

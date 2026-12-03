@@ -8,11 +8,11 @@ Next, connect to a data source by selecting **Select data source**. In the **Cho
 
 :::image type="content" source="../media/3-data-source.png" alt-text="Screenshot of the data source selection page for GraphQL in Microsoft Fabric." lightbox="../media/3-data-source.png":::
 
-The data source page shows all the items in your workspace available to connect. Then, you need to select which objects you want expose to the API, then select **Load**.
+The OneLake catalog shows the available data sources. Select a supported source, then select **Connect**. On the **Choose data** page, select the objects you want to expose to the API, then select **Load**.
 
 ## Enable or disable operations
 
-Once you load the data, the GraphQL engine automatically creates queries and mutations for each object you expose.
+Once you load the data, the GraphQL engine automatically creates queries and, for writable sources, mutations for the objects you expose. SQL analytics endpoint sources support queries only.
 
 You can enable or disable specific queries and mutations within the GraphQL schema, providing fine-grained control over API access and usage. This means you can manage API functionalities without changing code or redeploying.
 

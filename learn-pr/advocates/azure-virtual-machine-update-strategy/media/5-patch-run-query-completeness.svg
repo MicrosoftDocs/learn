@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="366" viewBox="0 0 1024 366" role="img" aria-labelledby="query-title"
+     font-family="Segoe UI, Arial, sans-serif" fill="#172b3b">
+  <title id="query-title">Diagram that shows when to compare a patch run's VM list and when Resource Graph results leave membership unknown.</title>
+  <defs>
+    <!-- Azure-Icons: management + governance/10318-icon-service-Resource-Graph-Explorer.svg -->
+    <symbol id="resource-graph" viewBox="0 0 18 18">
+      <linearGradient id="left-node" x1="2.63" y1="5.99" x2="2.63" y2="1.75" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#773adc"/><stop offset="1" stop-color="#b77af4"/>
+      </linearGradient>
+      <linearGradient id="right-node" x1="14.76" y1="6.31" x2="14.76" y2=".85" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#773adc"/><stop offset="1" stop-color="#b77af4"/>
+      </linearGradient>
+      <linearGradient id="lower-node" x1="11.92" y1="17.27" x2="11.92" y2="7.71" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#773adc"/><stop offset="1" stop-color="#b77af4"/>
+      </linearGradient>
+      <path d="M11.56,14.24,1.79,4.35A.77.77,0,0,1,2.34,3H14.76V4.58H4.19l8.47,8.58Z" fill="#b796f9"/>
+      <ellipse cx="2.63" cy="3.87" rx="2.13" ry="2.12" fill="url(#left-node)"/>
+      <ellipse cx="14.76" cy="3.58" rx="2.74" ry="2.73" fill="url(#right-node)"/>
+      <ellipse cx="11.92" cy="13.69" rx="3.47" ry="3.46" fill="url(#lower-node)"/>
+    </symbol>
+    <marker id="arrow" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#466a81"/>
+    </marker>
+  </defs>
+  <rect width="1024" height="366" fill="#ffffff"/>
+  <use xlink:href="#resource-graph" x="32" y="18" width="38" height="38" aria-hidden="true"/>
+  <text x="86" y="47" font-size="29" font-weight="600">Is the patch run's VM list ready to compare?</text>
+
+  <g id="collect">
+    <rect x="32" y="74" width="452" height="100" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="52" y="107" font-size="22" font-weight="600">1. Collect every page</text>
+    <text x="52" y="136" font-size="18">Follow each continuation token</text>
+    <text x="52" y="159" font-size="18">within the time budget.</text>
+  </g>
+  <g id="record">
+    <rect x="540" y="74" width="452" height="100" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="560" y="107" font-size="22" font-weight="600">2. Keep the query context</text>
+    <text x="560" y="136" font-size="18">Save the subscription scope, run ID, and</text>
+    <text x="560" y="159" font-size="18">capture time with the results.</text>
+  </g>
+  <g fill="none" stroke="#466a81" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+    <path d="M489 124H534" marker-end="url(#arrow)"/>
+    <path d="M766 178V212" marker-end="url(#arrow)"/>
+    <path d="M766 193H258V212" marker-end="url(#arrow)"/>
+  </g>
+
+  <g id="compare">
+    <rect x="32" y="218" width="452" height="126" rx="8" fill="#f1f8f2" stroke="#92b599"/>
+    <text x="52" y="251" font-size="22" font-weight="600">Compare with the approved VMs</text>
+    <text x="52" y="283" font-size="18">At least one VM, every page, current data,</text>
+    <text x="52" y="307" font-size="18">and full visibility across the query scope.</text>
+  </g>
+  <g id="unknown">
+    <rect x="540" y="218" width="452" height="126" rx="8" fill="#fff8ef" stroke="#cda474"/>
+    <text x="560" y="251" font-size="22" font-weight="600">Membership unknown</text>
+    <text x="560" y="283" font-size="18">No VMs, a missing page, possibly stale data,</text>
+    <text x="560" y="307" font-size="18">or unverified visibility.</text>
+    <text x="560" y="331" font-size="18">A set comparison can't reveal inaccessible VMs.</text>
+  </g>
+</svg>

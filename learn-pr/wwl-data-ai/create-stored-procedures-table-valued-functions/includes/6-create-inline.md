@@ -1,4 +1,4 @@
-User-defined functions (UDF) are similar to stored procedures in that they're stored separately from tables in the database. These functions accept parameters, perform an action, and then return the action result as a single (scalar) value or a result set (table-valued). You can then use the function in place of a table when writing a `SELECT` statement. User-defined functions are meant to perform calculations and use that result within another statement. Whereas stored procedures can encapsulate the function and statement, and even modify data within the database.
+User-defined functions (UDF) are similar to stored procedures in that they're stored separately from tables in the database. These functions accept parameters, perform an action, and then return the action result as a single (scalar) value or a result set (table-valued). You can use a table-valued function in place of a table in the `FROM` clause of a `SELECT` statement. User-defined functions are meant to perform calculations and use that result within another statement. Whereas stored procedures can encapsulate the function and statement, and even modify data within the database.
 
 We'll review three types of user-defined functions. For more details of the different functions, review the [T-SQL reference documentation](/sql/relational-databases/user-defined-functions/user-defined-functions).
 
@@ -6,7 +6,7 @@ We'll review three types of user-defined functions. For more details of the diff
 
 Inline table-valued functions (TVF) are the simplest function created based on a `SELECT` statement, and they're the preferred choice for performance.
 
-In the following example, a table-valued function is created with an input parameter for **unitprice**.
+In the following example, a table-valued function is created with an input parameter named `@cost`.
 
 ```sql
 CREATE FUNCTION SalesLT.ProductsListPrice(@cost money)  
@@ -18,7 +18,7 @@ RETURN
     WHERE ListPrice > @cost; 
 ```
 
-When the table-valued function is run with a value for the parameter, then all products with a unit price more than this value will be returned.
+When the table-valued function is run with a value for the parameter, then all products with a list price more than this value are returned.
 
 The following code uses the table-valued function in place of a table.
 

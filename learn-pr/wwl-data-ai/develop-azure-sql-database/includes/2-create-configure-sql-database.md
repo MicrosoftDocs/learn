@@ -20,12 +20,13 @@ For more information about creating a resource group using code, see [Manage Azu
 
 When you create a SQL server, the server name must also be unique, and an Admin user must be created, with a strong password.
 
-This example uses Azure CLI to create a SQL server:
+This example uses Azure CLI to create a SQL server. When prompted, enter a password that meets the [SQL administrator password requirements](/azure/azure-sql/database/single-database-create-quickstart).
 
 ```azurecli
 serverName="svr-$randomId"
 adminUser="azureadmin"
-adminPassword="pw-$randomId"
+read -s -p "Enter a strong SQL administrator password: " adminPassword
+echo
 az sql server create --name $serverName --resource-group $resourceGroup --location $location \
 --admin-user $adminUser --admin-password $adminPassword
 ```
@@ -35,10 +36,7 @@ This example uses PowerShell to create a SQL server:
 ```powershell
 $serverName = "svr-$randomId"
 $adminUser = "azureadmin"
-$adminPassword = "pw-$randomId"
-
-$credentials = New-Object -TypeName System.Management.Automation.PSCredential `
--ArgumentList $adminUser, $(ConvertTo-SecureString -String $adminPassword -AsPlainText -Force)
+$credentials = Get-Credential -UserName $adminUser -Message "Enter a strong SQL administrator password"
 
 $server = New-AzSqlServer -ServerName $serverName -ResourceGroupName $resourceGroup `
 -Location $location -SqlAdministratorCredentials $credentials
@@ -77,6 +75,9 @@ $serverFirewallRule
 
 ```
 
+> [!IMPORTANT]
+> A rule with both addresses set to `0.0.0.0` enables **Allow Azure services and resources to access this server**. It permits connection attempts from Azure resources in any customer's subscription, not just your own. For a client connection, use the client's public IP address instead. See [Azure SQL Database IP firewall rules](/azure/azure-sql/database/firewall-configure).
+
 ## Create a database
 
 You're now ready to create an Azure SQL Database on the server you created. In this code example, you'll create the sample database *AdventureWorksLT*. If you want to create an empty database, change the database name, and remove the line with the `--sample-name` parameter.
@@ -84,10 +85,10 @@ You're now ready to create an Azure SQL Database on the server you created. In t
 The following code snippet uses Azure CLI to create the *AdventureWorksLT* database.
 
 ```azurecli
-az sql db create --name AdventureWorksLT
-\ --resource-group $resourceGroup --server $serverName
-\ --sample-name AdventureWorksLT
-\ --edition GeneralPurpose --compute-model serverless --family Gen5 --capacity 2
+az sql db create --name AdventureWorksLT \
+  --resource-group $resourceGroup --server $serverName \
+  --sample-name AdventureWorksLT \
+  --edition GeneralPurpose --compute-model Serverless --family Gen5 --capacity 2
 ```
 
 The following code snippet uses PowerShell to create the *AdventureWorksLT* database.
