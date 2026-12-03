@@ -14,7 +14,7 @@ There are also other benefits that may get you to consider using IaaS platform i
 
 - Configure and manage high availability, disaster recovery, and patching for SQL Server easier than on-premises machines
 - Customized environment with full administrative rights
-- SQL Server instances with up to 64 TB of storage and as many databases as needed
+- SQL Server instances with storage capacity determined by the selected virtual machine and disk configuration
 - Fully supports SQL Server transactional replication, AlwaysOn Availability Groups, Integration Services, Log Shipping to replicate data, and traditional SQL Server backups
 
 In addition, migrating to SQL Server on an Azure Virtual Machine may be an option for legacy systems, where application and database need to coexist in the same server.
@@ -23,7 +23,7 @@ Because of the simple nature of the migration, migrating to this target platform
 
 ## Azure SQL Managed Instance
 
-SQL Managed Instance is an ideal migration destination for organizations seeking a low-effort solution to transfer large numbers of on-premises SQL Server databases to Azure. With broad SQL Server compatibility and network isolation, it simplifies the lift-and-shift process while providing a secure and cost-effective solution. You can backup and restore on-premises databases to SQL Managed Instance, which offers the same features as SQL Database, along with support for larger database sizes (up to 8 TB) and SQL Server features such as SQL Agent, cross-database querying, and replication.
+SQL Managed Instance is an ideal migration destination for organizations seeking a low-effort solution to transfer large numbers of on-premises SQL Server databases to Azure. With broad SQL Server compatibility and network isolation, it simplifies the lift-and-shift process while providing a secure and cost-effective solution. You can back up and restore on-premises databases to SQL Managed Instance. It supports SQL Server features such as SQL Agent, cross-database querying, and replication. Database size limits depend on the service tier and hardware configuration, and its supported features differ from SQL Database; see [Features comparison](/azure/azure-sql/database/features-comparison).
 
 Using Azure SQL Managed Instance brings about the following benefits:
 
@@ -63,11 +63,11 @@ Both single databases and elastic pools can be purchased using either the DTU-ba
 Using a single Azure SQL Database service will suit many business requirements that have databases with predictable performance requirements and it can bring about the following benefits:
 
 - A SQL Server engine compatibility and native virtual network (VNET) support
-- Dynamic scalability with no downtime
+- Dynamic scalability with minimal downtime; applications need retry logic for connections interrupted during scaling
 - Built-in intelligent optimization, global scalability and availability, and advanced security options
 - Eliminates hardware costs and reduces administrative costs
 - Built-in fault tolerance infrastructure capabilities, Azure SQL Database provides features, such as automated backups, Point-In-Time Restore, geo-restore, and active geo-replication to increase business continuity for applications hosting data in Azure SQL Database
-- Databases of up to 4 TB or larger databases that can be horizontally or vertically partitioned using a scale-out pattern
+- Database size limits that depend on the service tier, with [Hyperscale](/azure/azure-sql/database/service-tier-hyperscale) supporting databases larger than the 4-TB limit of General Purpose
 
 ## Azure Synapse Analytics
 
@@ -86,4 +86,4 @@ Don't use Azure Synapse Analytics when your workloads have:
 - Large numbers of singleton select statements
 - High volumes of single row inserts
 - Row-by-row processing needs
-- Incompatible formats (JSON, XML)
+- Dependencies on unsupported dedicated SQL pool data types, such as XML

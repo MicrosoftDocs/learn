@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 07/23/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -17,9 +17,9 @@ quiz:
     - content: "To prevent database users from connecting directly to the database."
       isCorrect: false
       explanation: "Incorrect. Dynamic Data Masking doesn't aim to prevent database users from connecting directly to the database."
-    - content: "To limit exposure of sensitive data, preventing users who shouldn't have access to the data from viewing it."
+    - content: "To limit exposure of sensitive data in query results for users without UNMASK permission."
       isCorrect: true
-      explanation: "Correct. The purpose of dynamic data masking is to limit exposure of sensitive data, preventing users who shouldn't have access to the data from viewing it."
+      explanation: "Correct. Dynamic data masking obscures sensitive values in query results. It doesn't replace access controls or prevent inference attacks."
     - content: "To change the data in the database."
       isCorrect: false
       explanation: "Incorrect. With Dynamic Data Masking, the data in the database isn't changed."
@@ -45,14 +45,14 @@ quiz:
     - content: "Write operations, but only if the primary database is offline."
       isCorrect: false
       explanation: "Incorrect. Even if the primary database is offline, you can't perform write operations on a secondary database."
-  - content: "What happens to client connections during a failover in Azure SQL Managed Instance?"
+  - content: "What should an application do if its connection is interrupted during an Azure SQL Managed Instance failover group failover?"
     choices:
-    - content: "They're automatically redirected to the new primary."
+    - content: "Retry the connection using the unchanged read-write listener endpoint."
       isCorrect: true
-      explanation: "Correct. During a failover, client connections that are using the read-write listener are automatically redirected to the new primary."
-    - content: "They're disconnected and must be manually reconnected."
+      explanation: "Correct. Existing connections can be interrupted. Retry logic reconnects through the listener, whose DNS record points to the new primary."
+    - content: "Wait for the existing connection to remain active on the old primary."
       isCorrect: false
-      explanation: "Incorrect. Client connections are automatically redirected, not disconnected."
-    - content: "They remain connected to the old primary."
+      explanation: "Incorrect. An existing connection can be disconnected during failover and needs to be retried."
+    - content: "Change the connection string to the new primary's instance hostname."
       isCorrect: false
-      explanation: "Incorrect. Connections don't remain connected to the old primary during a failover."
+      explanation: "Incorrect. The read-write listener endpoint remains unchanged, so the application doesn't need a different connection string."

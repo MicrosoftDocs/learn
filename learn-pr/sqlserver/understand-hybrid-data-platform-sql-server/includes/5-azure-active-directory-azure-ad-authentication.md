@@ -46,13 +46,13 @@ To see the Microsoft Entra authentication methods available on SQL Server 2025, 
 
 To run this exercise, make sure you meet these requirements before you start:
 
-* SQL Server 2025 (17.x) is installed.
+* SQL Server 2025 (17.x) on Windows Server is installed.
 * SQL Server is [connected to Azure](/sql/sql-server/azure-arc/connect?tabs=windows) via Azure Arc.
 * [Azure Key Vault](/azure/key-vault/general/overview?azure-portal=true). The user setting up Microsoft Entra admin should have the **Contributor** role on Azure Key Vault.
 * *SQL Server – Azure Arc* resource should have the **Contributor** role for the server.
 
 > [!NOTE]
-> SQL Server 2025 requires Azure Arc connectivity to enable managed identity support and security features like backup to URL with managed identity and Extensible Key Management with Azure Key Vault.
+> This exercise uses the app-registration approach to Microsoft Entra authentication. For SQL Server 2025 on Windows Server, Microsoft recommends the [managed identity setup](/sql/sql-server/azure-arc/microsoft-entra-authentication-with-managed-identity). Outbound managed identity capabilities, such as backup to URL, require managed identity configuration; the app registration alone doesn't enable them.
 
 <a name='configure-microsoft-entra-admin-for-sql-server-using-the-azure-portal'></a>
 

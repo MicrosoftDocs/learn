@@ -4,7 +4,7 @@ title: Mark releases with Git tags
 metadata:
   title: Mark Releases With Git Tags
   description: "Learn how to use Git tags to mark releases and automate version management in your CI/CD workflows."
-  ms.date: 09/26/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

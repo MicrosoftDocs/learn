@@ -7,7 +7,7 @@ Azure SQL Database has a service level agreement, which guarantees availability 
 
 From an application standpoint, you need to code the necessary retry logic because all connections are dropped as part of spinning up the new node and any in flight transactions are lost. This process is considered a best practice for any cloud application, as they should be designed to handle transient failures.
 
-Azure SQL Database and Azure SQL Managed Instance offer the option to create read replicas. These replicas can be used for activities such as reporting, which helps offload work from the primary database. Additionally, read replicas enhance availability by being located in different regions, ensuring that your data remains accessible even if one region experiences issue.
+Azure SQL Database and Azure SQL Managed Instance offer the option to create read replicas. These replicas can be used for activities such as reporting, which helps offload work from the primary database. Local read replicas don't protect against a regional outage. Geo-replicas in another region, configured through active geo-replication or failover groups as appropriate, provide regional disaster recovery.
 
 ## Database availability
 
@@ -20,4 +20,3 @@ In Azure SQL Database and Azure SQL Managed Instance, ADR greatly increases gene
 ## Database consistency
 
 As you learned in the beginning of this module, multiple copies of your data and backups exist both locally and across regions. Regularly, backup and restore integrity checks run. Detection for *lost write* and *stale read* is also in place. You can run `DBCC CHECKDB` (no repair), and `CHECKSUM` is on by default. In the back end, automatic page repair occurs when possible, and there's data integrity error alert monitoring. If there's no impact, repair without notification occurs. If there's an impact, proactive notification is provided.
-

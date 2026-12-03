@@ -5,7 +5,7 @@ metadata:
   zone_pivot_groups: video-or-text
   title: Run and monitor pipelines
   description: "Run and monitor pipelines"
-  ms.date: 9/16/2026
+  ms.date: 12/02/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit

@@ -1,6 +1,6 @@
 SQL Server 2025 introduces native AI capabilities with [vector search](/sql/sql-server/ai/vectors) functionality. This enables semantic search and natural language queries to find relationships in data beyond traditional full-text search capabilities.
 
-Model management in T-SQL allows you to work with models from [Azure OpenAI](/azure/ai-services/openai/overview), [Azure AI Foundry](/azure/ai-foundry/what-is-azure-ai-foundry), and other providers through REST APIs. You can deploy and manage models on-premises or in the cloud using standard T-SQL syntax.
+Model management in T-SQL allows you to register embedding endpoints from [Azure OpenAI](/azure/ai-services/openai/overview) and other supported providers. `CREATE EXTERNAL MODEL` stores connection details for an existing model endpoint; it doesn't deploy or train the model.
 
 The diagram highlights how SQL Server 2025 brings together advanced AI integration, vector search, and seamless model management. With these capabilities, organizations can unlock new insights, enable natural language queries, and build intelligent applications directly on their data platform.
 
@@ -14,11 +14,11 @@ The following table describes key AI capabilities in SQL Server 2025:
 |------------|-------------|---------------|
 | Vector search | Create and query vector embeddings for semantic search and similarity matching | [Vector search](/sql/sql-server/ai/vectors) |
 | Model integration | Run machine learning models within the database engine for real-time scoring | [ML Services overview](/sql/machine-learning/sql-server-machine-learning-services) |
-| T-SQL AI functions | Use built-in functions for text analysis, embedding generation, and model inference | [T-SQL AI reference](/sql/t-sql/functions/ai-functions-transact-sql) |
+| T-SQL AI functions | Split text into chunks and generate embeddings using registered external models | [T-SQL AI reference](/sql/t-sql/functions/ai-functions-transact-sql) |
 | Azure AI connection | Connect to Foundry Tools for more capabilities like computer vision and text analysis | [SQL AI samples](https://github.com/Azure-Samples/SQL-AI-samples) |
 
 > [!TIP]
-> Use the `CREATE EXTERNAL MODEL` statement to register and manage AI models in your database. This provides version control and secure access management for your models.
+> Use the `CREATE EXTERNAL MODEL` statement to register embedding model connection details in your database and grant permissions to the model object.
 
 ## Configure cloud and hybrid features
 
@@ -36,9 +36,8 @@ Let's examine some common implementation scenarios that demonstrate how organiza
 | Scenario | Components Used | Business Value |
 |----------|-----------------|----------------|
 | Real-time fraud detection | Vector search, T-SQL scoring | Immediate transaction verification |
-| Disaster recovery | Azure SQL, geo-replication | Business continuity assurance |
+| Disaster recovery | Azure SQL Managed Instance link | Business continuity assurance |
 | Unified analytics | Hybrid connections, Azure Synapse | Comprehensive data insights |
-| Content analysis | Azure AI Services | Automated data enrichment |
+| Content analysis | Foundry Tools | Automated data enrichment |
 
 SQL Server 2025 empowers organizations to build intelligent, resilient, and scalable data solutions by combining the power of AI with seamless cloud connectivity.
-

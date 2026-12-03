@@ -8,7 +8,7 @@ A new scalar function that returns the current date without a time component.
 It serves as a simpler alternative to `CAST(GETDATE() AS DATE)` and aligns with the ISO SQL standard.
 
 ### DATEADD with bigint support  
-The `DATEADD` function now supports the `bigint` data type for its interval parameter, allowing developers to add large numbers of units to a date without overflow or conversion issues.  
+The `DATEADD` function now supports the `bigint` data type for its interval parameter. The resulting date must still fit within the range of the input date/time data type.
 This enhancement is especially useful for time series calculations or simulations involving long durations.
 
 ### PRODUCT() aggregate function  
@@ -54,7 +54,7 @@ SQL Server 2025 now supports `bigint`, enabling large-scale date manipulations.
 ### Query: Simulate Future Dates Over Long Periods
 
 ```sql
-DECLARE @StartDate DATE = '2025-01-01';
+DECLARE @StartDate DATETIME2(0) = '2025-01-01';
 
 SELECT
     DATEADD(DAY, CAST(365000 AS bigint), @StartDate) AS TenCenturyFuture,
@@ -65,7 +65,7 @@ SELECT
 
 | TenCenturyFuture | MinutesAhead |
 |------------------|---------------|
-| 3025-10-10 | 2044-02-12 10:40:00 |
+| 3024-05-04 00:00:00 | 2044-01-06 10:40:00 |
 
 This function allows precise control for long-term forecasts, time simulations, or scheduling calculations that exceed previous integer limits.
 

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="336" viewBox="0 0 1024 336" role="img" aria-labelledby="replica-title"
+     font-family="Segoe UI, Arial, sans-serif" fill="#172b3b">
+  <title id="replica-title">Diagram that shows how the handler or on-call operator cancels the orders-01 patch run if orders-02 fails its health check.</title>
+  <defs>
+    <!-- Azure-Icons: compute/10021 Virtual Machine and management + governance/00002 Alerts. -->
+    <linearGradient id="screen" x1="8.88" y1="12.21" x2="8.88" y2=".21" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0078d4"/><stop offset=".82" stop-color="#5ea0ef"/>
+    </linearGradient>
+    <linearGradient id="stand" x1="8.88" y1="16.84" x2="8.88" y2="12.21" gradientUnits="userSpaceOnUse">
+      <stop offset=".15" stop-color="#ccc"/><stop offset="1" stop-color="#707070"/>
+    </linearGradient>
+    <symbol id="vm" viewBox="0 0 18 18">
+      <rect x="-.12" y=".21" width="18" height="12" rx=".6" fill="url(#screen)"/>
+      <polygon points="11.88 4.46 11.88 7.95 8.88 9.71 8.88 6.21 11.88 4.46" fill="#50e6ff"/>
+      <polygon points="11.88 4.46 8.88 6.22 5.88 4.46 8.88 2.71 11.88 4.46" fill="#c3f1ff"/>
+      <polygon points="8.88 6.22 8.88 9.71 5.88 7.95 5.88 4.46 8.88 6.22" fill="#9cebff"/>
+      <polygon points="5.88 7.95 8.88 6.21 8.88 9.71 5.88 7.95" fill="#c3f1ff"/>
+      <polygon points="11.88 7.95 8.88 6.21 8.88 9.71 11.88 7.95" fill="#9cebff"/>
+      <path d="M12.49,15.84c-1.78-.28-1.85-1.56-1.85-3.63H7.11c0,2.07-.06,3.35-1.84,3.63a1,1,0,0,0-.89,1h9A1,1,0,0,0,12.49,15.84Z" fill="url(#stand)"/>
+    </symbol>
+    <linearGradient id="alert-fill" x1="9" y1="17.2" x2="9" y2="-3.28" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5e9624"/><stop offset=".18" stop-color="#629c25"/><stop offset=".44" stop-color="#6dae2a"/><stop offset=".73" stop-color="#7fcb30"/><stop offset=".82" stop-color="#86d633"/>
+    </linearGradient>
+    <symbol id="alert" viewBox="0 0 18 18">
+      <path d="M17.5,2.5V13.33a.58.58,0,0,1-.58.58H12.4a.15.15,0,0,0-.15.14V15.8a.28.28,0,0,1-.45.23L9.08,13.94l-.09,0H1.08a.58.58,0,0,1-.58-.58V2.5a.58.58,0,0,1,.58-.59H16.92A.58.58,0,0,1,17.5,2.5Z" fill="url(#alert-fill)"/>
+      <path d="M9.54,9.63H8.38A.36.36,0,0,1,8,9.29L7.8,3.43a.35.35,0,0,1,.35-.36h1.7a.35.35,0,0,1,.35.37L9.89,9.3A.35.35,0,0,1,9.54,9.63Z" fill="#fff"/>
+      <rect x="8.13" y="10.62" width="1.69" height="1.69" rx=".61" fill="#fff"/>
+    </symbol>
+    <marker id="tip" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#466a81"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1024" height="336" fill="#ffffff"/>
+  <text x="32" y="48" font-size="29" font-weight="600">Protect the last serving orders replica</text>
+  <text x="32" y="93" font-size="20" font-weight="600">1. Detect the risk</text>
+  <text x="346" y="93" font-size="20" font-weight="600">2. Act before the cutoff</text>
+  <text x="714" y="93" font-size="20" font-weight="600">3. Confirm the outcome</text>
+
+  <g id="risk">
+    <rect x="32" y="145" width="257" height="126" rx="8" fill="#fff8ef" stroke="#cda474"/>
+    <use xlink:href="#vm" x="48" y="160" width="30" height="30"/>
+    <text x="90" y="182" font-size="19" font-weight="600">orders-02</text>
+    <text x="49" y="209" font-size="17">Health check failed. A restart</text>
+    <text x="49" y="233" font-size="17">of orders-01 could leave no</text>
+    <text x="49" y="257" font-size="17">replica serving orders.</text>
+  </g>
+  <g id="normal-path">
+    <rect x="346" y="116" width="309" height="78" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="364" y="146" font-size="19" font-weight="600">Handler runs</text>
+    <text x="364" y="173" font-size="17">Request cancellation for orders-01.</text>
+  </g>
+  <g id="fallback-path">
+    <rect x="346" y="221" width="309" height="90" rx="8" fill="#f7f4fb" stroke="#baabcd"/>
+    <use xlink:href="#alert" x="363" y="232" width="28" height="28"/>
+    <text x="401" y="252" font-size="19" font-weight="600">Handler never starts</text>
+    <text x="364" y="277" font-size="17">An independent alert prompts</text>
+    <text x="364" y="301" font-size="17">the on-call operator to cancel.</text>
+  </g>
+  <g id="confirmation">
+    <rect x="714" y="145" width="278" height="126" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="733" y="179" font-size="19" font-weight="600">Check the orders-01 run</text>
+    <text x="733" y="211" font-size="17">Look for Cancelled and confirm</text>
+    <text x="733" y="236" font-size="17">that installation did not start.</text>
+  </g>
+  <g id="routes" fill="none" stroke="#466a81" stroke-width="2.25" stroke-linejoin="round" aria-hidden="true">
+    <path d="M290 208H317M317 155V266"/>
+    <path d="M317 155H342" marker-end="url(#tip)"/>
+    <path d="M317 266H342" marker-end="url(#tip)"/>
+    <path d="M656 155H684V266H656"/>
+    <path d="M684 208H710" marker-end="url(#tip)"/>
+  </g>
+</svg>

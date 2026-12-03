@@ -4,7 +4,7 @@ title: Knowledge check
 metadata:
   title: Knowledge check
   description: Knowledge check
-  ms.date: 08/11/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -38,7 +38,7 @@ quiz:
       explanation: "Incorrect. The new Change Feed method uses direct writes to OneLake, with OPDG only for control and command."
     - content: "Uses Change Feed method for direct streaming"
       isCorrect: true
-      explanation: "Correct. SQL Server 2025 replaces CDC with the Change Feed method, enabling direct streaming to OneLake with reduced overhead."
+      explanation: "Correct. Fabric mirroring from SQL Server 2025 uses change feed for direct streaming to OneLake. CDC remains available as a separate SQL Server feature."
     - content: "Requires Arc Agent for authentication"
       isCorrect: false
       explanation: "Incorrect. Arc Agent provides system managed identity but isn't the key improvement over CDC."
@@ -62,7 +62,7 @@ quiz:
     choices:
     - content: "Automatic index recommendations"
       isCorrect: false
-      explanation: "Incorrect. While this is a feature, the key improvement for HA environments is performance monitoring on readable secondaries."
+      explanation: "Incorrect. Automatic index recommendations aren't a SQL Server Query Store feature. The improvement for HA environments is performance monitoring on readable secondaries."
     - content: "Plan improvement suggestions"
       isCorrect: false
       explanation: "Incorrect. Plan improvements are a general feature, not specific to high-availability monitoring."
@@ -71,4 +71,4 @@ quiz:
       explanation: "Correct. Query Store now supports capturing performance data on readable secondary replicas, which is valuable in high-availability environments."
     - content: "Cross-database query monitoring"
       isCorrect: false
-      explanation: "Incorrect. While this is a feature, the specific improvement for HA environments is monitoring on readable secondaries."
+      explanation: "Incorrect. Query Store stores history per database, not as a cross-database monitor. The improvement for HA environments is monitoring on readable secondaries."

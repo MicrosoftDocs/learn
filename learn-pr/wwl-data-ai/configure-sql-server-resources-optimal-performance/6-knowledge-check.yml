@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 08/05/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -35,7 +35,7 @@ quiz:
       explanation: "Incorrect. Query memory grants can be controlled but buffer pool allocation can't."
     - content: "Write IOPs"
       isCorrect: true
-      explanation: "Correct. Resource governor doesn't control write IOPs."
+      explanation: "Correct. Resource Governor can limit physical read and write IOPS per volume for a resource pool."
     - content: "Recompilation"
       isCorrect: false
       explanation: "Incorrect. RG has no control over compilation."
@@ -44,9 +44,9 @@ quiz:
     - content: "Storage configuration"
       isCorrect: true
       explanation: "Correct. The resource provider configures your storage pool."
-    - content: "Availability Groups"
+    - content: "Automatic index tuning"
       isCorrect: false
-      explanation: "Incorrect. The provider doesn't configure this option."
+      explanation: "Incorrect. The extension doesn't provide Azure SQL Database automatic index tuning for SQL Server on a VM."
     - content: "Maintenance plan"
       isCorrect: false
       explanation: "Incorrect. While you can configure backups, you can't configure maintenance plans."

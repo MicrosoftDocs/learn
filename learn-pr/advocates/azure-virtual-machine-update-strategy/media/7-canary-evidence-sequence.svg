@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="468" viewBox="0 0 1024 468" role="img" aria-labelledby="evidence-title"
+     font-family="Segoe UI, Arial, sans-serif" fill="#172b3b">
+  <title id="evidence-title">Diagram that shows the four stages of collecting evidence from orders-01 and when to hold the next patch wave.</title>
+  <defs>
+    <!-- Azure-Icons: compute/10021-icon-service-Virtual-Machine.svg -->
+    <symbol id="vm" viewBox="0 0 18 18">
+      <defs>
+        <linearGradient id="screen" x1="8.88" y1="12.21" x2="8.88" y2=".21" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#0078d4"/><stop offset=".82" stop-color="#5ea0ef"/>
+        </linearGradient>
+        <linearGradient id="stand" x1="8.88" y1="16.84" x2="8.88" y2="12.21" gradientUnits="userSpaceOnUse">
+          <stop offset=".15" stop-color="#ccc"/><stop offset="1" stop-color="#707070"/>
+        </linearGradient>
+      </defs>
+      <rect x="-.12" y=".21" width="18" height="12" rx=".6" fill="url(#screen)"/>
+      <polygon points="11.88 4.46 11.88 7.95 8.88 9.71 8.88 6.21 11.88 4.46" fill="#50e6ff"/>
+      <polygon points="11.88 4.46 8.88 6.22 5.88 4.46 8.88 2.71 11.88 4.46" fill="#c3f1ff"/>
+      <polygon points="8.88 6.22 8.88 9.71 5.88 7.95 5.88 4.46 8.88 6.22" fill="#9cebff"/>
+      <polygon points="5.88 7.95 8.88 6.21 8.88 9.71 5.88 7.95" fill="#c3f1ff"/>
+      <polygon points="11.88 7.95 8.88 6.21 8.88 9.71 11.88 7.95" fill="#9cebff"/>
+      <path d="M12.49,15.84c-1.78-.28-1.85-1.56-1.85-3.63H7.11c0,2.07-.06,3.35-1.84,3.63a1,1,0,0,0-.89,1h9A1,1,0,0,0,12.49,15.84Z" fill="url(#stand)"/>
+    </symbol>
+  </defs>
+  <rect x="0" y="0" width="1024" height="468" fill="#ffffff"/>
+  <use xlink:href="#vm" x="32" y="19" width="43" height="43"/>
+  <text x="90" y="49" font-size="29" font-weight="600">Collect evidence from the orders canary</text>
+
+  <g id="before">
+    <rect x="32" y="78" width="306" height="166" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="50" y="112" font-size="21" font-weight="600">1. Before installation</text>
+    <text x="50" y="147" font-size="17">Confirm source, eligible updates,</text>
+    <text x="50" y="173" font-size="17">reboot state, targets, and PRE_PASS.</text>
+    <text x="50" y="213" font-size="17">Monitor orders-02 independently.</text>
+  </g>
+  <g id="install">
+    <rect x="353" y="78" width="318" height="166" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="371" y="112" font-size="21" font-weight="600">2. Let the run finish</text>
+    <text x="371" y="147" font-size="17">Don't force a restart. In History,</text>
+    <text x="371" y="173" font-size="17">review update and reboot results,</text>
+    <text x="371" y="199" font-size="17">errors, and overruns. Match guest</text>
+    <text x="371" y="225" font-size="17">boot time to the run.</text>
+  </g>
+  <g id="instance">
+    <rect x="686" y="78" width="306" height="166" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="704" y="112" font-size="21" font-weight="600">3. Test the patched VM</text>
+    <text x="704" y="147" font-size="17">Inspect the post-handler job.</text>
+    <text x="704" y="173" font-size="17">Run an order lookup on orders-01.</text>
+    <text x="704" y="213" font-size="17">A load balancer can mask failure.</text>
+  </g>
+
+  <g id="observe">
+    <rect x="32" y="262" width="960" height="122" rx="8" fill="#f3f9f7" stroke="#99bcae"/>
+    <text x="52" y="296" font-size="21" font-weight="600">4. Once orders-01 is reachable</text>
+    <text x="52" y="329" font-size="17">Run five direct checks, one minute apart.</text>
+    <text x="52" y="357" font-size="17">Log UTC time, full VM ID, and result for each.</text>
+    <g id="sample-line" aria-hidden="true">
+      <path d="M536 326H952" fill="none" stroke="#67978b" stroke-width="2.5"/>
+      <g fill="#ffffff" stroke="#347668" stroke-width="2.5">
+        <circle cx="536" cy="326" r="6"/><circle cx="640" cy="326" r="6"/>
+        <circle cx="744" cy="326" r="6"/><circle cx="848" cy="326" r="6"/>
+        <circle cx="952" cy="326" r="6"/>
+      </g>
+    </g>
+    <g font-size="16" text-anchor="middle">
+      <text x="536" y="357">0 min</text><text x="640" y="357">+1</text>
+      <text x="744" y="357">+2</text><text x="848" y="357">+3</text><text x="952" y="357">+4</text>
+    </g>
+  </g>
+  <g id="hold">
+    <rect x="32" y="403" width="960" height="45" rx="6" fill="#fff8ef" stroke="#bc915a"/>
+    <text x="52" y="431" font-size="17" font-weight="600">Hold the next wave for a failed or missing sample, an incomplete required reboot, or an unexplained error.</text>
+  </g>
+</svg>

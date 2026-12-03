@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 08/05/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -46,7 +46,7 @@ quiz:
       explanation: "Correct. The SQL virtual machine resource provider enhances manageability features for SQL Server running on Azure Virtual Machines."
     - content: "Azure Monitor"
       isCorrect: false
-      explanation: "Incorrect. Azure Monitor doesn't include data from within the VM resource."
+      explanation: "Incorrect. Azure Monitor platform metrics don't report SQL Server database file sizes."
     - content: "Database watcher"
       isCorrect: false
       explanation: "Incorrect. Database watcher provides performance data, but doesn't include SQL Server information."

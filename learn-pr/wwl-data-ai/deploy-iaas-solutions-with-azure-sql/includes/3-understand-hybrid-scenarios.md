@@ -43,11 +43,10 @@ Having [**Azure Arc-enabled SQL Servers**](/sql/sql-server/azure-arc/overview) e
 
 ## Security considerations
 
-When deploying a hybrid SQL solution, all core infrastructure, such as Active Directory and DNS, must exist on-premises and in Azure. In addition, secure two-way communication must exist between the on-premises network and Azure. This secured communication can take the form of a [site-to-site (S2S) VPN](/azure/vpn-gateway/tutorial-site-to-site-portal) or a dedicated [ExpressRoute](/azure/expressroute/expressroute-introduction) tunnel. When evaluating different connectivity methods, it's vital to determine the amount of latency acceptable for your organization. Regardless of the solution chosen, network security must also be at the forefront of the implementation.
+When deploying a hybrid SQL solution, plan the required identity and DNS integration for your scenario. If the scenario requires private connectivity between the on-premises network and Azure, you can use a [site-to-site (S2S) VPN](/azure/vpn-gateway/tutorial-site-to-site-portal) or [ExpressRoute](/azure/expressroute/expressroute-introduction). Other scenarios, such as Azure Arc-enabled servers, use outbound connections to Azure services. When evaluating different connectivity methods, it's vital to determine the amount of latency acceptable for your organization. Regardless of the solution chosen, network security must also be at the forefront of the implementation.
 
 :::image type="content" source="../media/module-22-plan-implement-final-12.png" alt-text="A connection diagram depicting an ExpressRoute connection to Azure.":::
 
-The ExpressRoute connections tend to be more costly, but they provide the best security and lowest latency as all communication flows over a direct secured channel independent of the public internet. However, common drawbacks for this solution include overall cost and the inability to apply ExpressRoute between cloud providers in a multicloud solution.
+ExpressRoute connections tend to be more costly, but they provide private connectivity independent of the public internet and can offer lower, more consistent latency. ExpressRoute traffic isn't encrypted by default. Use [ExpressRoute encryption options](/azure/expressroute/expressroute-about-encryption), such as IPsec, when you require encryption for this connection.
 
 ::: zone-end
-

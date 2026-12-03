@@ -1,6 +1,6 @@
 It's helpful to compare the behavior of T-SQL batches, enclosed within a TRY/CATCH block, to the behavior of transactions.
 
-Consider the following code that is inserting two customer orders, requiring a row in the **SalesLT.SalesOrderHeader** table, and one or more rows in the **SalesLT.SalesOrderDetail** table. All the `INSERT` statements are enclosed within the TRY block. 
+Consider the following code that is inserting two customer orders, requiring rows in the **dbo.Orders** and **dbo.OrderDetails** tables. All the `INSERT` statements are enclosed within the TRY block.
 
 * If the first insert fails, execution passes to the CATCH block and no further code is executed. 
 * If the second insert fails, execution passes to the CATCH block and no further code is executed. However, the first insert was successful, and isn't rolled back leaving the database in an inconsistent state. A row was inserted for the order, but no row for the order detail.
@@ -37,4 +37,3 @@ BEGIN CATCH
  ROLLBACK TRANSACTION;
 END CATCH;
 ```
-

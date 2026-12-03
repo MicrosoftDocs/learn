@@ -1,8 +1,8 @@
-SQL Server 2025 introduces new aggregation functions for building JSON arrays, JSON objects, and delimited strings. These additions make it easier to generate structured output such as API responses, reports, or log exports directly from T-SQL queries. The new functions let you move data formatting into the database layer, reducing the need for complex client-side transformation.
+SQL Server 2025 introduces aggregation functions for building JSON arrays and JSON objects. You can combine them with `STRING_AGG`, available since SQL Server 2017, to build delimited strings. These additions make it easier to generate structured output such as API responses, reports, or log exports directly from T-SQL queries. The new functions let you move data formatting into the database layer, reducing the need for complex client-side transformation.
 
 ## Overview of JSON and String Aggregation Functions
 
-Let's look at the three new aggregation functions:
+Let's look at these aggregation functions:
 
 ### JSON_ARRAYAGG  
 Creates a JSON array from the values of an expression. Each row’s value becomes an element in the resulting JSON array. It simplifies generating arrays of values such as lists of IDs or names.
@@ -22,7 +22,7 @@ SQL Server 2025 introduces the ANSI-standard `||` operator as an alternative to 
 `UNISTR()` returns a Unicode string based on escape sequences, enabling you to insert characters by code point or escape notation. It’s useful when authoring scripts that include nonprintable or multilingual characters.
 
 > [!NOTE]
-> `JSON_ARRAYAGG` and `JSON_OBJECTAGG` are in preview for SQL Server 2025 (17.x) and require `PREVIEW_FEATURES` to be enabled: `ALTER DATABASE SCOPED CONFIGURATION SET PREVIEW_FEATURES = ON;`. They are generally available on Azure SQL Database, Azure SQL Managed Instance, and SQL database in Microsoft Fabric.
+> `JSON_OBJECT` constructs an object from specified properties. `JSON_OBJECTAGG` aggregates one key-value expression across rows. Perform separate aggregation stages in a subquery or common table expression rather than nesting aggregate functions.
 
 ## Example 1: Build JSON Arrays and Objects from Query Results
 
@@ -36,9 +36,9 @@ The following query retrieves each customer along with a JSON array of their ord
 SELECT
     C.CustomerID,
     C.FirstName + ' ' + C.LastName AS CustomerName,
-    JSON_OBJECTAGG(
+    JSON_OBJECT(
         'Customer' : C.CustomerID,
-        'Orders'   : JSON_ARRAYAGG(SOH.SalesOrderID)
+        'Orders'   : JSON_QUERY(JSON_ARRAYAGG(SOH.SalesOrderID ORDER BY SOH.SalesOrderID))
     ) AS CustomerSummary
 FROM Sales.Customer AS C
 JOIN Sales.SalesOrderHeader AS SOH
@@ -54,7 +54,19 @@ GROUP BY C.CustomerID, C.FirstName, C.LastName;
 | 11002 | Alicia Tran | {"Customer":11002,"Orders":[43725,43726]} |
 | 11003 | Marco Diaz | {"Customer":11003,"Orders":[43727]} |
 
-In this example, `JSON_ARRAYAGG` collects all order IDs for each customer into a JSON array, and `JSON_OBJECTAGG` wraps the result into a JSON object with clear key-value pairs. The entire structure is produced in one T-SQL query.
+In this example, `JSON_ARRAYAGG` collects ordered IDs for each customer, and the scalar `JSON_OBJECT` wraps the array in an object. `JSON_QUERY` preserves the array as JSON rather than an escaped string. To aggregate these customer objects into a keyed object, use a separate query stage:
+
+```sql
+WITH CustomerOrders AS
+(
+    SELECT CustomerID,
+           JSON_ARRAYAGG(SalesOrderID ORDER BY SalesOrderID) AS Orders
+    FROM Sales.SalesOrderHeader
+    GROUP BY CustomerID
+)
+SELECT JSON_OBJECTAGG(CAST(CustomerID AS NVARCHAR(20)) : JSON_QUERY(Orders))
+FROM CustomerOrders;
+```
 
 ## Example 2: format text output using STRING_AGG
 
@@ -94,21 +106,26 @@ Here, `STRING_AGG` joins product names with commas and ignores NULL entries auto
 You can also use these functions together to prepare structured data for an API response. The following query creates a JSON array of objects where each object contains a customer’s name and comma-delimited product list.
 
 ```sql
-SELECT
-    JSON_ARRAYAGG(
-        JSON_OBJECTAGG(
-            'Customer' : C.FirstName + ' ' + C.LastName,
-            'Products' : STRING_AGG(P.Name, ', ')
-        )
-    ) AS ApiOutput
-FROM Sales.Customer AS C
-JOIN Sales.SalesOrderHeader AS SOH
-    ON C.CustomerID = SOH.CustomerID
-JOIN Sales.SalesOrderDetail AS SOD
-    ON SOH.SalesOrderID = SOD.SalesOrderID
-JOIN Production.Product AS P
-    ON SOD.ProductID = P.ProductID
-GROUP BY C.CustomerID, C.FirstName, C.LastName;
+WITH CustomerProducts AS
+(
+    SELECT
+        C.CustomerID,
+        C.FirstName + ' ' + C.LastName AS CustomerName,
+        STRING_AGG(P.Name, ', ') WITHIN GROUP (ORDER BY P.ProductID) AS Products
+    FROM Sales.Customer AS C
+    JOIN Sales.SalesOrderHeader AS SOH
+        ON C.CustomerID = SOH.CustomerID
+    JOIN Sales.SalesOrderDetail AS SOD
+        ON SOH.SalesOrderID = SOD.SalesOrderID
+    JOIN Production.Product AS P
+        ON SOD.ProductID = P.ProductID
+    GROUP BY C.CustomerID, C.FirstName, C.LastName
+)
+SELECT JSON_ARRAYAGG(
+    JSON_OBJECT('Customer' : CustomerName, 'Products' : Products)
+    ORDER BY CustomerID
+) AS ApiOutput
+FROM CustomerProducts;
 ```
 
 ### Result Sample
@@ -121,8 +138,8 @@ GROUP BY C.CustomerID, C.FirstName, C.LastName;
 ]
 ```
 
-An application directly consumes this structure or exports it as a JSON document through tools like SQL Server Management Studio (SSMS) or Azure Data Studio.
+An application directly consumes this structure or exports it as a JSON document through tools like SQL Server Management Studio (SSMS) or the MSSQL extension for Visual Studio Code.
 
 ## Summary
 
-SQL Server 2025 adds `JSON_ARRAYAGG`, `JSON_OBJECTAGG`, and `STRING_AGG` support to simplify building structured text and JSON output within T-SQL. These functions let you generate application-ready data from queries without external code. Whether you’re preparing JSON payloads, constructing reports, or formatting API responses, these aggregation features make SQL Server 2025 a more versatile platform for modern data applications.
+SQL Server 2025 adds `JSON_ARRAYAGG` and `JSON_OBJECTAGG`, which complement the existing `STRING_AGG` function for building structured text and JSON output within T-SQL. These functions let you generate application-ready data from queries without external code. Whether you’re preparing JSON payloads, constructing reports, or formatting API responses, these aggregation features make SQL Server 2025 a more versatile platform for modern data applications.

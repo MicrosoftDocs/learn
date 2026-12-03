@@ -31,8 +31,8 @@ Public endpoint for SQL Managed Instance helps you connect to the database from 
 
 To enable public endpoint for managed instance, two steps are required. For SoD, you'll need two separate roles, with the following database and network permissions, to complete these steps:
 
-1. A database administrator who has role-based access control permissions in scope Microsoft.Sql/managedInstances/* must run a PowerShell script to enable public endpoint for managed instance.
-1. A network administrator who has role-based access control permissions in scope Microsoft.Network/* must open the port 3342 used by the public endpoint on the network security group (NSG), and provide a UDR route to avoid asymmetric routing.
+1. A database administrator with the required Microsoft.Sql/managedInstances/* permissions enables the public endpoint through the Azure portal, PowerShell, or Azure CLI.
+1. A network administrator with the required Microsoft.Network/* permissions allows authorized source addresses to reach port 3342 through the network security group (NSG). If custom routing is configured, the administrator also ensures that return traffic avoids asymmetric routing.
 
 ## Choose a synchronization method
 
@@ -78,7 +78,7 @@ Replication is one of the few technologies that allows you to replicate parts of
 
 **Requirements**
 
-- Connectivity uses SQL Authentication between replication participants.
+- Configure a supported authentication method between replication participants. Microsoft Entra managed identity authentication is recommended between Azure SQL participants. SQL authentication remains supported.
 - An Azure Storage Account share for the working directory used by replication.
 - Open port 445 (TCP outbound) in the security rules of the managed instance subnet to access the Azure file share.
 - Open port 1433 (TCP outbound) if the publisher or distributor is on a managed instance and the subscriber is on-premises.
@@ -89,7 +89,7 @@ A SQL managed instance must be placed inside an Azure virtual network subnet tha
 
 :::image type="content" source="../media/4-connectivity-architecture-example.png" alt-text="Diagram showing how connectivity takes place in Azure SQL Managed Instance.":::
 
-Users and client applications can connect to the managed instance database through the Azure portal, PowerShell, Azure CLI, and the REST API.
+Users and client applications connect to the database through a SQL client, such as SQL Server Management Studio or an application driver, using the managed instance endpoint. The Azure portal, PowerShell, Azure CLI, and REST API provide management operations for the instance.
 
 All communications are encrypted and signed using certificates. To check the trustworthiness of communicating parties, managed instances constantly verify these certificates through certificate revocation lists. If the certificates are revoked, the SQL managed instance closes the connections to protect the data.
 

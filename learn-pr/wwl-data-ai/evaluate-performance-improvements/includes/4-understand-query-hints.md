@@ -38,7 +38,7 @@ However, there are several query hints available on SQL Server, which are used f
 
 - **`{ LOOP | MERGE | HASH } JOIN`**—specifies all join operations are performed by `LOOP JOIN`, `MERGE JOIN`, or `HASH JOIN` in the whole query. The optimizer chooses the least expensive join strategy from among the options if you specify more than one join hint.
 
-- **`MAXDOP <integer_value>`**—overrides the max degree of parallelism value of `sp_configure`. The query specifying this option also overrides the Resource Governor.
+- **`MAXDOP <integer_value>`**—overrides the max degree of parallelism value of `sp_configure`, but can't exceed a MAXDOP limit enforced by Resource Governor.
 
 You can also apply multiple query hints in the same query. The following example uses the `HASH GROUP` and `FAST <integer_value>` query hints in the same query.
 

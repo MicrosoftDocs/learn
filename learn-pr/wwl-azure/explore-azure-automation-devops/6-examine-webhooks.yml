@@ -4,7 +4,7 @@ title: Examine webhooks
 metadata:
   title: Examine Webhooks
   description: "Learn how to create and configure webhooks to trigger Azure Automation runbooks from external systems using HTTP POST requests. Understand webhook security, parameters, and integration patterns."
-  ms.date: 10/08/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

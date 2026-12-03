@@ -1,5 +1,5 @@
-SQL Server 2025 introduces new functions for string encoding and similarity measurement. These features support secure data transformation, fuzzy matching, and natural-language comparisons directly within T-SQL.  
-They make it easier to detect duplicates, standardize records, or find near matches without relying on external tools or user-defined functions.
+SQL Server 2025 introduces new functions for string encoding and similarity measurement. These features support data encoding and approximate string matching directly within T-SQL.
+They make it easier to detect duplicates, standardize records, or find near matches without relying on external tools or user-defined functions. Base64 is reversible encoding, not encryption, and doesn't protect secrets.
 
 ## Overview of encoding and similarity Functions
 
@@ -9,12 +9,12 @@ Converts a **varbinary** value into a Base64-encoded **varchar** string. Commonl
 ### BASE64_DECODE  
 Converts a Base64-encoded **varchar** string back into **varbinary**. To recover a text string, cast the **varbinary** result: `CAST(BASE64_DECODE(@encoded) AS NVARCHAR(MAX))`.
 
-Together, these two functions help manage secure, portable data exchange between SQL Server and other systems.
+Together, these two functions help manage portable data exchange between SQL Server and other systems.
 
 ---
 
 > [!NOTE]
-> The following fuzzy string matching functions are in preview for SQL Server 2025 (17.x) and require `PREVIEW_FEATURES` to be enabled before use:
+> Fuzzy string matching functions are generally available starting with SQL Server 2025 (17.x) CU11. On earlier builds, they are in preview. If they aren't enabled by default on your build, enable `PREVIEW_FEATURES` before use:
 >
 > ```sql
 > ALTER DATABASE SCOPED CONFIGURATION SET PREVIEW_FEATURES = ON;
@@ -37,22 +37,22 @@ It’s useful for matching names, company records, or user input that might cont
 
 ---
 
-## Example 1: Encode and Decode Sensitive Data
+## Example 1: Encode and decode text
 
-A system administrator wants to store API keys in encoded form to prevent accidental exposure during audits or exports. The keys can be Base64-encoded before being written to a configuration table.
+An application needs to represent text as Base64 in an API payload. The following example encodes and decodes a sample value. Don't use Base64 as a substitute for credential storage or encryption.
 
 ### Query: Encode and Decode Example
 
 ```sql
-DECLARE @ApiKey NVARCHAR(100) = 'AppKey-2025-SECURE';
-DECLARE @Encoded NVARCHAR(MAX);
-DECLARE @Decoded NVARCHAR(MAX);
+DECLARE @ApiKey VARCHAR(100) = 'AppKey-2025-SECURE';
+DECLARE @Encoded VARCHAR(MAX);
+DECLARE @Decoded VARCHAR(MAX);
 
--- Encode the API key (cast nvarchar to varbinary first)
+-- Encode the sample text (cast varchar to varbinary first)
 SET @Encoded = BASE64_ENCODE(CAST(@ApiKey AS VARBINARY(MAX)));
 
--- Decode it back (cast varbinary result back to nvarchar)
-SET @Decoded = CAST(BASE64_DECODE(@Encoded) AS NVARCHAR(MAX));
+-- Decode using the original character type
+SET @Decoded = CAST(BASE64_DECODE(@Encoded) AS VARCHAR(MAX));
 
 SELECT @ApiKey AS OriginalValue, @Encoded AS EncodedValue, @Decoded AS DecodedValue;
 ```
@@ -63,7 +63,7 @@ SELECT @ApiKey AS OriginalValue, @Encoded AS EncodedValue, @Decoded AS DecodedVa
 |----------------|--------------|--------------|
 | AppKey-2025-SECURE | QXBwS2V5LTIwMjUtU0VDVVJF | AppKey-2025-SECURE |
 
-This example shows how data can be safely encoded for storage or transfer and decoded when needed, all within T-SQL.
+This example encodes text for transfer and decodes it using the original character type, all within T-SQL.
 
 ---
 
@@ -100,10 +100,12 @@ ORDER BY EditSimilarity DESC;
 
 | NameA | NameB | EditSteps | EditSimilarity | JaroScore |
 |--------|--------|-----------|----------------|-----------|
-| Jonathon Smith | Jonathan Smith | 1 | 93 | 94 |
-| Jonathan Smith | John Smith | 4 | 77 | 79 |
-| Jonathon Smith | J. Smith | 6 | 68 | 70 |
-| J. Smith | John Smith | 5 | 62 | 66 |
+| Jonathon Smith | Jonathan Smith | 1 | 93 | 97 |
+| Jonathon Smith | John Smith | 4 | 71 | 83 |
+| Jonathan Smith | John Smith | 4 | 71 | 83 |
+| J. Smith | John Smith | 3 | 70 | 87 |
+| Jonathon Smith | J. Smith | 7 | 50 | 68 |
+| Jonathan Smith | J. Smith | 7 | 50 | 68 |
 
 This output shows that "Jonathon Smith" and "Jonathan Smith" are nearly identical, while "J. Smith" and "John Smith" share partial similarity.  
 These scores can help identify probable duplicates before merging or cleaning data.
@@ -122,8 +124,8 @@ SELECT
     @Encoded1 AS EncodedA,
     @Encoded2 AS EncodedB,
     EDIT_DISTANCE_SIMILARITY(
-        CAST(BASE64_DECODE(@Encoded1) AS NVARCHAR(MAX)),
-        CAST(BASE64_DECODE(@Encoded2) AS NVARCHAR(MAX))
+        CAST(BASE64_DECODE(@Encoded1) AS VARCHAR(MAX)),
+        CAST(BASE64_DECODE(@Encoded2) AS VARCHAR(MAX))
     ) AS EditSimilarity;
 ```
 
@@ -131,7 +133,7 @@ SELECT
 
 | EncodedA | EncodedB | EditSimilarity |
 |-----------|-----------|----------------|
-| VXNlci03MTM= | VXNlci03MTNY | 89 |
+| VXNlci03MTM= | VXNlci03MTNY | 88 |
 
 This example shows that even after decoding Base64 values, SQL Server can compute similarity scores without extra processing layers.
 
@@ -140,5 +142,5 @@ This example shows that even after decoding Base64 values, SQL Server can comput
 ## Summary
 
 SQL Server 2025 extends T-SQL with built-in functions for Base64 encoding and string similarity analysis.  
-Developers can now encode, decode, and compare strings directly in SQL queries to enhance data quality, detect near duplicates, and handle secure text transformations.  
+Developers can now encode, decode, and compare strings directly in SQL queries to enhance data quality, detect near duplicates, and handle text transformations.
 These tools simplify tasks that previously required external scripts or CLR integration, improving both performance and maintainability for text-heavy workloads.

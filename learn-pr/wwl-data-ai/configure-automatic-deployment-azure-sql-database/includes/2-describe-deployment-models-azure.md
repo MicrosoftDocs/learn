@@ -16,7 +16,7 @@ In contrast, the imperative model, used by tools like PowerShell and Azure CLI, 
 
 ## Azure portal
 
-The Azure portal is a graphical interface for ARM templates. Any resources you create and deploy using the portal have an ARM template that you can export by selecting **Export template** in the **Automation** section of your resource group. From the exported template, you can also generate the equivalent Bicep file by using the [Bicep decompile](/azure/azure-resource-manager/bicep/decompile) command.
+The Azure portal uses Azure Resource Manager to manage resources. For supported resource types, you can [export a template](/azure/azure-resource-manager/templates/export-template-portal) from your resource group. Exported templates are a starting point and might require changes before redeployment. From the exported template, you can also generate the equivalent Bicep file by using the [Bicep decompile](/azure/azure-resource-manager/bicep/decompile) command.
 
 :::image type="content" source="../media/module-66-automation-final-01.png" alt-text="Screenshot of the export template option on the resource group blade from Azure portal." lightbox="../media/module-66-automation-final-01.png":::
 
@@ -27,4 +27,3 @@ The Azure portal is often the easiest way to get started with Azure. As organiza
 In Azure DevOps Services, deployments are managed using Azure Pipelines, a comprehensive CI/CD service that automates the build, testing, and deployment of your code. You can deploy Azure resources using Bicep files or ARM templates in two ways: by calling a PowerShell script or by defining tasks that stage your artifacts (templates and required secrets) and then deploy the templates. This automation ensures that your deployments are consistent and reliable, reducing the risk of human error.
 
 Continuous integration (CI) complements this by focusing on making small, frequent changes to code and regularly checking it into a version control system. CI automates the build, packaging, and testing of applications, facilitating better collaboration among developers and improving code quality. Continuous delivery (CD) builds on CI by automating the delivery of code changes to the underlying infrastructure, ensuring that your deployments aren't only consistent but also rapid and efficient. Together, Azure Pipelines and CI/CD practices streamline the entire development and deployment process, making it more efficient and reliable.
-

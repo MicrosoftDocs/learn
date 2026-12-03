@@ -23,7 +23,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/write-queries-that-use-window-functions/index.yml
   title: Write queries that use window functions
   description: "This content is a part of Write queries that use window functions."
-  ms.date: 08/12/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: module

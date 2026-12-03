@@ -29,7 +29,7 @@ There are three types of licensing model that can be used for SQL Server virtual
 
 - The **pay-as-you-go (PAYG)** model means that the per-second cost of running the Azure VM includes the cost of the SQL Server license.
 
-- The **bring-your-own-license (BYOL)** model is also known as the Azure Hybrid Benefit (AHB), and it allows you to use your own SQL Server license with a VM running SQL Server, and you only pay for the VM usage. This option is available only for customers who have an Enterprise Agreement.
+- The **Azure Hybrid Benefit (AHB)** model allows you to use eligible SQL Server core licenses with active Software Assurance or eligible subscription licenses, so you pay only for the VM infrastructure. It isn't limited to customers with an Enterprise Agreement.
  
 - The **high availability/disaster recovery (HA/DR) license** model is used for the free HA/DR replica in Azure. If you have [Software Assurance](https://www.microsoft.com/licensing/licensing-programs/software-assurance-default?rtc=1&activetab=software-assurance-default-pivot:primaryr3), you can implement hybrid disaster recovery plans with SQL Server without incurring additional licensing costs for the passive disaster recovery instance.
 
@@ -69,7 +69,7 @@ Many of the database performance tuning options you use to ensure your SQL Serve
 | - | - |
 | Virtual machine    | <ul><li>The minimum virtual machine size that should be selected for Enterprise editions of SQL Server is **DS3_v2** or higher</li><li>For standard or web edition, use **DS2_v2** as a minimum size</li></ul> |
 | Storage            | <ul><li>Use **premium SSDs** for production workloads</li><li>**Standard** storage for dev/test environment</li><li>Make sure that the storage is colocated in the **same location** as the virtual machine</li></ul> |
-| Disks              | <ul><li>Use a minimum of **2 P30 disks** (1 for log files and 1 for data files including TempDB) </li><li>For workloads requiring **~50,000 IOPS**, consider using an Ultra SSD</li><li>Avoid using operating system or temporary disks for database storage or logging</li><li>**Enable read caching** on the disk(s) hosting the data files and TempDB data files</li><li>**Don't enable caching** on disk(s) hosting the log file</li><li>**Stripe** multiple Azure data disks to get increased IO throughput</li><li>**Format** with documented allocation sizes</li><li>Place **TempDB on local SSD** for mission critical SQL Server workloads (after choosing correct VM size)</li></ul> |
+| Disks              | <ul><li>Use separate disks for persistent data and log files, sized for the workload</li><li>For workloads requiring **~50,000 IOPS**, consider using an Ultra SSD</li><li>Avoid using operating system or temporary disks for persistent database data or log files; tempdb can use local temporary SSD storage</li><li>**Enable read caching** on supported disks hosting data files</li><li>**Don't enable caching** on disk(s) hosting the log file</li><li>**Stripe** multiple Azure data disks to get increased IO throughput</li><li>**Format** with documented allocation sizes</li><li>Place **TempDB on local SSD** when available and appropriately sized; follow the storage requirements for your availability configuration</li></ul> |
 | I/O                | <ul><li>**Enable database page compression**</li><li>**Enable instant file initialization** for data files</li><li>**Limit autogrowth** of the database</li><li>**Disable autoshrink** of the database</li><li>Move all databases to data disks, including system databases</li><li>**Move SQL Server error log and trace file** directories to data disks</li><li>**Setup default backup** and **database file** locations</li><li>**Enable locked pages**</li><li>**Apply SQL Server performance fixes**</li></ul> |
 
 There may be specific performance setting that you want to apply that are specific to your workload. Make sure that the settings are tested in a test environment before the migration.
@@ -108,13 +108,13 @@ It's important to consider the business downtime requirements associated with th
 
 The method chosen to migrate the database is typically dependent on how much time the SQL Server databases can be offline. Another factor in your decision might be how much of the process you would like to automate, versus doing the migration manually. There are three types of migrations based on downtime:
 
-- Zero downtime migration
+- Minimal downtime migration
 - Small maintenance window migration
 - Large maintenance window migration
 
-### Zero downtime migration
+### Minimal downtime migration
 
-Mission critical workloads normally require zero downtime migrations. You can use Always On availability groups to replicate data from a SQL Server database to SQL Server on Azure Virtual Machine.
+Mission critical workloads normally require minimal downtime migrations. You can use Always On availability groups to replicate data from a SQL Server database to SQL Server on Azure Virtual Machine. Plan for a short interruption during the final cutover and ensure applications reconnect to the target.
 
 ### Small maintenance window migration
 

@@ -11,9 +11,9 @@ Many DBAs stagger backups of large databases, performing one full backup a week 
 
 ## Best practices for maintenance plans
 
-Maintenance plans not only help you perform database maintenance but also offer options to prune data from the `msdb` database, which serves as the data store for the SQL Server Agent. Also, maintenance plans allow you to specify the removal of older database backups from disk. Removing old backup files reduces the size of your backup volume and helps manage the size of the `msdb` database.
+Maintenance plans not only help you perform database maintenance but also offer options to prune data from the `msdb` database, which serves as the data store for the SQL Server Agent. Also, maintenance plans allow you to specify the removal of older database backups from disk. Removing old backup files reduces the size of your backup volume, while history cleanup manages the size of the `msdb` database.
 
-Ensure that your backup retention period is longer than your consistency check window. For example, if you run a consistency check weekly, you should retain sufficient backup history to recover from potential corruption detected during consistency checks. Note that the backup operation does not detect corruption in a database, so it is possible to have corruption within a backup file. Maintenance plan activities are scheduled as SQL Server Agent jobs for execution.
+Ensure that your backup retention period is longer than your consistency check window. For example, if you run a consistency check weekly, you should retain sufficient backup history to recover from potential corruption detected during consistency checks. Backup checksums can detect some page corruption, but a successful backup doesn't replace `DBCC CHECKDB` or guarantee that the database is free of corruption. Maintenance plan activities are scheduled as SQL Server Agent jobs for execution.
 
 ## Create a maintenance plan
 
@@ -21,13 +21,13 @@ You can create a maintenance plan using SQL Server Management Studio, as shown b
 
 :::image type="content" source="../media/module-66-automation-final-04.png" alt-text="Screenshot showing the Maintenance Plan Wizard screen.":::
 
-The image shows the first screen of the Maintenance Plan Wizard in SQL Server Management Studio (SSMS). You need to specify a name for your maintenance plan and a run-as account. Most maintenance tasks will run as the SQL Server Agent service account, but for security purposes, some tasks may need to run as a different account. For example, if you need to back up to a file share accessible only by a specific account, you would use a proxy user, which is a component of the SQL Server Agent.
+The image shows the first screen of the Maintenance Plan Wizard in SQL Server Management Studio (SSMS). You need to specify a name for your maintenance plan and a run-as account. Most maintenance tasks run as the SQL Server Agent service account, but for security purposes, some tasks may need to run as a different account. For example, you can use a SQL Server Agent proxy account to run an Integration Services package under a specific Windows account.
 
 ## What is a proxy account?
 
 A proxy account is an account with stored credentials that the SQL Server Agent can use to execute specific job steps as a designated user. The login information for this user is stored as a credential in the SQL Server instance. Proxy accounts are typically used when specific job steps require very granular security rights.
 
-Suppose you have a SQL Server Agent job that needs to back up a database to a network file share. If the SQL Server Agent service account does not have access to the file share, you can create a proxy account with the necessary permissions. This proxy account can then be used to run the backup step, ensuring it has the required access rights.
+Suppose you have a SQL Server Agent CmdExec job step that copies files to a network share. You can use a proxy account with the necessary file permissions to run that step. A proxy doesn't change the identity that the Database Engine uses to write database backups. For a database backup to a network share, grant the SQL Server Database Engine service account access to that share.
 
 ## Job schedules
 
@@ -53,11 +53,11 @@ The next step is to select the maintenance tasks to add to the plan. The followi
 
 **Execute SQL Server Agent job** - This task runs a user-defined SQL Server Agent job.
 
-**Backup Database (Full/Differential/Log)** - This task backs up databases on a SQL Server instance. A full backup captures the entire database and serves as the starting point for a restore. Differential backups capture the pages that have changed since the last full backup, providing an incremental restore point. Transaction log backups capture the active pages in your transaction log, allowing you to define your recovery point objective. Note that transaction log backups cannot be performed on databases in SIMPLE recovery mode.
+**Backup Database (Full/Differential/Log)** - This task backs up databases on a SQL Server instance. A full backup captures the entire database and serves as the starting point for a restore. Differential backups capture the pages that have changed since the last full backup, providing an incremental restore point. Each transaction log backup captures log records that weren't backed up in the previous log backup, supporting point-in-time recovery. Note that transaction log backups cannot be performed on databases in SIMPLE recovery mode.
 
 For example, If you take a full backup on Sunday and a differential backup each weeknight, to restore your database to noon on Thursday, you would restore Sunday’s full backup, Wednesday’s differential backup, and the transaction log backups from Wednesday’s differential to Thursday at noon.
 
-**Maintenance Cleanup Tasks** - This task removes old files related to maintenance plans, including text reports and backup files. It only removes backups in the specified folders, so any subfolders must be explicitly listed or they will be skipped.
+**Maintenance Cleanup Tasks** - This task removes old files related to maintenance plans, including text reports and backup files. By default, it only removes files in the specified folder. Select **Include first-level subfolders** to also remove matching files from immediate subfolders.
 
 Each task can be scoped to user databases, system databases, or a custom selection of databases, and each has specific configuration options.
 

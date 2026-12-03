@@ -7,7 +7,7 @@ metadata:
   prefetch-feature-rollout: true
   title: Migrate to Azure SQL Database using BACPAC
   description: "Learn how to migrate to Azure SQL Database using BACPAC."
-  ms.date: 11/12/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit

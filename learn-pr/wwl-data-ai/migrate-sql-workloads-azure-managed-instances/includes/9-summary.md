@@ -1,4 +1,4 @@
-In your sports clothing retail company, you needed an easy and quick way to migrate your products database into Azure. You chose Azure SQL Managed Instance because it provides a platform as a service (PaaS) implementation of SQL Server in the cloud. Azure SQL Database also has almost 100 percent compatibility with on-premises versions of SQL Server. You migrated the data, and ensured it was synchronized with the on-premises database so you could reconfigure client applications and the data analysis system.
+In your sports clothing retail company, you needed an easy and quick way to migrate your products database into Azure. You chose Azure SQL Managed Instance because it provides a platform as a service (PaaS) implementation of SQL Server in the cloud. Azure SQL Managed Instance also has almost 100 percent compatibility with on-premises versions of SQL Server. You migrated the data, and ensured it was synchronized with the on-premises database so you could reconfigure client applications and the data analysis system.
 
 Before SQL Managed Instance was available, system architects who wanted to migrate a database to Azure had two options:
 
@@ -11,4 +11,4 @@ For additional reading, you can refer to the following URLs:
 
 - [What is Azure SQL Managed Instance?](/azure/sql-database/sql-database-managed-instance?azure-portal=true)
 - [Migrate SQL Server workloads to Azure SQL Database](/training/modules/migrate-sql-workloads-azure-sql-databases/?azure-portal=true)
-- [Tutorial: Migrate SQL Server to an Azure SQL Managed Instance online using DMS (classic)](/azure/dms/tutorial-sql-server-managed-instance-online?azure-portal=true)
+- [Migrate to Azure SQL Managed Instance using Log Replay Service](/azure/azure-sql/managed-instance/log-replay-service-migrate)

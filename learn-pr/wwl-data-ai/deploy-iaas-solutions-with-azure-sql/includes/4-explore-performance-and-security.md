@@ -17,11 +17,11 @@ SQL Server requires good storage performance to deliver robust application perfo
 
 Azure-managed disks all offer two types of encryption. Azure Server-side encryption is provided by the storage service and acts as encryption-at-rest provided by the storage service. Azure Disk Encryption uses BitLocker on Windows, and DM-Crypt on Linux to provide OS and Data disk encryption inside of the VM. Both technologies integrate with Azure Key Vault and allow you to bring your own encryption key.
 
-Each VM will have at least two disks associated with it:
+Each VM has an operating system disk. Depending on the VM size, it can also have a temporary disk:
 
 - **Operating System disk** – Each virtual machine will require an operating system disk that contains the boot volume. This disk would be the C: drive in the case of a Windows platform virtual machine, or /dev/sda1 on Linux. The operating system will be automatically installed on the operating system disk.
 
-- **Temporary disk** – Each virtual machine will include one disk used for temporary storage. This storage is intended to be used for data that doesn't need to be durable, such as page files or swap files. Because the disk is temporary, you shouldn't use it for storing any critical information like database or transaction log files as they'll be lost during maintenance or a reboot of the virtual machine. This drive will be mounted as D:\ on Windows, and /dev/sdb1 on Linux.
+- **Temporary disk** – Many VM sizes include a disk used for temporary storage. This storage is intended for data that doesn't need to be durable, such as page files or swap files. Don't store persistent database or transaction log files on this disk, because data can be lost during maintenance, redeployment, or when you stop the VM. Data persists during a successful standard restart. This drive is typically mounted as D:\ on Windows, and /dev/disk/azure/resource on Linux.
 
 Additionally, you can and should add additional data disks to your Azure VMs running SQL Server.
 
@@ -49,7 +49,7 @@ There are several regulations and standards that Azure complies with that makes 
 
 [Microsoft Defender for SQL](/azure/azure-sql/database/azure-defender-for-sql) provides Microsoft Defender for Cloud security features such as vulnerability assessments and security alerts.
 
-Azure Defender for SQL can be used to identify and mitigate potential vulnerabilities in your SQL Server instance and database. The vulnerability assessment feature can detect potential risks in your SQL Server environment and help you remediate them. It also provides insight into your security state and actionable steps to resolve security issues.
+Microsoft Defender for SQL servers on machines can be used to identify and mitigate potential vulnerabilities in your SQL Server instance and database. The vulnerability assessment feature can detect potential risks in your SQL Server environment and help you remediate them. It also provides insight into your security state and actionable steps to resolve security issues.
 
 ### Microsoft Defender for Cloud
 
@@ -70,7 +70,7 @@ There are four main steps required when defining a table partition:
 - The partition scheme creation, which defines the filegroup of each partition.
 - The table to be partitioned.
 
-The example below illustrates how to create a partition function for January 1, 2021 through December 1, 2021, and distribute the partitions across different filegroups.
+The example below illustrates how to create a partition function for January 1, 2021 through December 1, 2021, and distribute the partitions across different filegroups. It assumes that FILEGROUP1 through FILEGROUP13 already exist. The primary key includes the partitioning column, as required for an aligned unique clustered index.
 
 ```sql
 -- Partition function
@@ -91,7 +91,8 @@ CREATE PARTITION SCHEME PartitionByMonthSch
         FILEGROUP13);
 
 -- Creates a partitioned table called Order that applies PartitionByMonthSch partition scheme to partition the OrderDate column  
-CREATE TABLE Order ([Id] int PRIMARY KEY, OrderDate datetime2)  
+CREATE TABLE [Order] ([Id] int NOT NULL, OrderDate datetime2 NOT NULL,
+    PRIMARY KEY ([Id], OrderDate))
     ON PartitionByMonthSch (OrderDate) ;  
 GO  
 ```
@@ -134,4 +135,3 @@ Below is a list of additional SQL Server features and actions to consider for pr
 For more information about performance best practices, see [Best practices for SQL Server on Azure VMs](/azure/azure-sql/virtual-machines/windows/performance-guidelines-best-practices-checklist).
 
 ::: zone-end
-

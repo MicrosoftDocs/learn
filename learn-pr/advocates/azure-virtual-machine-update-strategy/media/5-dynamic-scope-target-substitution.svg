@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="324" viewBox="0 0 1024 324" role="img" aria-labelledby="scope-title"
+     font-family="Segoe UI, Arial, sans-serif" fill="#172b3b">
+  <title id="scope-title">Diagram that shows approved, previewed, and resolved VM sets when a tag change replaces orders-01 with payments-01.</title>
+  <defs>
+    <!-- Azure-Icons: compute/10021-icon-service-Virtual-Machine.svg -->
+    <linearGradient id="screen" x1="8.88" y1="12.21" x2="8.88" y2=".21" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0078d4"/><stop offset=".82" stop-color="#5ea0ef"/>
+    </linearGradient>
+    <linearGradient id="stand" x1="8.88" y1="16.84" x2="8.88" y2="12.21" gradientUnits="userSpaceOnUse">
+      <stop offset=".15" stop-color="#ccc"/><stop offset="1" stop-color="#707070"/>
+    </linearGradient>
+    <symbol id="vm" viewBox="0 0 18 18">
+      <rect x="-.12" y=".21" width="18" height="12" rx=".6" fill="url(#screen)"/>
+      <polygon points="11.88 4.46 11.88 7.95 8.88 9.71 8.88 6.21 11.88 4.46" fill="#50e6ff"/>
+      <polygon points="11.88 4.46 8.88 6.22 5.88 4.46 8.88 2.71 11.88 4.46" fill="#c3f1ff"/>
+      <polygon points="8.88 6.22 8.88 9.71 5.88 7.95 5.88 4.46 8.88 6.22" fill="#9cebff"/>
+      <polygon points="5.88 7.95 8.88 6.21 8.88 9.71 5.88 7.95" fill="#c3f1ff"/>
+      <polygon points="11.88 7.95 8.88 6.21 8.88 9.71 11.88 7.95" fill="#9cebff"/>
+      <path d="M12.49,15.84c-1.78-.28-1.85-1.56-1.85-3.63H7.11c0,2.07-.06,3.35-1.84,3.63a1,1,0,0,0-.89,1h9A1,1,0,0,0,12.49,15.84Z" fill="url(#stand)"/>
+    </symbol>
+    <marker id="tip" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#466a81"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1024" height="324" fill="#ffffff"/>
+  <text x="32" y="48" font-size="29" font-weight="600">Same target count, different VM</text>
+
+  <g id="approved">
+    <rect x="32" y="76" width="278" height="146" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="52" y="111" font-size="22" font-weight="600">1. Approved</text>
+    <text x="52" y="141" font-size="17">Signed change record</text>
+    <use xlink:href="#vm" x="52" y="164" width="36" height="36"/>
+    <text x="101" y="189" font-size="21" font-weight="600">orders-01</text>
+    <text x="251" y="189" font-size="16">1 VM</text>
+  </g>
+  <g id="previewed">
+    <rect x="338" y="76" width="266" height="146" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="358" y="111" font-size="22" font-weight="600">2. Previewed</text>
+    <text x="358" y="141" font-size="17">Query before the window</text>
+    <use xlink:href="#vm" x="358" y="164" width="36" height="36"/>
+    <text x="407" y="189" font-size="21" font-weight="600">orders-01</text>
+    <text x="547" y="189" font-size="16">1 VM</text>
+  </g>
+  <text x="620" y="146" font-size="15">Tags change</text>
+  <path id="tag-change" d="M607 159H711" fill="none" stroke="#466a81" stroke-width="2.25" marker-end="url(#tip)"/>
+  <g id="resolved">
+    <rect x="716" y="76" width="276" height="146" rx="8" fill="#fff8ef" stroke="#cda474"/>
+    <text x="736" y="111" font-size="22" font-weight="600">3. Resolved</text>
+    <text x="736" y="141" font-size="17">Query for the actual run</text>
+    <use xlink:href="#vm" x="736" y="164" width="36" height="36"/>
+    <text x="785" y="189" font-size="21" font-weight="600">payments-01</text>
+    <text x="936" y="189" font-size="16">1 VM</text>
+  </g>
+  <g id="comparison">
+    <rect x="32" y="240" width="960" height="64" rx="6" fill="#f4f7f9"/>
+    <text x="52" y="266" font-size="18" font-weight="600">Compare all three sets of full VM resource IDs before installation.</text>
+    <text x="52" y="290" font-size="17">Keep the approved list independent of both query results.</text>
+  </g>
+</svg>

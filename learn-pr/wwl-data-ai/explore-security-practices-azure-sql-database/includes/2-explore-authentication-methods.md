@@ -3,7 +3,7 @@ Access to Azure SQL Database is protected with logins and firewalls. Azure SQL D
 SQL authentication is a conventional method where credentials are stored directly within the SQL database. On the other hand, Microsoft Entra ID enables users to sign-in using the same credentials they use for other Microsoft services, such as the Azure portal or Microsoft 365, offering a seamless and unified sign-in experience.
 
 >[!NOTE]
-> When SQL Server logins are used, both login names and encrypted passwords are transmitted across the network, which reduces their security.
+> SQL authentication sends credentials over the connection. Azure SQL Database uses TLS to protect data in transit. Set `Encrypt=True;TrustServerCertificate=False` to require encryption and validate the server certificate. Prefer Microsoft Entra authentication where possible to avoid managing SQL passwords.
 
 ## Microsoft Entra authentication
 
@@ -33,13 +33,13 @@ To learn more about the authentication and verification methods available in Mic
 
 ## Connect to Azure SQL Database using Microsoft Entra authentication
 
-Microsoft Entra authentication uses identities in Microsoft Entra ID to access data sources like Azure SQL Database, Azure SQL Managed Instance, and Azure Synapse Analytics. The `Microsoft.Data.SqlClient` namespace allows client applications to specify Microsoft Entra credentials in various authentication modes when connecting to these databases. To use Microsoft Entra authentication, you need to configure and manage it within Azure SQL.
+Microsoft Entra authentication uses identities in Microsoft Entra ID to access data sources like Azure SQL Database, Azure SQL Managed Instance, and Azure Synapse Analytics. The `Microsoft.Data.SqlClient` namespace allows client applications to specify Microsoft Entra credentials in various authentication modes when connecting to these databases. To use Microsoft Entra authentication, you need to configure and manage it within Azure SQL. With Microsoft.Data.SqlClient 7.0 or later, install the matching `Microsoft.Data.SqlClient.Extensions.Azure` package for the driver-provided Microsoft Entra authentication modes.
 
 When you set the `Authentication` connection property in the connection string, clients can choose their preferred Microsoft Entra authentication mode.
 
-- **Password authentication (deprecated):** `Active Directory Password` authentication mode allows native or federated Microsoft Entra users to authenticate to Azure data sources using Microsoft Entra ID. In this mode, user credentials must be included in the connection string. This mode is deprecated as of `Microsoft.Data.SqlClient` 7.0; for new applications use `Active Directory Managed Identity` (for Azure-hosted workloads) or `Active Directory Service Principal` (for service-to-service scenarios) instead.
-    ```
-    Server=myserver.database.windows.net;Authentication=Active Directory Password; Encrypt=True; Database=mydb;User Id=user@domain.com; Password=***";    
+- **Managed identity authentication:** For Azure-hosted applications, use `Active Directory Managed Identity` when the host supports it. Enable a system-assigned managed identity on the application host, create a database user for that identity, and grant the required permissions. The connection string doesn't contain a username or password.
+    ```text
+    Server=tcp:myserver.database.windows.net,1433;Authentication=Active Directory Managed Identity;Encrypt=True;TrustServerCertificate=False;Database=mydb;
     ```
 - **Integrated authentication:** To use `Active Directory Integrated` authentication mode, you need an on-premises Active Directory instance connected to Microsoft Entra ID in the cloud. When signed in to a domain-joined machine, you can access Azure SQL data sources without being prompted for credentials. For .NET Framework applications, you can't specify a username and password in the connection string. For .NET Core and .NET Standard applications, the username is optional.
     ```

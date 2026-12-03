@@ -29,12 +29,12 @@ SET Discount = 0.2, Notes = REPLACE(Notes, '10%', '20%')
 WHERE PromotionName = 'Get Framed';
 ```
 
-The UPDATE statement also supports a FROM clause, enabling you to modify data based on the results of a query. For example, the following code updates the **Sales.Promotion** table using values retrieved from the **Product.ProductModel** table.
+The UPDATE statement also supports a FROM clause, enabling you to modify data based on the results of a query. For example, the following code updates the **Sales.Promotion** table using values retrieved from the **Production.ProductModel** table.
 
 ```sql
 UPDATE Sales.Promotion
 SET Notes = FORMAT(Discount, 'P') + ' off ' + m.Name
-FROM Product.ProductModel AS m
+FROM Production.ProductModel AS m
 WHERE Notes IS NULL
     AND Sales.Promotion.ProductModelID = m.ProductModelID;
 ```

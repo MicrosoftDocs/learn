@@ -15,13 +15,13 @@ For example, if you're assessing the entire SQL Server data estate at scale on V
 
 During the discovery phase, Azure Migrate can also be used to scan the network and identify all SQL Server instances and features used within your organization.
 
-## Assessment tools
+## Assessment and planning capabilities
 
 The Azure Migrate hub for assessment includes these tools:
 
 ### Azure Migrate: Discovery and assessment
 
-There are three assessment types that you can create using the **Azure Migrate: Discovery and assessment** tool.
+The **Azure Migrate: Discovery and assessment** tool provides SQL Server assessments and information to support migration planning and cost optimization.
 
 - **SQL Server discovery and assessment** 
 
@@ -74,14 +74,16 @@ To run this exercise, ensure you follow these steps before proceeding:
     GO    
 
     ALTER TABLE [Person].[Person] ADD [Next] VARCHAR(5);
+    GO
     
     CREATE PROCEDURE [HumanResources].[usp_legacyIntegration]
     AS
     SELECT DataCreated, UserID, ActionID 
-    FROM LogDB..Logs
+    FROM LogDB..Logs;
+    GO
     ```
 
-- A SQL Server user with read access to the source database.
+- Credentials for server discovery and a SQL Server account with the [required discovery permissions](/azure/migrate/how-to-discover-applications?view=migrate-classic&preserve-view=true#discover-sql-server-instances-and-databases), configured in the Azure Migrate appliance.
 
 ### Task 1: Create an Azure Migrate project
 
@@ -100,15 +102,18 @@ To run this exercise, ensure you follow these steps before proceeding:
 4. Download and set up the Azure Migrate appliance following the provided instructions.
 5. After the appliance is configured, it will automatically discover your SQL Server instances and databases.
 
-### Task 3: Review assessment results in Azure Migrate
+### Task 3: Create and review an Azure SQL assessment
 
-1. Once discovery is complete, go to **Servers, databases and web apps** in your Azure Migrate project.
-2. Under **Azure SQL**, you'll see the discovered SQL Server instances and databases.
+1. Once discovery has collected the required configuration and performance data, start an assessment from your project and select the **Azure SQL** assessment type.
+2. Review the assessment settings, including the target region, pricing options, and sizing criteria.
+3. Enter an assessment name, select or create a group, and select the discovered servers to assess.
+4. On **Review + create assessment**, select **Create Assessment**. Discovery alone doesn't create an assessment.
+5. Open the Azure SQL assessments in your project and select the assessment you created.
 
     :::image type="content" border="false" source="../media/5-azure-migrate-assess.png" alt-text="Screenshot of the Azure Migrate: Database Assessment results after discovery is complete."::: 
 
-3. Select **Assessed databases** to review the assessment results and Azure SQL deployment recommendations.
+6. Review the readiness results and Azure SQL deployment recommendations for the assessed instances and databases.
 
     :::image type="content" border="false" source="../media/5-azure-migrate-assess-2.png" alt-text="Screenshot of the assessed databases page showing Azure SQL recommendations."::: 
 
-Note that Azure Migrate provides comprehensive assessment results including readiness status, recommended Azure SQL deployment options, and cost estimates. Take a moment to review the assessment results and the different columns in the assessment report. 
+Azure Migrate provides readiness status, recommended Azure SQL deployment options, and cost estimates. Estimated monthly costs include compute and data storage for the recommended configuration; backup storage costs aren't included. Review the assessment results and the different columns in the assessment report. For the complete workflow, see [Create an Azure SQL assessment](/azure/migrate/how-to-create-azure-sql-assessment?view=migrate-classic&preserve-view=true).
