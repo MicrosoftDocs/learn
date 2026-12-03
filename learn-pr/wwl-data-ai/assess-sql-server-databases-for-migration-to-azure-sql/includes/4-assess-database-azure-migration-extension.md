@@ -58,8 +58,8 @@ To view assessment results:
 The assessment provides detailed information organized into several categories:
 
 - **Ready**: No blockers identified; migration can proceed
-- **Ready with conditions**: Minor issues that can be addressed post-migration
-- **Not ready**: Critical blockers that must be resolved before migration
+- **Not ready**: No target configuration meets the instance's compatibility, configuration, and performance requirements
+- **Unknown**: Readiness can't be determined while discovery is in progress or when discovery issues need to be resolved
 
 ### Review compatibility issues
 
@@ -100,7 +100,7 @@ The assessment provides:
 When using SQL Server enabled by Azure Arc for migration assessment:
 
 - **Enable automatic connection**: Use Azure Policy or Group Policy to automatically onboard SQL Server instances at scale
-- **Regular assessment refreshes**: Schedule periodic assessment refreshes to track changes
+- **Regular assessment refreshes**: Assessments run weekly by default; select **Run assessment** to refresh the results on demand
 - **Address blockers early**: Review and resolve migration blockers before planning migration timelines
 - **Compare targets**: Evaluate assessment results for all three Azure SQL deployment options to choose the best fit
 - **Verify pricing**: Use the Azure Pricing Calculator to verify cost estimates based on your specific Azure agreement

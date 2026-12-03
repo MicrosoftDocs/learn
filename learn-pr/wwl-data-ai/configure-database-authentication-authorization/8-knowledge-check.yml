@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 08/04/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -65,11 +65,10 @@ quiz:
     choices:
     - content: "Ownership chaining"
       isCorrect: true
-      explanation: "Correct. Ownership chaining effectively gives the user temporary access to the objects called by the procedure."
+      explanation: "Correct. An unbroken ownership chain skips permission checks on referenced objects that have the same owner as the procedure."
     - content: "Principle of least privilege"
       isCorrect: false
       explanation: "Incorrect. The principle of least privilege is a concept and not a functional action."
     - content: "Granular security"
       isCorrect: false
       explanation: "Incorrect. Granular security would involve granting access to the procedure, but not actual manage the privileges."
-

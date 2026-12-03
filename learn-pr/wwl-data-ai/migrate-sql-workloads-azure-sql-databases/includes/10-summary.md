@@ -6,5 +6,4 @@ For additional reading, you can refer to the following resources:
 
 - [Migration overview: SQL Server to Azure SQL Database](/azure/azure-sql/migration-guides/database/sql-server-to-sql-database-overview)
 - [Azure Database Migration Service](/azure/dms/dms-overview)
-- [Transactional Replication with Azure SQL Database](/azure/sql-database/sql-database-managed-instance-transactional-replication)
-
+- [Replication to Azure SQL Database](/azure/azure-sql/database/replication-to-sql-database)

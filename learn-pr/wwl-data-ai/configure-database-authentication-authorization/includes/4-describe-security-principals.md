@@ -49,7 +49,7 @@ Logins and usernames are the most important security principals you need to be a
 
 As you can imagine, database security can get complicated for applications with many users. In order to make it easier for both administrators and auditors, most database applications use role-based security. Roles are effectively security groups that share a common set of permissions. Combining permissions into a role allows a set of roles to be created for a given application. Some examples of roles would be administrators who had full access to all of the databases and servers, reporting users who only read the database, and an application account that had access to write data into the database. The roles can be defined when the application is designed, and then users can be assigned to those roles as they need access to the database. Role-based access control is a common architecture across computer systems and is how authorization is managed in Azure Resource Manager.
 
-SQL Server and Azure SQL Database both include built-in roles that are defined by Microsoft, and also provide the option to create custom roles. Custom roles can be created at the server or database level. However, server roles can't be granted access to objects within a database directly. Server roles are only available in SQL Server and Azure SQL Managed Instance, not in Azure SQL Database.
+SQL Server and Azure SQL Database both include built-in roles that are defined by Microsoft, and also provide the option to create custom database roles. SQL Server and Azure SQL Managed Instance also support custom server roles. Azure SQL Database provides its own fixed server-level roles, listed later in this unit, but doesn't support custom server roles. Server roles can't be granted access to objects within a database directly.
 
 Within a database, permissions can be granted to the users that exist within the database. If multiple users all need the same permissions, you can create a database role within the database and grant the needed permissions to this role. Users can be added as members of the database role. The member of the database role inherits the permissions of the database role.
 
@@ -95,7 +95,7 @@ Microsoft SQL Server contains several fixed database roles within each database 
 |**db_securityadmin** | Users who need to be able to grant access to other users within the database. Members of this role aren't granted access to the data within the database; however members of this role can grant themselves access to the tables within the database. Membership in this database role should be limited to only trusted users. |
 |**db_owner** | Users who need administrative access to the database. Members of this role can perform any action within the database by default. However, unlike the actual database owner, who has the user name *dbo*, users in the `db_owner` role can be blocked from accessing data by placing them in other database roles, such as `db_denydatareader`, or by denying them access to objects. Membership in this database role should be limited to only trusted users. |
 
-All users within a database are automatically members of the `public` role. By default, this role has no permissions granted to it. Permissions can be granted to the public role, but you should consider carefully whether that is really something you want to do. Granting permissions to the public role would grant these permissions to any user, including the guest account, if the guest account was enabled.
+All users within a database are automatically members of the `public` role. By default, this role has permissions to access some system metadata. Permissions can be granted to the public role, but you should consider carefully whether that is really something you want to do. Granting permissions to the public role would grant these permissions to any user, including the guest account, if the guest account was enabled.
 
 The built-in database roles do meet the needs of many applications; however with applications that require more granular security (for example, when you only want to grant access to a specific subset of tables) a custom role is often a better choice.
 
@@ -111,7 +111,7 @@ For Azure SQL Database, there are a few nuances. You can have logins that exist 
 
 ## Fixed server-level roles
 
-In addition to database roles, SQL Server and Azure SQL Managed Instance both provide several fixed server-level roles. These roles assign permissions at the scope of the entire server. Server-level principals, which include SQL Server logins, Windows accounts, and Windows group can be added into fixed server-level roles. The permissions for fixed server-level roles are predefined, and no new server roles can be added.
+In addition to database roles, SQL Server and Azure SQL Managed Instance both provide several fixed server-level roles. These roles assign permissions at the scope of the entire server. Server-level principals, which include SQL Server logins, Windows accounts, and Windows group can be added into fixed server-level roles. The permissions for fixed server-level roles are predefined, except for `public`. You can also create user-defined server roles.
 
 | Fixed server-level role | Definition |
 |------------|-------------|
