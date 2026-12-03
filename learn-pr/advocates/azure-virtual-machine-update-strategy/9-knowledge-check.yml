@@ -1,0 +1,72 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-update-strategy.knowledge-check
+metadata:
+  title: "Module Assessment"
+  description: "Apply update-source, target-membership, cancellation, recovery, and closure decisions to five patch scenarios."
+  ms.date: 11/30/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+  module_assessment: true
+title: "Module assessment"
+durationInMinutes: 5
+content: |
+  Choose one answer for each question.
+quiz:
+  questions:
+  - content: "A Windows VM's update assessment succeeds, but an Ubuntu VM reports an APT repository error. What should the patch operator do before scheduling the Ubuntu VM?"
+    choices:
+    - content: "Restore access to the configured repository and run a fresh assessment on the Ubuntu VM."
+      isCorrect: true
+      explanation: "Correct. Each guest uses its own update source. A failed APT scan can't establish which packages are eligible."
+    - content: "Schedule the Ubuntu VM using the Windows result because both VMs share a subnet."
+      isCorrect: false
+      explanation: "Incorrect. Sharing a subnet doesn't prove the Ubuntu guest can reach its configured APT repository."
+    - content: "Record \"no eligible updates\" for the Ubuntu VM because the scan returned no packages."
+      isCorrect: false
+      explanation: "Incorrect. A failed scan doesn't establish that no eligible packages exist."
+  - content: "The approved canary is `orders-01`, but the maintenance run resolves to `payments-01`. Both lists contain one VM. What should the operator conclude?"
+    choices:
+    - content: "The run matches approval because the expected and actual target counts agree."
+      isCorrect: false
+      explanation: "Incorrect. Matching counts can conceal a substitution. Compare the full resource IDs."
+    - content: "The full resource IDs differ: the approved VM is missing and an unapproved VM is targeted."
+      isCorrect: true
+      explanation: "Correct. A tag change can replace one VM with another without changing the count. The signed-off resource IDs determine approval."
+    - content: "The run matches approval if `payments-01` currently has the canary tag."
+      isCorrect: false
+      explanation: "Incorrect. The current tag determines which VM the rule selects, not which VM the owner approved."
+  - content: "A run starts at `15:00` UTC. Its precheck fails at `14:40`, and the event specifies a `14:47` cancellation cutoff. Which response is correct?"
+    choices:
+    - content: "Request cancellation of the verified run immediately, before `14:47`, and confirm its status is `Cancelled`."
+      isCorrect: true
+      explanation: "Correct. The earlier cutoff applies: `14:47`, not `14:50`. A handler failure doesn't stop installation, and an accepted request isn't confirmation."
+    - content: "Wait until `14:50` to request cancellation because that is ten minutes before the start."
+      isCorrect: false
+      explanation: "Incorrect. Waiting until `14:50` would miss the earlier cutoff supplied by this event."
+    - content: "Record the failed precheck as confirmation that the run was canceled at `14:40`."
+      isCorrect: false
+      explanation: "Incorrect. A failed precheck doesn't cancel the run. Request cancellation and read the status of that occurrence."
+  - content: "After `orders-01` restarts, a lookup through the load balancer succeeds. Which evidence shows that the patched replica itself can serve orders?"
+    choices:
+    - content: "Repeated lookups through the load balancer succeed while `orders-02` is still serving traffic."
+      isCorrect: false
+      explanation: "Incorrect. The load balancer can send every request to the healthy companion replica."
+    - content: "Update Manager reports that installation succeeded and the guest completed its restart."
+      isCorrect: false
+      explanation: "Incorrect. Installation and restart evidence don't show that the orders application can answer a lookup."
+    - content: "Order lookups sent directly to `orders-01` succeed throughout the agreed observation period."
+      isCorrect: true
+      explanation: "Correct. The load balancer can route every lookup to `orders-02`. Direct checks establish whether `orders-01` can do useful work after its restart."
+  - content: "At campaign close, an approved VM has no installation row or handler output. No other evidence explains what happened. How should the operator classify the attempt?"
+    choices:
+    - content: "Canceled: the missing handler output shows that the run stopped before installation."
+      isCorrect: false
+      explanation: "Incorrect. Missing handler output doesn't establish that cancellation was requested or confirmed."
+    - content: "Unknown: the available records don't establish what happened."
+      isCorrect: true
+      explanation: "Correct. A skip needs a documented reason, and a cancellation needs confirmation for that run. Missing records prove neither."
+    - content: "Skipped: the missing installation row shows that the run omitted the VM."
+      isCorrect: false
+      explanation: "Incorrect. A skipped attempt needs a documented reason. A missing row isn't that evidence."

@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-update-strategy.establish-patch-recovery-readiness
+metadata:
+  title: "Establish Patch and Recovery Readiness"
+  description: "Check update sources, effective reboot policies, remaining capacity, and recovery options before scheduling a patch run."
+  ms.date: 11/30/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Establish patch and recovery readiness"
+durationInMinutes: 7
+content: |
+  [!include[](includes/3-establish-patch-recovery-readiness.md)]

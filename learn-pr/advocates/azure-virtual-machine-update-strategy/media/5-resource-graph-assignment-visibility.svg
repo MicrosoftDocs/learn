@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="398" viewBox="0 0 1024 398" role="img" aria-labelledby="visibility-title"
+     font-family="Segoe UI, Arial, sans-serif" fill="#172b3b">
+  <title id="visibility-title">Diagram that shows why a matching Resource Graph result is not enough to prove all maintenance assignments are visible.</title>
+  <defs>
+    <!-- Azure-Icons: management + governance/10318-icon-service-Resource-Graph-Explorer.svg -->
+    <symbol id="resource-graph" viewBox="0 0 18 18">
+      <defs>
+        <linearGradient id="node-left" x1="2.63" y1="5.99" x2="2.63" y2="1.75" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#773adc"/><stop offset="1" stop-color="#b77af4"/>
+        </linearGradient>
+        <linearGradient id="node-right" x1="14.76" y1="6.31" x2="14.76" y2=".85" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#773adc"/><stop offset="1" stop-color="#b77af4"/>
+        </linearGradient>
+        <linearGradient id="node-bottom" x1="11.92" y1="17.27" x2="11.92" y2="7.71" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#773adc"/><stop offset="1" stop-color="#b77af4"/>
+        </linearGradient>
+      </defs>
+      <path d="M11.56,14.24,1.79,4.35A.77.77,0,0,1,2.34,3H14.76V4.58H4.19l8.47,8.58Z" fill="#b796f9"/>
+      <ellipse cx="2.63" cy="3.87" rx="2.13" ry="2.12" fill="url(#node-left)"/>
+      <ellipse cx="14.76" cy="3.58" rx="2.74" ry="2.73" fill="url(#node-right)"/>
+      <ellipse cx="11.92" cy="13.69" rx="3.47" ry="3.46" fill="url(#node-bottom)"/>
+    </symbol>
+  </defs>
+  <rect x="0" y="0" width="1024" height="398" fill="#ffffff"/>
+  <use xlink:href="#resource-graph" x="32" y="18" width="44" height="44"/>
+  <text x="90" y="49" font-size="29" font-weight="600">Seeing orders-01 doesn't rule out other targets</text>
+
+  <g id="limited-view">
+    <rect x="32" y="78" width="460" height="231" rx="8" fill="#ffffff" stroke="#a9c2d5"/>
+    <text x="52" y="112" font-size="21" font-weight="600">1. Reader on the orders group only</text>
+    <g id="visible">
+      <rect x="52" y="132" width="420" height="55" rx="5" fill="#f3f8fc" stroke="#a9c2d5"/>
+      <text x="66" y="166" font-size="18"><tspan font-weight="600">Visible:</tspan> orders-01 matches the approved VM.</text>
+    </g>
+    <g id="not-visible">
+      <rect x="52" y="200" width="420" height="55" rx="5" fill="#f6f7f9" stroke="#889aa6" stroke-dasharray="6 4"/>
+      <text x="66" y="234" font-size="17"><tspan font-weight="600">Not visible:</tspan> possible assignment in another group.</text>
+    </g>
+    <text x="52" y="286" font-size="16">Resource Graph can omit rows silently. Updates can lag.</text>
+  </g>
+
+  <g id="handler-access">
+    <rect x="516" y="78" width="476" height="124" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="536" y="111" font-size="21" font-weight="600">2. Verify handler access</text>
+    <text x="536" y="142" font-size="17">Single-subscription option: direct, unconditional</text>
+    <text x="536" y="166" font-size="17">Reader at subscription scope. Confirm no deny</text>
+    <text x="536" y="190" font-size="17">assignment blocks the required reads.</text>
+  </g>
+  <g id="independent-comparison">
+    <rect x="516" y="216" width="476" height="93" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="536" y="247" font-size="21" font-weight="600">3. Compare assignments independently</text>
+    <text x="536" y="276" font-size="17">The administrator reads the maintenance assignments</text>
+    <text x="536" y="299" font-size="17">directly and compares them with the approved list.</text>
+  </g>
+  <g id="decision">
+    <rect x="32" y="329" width="960" height="47" rx="6" fill="#fff8ef" stroke="#cda474"/>
+    <text x="52" y="359" font-size="19" font-weight="600">If full visibility isn't authorized or can't be confirmed, don't schedule the change.</text>
+  </g>
+</svg>
