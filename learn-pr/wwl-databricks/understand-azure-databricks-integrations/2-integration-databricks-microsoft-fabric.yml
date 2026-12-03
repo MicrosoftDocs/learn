@@ -2,13 +2,14 @@
 uid: learn.wwl.understand-azure-databricks-integrations.integration-databricks-microsoft-fabric
 title: Understand integration with Microsoft Fabric
 metadata:
-  title: Understand Integration with Microsoft Fabric
-  description: Learn how Azure Databricks integrates with Microsoft Fabric through Unity Catalog and OneLake, enabling bidirectional data access for analytics and reporting scenarios.
-  ms.date: 10/02/2026
+  zone_pivot_groups: video-or-text
+  title: Understand integration with Microsoft Fabric
+  description: Understand how Fabric complements Databricks, how shortcuts differ from OneLake outputs, and why shared data still needs downstream access controls.
+  ms.date: 12/3/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit
   ai-usage: ai-generated
-durationInMinutes: 8
+durationInMinutes: 3
 content: |
   [!include[](includes/2-integration-databricks-microsoft-fabric.md)]
