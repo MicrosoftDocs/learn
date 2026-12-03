@@ -85,4 +85,4 @@ FROM Sales.ProductSales
 GROUP BY ROLLUP(Category,Subcategory, Product);
 ```
 
-This would result in groupings for the following combinations: (**Category**, **Subcategory**, **Product**), (**Category**, **Subcategory**), (**Category**), and the aggregate on all empty (). The order in which columns are supplied matters: `ROLLUP` assumes that the columns are listed in an order that expresses a hierarchy. It provides subtotals for each grouping, along with a grand total for all groupings at the end.
+This would result in groupings for the following combinations: (**Category**, **Subcategory**, **Product**), (**Category**, **Subcategory**), (**Category**), and the aggregate on all empty (). The order in which columns are supplied matters: `ROLLUP` assumes that the columns are listed in an order that expresses a hierarchy. It provides subtotals for each grouping, along with a grand total. The result order isn't guaranteed unless the query includes `ORDER BY`.

@@ -10,6 +10,9 @@ Use Transact-SQL statements to create tables for your databases so that you can 
     USE OnlineShop;
     ```
 
+    > [!NOTE]
+    > In Azure SQL Database and SQL database in Microsoft Fabric, connect directly to **OnlineShop** instead. `USE` doesn't switch databases on these platforms.
+
 1. You can then use `CREATE TABLE` to create your table in your chosen database. For example, to create a Products table, you can run the following statement:
 
     ```sql
@@ -24,7 +27,7 @@ Use Transact-SQL statements to create tables for your databases so that you can 
     |Column  |Description  |
     |---------|---------|
     |ProductID|A product ID column with **int** type. It is also the primary key for the table.|
-    |ProductName|A column for the name of each product of type **varchar** with limit of up to 50 characters. NOT NULL means the column can't be empty. |
+    |ProductName|A column for the name of each product of type **varchar** with limit of up to 50 characters. NOT NULL means the column doesn't accept NULL values. An empty string is still allowed. |
     |ProductDescription|A column for the description of each product. Also of type **varchar**.|
 
 To successfully create a table, you must provide a name for your table, the names of the columns for your table, and the data type for each column.

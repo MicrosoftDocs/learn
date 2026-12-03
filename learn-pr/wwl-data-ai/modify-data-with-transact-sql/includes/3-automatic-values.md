@@ -123,16 +123,15 @@ SELECT IDENT_CURRENT('Sales.Promotion');
 
 ### Overriding identity values
 
-If you want to override the automatically generated value and assign a specific value to the IDENTITY column, you first need to enable identity inserts by using the SET IDENTITY INSERT *table_name* ON statement. With this option enabled, you can insert an explicit value for the identity column, just like any other column. When you're finished, you can use the SET IDENTITY INSERT *table_name* OFF statement to resume using automatic identity values, using the last value you explicitly entered as a seed.
+If you want to override the automatically generated value and assign a specific value to the IDENTITY column, you first need to enable identity inserts by using the SET IDENTITY_INSERT *table_name* ON statement. With this option enabled, you can insert an explicit value for the identity column, just like any other column. When you're finished, use the SET IDENTITY_INSERT *table_name* OFF statement to resume automatic identity generation. For the positive increment used here, an explicit value becomes the current identity value only if it is greater than the current value.
 
 ```sql
-SET IDENTITY_INSERT SalesLT.Promotion ON;
-
-INSERT INTO SalesLT.Promotion (PromotionID, PromotionName, ProductModelID, Discount)
+SET IDENTITY_INSERT Sales.Promotion ON;
+INSERT INTO Sales.Promotion (PromotionID, PromotionName, ProductModelID, Discount)
 VALUES
 (20, 'Another short sale',37, 0.3);
 
-SET IDENTITY_INSERT SalesLT.Promotion OFF;
+SET IDENTITY_INSERT Sales.Promotion OFF;
 ```
 
 As you've learned, the IDENTITY property is used to generate a sequence of values for a column within a table. However, the IDENTITY property isn't suitable for coordinating values across multiple tables within a database. For example, suppose your organization differentiates between direct sales and sales to resellers, and wants to store data for these sales in separate tables. Both kinds of sale may need a unique invoice number, and you may want to avoid duplicating the same value for two different kinds of sale. One solution for this requirement is to maintain a pool of unique sequential values across both tables.
@@ -169,7 +168,7 @@ When deciding whether to use IDENTITY columns or a SEQUENCE object for auto-popu
  *  SEQUENCE allows you to sort the values by another column. The NEXT VALUE FOR construct can use the OVER clause to specify the sort column. The OVER clause guarantees that the values returned are generated in the order of the OVER clause's ORDER BY clause. This functionality also allows you to generate row numbers for rows as they’re being returned in a SELECT. In the following example, the **Production.Product** table is sorted by the **Name** column, and the first returned column is a sequential number.
     
     ```sql
-    SELECT NEXT VALUE FOR dbo.Sequence OVER (ORDER BY Name) AS NextID,
+    SELECT NEXT VALUE FOR Sales.InvoiceNumber OVER (ORDER BY Name) AS NextID,
         ProductID,
         Name
     FROM Production.Product;
