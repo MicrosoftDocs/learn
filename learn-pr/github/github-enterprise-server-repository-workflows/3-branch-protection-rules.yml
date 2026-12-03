@@ -3,7 +3,7 @@ uid: learn.github.github-enterprise-server-repository-workflows.branch-protectio
 title: Branch protections rules and review requirements
 metadata:
   title: Branch Protection Rules and Review Requirements
-  description: This content is a part of the Repositories, Branching & Collaboration on GitHub Enterprise Server module.
+  description: This content is a part of the Manage repositories and collaborate on GitHub Enterprise Server module.
   author: camihmerhar
   ms.author: camhernandez
   ms.date: 02/16/2026
