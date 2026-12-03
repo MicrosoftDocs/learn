@@ -21,7 +21,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl/use-data-factory-pipelines-fabric/index.yml
   title: Orchestrate Processes and Data Movement with Microsoft Fabric
   description: "Use Data Factory pipelines in Microsoft Fabric"
-  ms.date: 9/16/2026
+  ms.date: 12/02/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: module

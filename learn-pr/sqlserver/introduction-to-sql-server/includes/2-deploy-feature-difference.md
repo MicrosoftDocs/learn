@@ -7,7 +7,7 @@ SQL Server 2025 expands deployment flexibility, supporting Windows and Linux ope
 Key deployment enhancements in SQL Server 2025 include:
 
 - **Enhanced containerization**: Native support for containerized deployments with improved scalability, security, and orchestration using Kubernetes, Azure Arc, and other cloud-native tools.
-- **Cloud-native options**: Deploy SQL Server 2025 as a fully managed service in Azure, or in hybrid environments with unified management and monitoring.
+- **Cloud-connected options**: Deploy SQL Server 2025 on Azure Virtual Machines or connect instances hosted elsewhere to Azure Arc. Azure SQL Database and Azure SQL Managed Instance are separate, fully managed Azure services.
 - **Immutable infrastructure**: Support for immutable deployments and automated scaling, making it easier to manage and update SQL Server instances in DevOps and CI/CD pipelines.
 - **Simplified provisioning**: Streamlined setup and configuration for both on-premises and cloud environments, with unified tooling and improved upgrade paths.
 
@@ -30,7 +30,7 @@ For a full list of capabilities for each edition, see [What's new in SQL Server 
 
 ## Understand licensing for SQL Server 2025
 
-SQL Server 2025 paid editions are licensed per core, with options for Software Assurance (SA), and expanded support for pay-as-you-go and consumption-based models in Azure and hybrid environments.
+SQL Server 2025 paid editions have core-based licensing options. Standard edition also offers Server + Client Access License (CAL) licensing. Software Assurance (SA) and Azure Arc-enabled pay-as-you-go licensing provide additional options. Review the [SQL Server licensing guidance](https://www.microsoft.com/licensing/product-licensing/sql-server) for applicable terms.
 
 ## Identify feature differences from previous releases
 
@@ -46,24 +46,24 @@ SQL Server 2025 includes these key changes from previous releases:
 > [!TIP]
 > Stay up to date with all the latest release notes at [SQL Server 2025 release notes](/sql/sql-server/sql-server-2025-release-notes).
 
-### Features removed or deprecated in SQL Server 2025
+### Plan supported feature choices
 
-The following features are removed or deprecated in SQL Server 2025:
+Use the following options when you plan a SQL Server 2025 deployment:
 
-- Legacy PolyBase Hadoop connectivity and scale-out groups, removed in SQL Server 2022 (replaced by modern connectors and virtualization)
-- Machine Learning Services bundled R, Python, and Java runtimes, no longer installed by SQL Server Setup since SQL Server 2022 (install external packages and services instead)
-- Distributed Replay (removed from setup)
-- Stretch Database (discontinued in all supported versions of SQL Server)
-- Some legacy security and management features replaced by new unified management and compliance tools
+- **Data virtualization**: Use [PolyBase](/sql/relational-databases/polybase/polybase-guide) with Azure Blob Storage, Azure Data Lake Storage Gen2, or S3-compatible object storage. Size the SQL Server host for a single-node configuration.
+- **Machine Learning Services**: Install and configure external R, Python, or Java runtimes and packages separately from SQL Server Setup. See [Machine Learning Services installation changes](/sql/machine-learning/what-s-new-in-sql-server-machine-learning-services).
+- **Workload validation**: Use [Query Store](/sql/relational-databases/performance/query-store-usage-scenarios) to compare query plans and runtime statistics before and after a database upgrade. Query Store records performance history; it doesn't replay workloads.
+- **Large-database storage**: Evaluate [Azure SQL Database Hyperscale](/azure/azure-sql/database/service-tier-hyperscale) for workloads that need scalable, managed SQL storage. This option requires a database migration rather than transparent remote table tiering.
+- **Security and management**: Choose the current security, compliance, and management capabilities available in your SQL Server edition.
 
 > [!TIP]
 > Review the [SQL Server feature comparison](/sql/sql-server/editions-and-components-of-sql-server-2025) documentation to understand detailed capabilities of each feature across editions.
 
 ## Enable preview features
 
-SQL Server 2025 provides a preview feature option to test upcoming capabilities before they become generally available. By enabling this option, you can experiment with innovations like vector indexing, enhanced text chunking, and change event streaming—without affecting your production workloads. This approach gives you the flexibility to test and evaluate new features in a safe, isolated way, bringing agility to your on-premises environment.
+SQL Server 2025 provides a preview feature option to test upcoming capabilities before they become generally available. Enable this option in a development or test database to evaluate capabilities such as vector indexing and change event streaming. Enabling the option doesn't isolate resource usage from other databases on the same instance.
 
-Unlike traditional trace flags, which are mainly for debugging and affect the whole server, the preview feature switch is set at the database level. This means you can enable preview features for specific databases, allowing targeted experimentation while keeping the rest of your environment stable. Preview features are intended for evaluation and shouldn't be used in production, but the core database remains fully supported and stable even when preview features are enabled.
+The `PREVIEW_FEATURES` switch is a database-scoped configuration. You can enable preview features for specific databases rather than for the whole instance. Review the support terms and limitations of each preview feature before testing it.
 
 > [!IMPORTANT]
 > Preview features are not intended for production environments and may change before final release. Use them only in development or test environments.

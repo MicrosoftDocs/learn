@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 08/11/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -37,9 +37,9 @@ quiz:
       explanation: Incorrect. System-assigned managed identities are tied to the resource's lifecycle and are deleted when the resource is deleted.
   - content: How does Azure SQL Database handle connection attempts when database-level firewall rules are enabled?
     choices:
-    - content: Azure SQL Database first checks for a database-level firewall rule matching the database name in the connection string. If no such rule exists, it then checks the server-level IP firewall rules.
+    - content: Azure SQL Database first checks whether the client IP address is allowed by a rule in the requested database, then checks server-level IP firewall rules if needed.
       isCorrect: true
-      explanation: Correct. Azure SQL Database checks both levels of firewall rules to determine if a connection can be completed.
+      explanation: Correct. Firewall rules are evaluated against the client IP address, first at the database level and then at the server level. Authentication and database permissions are still required.
     - content: It prompts the user to create a new firewall rule every time.
       isCorrect: false
       explanation: Incorrect. Users are prompted to create a firewall rule only if no matching rule exists.

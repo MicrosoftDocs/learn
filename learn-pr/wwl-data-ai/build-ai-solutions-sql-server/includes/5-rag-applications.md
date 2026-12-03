@@ -47,14 +47,9 @@ CREATE TABLE knowledge_base (
     created_date DATETIME2 DEFAULT GETDATE(),
     embedding VECTOR(1536)
 );
-
--- Create a vector index for efficient similarity search
--- NOTE: CREATE VECTOR INDEX is a preview feature in SQL Server 2025.
--- Enable it first: ALTER DATABASE SCOPED CONFIGURATION SET PREVIEW_FEATURES = ON;
-CREATE VECTOR INDEX idx_knowledge_embedding ON knowledge_base(embedding);
 ```
 
-This table stores both the original content and its [vector](/sql/t-sql/data-types/vector-data-type?azure-portal=true) embedding. The vector index enables fast similarity searches when users query the knowledge base.
+This table stores both the original content and its [vector](/sql/t-sql/data-types/vector-data-type?azure-portal=true) embedding. The following examples use exact search with `VECTOR_DISTANCE`, which doesn't require a vector index. For approximate search, populate at least 100 non-NULL embeddings before creating a preview vector index, as described in the previous unit.
 
 ### Generate and store embeddings
 
@@ -159,9 +154,9 @@ DECLARE @response NVARCHAR(MAX);
 
 -- Call GPT-4
 EXEC sp_invoke_external_rest_endpoint
-    @url = N'https://myopenai.openai.azure.com/openai/deployments/gpt-4/chat/completions?api-version=2024-02-15-preview',
+    @url = N'https://myopenai.openai.azure.com/openai/deployments/gpt-4/chat/completions?api-version=2024-10-21',
     @method = 'POST',
-    @credential = [MyAzureOpenAICredential],
+    @credential = [https://myopenai.openai.azure.com/],
     @payload = @chat_request,
     @response = @response OUTPUT;
 
@@ -176,16 +171,14 @@ This completes the RAG pattern by sending the prompt with context to GPT-4 and r
 [LangChain](https://python.langchain.com/) is a popular framework for building applications with large language models. SQL Server 2025 provides support for LangChain integration, enabling you to use SQL Server as a vector store in your LangChain applications.
 
 > [!NOTE]
-> LangChain integration with SQL Server vector features is in preview. Package names, APIs, and implementation details might change. Check the [LangChain documentation](https://python.langchain.com/docs/integrations/vectorstores/) for the latest information on SQL Server vector store support.
+> Follow the maintained [Azure SQL and SQL Server LangChain samples](https://github.com/Azure-Samples/azure-sql-langchain) for compatible package versions and connector setup. The examples below require Python 3.11 or later and use `langchain-sqlserver` 1.1.0 or later with its connector-managed table schema, not the custom `knowledge_base` schema used above.
 
 ### Set up LangChain with SQL Server
 
 Install the required packages:
 
-```python
-# Install LangChain SQL Server connector (preview)
-# Package names may vary - check documentation for latest
-pip install langchain-sqlserver
+```bash
+pip install "langchain-sqlserver>=1.1.0"
 pip install langchain-openai
 ```
 
@@ -193,24 +186,29 @@ Configure the connection to SQL Server:
 
 ```python
 from langchain_sqlserver import SQLServerVectorStore
-from langchain_openai import OpenAIEmbeddings, AzureChatOpenAI
-from langchain.chains import RetrievalQA
+from langchain_openai import AzureOpenAIEmbeddings, AzureChatOpenAI
+import os
 
 # Configure Azure OpenAI
-embeddings = OpenAIEmbeddings(
-    deployment="text-embedding-ada-002",
+embeddings = AzureOpenAIEmbeddings(
+    azure_deployment="text-embedding-ada-002",
     model="text-embedding-ada-002",
     azure_endpoint="https://myopenai.openai.azure.com",
-    api_key="your-api-key"
+    api_key=os.environ["AZURE_OPENAI_API_KEY"],
+    openai_api_version="2024-10-21"
 )
 
 # Connect to SQL Server vector store
 vector_store = SQLServerVectorStore(
     connection_string="Driver={ODBC Driver 18 for SQL Server};Server=myserver;Database=mydb;Trusted_Connection=yes;",
     embedding_function=embeddings,
-    table_name="knowledge_base",
-    vector_column_name="embedding"
+    table_name="langchain_knowledge_base",
+    embedding_length=1536
 )
+
+vector_store.add_texts([
+    "SQL Server 2025 stores embeddings in native vector columns and supports semantic search."
+])
 ```
 
 This Python code establishes a connection between LangChain and your SQL Server database, enabling you to use SQL Server as the vector store for your RAG application.
@@ -222,25 +220,24 @@ Create a complete question-answering system:
 ```python
 # Initialize the language model
 llm = AzureChatOpenAI(
-    deployment_name="gpt-4",
+    azure_deployment="gpt-4",
     azure_endpoint="https://myopenai.openai.azure.com",
-    api_key="your-api-key"
+    api_key=os.environ["AZURE_OPENAI_API_KEY"],
+    api_version="2024-10-21"
 )
 
-# Create a retrieval QA chain
-qa_chain = RetrievalQA.from_chain_type(
-    llm=llm,
-    chain_type="stuff",
-    retriever=vector_store.as_retriever(search_kwargs={"k": 3})
-)
-
-# Ask a question
+# Retrieve context and include it explicitly in the prompt
 question = "How do I use vectors in SQL Server?"
-answer = qa_chain.run(question)
-print(answer)
+documents = vector_store.as_retriever(search_kwargs={"k": 3}).invoke(question)
+context = "\n\n".join(document.page_content for document in documents)
+answer = llm.invoke([
+    ("system", "Answer using only the supplied context. Say when it doesn't contain the answer."),
+    ("human", f"Context:\n{context}\n\nQuestion: {question}")
+])
+print(answer.content)
 ```
 
-This creates a RAG pipeline where LangChain automatically retrieves relevant documents from SQL Server, constructs prompts, calls the language model, and returns answers—all with just a few lines of code.
+This creates a RAG pipeline that retrieves documents from the connector-managed SQL Server table, includes their text in a prompt, and calls the language model.
 
 ## Integrate with Semantic Kernel
 
@@ -255,7 +252,7 @@ Set up the connection in C#:
 
 ```csharp
 using Microsoft.SemanticKernel;
-using Microsoft.SemanticKernel.Connectors.SqlServer;
+using CommunityToolkit.VectorData.SqlServer;
 using Microsoft.SemanticKernel.Connectors.OpenAI;
 
 // Build the kernel
@@ -268,68 +265,47 @@ builder.AddAzureOpenAIChatCompletion(
     apiKey: "your-api-key"
 );
 
-// Add SQL Server vector store (preview - API may change)
-builder.AddSqlServerVectorStore(
-    connectionString: "Server=myserver;Database=mydb;Trusted_Connection=True;",
-    tableName: "knowledge_base",
-    vectorColumnName: "embedding"
-);
+// Create the vector store with the maintained SQL Server connector
+var vectorStore = new SqlServerVectorStore(
+    "Server=myserver;Database=mydb;Trusted_Connection=True;");
 
 var kernel = builder.Build();
 ```
 
-This configures Semantic Kernel to use SQL Server as the vector store and Azure OpenAI for language model inference.
+Install `CommunityToolkit.VectorData.SqlServer` for the maintained .NET connector. This example creates a SQL Server vector store alongside a kernel configured for chat completion. It doesn't automatically bind the custom `knowledge_base` table or configure embedding generation. Define a typed record and collection mapping using the [SQL Server connector documentation](/semantic-kernel/concepts/vector-store-connectors/out-of-the-box-connectors/sql-connector).
 
 ### Implement RAG with Semantic Kernel
 
-Create a RAG-powered plugin:
+Use the typed collection to retrieve records with `SearchAsync`, supplying a query embedding generated with the same model as the stored vectors. A plugin can then return the retrieved text as context. The following plugin illustrates the context-assembly step after retrieval:
 
 ```csharp
 using Microsoft.SemanticKernel;
-using Microsoft.SemanticKernel.Memory;
+using System.ComponentModel;
 
 public class KnowledgeBasePlugin
 {
-    private readonly ISemanticTextMemory _memory;
-    
-    public KnowledgeBasePlugin(ISemanticTextMemory memory)
-    {
-        _memory = memory;
-    }
-    
     [KernelFunction]
-    [Description("Answers questions based on the knowledge base")]
-    public async Task<string> AskQuestion(
-        [Description("The user's question")] string question)
+    [Description("Combines document passages retrieved from the vector store")]
+    public string BuildContext(string[] passages)
     {
-        // Search for relevant documents
-        var results = _memory.SearchAsync("knowledge_base", question, limit: 3);
-        
-        // Build context from retrieved documents
-        var context = new StringBuilder();
-        await foreach (var result in results)
-        {
-            context.AppendLine($"Document: {result.Metadata.Text}");
-            context.AppendLine();
-        }
-        
-        // The kernel will automatically use this context with the LLM
-        return context.ToString();
+        return string.Join("\n\n", passages);
     }
 }
 ```
 
-This plugin searches the SQL Server vector store and provides relevant context to the language model for generating responses.
+After retrieving passages from the SQL Server collection, call the plugin and explicitly include its returned context in the prompt sent to the language model. Creating a vector store or a plugin alone doesn't wire up retrieval or grounding.
 
-## Integrate with Azure AI Search
+## Integrate with Foundry IQ (Azure AI Search)
 
-[Azure AI Search](/azure/search/search-what-is-azure-search?azure-portal=true) provides advanced search capabilities that complement SQL Server's vector search features.
+[Foundry IQ (Azure AI Search)](/azure/search/search-what-is-azure-search?azure-portal=true) provides advanced search capabilities that complement SQL Server's vector search features.
 
-### Configure hybrid search with Azure AI Search
+### Configure hybrid search with Foundry IQ
 
 Hybrid search combines the strengths of both vector-based semantic search and traditional keyword-based [full-text search](/sql/relational-databases/search/full-text-search?azure-portal=true). Vector search excels at finding conceptually similar content even when exact words don't match, while full-text search captures precise terminology and domain-specific phrases. This combination is critical for RAG applications because it ensures you retrieve documents that are both semantically relevant and contain the specific terms users ask about, leading to more accurate and comprehensive AI responses.
 
-Set up an indexer to synchronize data from SQL Server to Azure AI Search:
+The Azure SQL indexer supports SQL Server on an Azure virtual machine with the required connectivity and TLS configuration; it isn't a general-purpose indexer for any on-premises SQL Server. Follow the [SQL Server indexer connection guide](/azure/search/search-how-to-index-sql-server), or use a push-based ingestion process for other deployments.
+
+For a supported indexer configuration that uses integrated change tracking, enable change tracking on the source database and table:
 
 ```sql
 -- Enable Change Tracking on your table
@@ -337,11 +313,13 @@ ALTER DATABASE mydb SET CHANGE_TRACKING = ON;
 ALTER TABLE knowledge_base ENABLE CHANGE_TRACKING;
 ```
 
-Configure the [Azure AI Search indexer](/azure/search/search-indexer-overview?azure-portal=true) through the Azure portal or REST API to pull data from SQL Server, enabling you to use both SQL Server's transactional capabilities and Azure AI Search's advanced text analysis.
+Configure the [Foundry IQ indexer](/azure/search/search-indexer-overview?azure-portal=true) through the Azure portal or REST API to pull data from SQL Server, enabling you to use both SQL Server's transactional capabilities and Foundry IQ's advanced text analysis.
 
 ### Combine vector and full-text search
 
 Implement a hybrid search strategy:
+
+The following query runs in SQL Server. Configure a full-text index on `knowledge_base.content`, using `doc_id` as its unique key, before calling `CONTAINSTABLE`.
 
 ```sql
 DECLARE @user_query NVARCHAR(MAX) = N'machine learning with SQL Server';
@@ -401,6 +379,8 @@ This approach processes embeddings in manageable batches, reducing transaction l
 
 Cache frequently asked questions and their responses:
 
+This fragment illustrates cache lookup and storage. Supply the generation step in the cache-miss branch and assign its output to `@generated_response` before inserting a cache entry.
+
 ```sql
 CREATE TABLE query_cache (
     cache_id INT IDENTITY(1,1) PRIMARY KEY,
@@ -408,14 +388,14 @@ CREATE TABLE query_cache (
     query_embedding VECTOR(1536),
     response_text NVARCHAR(MAX),
     created_date DATETIME2 DEFAULT GETDATE(),
-    hit_count INT DEFAULT 0,
-    INDEX idx_query_embedding (query_embedding)
+    hit_count INT DEFAULT 0
 );
 
 -- Check cache before executing full RAG pipeline
 DECLARE @user_query NVARCHAR(MAX) = N'What are vectors?';
 DECLARE @query_embedding VECTOR(1536) = AI_GENERATE_EMBEDDINGS(@user_query USE MODEL Ada2Embeddings);
 DECLARE @cached_response NVARCHAR(MAX);
+DECLARE @generated_response NVARCHAR(MAX); -- Set from the generation step on a cache miss
 
 -- Look for similar cached queries
 SELECT TOP 1 @cached_response = response_text

@@ -39,7 +39,6 @@ When you execute this query, you receive the following result:
         {
           "ProductModelID": 19,
           "Name": "Mountain-100",
-          "rowguid": "fca0665b-b956-489a-a5ec-6f0b4aa14d02",
           "ModifiedDate": "2005-06-01T00:00:00.000Z"
         }
       ]
@@ -50,34 +49,27 @@ When you execute this query, you receive the following result:
 
 ## Use mutations in the editor
 
-Write data using mutations like `createProduct` to insert a product with the required data.
+Write data using mutations like `createProductModel` to insert a product model into the `SalesLT.ProductModel` table. Use the `item` input object and the field names shown in your generated schema.
 
-```json
+```graphql
 mutation MyMutation {
-  createProduct(name: "Mountain Bike", productNumber: "BK-M68B-38", color: "Black", standardCost: 500.00, listPrice: 800.00) {
-    productID
-    name
-    productNumber
-    color
-    standardCost
-    listPrice
+  createProductModel(item: {Name: "Mountain Bike Model"}) {
+    ProductModelID
+    Name
   }
+}
 ```
 
-In this mutation, we're creating a new product with the name **Mountain Bike**, product number **BK-M68B-38**, color **Black**, standard cost **500.00**, and list price **800.00**. The mutation returns the `productID`, `name`, `productNumber`, `color`, `standardCost`, and `listPrice` of the newly created product.
+This mutation creates a product model named **Mountain Bike Model** and returns its generated `ProductModelID` and `Name`. The other required columns in the AdventureWorksLT table have database defaults.
 
-When you execute this mutation, you receive the following result:
+For example, the response might look like this. The generated ID depends on the data in your database.
 
 ```json
 {
   "data": {
-    "createProduct": {
-      "productID": "1234",
-      "name": "Mountain Bike",
-      "productNumber": "BK-M68B-38",
-      "color": "Black",
-      "standardCost": 500.00,
-      "listPrice": 800.00
+    "createProductModel": {
+      "ProductModelID": 1290,
+      "Name": "Mountain Bike Model"
     }
   }
 }
@@ -89,7 +81,7 @@ To learn more about other queries and mutation examples, see [Host GraphQL endpo
 
 One of the main benefits of GraphQL in Fabric is the ability to easily connect to and expose multiple data sources.
 
-This means you can integrate various types of data, whether they come from SQL databases, warehouses, or other data storage systems, into a single, unified API. 
+This means you can expose supported SQL databases, warehouses, lakehouse SQL analytics endpoints, and mirrored database SQL analytics endpoints through a single API.
 
 This flexibility allows developers to create more comprehensive and powerful applications by using diverse data sets without the need for complex data integration processes.
 
@@ -101,23 +93,26 @@ In this example, data from two different sources is exposed. The results panel d
 
 To connect an application to a GraphQL API, you need the **Client ID**, **Tenant ID**, and the **GraphQL endpoint address** in Fabric. 
 
-For example, imagine we create a GraphQL API to expose sample data from the `AdventureWorksLT` sample SQL Database in Fabric. To perform GraphQL API calls against Fabric, ensure that your [application is properly registered and configured](/rest/api/fabric/articles/get-started/create-entra-app?azure-portal=true).
+For example, imagine you create a GraphQL API to expose sample data from the `AdventureWorksLT` sample SQL Database in Fabric. To perform GraphQL API calls against Fabric, ensure that your [application is properly registered and configured](/fabric/data-engineering/connect-apps-api-graphql).
 
 Then, you can use the copy endpoint option from the API item's toolbar. This option allows you to easily copy the endpoint URI for later use in your application.
 
-Additionally, you can automatically [generate code](/fabric/data-engineering/api-graphql-editor#generate-code) for your application by selecting **Generate code** from the API item's toolbar in the GraphQL designer. This capability is helpful to verify that the API calls are working as expected and that the data is being correctly retrieved and processed.
+Additionally, you can automatically [generate code](/fabric/data-engineering/api-graphql-editor#generate-code) for your application by selecting **Generate code** from the API item's toolbar in the GraphQL designer. The generated code uses interactive browser authentication for local testing, not production. For the following example, install `azure-identity` and `requests`, replace the client and tenant IDs with values from your registered application, and use your copied GraphQL endpoint. Configure the app with the delegated **GraphQLApi.Execute.All** permission for the Power BI service and a redirect URI appropriate for interactive browser authentication.
 
 ```python
 from azure.identity import InteractiveBrowserCredential
 import requests
 import json
 
-app = InteractiveBrowserCredential()
-scp = 'https://analysis.windows.net/powerbi/api/user_impersonation'
+app = InteractiveBrowserCredential(
+    client_id='<your-client-id>',
+    tenant_id='<your-tenant-id>'
+)
+scp = 'https://analysis.windows.net/powerbi/api/GraphQLApi.Execute.All'
 result = app.get_token(scp)
 
 if not result.token:
-    print('Error:', "Could not get access token")
+    raise RuntimeError("Could not get access token")
 
 # Prepare headers
 headers = {
@@ -125,7 +120,7 @@ headers = {
     'Content-Type': 'application/json'
 }
 
-endpoint = 'https://00001111-aaaa-2222-bbbb-3333cccc4444.z55.dailygraphql.fabric.microsoft.com/v1/workspaces/a0a0a0a0-bbbb-cccc-dddd-e1e1e1e1e1e1/graphqlapis/aaaaaaaa-bbbb-cccc-1111-222222222222/graphql'
+endpoint = '<your-copied-graphql-endpoint>'
 query = """
     query {
   products {
@@ -146,9 +141,11 @@ query = """
 
 # Issue GraphQL request
 try:
-    response = requests.post(endpoint, json={'query': query}, headers=headers)
+    response = requests.post(endpoint, json={'query': query}, headers=headers, timeout=30)
     response.raise_for_status()
     data = response.json()
+    if data.get('errors'):
+        raise RuntimeError(data['errors'])
     print(json.dumps(data, indent=4))
 except Exception as error:
     print(f"Query failed with error: {error}")

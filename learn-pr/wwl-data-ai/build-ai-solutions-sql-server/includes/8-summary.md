@@ -4,7 +4,7 @@ SQL Server 2025 brings AI capabilities directly into the database engine. Throug
 
 In this module, you explored the AI concepts and capabilities in SQL Server 2025. You learned to work with vector data types and embeddings, performing both exact nearest neighbor (k-NN) search using `VECTOR_DISTANCE` and approximate nearest neighbor (ANN) search using `VECTOR_SEARCH` with DiskANN indexes. You learned how to integrate SQL Server securely with external AI services through `CREATE EXTERNAL MODEL` and `sp_invoke_external_rest_endpoint`, implementing authentication patterns using managed identities, Microsoft Entra authentication, and database-scoped credentials to connect with Azure OpenAI, Microsoft Foundry, and custom ONNX models.
 
-You implemented complete Retrieval Augmented Generation (RAG) workflows that combine vector search with large language models to create context-aware AI responses. You learned to integrate SQL Server with AI frameworks including LangChain and Semantic Kernel, and explored hybrid search scenarios that combine semantic similarity with traditional SQL filtering and full-text search. You also configured Change Event Streaming for real-time, event-driven AI applications and implemented conversational AI interfaces using natural language to SQL (NL2SQL) capabilities with safety guardrails.
+You implemented complete Retrieval Augmented Generation (RAG) workflows that combine vector search with large language models to create context-aware AI responses. You learned to integrate SQL Server with AI frameworks including LangChain and Semantic Kernel, and explored hybrid search scenarios that combine semantic similarity with traditional SQL filtering and full-text search. You also explored conversational AI interfaces using natural language to SQL (NL2SQL), where restricted database permissions and query validation are required safeguards.
 
 Finally, you used GitHub Copilot in SQL Server Management Studio for AI-powered assistance in writing queries, optimizing performance, debugging errors, and exploring schemas. You also learned to configure Microsoft Fabric mirroring for near real-time analytics, use the MSSQL extension for Visual Studio Code with GitHub Copilot integration, and apply Entity Framework Core with AI capabilities to build production-ready applications.
 
@@ -20,4 +20,3 @@ To deepen your understanding of AI-powered solutions with SQL Server 2025, explo
 - [`VECTOR_SEARCH (Transact-SQL)`](/sql/t-sql/functions/vector-search-transact-sql?azure-portal=true)
 - [Microsoft Fabric mirroring for SQL Server](/fabric/database/mirrored-database/overview?azure-portal=true)
 - [Azure OpenAI documentation](/azure/ai-foundry/openai/?azure-portal=true)
-
