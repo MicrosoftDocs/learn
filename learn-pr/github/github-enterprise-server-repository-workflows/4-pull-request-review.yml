@@ -3,7 +3,7 @@ uid: learn.github.github-enterprise-server-repository-workflows.pull-request-rev
 title: Pull requests and code review on GHES
 metadata:
   title: Pull Requests and Code Review on GHES
-  description: This content is a part of the Repositories, Branching & Collaboration on GitHub Enterprise Server module.
+  description: This content is a part of the Manage repositories and collaborate on GitHub Enterprise Server module.
   author: camihmerhar
   ms.author: camhernandez
   ms.date: 02/16/2026
