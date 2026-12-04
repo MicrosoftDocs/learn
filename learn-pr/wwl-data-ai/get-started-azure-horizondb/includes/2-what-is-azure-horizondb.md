@@ -29,7 +29,7 @@ Azure HorizonDB supports retrieval-augmented generation (RAG), recommendation en
 
 - **Vector and hybrid search**: The `pgvector` extension stores and searches vectors. Combine vector similarity with full-text search and semantic reranking to improve retrieval relevance.
 - **AI functions in SQL**: The `azure_ai` extension provides functions for embedding generation, text generation, extraction, and reranking by calling AI models.
-- **Durable AI pipelines**: Define workflows for chunking, embedding, and other AI tasks in SQL. Pipelines track progress and retry failed steps.
+- **Durable AI pipelines (preview)**: Define workflows for chunking, embedding, and other AI tasks in SQL. Pipelines track progress and retry failed steps.
 - **AI Model Management (preview)**: Provision managed models for embedding, chat completion, and reranking, or register your own Microsoft Foundry model deployments.
 
 These capabilities let you prepare data and retrieve relevant context inside HorizonDB. Model calls still depend on configured model access and incur model usage charges. See [AI capabilities in Azure HorizonDB](/azure/horizondb/ai/ai-overview).
@@ -38,7 +38,7 @@ These capabilities let you prepare data and retrieve relevant context inside Hor
 | --- | --- |
 | Cloud-native and fully managed | Azure operates the database platform, including high availability, backups, and scaling. |
 | Built on PostgreSQL | Uses PostgreSQL applications, drivers, and tools, subject to supported versions, extensions, and service limits. |
-| AI-ready | Extension-based vector search, SQL AI functions, durable AI pipelines, and Microsoft Foundry integration. |
+| AI-ready | Extension-based vector search, SQL AI functions, durable AI pipelines (preview), and Microsoft Foundry integration. |
 | Built for scale | A disaggregated architecture scales compute and storage independently. |
 
 ::: zone-end

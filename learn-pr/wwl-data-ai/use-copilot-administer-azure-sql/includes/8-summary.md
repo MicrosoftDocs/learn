@@ -4,9 +4,9 @@ This module covered three Copilot tools that accelerate existing DBA work — Co
 
 Each tool addresses a different part of the DBA workflow:
 
-- **Copilot in Azure SQL Database:** Natural-language performance diagnostics and database watcher signal interpretation, directly in the Azure portal — no T-SQL required to get a ranked list of regressed queries or an explanation of a blocking chain.
-- **GitHub Copilot in SSMS and VS Code:** Inline T-SQL completion, NL→T-SQL generation, error explanation, and optimization suggestions — all schema-aware from your connected database, so suggestions reflect your actual objects rather than generic examples.
-- **GitHub Copilot for DBA automation:** Bicep, PowerShell, Azure CLI, and SQL Agent job scripts generated from natural-language descriptions — so you can scaffold a new database deployment, configure auditing, or define an elastic job without writing the boilerplate from scratch.
+- **Copilot in Azure SQL Database:** Contextual diagnostic assistance in the Azure portal. Use the response to guide investigation, then verify the evidence in Query Store or SSMS. Copilot doesn't directly query the database watcher data store.
+- **GitHub Copilot in SSMS and VS Code:** T-SQL completion, generation, explanation, and troubleshooting. Schema awareness depends on the surface: VS Code inline completions don't read the connected schema; `@mssql` chat and MSSQL agent tools provide connected context. SSMS Agent mode is available from version 22.7, and VS Code Query Store performance tools retain preview status.
+- **GitHub Copilot for DBA automation:** Draft Bicep, PowerShell, Azure CLI, and SQL Server Agent scripts from natural-language descriptions. Verify resource schemas, authentication, command availability, and target-platform support. SQL Server Agent isn't available in Azure SQL Database; use a supported alternative such as elastic jobs.
 - **DBA validation gate:** Least-privilege review, performance baseline capture, security review (credentials, dynamic SQL, `NOLOCK`, `xp_cmdshell`), and a short list of outputs that always require extra scrutiny before production deployment.
 
 These tools don't change what a DBA is responsible for. They change how fast you get from a question to a safe, deployable answer.
