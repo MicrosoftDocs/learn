@@ -4,7 +4,7 @@ title: Diagnose performance with Copilot in Azure SQL Database
 metadata:
   title: Diagnose Performance with Copilot in Azure SQL Database
   description: Use Copilot in the Azure SQL Database portal to diagnose performance issues, interpret database watcher signals, and evaluate AI-generated recommendations.
-  ms.date: 06/12/2026
+  ms.date: 12/04/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
