@@ -1,30 +1,40 @@
-Historically, software vendors who build software for SQL Server have certified their software to run on a specific version of the database engine. For example, SharePoint 2016 was only certified to run on SQL Server 2014. This process, called compatibility certification, allows for an application to run on the latest release of SQL Server, while maintaining its vendor supported compatibility level.
+Database compatibility level helps you separate a database engine upgrade from changes to query optimization behavior. Check both the application's vendor requirements and the compatibility levels supported by your Azure SQL target before migration.
 
-SQL Server compatibility level has always been a database level setting. Setting compatibility level to a specific version allows for specific T-SQL keywords to be used as it also determines certain query optimizer behaviors. For example, if you had a database at a specific compatibility level and migrated it to SQL Server 2019, the execution plan shapes and query syntax should remain the same as they did originally before the migration, if it is a supported release.
+## Distinguish engine version from compatibility level
 
-The database engine version for Azure SQL Database and Azure SQL Managed Instance are not comparable with SQL Server internal build numbers, but they do refer to the same compatibility level.
+Compatibility level is a per-database setting that controls certain Transact-SQL and query optimizer behaviors. It doesn't install an older engine or restore discontinued features. Most new Transact-SQL syntax isn't gated by compatibility level unless it can conflict with existing application code.
 
-You can check the compatibility level of your databases by executing the query as shown below:
+The [supported compatibility levels](/sql/t-sql/statements/alter-database-transact-sql-compatibility-level) depend on the target engine and, for Azure SQL Managed Instance, its update policy:
+
+| Target | Compatibility-level consideration |
+| --- | --- |
+| SQL Server 2022 | Supports levels through 160. |
+| SQL Server 2025 | Supports levels through 170, including lower supported levels such as 150 and 160. |
+| Azure SQL Database | Supports level 170 and lower supported levels. An engine version string isn't a SQL Server product-version identifier. |
+| Azure SQL Managed Instance | The SQL Server 2022 update policy supports levels through 160. The SQL Server 2025 and Always-up-to-date policies support level 170. |
+
+Check the current level before you migrate:
 
 ```sql
 SELECT name, compatibility_level FROM sys.databases;
 ```
 
-## Support Policy for SQL Server
+## Plan a controlled compatibility-level change
 
-Microsoft has a generous support policy for SQL Server. Releases are supported for five years in primary support, and then five additional years in extended support. During the first five years, Microsoft updates all releases with enhanced capabilities, closes feature gaps, and addresses performance, functional, and security bugs. After a release moves into extended support, Microsoft will only address security bugs.
+For example, an application uses compatibility level 150 and its vendor certifies that level. SQL Server 2025 supports level 150, so you can retain it during migration and evaluate level 170 separately. This approach reduces the number of changes you troubleshoot at once.
 
-There are many benefits to running on the latest release of SQL Server, including enhancements in the following categories:
+Retaining a supported compatibility level limits changes to behaviors controlled by that setting. It doesn't protect against every engine breaking change, changed system objects, or discontinued functionality, and it doesn't guarantee identical elapsed time. Hardware, statistics, indexes, data distribution, and workload concurrency still affect performance.
 
-* Performance
-* Security
-* Availability
-* Query functionality
+Use a controlled validation sequence:
 
-These benefits are further improved by the one to two-year release cadence of SQL Server, and the nature of the Azure SQL Database services, which means it never needs to be patched or upgraded where new features are added and fixes are applied automatically.
+1. Check target support and application vendor requirements.
+2. Capture representative workload results and a Query Store performance baseline.
+3. Migrate while retaining the existing compatibility level where the target supports it.
+4. Test a higher level in nonproduction and compare correctness, plans, CPU, I/O, and duration.
+5. Apply the tested change through your normal release process and monitor for regressions.
 
-Microsoft has recommended that application vendors certify applications at a specific compatibility level, instead of for a particular software version. This approach will help customers to take advantage of newer releases of SQL Server but maintain vendor support for applications. 
+Higher compatibility levels enable additional optimizer capabilities, including intelligent query processing features. Retaining an older level is a migration strategy, not a reason to skip future compatibility testing.
 
-Microsoft includes query plan shape protection, which means your query execution plans and their performance should be nearly the same (on similar hardware). This feature removes one of the main risks of upgrading SQL Server: optimizer changes that causes degradation in query performance. Microsoft still recommends upgrading to a newer compatibility level when possible but will support databases on older compatibility levels as long as the release of SQL Server that you are running on is a supported release of SQL Server.
+## Check servicing and lifecycle requirements
 
-Learn more about the [compatibility levels supported](/sql/t-sql/statements/alter-database-transact-sql-compatibility-level).
+Compatibility level doesn't extend the support lifecycle of the engine you run. Check the [product lifecycle](/lifecycle/products/) and [Fixed Lifecycle Policy](/lifecycle/policies/fixed) for the applicable SQL Server release. Azure manages engine servicing for Azure SQL Database and Azure SQL Managed Instance, but you still validate application behavior and plan compatibility-level changes.
