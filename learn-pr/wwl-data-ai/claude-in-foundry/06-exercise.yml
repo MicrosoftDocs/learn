@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.claude-in-foundry.exercise
+title: Lab - Use Claude in Microsoft Foundry
+metadata:
+  title: Lab - Use Claude in Microsoft Foundry
+  description:
+    Now it's time to put your knowledge into practice by using Claude
+    in Microsoft Foundry.
+  author: GraemeMalcolm
+  ms.author: gmalc
+  ms.date: 12/07/2026
+  ms.topic: unit
+durationInMinutes: 40
+content: |
+  [!include[](includes/06-exercise.md)]
