@@ -25,7 +25,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/claude-in-foundry/index.yml
   title: Get started with Claude in Microsoft Foundry
   description: Anthropic Claude models and Microsoft Foundry create a powerful combination for developing generative AI applications and agents.
-  ms.date: 08/01/2026
+  ms.date: 12/07/2026
   author: graememalcolm
   ms.author: gmalc
   ms.topic: module-standard-task-based # Please don't edit, used for our analytics
@@ -58,6 +58,7 @@ units:
   - learn.wwl.claude-in-foundry.claude-overview
   - learn.wwl.claude-in-foundry.deploy-claude-models
   - learn.wwl.claude-in-foundry.develop-claude-apps
+  - learn.wwl.claude-in-foundry.exercise
   - learn.wwl.claude-in-foundry.knowledge-check
   - learn.wwl.claude-in-foundry.summary
 badge:

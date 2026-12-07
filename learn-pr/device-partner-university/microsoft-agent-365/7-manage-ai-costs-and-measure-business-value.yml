@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.dpu.microsoft-agent-365.manage-ai-costs-and-measure-business-value
+title: Manage AI costs and measure business value
+metadata:
+  title: Manage AI Costs And Measure Business Value
+  description: This content is part of the "Get started with Microsoft Agent 365" module.
+  ms.date: 12/07/2026
+  author: ozahran7
+  ms.author: v-zahranomar
+  ms.topic: unit
+durationInMinutes: 4
+content: |
+  [!include[](includes/7-manage-ai-costs-and-measure-business-value.md)]
