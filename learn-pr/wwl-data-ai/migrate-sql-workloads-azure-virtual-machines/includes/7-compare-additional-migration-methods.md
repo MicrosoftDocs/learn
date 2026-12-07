@@ -28,7 +28,7 @@ To learn more about log shipping, see [Log Shipping Tables and Stored Procedures
 
 Another offline method that can be used to migrate your databases is detaching and then attaching databases from a URL. You can detach your database and log files and transfer them to an Azure Storage account. Then attach the database from the blob URL on your Azure VM. 
 
-This method is useful if you want the physical database files to be stored in Azure Storage. You might use this option for your larger databases. You can transfer the database and log files either through [Azure Data Explorer](/azure/data-explorer/data-explorer-overview) or the [AzCopy command-line utility](/azure/storage/common/storage-use-azcopy-v10).
+This method is useful if you want the physical database files to be stored in Azure Storage. You might use this option for your larger databases. You can transfer the database and log files either through [Azure Storage Explorer](/azure/vs-azure-tools-storage-manage-with-storage-explorer) or the [AzCopy command-line utility](/azure/storage/common/storage-use-azcopy-v10).
 
 ## Convert to a VM, upload to a URL, and deploy as a new VM
 
@@ -56,6 +56,6 @@ Understanding the schema and data types of the table is essential for using the 
 
 You can use [Azure Data Factory](/azure/data-factory/quickstart-get-started) for data migration rather than entire database migration. Azure Data Factory can migrate and transform data from source SQL Server databases. It's commonly used for merging data from multiple sources into Azure SQL Managed Instance, especially for business intelligence workloads. However, it can also be used to move data from or to SQL Server running on Azure Virtual Machine. To do so, data movement pipelines are created in Azure Data Factory to transfer data from the source to the destination. 
 
-## The Windows Import/Export Service
+## Azure Import/Export service
 
-Use the [Windows Import/Export Service](/azure/import-export/storage-import-export-service) method to transfer large amounts of data to Azure Blob storage when uploading over the network isn't feasible. With this service, you send one or more hard drives containing that data to an Azure data center, where your data is uploaded to your storage account.
+Use the [Azure Import/Export service](/azure/import-export/storage-import-export-service) method to transfer large amounts of data to Azure Blob storage when uploading over the network isn't feasible. With this service, you send one or more hard drives containing that data to an Azure data center, where your data is uploaded to your storage account.

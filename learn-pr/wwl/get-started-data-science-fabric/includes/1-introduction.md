@@ -1,12 +1,19 @@
-Imagine you're working for a supermarket and you want to know how much bread you need to have in stock every week to meet customer demands while also avoiding food waste.
+Imagine you work for a supermarket and need to forecast weekly bread sales to meet demand and reduce waste. You'll explore how Microsoft Fabric supports a data science project from data preparation to predictions.
 
-Or maybe you want to analyze your customers to understand how to best target them with personalized offers.
+## Connect data science to business decisions
 
-Whenever you want to make informed decisions within an organization, you can use data science to get insights from the data you have. **Data science** is a combination of mathematics, statistics, and computer engineering.
+**Data science** combines statistics, programming, and domain knowledge to find patterns in data. Machine learning is one approach to using those patterns: you train a model on historical examples, evaluate its predictions, and apply it to new data.
 
-When you perform data science, you can analyze your data and identify *complicated patterns* that can provide you with meaningful insights for your organization. You can use data science to create **artificial intelligence** (**AI**) models that encompass the complicated patterns you find in your data. A common approach is to use data science to train **machine learning** models using libraries like `scikit-learn` in Python to achieve AI.
+For the supermarket, you need more than a training algorithm. You need sales data, tools to explore and prepare it, a way to compare models, and a process for making predictions available to the people who plan stock levels.
 
-Taking a data science project from beginning to end can be a challenge. Microsoft Fabric offers one workspace to manage an end-to-end data science project.
+Microsoft Fabric brings these activities together through lakehouses, notebooks, Data Wrangler, experiments, and models. You can write training code or use low-code automated machine learning (AutoML) to generate a training notebook. You also choose how to consume predictions, such as a weekly batch for a report or a real-time response for an application.
 
-In this module, you learn about a typical data science project. Additionally, you explore which Microsoft Fabric features you can use for each part of the data science process.
+## Learning objectives
 
+In this module, you learn how to:
+
+- Describe the data science process.
+- Choose notebook and data preparation tools in Microsoft Fabric.
+- Compare code-first training with low-code AutoML.
+- Explain how MLflow experiments, runs, and models support model tracking.
+- Choose between batch predictions and real-time model endpoints.

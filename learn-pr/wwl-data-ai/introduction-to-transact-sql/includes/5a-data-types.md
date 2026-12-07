@@ -9,7 +9,7 @@ The following table shows common data types supported in a SQL Server database.
 | smallint        | real                | varchar   | time           | varbinary | hierarchyid      |
 | int             |                     |           | datetime       |           | sql_variant      |
 | bigint          |                     | nchar     | datetime2      |           | table            |
-| bit             |                     | nvarchar  | smalldatetime  |           | timestamp        |
+| bit             |                     | nvarchar  | smalldatetime  |           | rowversion       |
 | decimal/numeric |                     |           | datetimeoffset |           | uniqueidentifier |
 | numeric         |                     |           |                |           | xml              |
 | money           |                     |           |                |           | geography        |
@@ -202,7 +202,7 @@ The results from this query might look something like this:
     Jun 1 2002 12:00AM
   :::column-end:::
   :::column:::
-    6/1/2002
+    06/01/2002
   :::column-end:::
 :::row-end:::
 :::row:::
@@ -213,7 +213,7 @@ The results from this query might look something like this:
     Jun 1 2002 12:00AM
   :::column-end:::
   :::column:::
-    6/1/2002
+    06/01/2002
   :::column-end:::
 :::row-end:::
 :::row:::
@@ -224,7 +224,7 @@ The results from this query might look something like this:
     Jul 1 2005 12:00AM
   :::column-end:::
   :::column:::
-    7/1/2005
+    07/01/2005
   :::column-end:::
 :::row-end:::
 :::row:::
@@ -235,7 +235,7 @@ The results from this query might look something like this:
     Jul 1 2005 12:00AM
   :::column-end:::
   :::column:::
-    7/1/2005
+    07/01/2005
   :::column-end:::
 :::row-end:::
 :::row:::
@@ -289,12 +289,12 @@ Similarly to CAST and CONVERT, PARSE has a TRY_PARSE variant that returns incomp
 
 ### STR
 
-The STR function converts a numeric value to a *varchar*.
+The STR function converts a numeric value to a *varchar*. Specify two decimal places to retain cents, and use LTRIM to remove the leading spaces added by STR.
 
 For example:
 
 ```sql
-SELECT ProductID,  '$' + STR(ListPrice) AS Price
+SELECT ProductID, '$' + LTRIM(STR(ListPrice, 10, 2)) AS Price
 FROM Production.Product;
 ```
 
@@ -313,7 +313,7 @@ The results would look something like this:
     680
   :::column-end:::
   :::column:::
-    $1432.00
+    $1431.50
   :::column-end:::
 :::row-end:::
 :::row:::
@@ -321,7 +321,7 @@ The results would look something like this:
     706
   :::column-end:::
   :::column:::
-    $1432.00
+    $1431.50
   :::column-end:::
 :::row-end:::
 :::row:::
@@ -329,7 +329,7 @@ The results would look something like this:
     707
   :::column-end:::
   :::column:::
-    $35.00
+    $34.99
   :::column-end:::
 :::row-end:::
 :::row:::
@@ -340,5 +340,4 @@ The results would look something like this:
     ...
   :::column-end:::
 :::row-end:::
-
 

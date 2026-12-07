@@ -5,11 +5,11 @@ As a DBA on the Contoso platform team, most of that T-SQL work happens in two pl
 
 ## Set up GitHub Copilot for SQL Server tools
 
-Before you can use Copilot to write T-SQL queries, you need to install the tooling and sign in to a GitHub account that has an active GitHub Copilot subscription.
+Install the tooling and sign in to a GitHub account with Copilot access. Available features, models, and usage limits depend on your plan and organizational policies.
 
 ### SQL Server Management Studio
 
-Start by installing the latest version of SSMS. Once that's done, open the Visual Studio Installer and add the [**AI Assistance** workload](/ssms/github-copilot/installation-state) to your SSMS installation.
+Use SSMS 22 or later. Open Visual Studio Installer and add the [**AI Assistance** workload](/ssms/github-copilot/installation-state). Inline completions require SSMS 22.2 or later; Agent mode requires SSMS 22.7 or later.
 
 The **AI Assistance** workload brings three Copilot capabilities into SSMS: inline ghost-text completions in the query editor, a chat window scoped to the database connected in the active tab, and slash commands like `/explain` and `/fix` that act on selected T-SQL. Each capability uses your active connection, so suggestions reference your real tables, columns, and indexes—not generic samples.
 
@@ -21,7 +21,7 @@ With sign-in complete and inline suggestions turned on, SSMS is ready to draft T
 
 ### MSSQL extension for Visual Studio Code
 
-[The MSSQL extension](/sql/tools/visual-studio-code-extensions/github-copilot/overview?azure-portal=true) pairs with the GitHub Copilot and Copilot Chat extensions to bring three Copilot capabilities into Visual Studio Code: inline ghost-text completions in `.sql` files, the `@mssql` chat participant that issues schema-aware suggestions against a connected database, and a **Chat with this database** action that scopes a chat session to a specific connection. Unlike SSMS, inline completions here *don't* read your schema—only the `@mssql` participant does—so reach for chat when you need suggestions that reference your real tables and columns.
+[The MSSQL extension](/sql/tools/visual-studio-code-extensions/github-copilot/overview?azure-portal=true) integrates with GitHub Copilot for inline completions, schema-aware `@mssql` chat, and Agent mode tools. **Chat with this database** starts a conversation for a selected connection. Unlike SSMS, VS Code inline completions don't read the connected schema. Use `@mssql` or agent tools when the task needs database context.
 
 Start by installing the **SQL Server (mssql)** extension from the Visual Studio Code Marketplace. Once that's done, open the **Extensions** view and install both the **GitHub Copilot** and **GitHub Copilot Chat** extensions. Then sign in by running **GitHub Copilot: Sign in** from the command palette, or by selecting the GitHub Copilot icon in the status bar. 
 
@@ -29,10 +29,10 @@ Finally, open the **Connections** view, connect to your Azure SQL Database, righ
 
 ### Understand schema awareness
 
-Schema awareness behaves differently in each tool. In SSMS, code completions use the schema of the database connected in the active editor. In the MSSQL extension for Visual Studio Code, inline ghost text completions *don't* see your schema. For schema-aware suggestions that reference your actual tables and columns, address the `@mssql` chat participant in chat.
+Schema awareness behaves differently in each tool. In SSMS, code completions use the schema of the database connected in the active editor. In VS Code, inline completions don't see that schema; `@mssql` chat and MSSQL agent tools obtain connected context.
 
 > [!NOTE]
-> GitHub Copilot requires a subscription (Individual, Business, or Enterprise). Many organizations include it in their developer tooling license.
+> [Copilot Free in SSMS](/ssms/github-copilot/free-plan) provides limited chat access. Paid plans and organizational policies affect available features and limits. Check access for the specific surface rather than assuming that every feature requires a paid subscription or is included in every plan.
 
 ## Write DBA queries with inline completion
 
@@ -45,7 +45,7 @@ The examples that follow show SSMS, where completions reference the schema of th
 Imagine a scenario where you receive an alert: the application team is reporting timeouts. You want to identify sessions that block others, along with the wait type and the exact statement each one blocks.
 
 ```sql
--- Find sessions currently blocking other sessions, with wait type and blocking chain depth
+-- Find blocked requests, their blocking session IDs, current statements, and wait times
 
 -- GitHub Copilot suggests:
 SELECT
@@ -77,18 +77,19 @@ Before a maintenance window, you want to surface the index recommendations the q
 -- GitHub Copilot suggests:
 SELECT TOP 20
     mid.statement                     AS table_name,
-    mig.equality_columns,
-    mig.inequality_columns,
-    mig.included_columns,
+    mid.equality_columns,
+    mid.inequality_columns,
+    mid.included_columns,
     ROUND(migs.avg_total_user_cost * migs.avg_user_impact
           * (migs.user_seeks + migs.user_scans), 0) AS estimated_impact
 FROM sys.dm_db_missing_index_groups        AS mig
 JOIN sys.dm_db_missing_index_group_stats   AS migs ON mig.index_group_handle = migs.group_handle
 JOIN sys.dm_db_missing_index_details       AS mid  ON mig.index_handle = mid.index_handle
+WHERE mid.database_id = DB_ID()
 ORDER BY estimated_impact DESC;
 ```
 
-The three-DMV join and the impact formula are easy to get wrong by hand. Copilot produces the correct join keys and the impact calculation in a single tab keystroke.
+Review the three-DMV join carefully. The equality, inequality, and included-column lists belong to `sys.dm_db_missing_index_details`, not `sys.dm_db_missing_index_groups`. The database filter keeps the stated scope. Treat the estimated impact as a prioritization aid, not a guaranteed performance improvement.
 
 ## Generate procedures from natural-language comments
 
@@ -123,7 +124,7 @@ BEGIN
 END;
 ```
 
-From a three-line natural-language comment, Copilot produced a production-ready fragmentation check procedure. It used the correct DMV (`sys.dm_db_index_physical_stats` in `LIMITED` mode for performance), filtered out small indexes by `page_count`, and scoped results to clustered and nonclustered indexes only. You review the logic, verify the parameter default, and commit it to source control.
+This draft uses `sys.dm_db_index_physical_stats` in `LIMITED` mode, filters small indexes by `page_count`, and selects clustered and nonclustered indexes. Validate permissions, cost, results, and parameter values in nonproduction before you commit it. Generated code isn't production-ready solely because it compiles.
 
 ## Optimize, explain, and fix T-SQL
 
@@ -143,7 +144,9 @@ Copilot reads the T-SQL and walks you through what it sees. Depending on the que
 - Rewriting a `LEFT JOIN` that the `WHERE` predicate quietly turns into an inner join.
 - Applying `OPTION (RECOMPILE)` to address parameter sniffing on a procedure where the data distribution is uneven.
 
-One important caveat: Copilot reasons about the query text, not about what's actually happening at runtime. It can't see your execution plan, your statistics, or how much data each branch returns. Treat its suggestions as a starting point, then validate against the real execution plan before you change anything in production.
+The evidence available to Copilot depends on its surface, selected context, and tools. A text-only prompt doesn't automatically include a runtime plan or workload statistics. However, [SSMS Agent mode](/ssms/github-copilot/agent-mode) can run diagnostic queries and read execution plans, subject to permissions and approvals.
+
+In VS Code, [Query Store performance investigation](/sql/tools/visual-studio-code-extensions/github-copilot/query-optimizer-assistant#investigate-query-store-performance-preview) is in preview. The Query Performance Dashboard can open agent chat with a selected query and time range so tools retrieve statistics, waits, history, and plan summaries. Diagnostic reads and plan-forcing actions have different approval requirements. Review the evidence and confirm any write action before it changes the database.
 
 :::image type="content" source="../media/vscode-copilot-inline-recommendation.png" alt-text="Screenshot of an inline GitHub Copilot review on a SELECT star FROM SalesLT.Customer query, with a code-review comment that explains the performance effect and a suggested change that replaces the star with explicit column names." lightbox="../media/vscode-copilot-inline-recommendation.png":::
 
@@ -155,7 +158,7 @@ Paste the query into chat and ask, "Explain this query in plain English." Copilo
 
 ### Fix a runtime error
 
-When a query or stored procedure fails, paste both the error message and the offending code into chat. For an error like `Conversion failed when converting the varchar value to data type int`, Copilot points to the column where the implicit conversion happens, explains why it prevents an index seek, and suggests an explicit `CAST` that resolves it.
+When a query or stored procedure fails, paste both the error message and the offending code into chat. For an error like `Conversion failed when converting the varchar value to data type int`, ask Copilot to identify likely conversions and suggest diagnostic steps. Check the actual column types and values. Adding `CAST` alone doesn't fix invalid source values and can introduce another conversion error.
 
 The combination of error message and code matters. The error alone tells Copilot *what* went wrong; the code shows it *where*. Together, you get a targeted fix instead of a generic suggestion.
 

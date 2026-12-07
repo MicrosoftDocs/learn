@@ -4,7 +4,7 @@ In this module, you learned how to:
 
 - Provision an Azure Databricks workspace
 - Identify core workloads for Azure Databricks
-- Use Data Governance tools Unity Catalog and Microsoft Purview
+- Explain the roles of Unity Catalog and Microsoft Purview in data governance
 - Describe key concepts of an Azure Databricks solution
 
 ## Learn more

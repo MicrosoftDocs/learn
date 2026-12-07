@@ -1,18 +1,27 @@
-Azure is constantly evolving, and new features are released continuously. It may take some time before new features are generally available through the preview process. While preview features can benefit your applications, there are some tradeoffs around supportability.
+Preview features let you evaluate functionality before general availability. Check each feature's terms, availability, and support status before making it a dependency in your migration plan.
 
-Azure offers preview features that are designed for nonproduction usage. It's important to note that previews are subjected to reduced or different service terms. Depending on the region your resources are hosted, preview features may not be available and may have limited service level agreements (SLA), and functionality. 
+## Evaluate preview access and support
 
-Microsoft doesn't recommend the use of preview features in a production environment, unless you're working directly with the product team to ensure support.
+Preview features can have different support, service-level agreement (SLA), and functionality commitments from generally available features. Treat them as evaluation features unless their specific terms explicitly support your intended production use.
 
 Preview features are broken down into the following categories:
 
 * Private preview
 * Public preview
 
-Private preview features require that Microsoft add your subscription to an allow list for a given feature.  
+Private previews usually require approval or an invitation from the product team. Follow the feature's enrollment instructions rather than assuming that every preview uses a subscription allow list.
 
-Public preview features are opted into in the portal but are available to everyone. Some features may require further opt-in at the individual resource. The public preview experience isn't consistent across Azure services.
+Public previews are more broadly available, but access can still depend on region, subscription eligibility, registration, service tier, or resource-level configuration. Some previews require approval, and others don't need explicit registration. See [Manage preview features in an Azure subscription](/azure/azure-resource-manager/management/preview-features).
 
 You can check the latest public preview features on the [Azure updates page](https://azure.microsoft.com/updates/) by filtering the **Status** to *In preview*.
 
-After public preview, the status of the feature changes to generally availability. General availability (GA) is the final release status, and it means the functionality is complete and accessible to all users.
+## Confirm general availability for the planned configuration
+
+General availability (GA) means the feature is released for supported use under its applicable service terms. It doesn't mean that every region, tier, version, or subscription has access, or that every related feature is also generally available.
+
+Before you select a preview capability for migration, verify:
+
+- The source and target versions and migration modes it supports.
+- Regional availability, registration requirements, and quotas.
+- Support and SLA commitments for the intended environment.
+- A supported alternative if the preview doesn't meet your requirements.

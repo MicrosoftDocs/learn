@@ -9,7 +9,7 @@
 
 ::: zone pivot="text"
 
-Azure SQL Database was historically limited to 4 TB of storage per database due to physical infrastructure constraints. However, the Hyperscale service tier revolutionizes this by allowing databases to exceed 100 TB. Hyperscale uses horizontal scaling techniques to add compute nodes as data sizes grow. While the cost of Hyperscale is similar to Azure SQL Database, there's an extra per terabyte storage cost. It's important to note that once a database is converted to Hyperscale, it can't be reverted to a standard Azure SQL Database.
+Azure SQL Database supports up to 4 TB per database in the General Purpose and Business Critical service tiers. The Hyperscale service tier supports up to 128 TB per single database and separates compute from storage so that storage can grow independently. Compute and storage are billed separately. If you migrate an existing Azure SQL Database to Hyperscale, you can reverse migrate it to General Purpose within 45 days of the original migration. See the [Hyperscale FAQ](/azure/azure-sql/database/service-tier-hyperscale-frequently-asked-questions-faq#can-i-move-my-hyperscale-databases-to-other-service-tiers-) for restrictions.
 
 Hyperscale is ideal for most business workloads, offering flexibility, and high performance with independently scalable compute and storage resources. It separates the query processing engine from the components providing long-term storage and durability, allowing storage capacity to scale smoothly as needed.
 
@@ -17,7 +17,7 @@ The Hyperscale service tier, part of the vCore-based purchasing model, is the ne
 
 ## Benefits
 
-The Hyperscale service tier eliminates many of the practical limitations traditionally associated with cloud databases. The resources of a single node constrain most databases, but Hyperscale databases have no such restrictions. With its flexible storage architecture, storage expands as needed, and there's no predefined maximum size. You're billed only for the capacity you use. For read-intensive workloads, Hyperscale offers rapid scale-out by provisioning more replicas to handle read operations.
+The Hyperscale service tier separates compute and storage resources. With its flexible storage architecture, storage expands as needed up to the 128-TB single-database limit. You're billed for allocated storage. For read-intensive workloads, Hyperscale offers rapid scale-out by provisioning more replicas to handle read operations.
 
 Moreover, the time required for database backups or scaling operations is no longer dependent on the data volume. Hyperscale databases can be backed up instantly, and you can scale a database with tens of terabytes up or down in minutes. This flexibility ensures that your initial configuration choices don't constrain you. Additionally, Hyperscale provides fast database restores, completing in minutes rather than hours or days.
 
@@ -42,7 +42,6 @@ Security for the Hyperscale service tier offers the same robust capabilities as 
 - **Access Management** is provided through the following authentication methods to verify user identity:
     - SQL Authentication
     - Microsoft Entra authentication
-    - Windows Authentication for Microsoft Entra principals
 
     Azure SQL Database Hyperscale also supports [Row-Level Security (RLS)](/sql/relational-databases/security/row-level-security?azure-portal=true), allowing customers to control access to specific rows in a database table based on user characteristics, such as group membership or execution context.
 
@@ -86,4 +85,3 @@ To deploy an Azure SQL Database with the Hyperscale tier, follow the same proces
 1. On the **Review + create** tab, select **Create**.
 
 ::: zone-end
-

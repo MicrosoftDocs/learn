@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="486" viewBox="0 0 1024 486" role="img" aria-labelledby="promotion-title"
+     font-family="Segoe UI, Arial, sans-serif" fill="#172b3b">
+  <title id="promotion-title">Diagram that shows how a recorded canary decision either holds the next wave or authorizes a separate, verified run.</title>
+  <defs>
+    <!-- Azure-Icons: identity/10230 Users and compute/00195 Maintenance Configuration. -->
+    <symbol id="owner" viewBox="0 0 18 18">
+      <defs>
+        <linearGradient id="body" x1="9" y1="6.88" x2="9" y2="20.45" gradientUnits="userSpaceOnUse">
+          <stop offset=".22" stop-color="#32d4f5"/><stop offset="1" stop-color="#198ab3"/>
+        </linearGradient>
+        <linearGradient id="head" x1="8.61" y1="-.4" x2="9.6" y2="11.92" gradientUnits="userSpaceOnUse">
+          <stop offset=".22" stop-color="#32d4f5"/><stop offset="1" stop-color="#198ab3"/>
+        </linearGradient>
+      </defs>
+      <path d="M15.72,18a1.45,1.45,0,0,0,1.45-1.45.47.47,0,0,0,0-.17C16.59,11.81,14,8.09,9,8.09S1.34,11.24.83,16.39A1.46,1.46,0,0,0,2.14,18H15.72Z" fill="url(#body)"/>
+      <path d="M9,9.17a4.59,4.59,0,0,1-2.48-.73L9,14.86l2.44-6.38A4.53,4.53,0,0,1,9,9.17Z" fill="#fff" opacity=".8"/>
+      <circle cx="9.01" cy="4.58" r="4.58" fill="url(#head)"/>
+    </symbol>
+    <symbol id="maintenance" viewBox="0 0 18 18">
+      <defs>
+        <radialGradient id="clock" cx="5.614" cy="6.147" r="7.443" gradientTransform="translate(1.878 1.801) scale(.944)" gradientUnits="userSpaceOnUse">
+          <stop offset=".183" stop-color="#5ea0ef"/><stop offset=".555" stop-color="#5c9fee"/><stop offset=".689" stop-color="#559ced"/><stop offset=".785" stop-color="#4a97e9"/><stop offset=".862" stop-color="#3990e4"/><stop offset=".928" stop-color="#2387de"/><stop offset=".985" stop-color="#087bd6"/><stop offset="1" stop-color="#0078d4"/>
+        </radialGradient>
+        <radialGradient id="pin" cx="6.45" cy="6.92" r="1.041" gradientTransform="translate(1.124 1.09) scale(.943)" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#7f7f7f"/><stop offset="1" stop-color="#5e5e5e"/>
+        </radialGradient>
+      </defs>
+      <circle cx="7.18" cy="7.607" r="7.03" fill="url(#clock)"/>
+      <circle cx="7.208" cy="7.607" r="6.121" fill="#fff"/>
+      <path d="M7.038 11.73h.338v1.05h-.338zm-3.7-7.75l.24-.24.742.742-.24.24zm.052 7.2l.742-.742.24.24-.742.742zM1.945 7.43h1.05v.338h-1.05zm7.8 2.054L7.957 7.706a.43.43 0 0 0-.291-.123.411.411 0 0 0 .054-.2V2.858a.431.431 0 0 0-.43-.43h-.082a.431.431 0 0 0-.431.43v4.53a.431.431 0 0 0 .431.43h.048a.427.427 0 0 0 .035.555l1.78 1.777a.432.432 0 0 0 .608 0l.058-.058a.432.432 0 0 0 0-.608z" fill="#7a7a7a"/>
+      <circle cx="7.212" cy="7.596" r=".996" fill="url(#pin)"/>
+      <path d="M8.855 16.582l5.535-6.324a2.9 2.9 0 0 0 2.763-.875 2.691 2.691 0 0 0 .558-2.661l-1.465 1.645-1.567-.29-.52-1.487 1.466-1.62a2.866 2.866 0 0 0-2.643.885 2.647 2.647 0 0 0-.54 2.651l-5.9 6.745a1.309 1.309 0 0 0 1.97 1.724z" fill="#949494"/>
+    </symbol>
+    <marker id="tip" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#466a81"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1024" height="486" fill="#ffffff"/>
+  <text x="32" y="47" font-size="29" font-weight="600">From canary results to a later-wave run</text>
+
+  <g id="record">
+    <rect x="32" y="71" width="498" height="126" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <use xlink:href="#owner" x="51" y="86" width="32" height="32"/>
+    <text x="98" y="111" font-size="21" font-weight="600">1. Owner records the decision</text>
+    <text x="52" y="148" font-size="17">Approve or hold; UTC time, canary run ID, health results</text>
+    <text x="52" y="177" font-size="17">Full resource ID of every VM covered by the decision</text>
+  </g>
+  <g id="hold">
+    <rect x="616" y="94" width="376" height="80" rx="8" fill="#fff8ef" stroke="#bc915a"/>
+    <text x="637" y="126" font-size="21" font-weight="600">Hold</text>
+    <text x="637" y="155" font-size="17">Leave orders-02 unscheduled.</text>
+  </g>
+  <g id="routes" fill="none" stroke="#466a81" stroke-width="2.25" aria-hidden="true">
+    <path d="M531 134H612" marker-end="url(#tip)"/>
+    <path d="M281 198V231" marker-end="url(#tip)"/>
+    <path d="M531 324H571" marker-end="url(#tip)"/>
+  </g>
+  <g id="prepare">
+    <rect x="32" y="235" width="498" height="178" rx="8" fill="#eff8f4" stroke="#96b9ac"/>
+    <use xlink:href="#maintenance" x="51" y="250" width="34" height="34"/>
+    <text x="98" y="275" font-size="21" font-weight="600">2. Approved: set up the later wave</text>
+    <text x="52" y="309" font-size="17">Assess targets; confirm update source and reboot state.</text>
+    <text x="52" y="334" font-size="17">With pre-events, freeze targets more than 40 min before start.</text>
+    <text x="52" y="365" font-size="17">Separate configuration, assignment, approval, and webhook.</text>
+    <text x="52" y="390" font-size="17">Scope handler rights to this wave.</text>
+  </g>
+  <g id="verify">
+    <rect x="575" y="235" width="417" height="178" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="595" y="275" font-size="21" font-weight="600">3. Verify the new run independently</text>
+    <text x="595" y="309" font-size="17">Match actual VM IDs to the approved list.</text>
+    <text x="595" y="334" font-size="17">Require a pre-event pass.</text>
+    <text x="595" y="365" font-size="17">Reconcile install, reboot, post-event,</text>
+    <text x="595" y="390" font-size="17">and health results for each VM.</text>
+  </g>
+  <g id="exclusions">
+    <rect x="32" y="431" width="960" height="37" rx="6" fill="#f4f7f9"/>
+    <text x="52" y="456" font-size="17">Keep canary settings through its post-event. Missed, skipped, or excluded VMs need explicit approval to join.</text>
+  </g>
+</svg>

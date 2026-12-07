@@ -1,6 +1,6 @@
 When it comes to migrating a database to a new platform or version, it's important to assess the database beforehand to identify any potential issues that could affect the migration process. 
 
-Microsoft provides several tools to help you assess SQL Server databases for migration to Azure, including **SQL Server enabled by Azure Arc**, **Azure Migrate**, and **Azure Database Migration Service**.
+Microsoft provides tools to help you assess SQL Server databases for migration to Azure, including **SQL Server enabled by Azure Arc** and **Azure Migrate**. **Azure Database Migration Service** helps you migrate the databases after assessment.
 
 > [!NOTE]
 > For comprehensive migrations, we recommend that you use the [Azure Database Migration Service](/azure/dms/dms-overview) for large migrations and enhanced overall experience.
@@ -38,12 +38,9 @@ Azure Migrate is suitable for larger-scale migrations and scenarios where you ne
 
 ## Azure Database Migration Service
 
-[Azure Database Migration Service](/azure/dms/dms-overview) provides assessment and migration capabilities through the Azure portal, PowerShell, and Azure CLI. This service enables:
+[Azure Database Migration Service](/azure/dms/dms-overview) provides migration capabilities through the Azure portal, PowerShell, and Azure CLI. The DMS portal experience doesn't provide assessments or SKU recommendations. Assess readiness and sizing with SQL Server enabled by Azure Arc or Azure Migrate before you start the migration.
 
-- **Portal-based assessments**: Assess database readiness directly in the Azure portal
-- **SKU recommendations**: Get right-sized Azure SQL configuration recommendations
-- **Automation support**: Use PowerShell and Azure CLI for assessment at scale
-- **Integrated migration**: Seamlessly transition from assessment to migration
+For assessment automation, use the assessment and SKU recommendation commands in the [Az.DataMigration module](/powershell/module/az.datamigration) or the [Azure CLI datamigration extension](/cli/azure/datamigration).
 
 The service is accessible via:
 - [Azure portal](https://portal.azure.com/#create/Microsoft.AzureDMS)

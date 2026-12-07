@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-scale-set-recovery.confirm-incident-closure
+metadata:
+  title: "Decide When to Close the Incident"
+  description: "Verify the application on each instance, trace a fresh quote, and account for outstanding orders before handing control back."
+  ms.date: 11/27/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Decide when to close the incident"
+durationInMinutes: 5
+content: |
+  [!include[](includes/7-confirm-incident-closure.md)]

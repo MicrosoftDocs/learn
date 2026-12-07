@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-regional-disaster-recovery.introduction
+metadata:
+  title: Introduction
+  description: Identify the receipt workload, its two regions, and the people and controls that keep a recovery copy from issuing live receipts.
+  ms.date: 11/26/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: Introduction
+durationInMinutes: 5
+content: |
+  [!include[](includes/1-introduction.md)]

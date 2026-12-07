@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-update-strategy.assess-canary-promotion
+metadata:
+  title: "Validate the Canary and Decide Whether to Promote"
+  description: "Use direct workload checks, reboot evidence, and owner approval to decide whether to promote the next patch wave."
+  ms.date: 11/30/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Validate the canary and decide whether to promote"
+durationInMinutes: 7
+content: |
+  [!include[](includes/7-assess-canary-promotion.md)]

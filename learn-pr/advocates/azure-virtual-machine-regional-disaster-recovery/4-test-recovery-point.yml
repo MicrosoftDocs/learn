@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-regional-disaster-recovery.test-recovery-point
+metadata:
+  title: Select a Recovery Point and Validate It in Isolation
+  description: Select a point that contains both disks, prove the test name reaches the isolated copy, and clean up without interrupting production.
+  ms.date: 11/26/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: Select a recovery point and validate it in isolation
+durationInMinutes: 6
+content: |
+  [!include[](includes/4-test-recovery-point.md)]

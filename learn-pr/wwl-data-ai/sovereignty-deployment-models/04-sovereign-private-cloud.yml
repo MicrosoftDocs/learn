@@ -1,0 +1,50 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-deployment-models.sovereign-private-cloud
+title: Plan sovereign private cloud in a hybrid model
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Plan sovereign private cloud in a hybrid model
+  description: Assess connected and disconnected Azure Local capabilities, hybrid boundaries, dependencies, and lifecycle responsibilities.
+  ms.date: 11/18/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/04-sovereign-private-cloud.md)]
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: A local dispatch application stays running during a connectivity test, but new users can't sign in. Which conclusion should its team draw?
+    choices:
+    - content: Local storage proves continuity, so the sign-in failure is outside the assessment.
+      isCorrect: false
+      explanation: Continuity includes the dependencies required to perform critical functions, including authentication.
+    - content: The running application proves the connected platform has converted into disconnected operation.
+      isCorrect: false
+      explanation: Connectivity loss doesn't automatically establish a supported disconnected deployment or management model.
+    - content: The identity dependency remains a continuity gap that needs a supported design and testing.
+      isCorrect: true
+      explanation: Existing execution alone doesn't establish that authentication and administration work without external services.
+  - content: A team combines private dispatch systems with a public information portal. Which design decision best supports the hybrid boundary?
+    choices:
+    - content: Replicate every dispatch record automatically because both environments use Microsoft technology.
+      isCorrect: false
+      explanation: Shared technology doesn't authorize data exchange or establish compatible replication and recovery behavior.
+    - content: Define approved exchanges, authorization, outage handling, and tested reconciliation procedures.
+      isCorrect: true
+      explanation: Explicit integration boundaries and failure procedures connect the hybrid design to operational requirements.
+    - content: Depend on application failover without testing because each platform supports virtual machines.
+      isCorrect: false
+      explanation: A shared execution format doesn't establish application failover, identity continuity, or recovery capability.
+  - content: A private-cloud design claims operational independence. Which evidence best supports assurance before approval?
+    choices:
+    - content: A platform diagram showing that all workload storage is located on customer premises.
+      isCorrect: false
+      explanation: Local storage doesn't demonstrate access controls, dependency independence, or recovery behavior.
+    - content: A policy statement promising that continuity will be reviewed after production deployment.
+      isCorrect: false
+      explanation: An untested future commitment doesn't demonstrate that current controls meet the requirement.
+    - content: Access logs, approval records, control tests, and continuity drill outcomes tied to requirements.
+      isCorrect: true
+      explanation: Operational evidence establishes how the selected design performs against its mandatory controls.

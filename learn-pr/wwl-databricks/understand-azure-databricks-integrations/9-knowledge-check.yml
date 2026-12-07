@@ -3,8 +3,8 @@ uid: learn.wwl.understand-azure-databricks-integrations.knowledge-check
 title: Module assessment
 metadata:
   title: Module assessment
-  description: "Knowledge check"
-  ms.date: 10/02/2026
+  description: Check understanding of integration roles, data movement, reporting modes, analytical tools, and metadata discovery through retail examples.
+  ms.date: 12/3/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit
@@ -12,73 +12,62 @@ metadata:
   ai-usage: ai-generated
 azureSandbox: false
 labModal: false
-durationInMinutes: 5
+durationInMinutes: 4
 quiz:
   title: "Check your knowledge"
   questions:
-  - content: "What is an important security consideration when using Microsoft Fabric to read data from Unity Catalog?"
+  - content: "The retailer's Fabric analysts access a supported Databricks table through a OneLake shortcut. Which statement describes this integration?"
     choices:
-    - content: "Fabric can only access tables that are publicly accessible"
+    - content: "Fabric maintains a separate stored copy of the complete source table."
       isCorrect: false
-      explanation: "Incorrect. Fabric uses Unity Catalog credentials to access tables, but downstream authorization works differently."
-    - content: "Unity Catalog governance policies don't apply to downstream Fabric users"
+      explanation: "A shortcut references data in its existing location rather than creating another stored copy of the source table."
+    - content: "Fabric references the table's existing data rather than replicating it."
       isCorrect: true
-      explanation: "Correct. Fabric engines perform authorization using the identity of the user who configured the connection, not the identity of users who query the data. Once a table is exposed in Fabric, any Fabric user with access to the connection can query it."
-    - content: "Fabric creates a complete copy of all Unity Catalog data"
+      explanation: "Shortcut access makes supported data available through a reference. A workload that writes a OneLake output represents a different pattern."
+    - content: "Fabric receives a new aggregate dataset produced by a publishing workload."
       isCorrect: false
-      explanation: "Incorrect. Fabric creates OneLake shortcuts that point to the Delta tables without copying data."
-  - content: "Which authentication method is required when using serverless compute to write data from Azure Databricks to OneLake?"
+      explanation: "A curated output is data written for a destination, whereas a shortcut references an existing table."
+  - content: "The retailer uses Power BI Import mode for a daily sales summary. Why does the summary depend on a refresh cycle?"
     choices:
-    - content: "Microsoft Entra credential passthrough"
-      isCorrect: false
-      explanation: "Incorrect. Credential passthrough isn't supported with serverless compute."
-    - content: "Personal access tokens"
-      isCorrect: false
-      explanation: "Incorrect. Personal access tokens aren't the required method for serverless compute with OneLake."
-    - content: "Service principal"
+    - content: "Report visuals use data stored in the Power BI semantic model."
       isCorrect: true
-      explanation: "Correct. Serverless compute requires service principal authentication when connecting to OneLake. Credential passthrough isn't supported with serverless compute."
-  - content: "What is the primary advantage of connecting Power BI Desktop to a Databricks SQL warehouse instead of a cluster?"
+      explanation: "Import loads a reporting dataset into the semantic model. Its freshness depends on when that stored data is refreshed."
+    - content: "Report interactions always query the current Databricks source tables."
+      isCorrect: false
+      explanation: "Queries reaching the source during report use describe DirectQuery, not the stored-data model used by Import."
+    - content: "Report visuals read only table descriptions from a metadata catalog."
+      isCorrect: false
+      explanation: "An imported semantic model contains business data for reporting, not only descriptions of source assets."
+  - content: "Planners enter forecast adjustments in a form, and approval starts an existing Databricks job. Which description explains the platform roles?"
     choices:
-    - content: "SQL warehouses support more data formats than clusters"
+    - content: "Power Automate provides the form, and Power BI connects approval to processing."
       isCorrect: false
-      explanation: "Incorrect. The data format support is the same. The main advantage is related to performance and scaling."
-    - content: "SQL warehouses provide optimized query performance and built-in serverless scaling"
+      explanation: "Power Automate connects events to actions. Power BI supplies reporting rather than the approval-to-job workflow."
+    - content: "Power BI provides the form, and Power Apps connects approval to processing."
+      isCorrect: false
+      explanation: "Power BI is the reporting component. A business data-entry interface and an automated process serve different roles."
+    - content: "Power Apps provides the form, and Power Automate connects approval to processing."
       isCorrect: true
-      explanation: "Correct. SQL warehouses are specifically designed for analytical queries with optimized performance and automatic scaling capabilities."
-    - content: "SQL warehouses are less expensive than clusters"
-      isCorrect: false
-      explanation: "Incorrect. While cost may vary based on configuration, the primary advantage is performance optimization for queries."
-  - content: "How does the Databricks extension for Visual Studio Code enable debugging of code running on remote clusters?"
+      explanation: "Power Apps supplies the business interface, Power Automate links the event to an action, and Databricks performs the processing workload."
+  - content: "The retailer's Copilot Studio and Foundry agents both use curated Genie analytics. Which concept does this illustrate?"
     choices:
-    - content: "By downloading all data to the local machine for processing"
+    - content: "Each conversation platform requires its own separate copy of the sales tables."
       isCorrect: false
-      explanation: "Incorrect. The extension doesn't download data locally for processing."
-    - content: "By using Databricks Connect to create a direct connection between the local Python environment and the remote cluster"
+      explanation: "Using a different agent host doesn't inherently require a separate copy of the underlying Databricks data."
+    - content: "Different agent experiences can reuse the same underlying analytical capability."
       isCorrect: true
-      explanation: "Correct. Databricks Connect creates a direct connection that allows the Python debugger in Visual Studio Code to control execution on the cluster, enabling breakpoints and variable inspection."
-    - content: "By converting all Spark code to local pandas operations"
+      explanation: "Genie provides analytics as a tool, while the platform hosting each agent manages its conversational experience."
+    - content: "The conversation platform takes over the source system's data access permissions."
       isCorrect: false
-      explanation: "Incorrect. The code continues to run on Azure Databricks compute using Spark APIs."
-  - content: "What protocol does Microsoft Foundry use to connect AI agents with Azure Databricks Genie spaces?"
+      explanation: "A tool integration doesn't remove source authorization. Databricks still evaluates the identity making the data request."
+  - content: "The governance team wants to understand which datasets depend on the retailer's sales totals. Which capability addresses this need?"
     choices:
-    - content: "GraphQL"
-      isCorrect: false
-      explanation: "Incorrect. The integration uses a different protocol designed for AI agent communication."
-    - content: "Model Context Protocol (MCP)"
+    - content: "Data lineage showing relationships between source and derived assets."
       isCorrect: true
-      explanation: "Correct. The integration uses Model Context Protocol (MCP), an open standard that defines how AI agents communicate with external tools and data sources."
-    - content: "REST API"
+      explanation: "Lineage describes dependencies and supports impact analysis when source data changes."
+    - content: "Query permissions showing which users can read the sales rows."
       isCorrect: false
-      explanation: "Incorrect. While REST APIs may be involved, the specific protocol for this integration is MCP."
-  - content: "When connecting Power Platform to Azure Databricks, which compute resource type should be used?"
-    choices:
-    - content: "All-purpose clusters"
+      explanation: "Query permissions govern data access, not the relationships between source and derived datasets."
+    - content: "Catalog descriptions showing the names and owners of the tables."
       isCorrect: false
-      explanation: "Incorrect. Power Platform requires a specific type of compute resource optimized for analytical workloads."
-    - content: "Job clusters"
-      isCorrect: false
-      explanation: "Incorrect. Job clusters aren't the required compute type for Power Platform connections."
-    - content: "SQL warehouses"
-      isCorrect: true
-      explanation: "Correct. The Power Platform connector requires SQL warehouses because they provide optimized query performance and serverless scaling for analytical workloads."
+      explanation: "Names and ownership support discovery. They don't by themselves describe dependencies between datasets."

@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-regional-disaster-recovery.manage-regional-failover-failback
+metadata:
+  title: Fail Over, Commit, Reprotect, and Fail Back
+  description: Control who can issue receipts during cutover and return, protect new receipts, and decide when to pause if the return or reprotection misses its target.
+  ms.date: 11/26/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: Fail over, commit, reprotect, and fail back
+durationInMinutes: 18
+content: |
+  [!include[](includes/6-manage-regional-failover-failback.md)]

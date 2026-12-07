@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-update-strategy.validate-dynamic-scope-membership
+metadata:
+  title: "Validate Dynamic Scope Membership Before Execution"
+  description: "Compare approved resource IDs with the targets resolved for a maintenance run and decide what to do if assignments or evidence are incomplete."
+  ms.date: 11/30/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Validate dynamic scope membership before execution"
+durationInMinutes: 9
+content: |
+  [!include[](includes/5-validate-dynamic-scope-membership.md)]

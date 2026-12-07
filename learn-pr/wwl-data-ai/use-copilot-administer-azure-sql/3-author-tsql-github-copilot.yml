@@ -4,7 +4,7 @@ title: Write T-SQL with GitHub Copilot in SSMS
 metadata:
   title: Write T-SQL with GitHub Copilot in SSMS
   description: Use GitHub Copilot in SSMS and the VS Code mssql extension to write, explain, optimize, and refactor T-SQL for DBA tasks.
-  ms.date: 06/12/2026
+  ms.date: 12/04/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit

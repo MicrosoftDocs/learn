@@ -47,7 +47,7 @@ param administratorLogin string
 @secure()
 param administratorLoginPassword string
 
-resource sqlServer 'Microsoft.Sql/servers@2022-02-01' = {
+resource sqlServer 'Microsoft.Sql/servers@2021-11-01' = {
   name: serverName
   location: location
   properties: {
@@ -56,7 +56,7 @@ resource sqlServer 'Microsoft.Sql/servers@2022-02-01' = {
   }
 }
 
-resource sqlDB 'Microsoft.Sql/servers/databases@2022-02-01' = {
+resource sqlDB 'Microsoft.Sql/servers/databases@2021-11-01' = {
   parent: sqlServer
   name: sqlDBName
   location: location
@@ -92,7 +92,7 @@ This script prompts the user for a project name, Azure location, and SQL Server 
 
 Azure Resource Manager (ARM) templates are JavaScript Object Notation (JSON) documents that describe the resources to deploy within an Azure Resource Group. Bicep files compile into this JSON format at deployment time, so understanding ARM templates is useful when you're reading exported templates, working with existing solutions, or troubleshooting deployments.
 
-ARM templates are declarative, allowing you to specify your resources and properties without writing a full sequence of programming commands. They support orchestration (managing the deployment of interdependent resources in the correct order) and extensibility (allowing you to run PowerShell or Bash scripts after your resources are deployed). You can also export the ARM template of any existing resource group from the Azure portal, which is a useful way to learn template syntax or reproduce an existing environment.
+ARM templates are declarative, allowing you to specify your resources and properties without writing a full sequence of programming commands. They support orchestration (managing the deployment of interdependent resources in the correct order) and extensibility (allowing you to run PowerShell or Bash scripts after your resources are deployed). You can also [export an ARM template](/azure/azure-resource-manager/templates/export-template-portal) for supported resources from the Azure portal. Review the export limitations and adjust the exported template before using it to reproduce an environment.
 
 ### Bicep vs. JSON
 

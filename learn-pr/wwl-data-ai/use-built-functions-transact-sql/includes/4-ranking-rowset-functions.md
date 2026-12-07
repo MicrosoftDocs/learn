@@ -1,9 +1,9 @@
-Ranking and rowset functions aren't scalar functions because they don't return a single value. These functions accept a set of rows as input and return a set of rows as output.
+Ranking functions return a ranking value for each row in a partition. Rowset functions return a virtual table that can be used as a data source.
 
 
 ## Ranking functions
 
-Ranking functions allow you to perform calculations against a user-defined set of rows. These functions include ranking, offset, aggregate, and distribution functions.
+Ranking functions operate on a user-defined set of rows. Transact-SQL provides RANK, DENSE_RANK, NTILE, and ROW_NUMBER.
 
 This example uses the RANK function to calculate a ranking based on the **ListPrice**, with the highest price ranked at 1:
 
@@ -327,12 +327,12 @@ The OPENDATASOURCE, OPENQUERY, and OPENROWSET functions enable you to pass a que
 
 ```sql
 SELECT a.*
-FROM OPENROWSET('SQLNCLI', 'Server=SalesDB;Trusted_Connection=yes;',
+FROM OPENROWSET('MSOLEDBSQL', 'Server=SalesDB;Trusted_Connection=yes;',
     'SELECT Name, ListPrice
     FROM AdventureWorks.Production.Product') AS a;
 ```
 
-To use remote servers, you must enable some advanced options in the SQL Server instance where you're running the query.
+This example requires the Microsoft OLE DB Driver for SQL Server on the local server. To use OPENROWSET for this connection, you must also enable the Ad Hoc Distributed Queries option in the SQL Server instance where you're running the query.
 
 The OPENXML and OPENJSON functions enable you to query structured data in XML or JSON format and extract values into a tabular rowset.
 

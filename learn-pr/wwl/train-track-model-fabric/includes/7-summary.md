@@ -1,7 +1,7 @@
-Microsoft Fabric offers three key features to help you manage your machine learning models: notebooks, experiments, and models. 
+In this module, you train and evaluate regression models in Microsoft Fabric notebooks. You reserve held-out data so your comparison measures more than training performance.
 
-To train machine learning models with the open-source framework of your choice, you can use notebooks.
+You use MLflow experiments to group related work and runs to record each training attempt. You log parameters, numeric metrics, and model packages, then search runs to compare their evaluation results.
 
-To keep a clear overview of your work and easily compare the models you've trained, you can use experiments and their runs.
+You register a selected model as a versioned ML model item and use its returned version and signature for reuse. In MLflow 3, a LoggedModel represents a logged model linked to a run. Registration is a separate step that creates a registered model version.
 
-When you've trained a model that you want to use to generate predictions, you can save the model in the Microsoft Fabric workspace.
+For more information, see [Machine learning experiments](/fabric/data-science/machine-learning-experiment), [Machine learning models](/fabric/data-science/machine-learning-model), and [MLflow 3 in Fabric](/fabric/data-science/mlflow-3-overview). Existing compatible MLflow 2 workflows remain supported.

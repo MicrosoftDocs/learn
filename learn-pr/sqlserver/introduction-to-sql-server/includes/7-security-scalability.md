@@ -6,11 +6,11 @@ SQL Server 2025 provides security features for data protection, identity managem
 
 ## Implement encryption and password protection
 
-[SQL Server encryption](/sql/relational-databases/security/encryption/sql-server-encryption) now includes support for OAEP (Optimal Asymmetric Encryption Padding) is now available, providing stronger encryption for sensitive data and aligning with modern cryptographic standards. SQL Server 2025 also introduces PBKDF2 (Password-Based Key Derivation Function 2) password hashing, which makes stored passwords more resistant to brute-force and dictionary attacks by using advanced hashing algorithms and configurable iteration counts, in compliance with NIST SP 800-63b.
+[SQL Server encryption](/sql/relational-databases/security/encryption/sql-server-encryption) includes support for OAEP (Optimal Asymmetric Encryption Padding), providing stronger encryption for sensitive data and aligning with modern cryptographic standards. SQL Server 2025 also introduces PBKDF2 (Password-Based Key Derivation Function 2) password hashing, which makes stored passwords more resistant to brute-force and dictionary attacks through repeated hashing and helps meet NIST SP 800-63b guidance.
 
 ## Use managed identities
 
-SQL Server 2025 adds support for Microsoft Entra [managed identities](/sql/sql-server/azure-arc/managed-identity), making it easier to connect securely to Azure services without storing or managing credentials. Managed identities are automatically handled by Azure and can authenticate to any service that supports Microsoft Entra authentication. With this release, SQL Server can use managed identities for both inbound connections and outbound calls to Azure resources. When your SQL Server instance is onboarded to Azure Arc, a system-assigned managed identity is created for the server. After creation, you need to link the identity to the SQL Server instance and your Microsoft Entra tenant by updating the registry settings.
+SQL Server 2025 on Windows adds support for Microsoft Entra [managed identities](/sql/sql-server/azure-arc/managed-identity), making it easier to connect securely to Azure services without storing or managing credentials. Managed identities are automatically handled by Azure and can authenticate to any service that supports Microsoft Entra authentication. With this release, SQL Server can use managed identities for both inbound connections and outbound calls to Azure resources. When your SQL Server instance is onboarded to Azure Arc, a system-assigned managed identity is created for the server. After creation, you need to link the identity to the SQL Server instance and your Microsoft Entra tenant by updating the registry settings.
 
 Managed identities are also supported for:
 

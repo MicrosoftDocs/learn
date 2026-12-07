@@ -4,7 +4,7 @@ title: Create an Azure CLI Script for Bash
 metadata:
   title: Create an Azure CLI Script for Bash
   description: "Automate Azure resource management by creating and executing Bash scripts with loops, variables, and Azure CLI commands for efficient at-scale operations."
-  ms.date: 10/08/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

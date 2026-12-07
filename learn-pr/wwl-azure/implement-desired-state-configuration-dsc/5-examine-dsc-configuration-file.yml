@@ -4,7 +4,7 @@ title: Examine DSC configuration file
 metadata:
   title: Examine DSC Configuration File
   description: "Examine DSC configuration file syntax, structure, and components including configuration blocks, nodes, and resources."
-  ms.date: 10/08/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

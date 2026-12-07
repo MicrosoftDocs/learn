@@ -21,7 +21,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/schedule-tasks-using-sql-server-agent/index.yml
   title: Create and manage SQL Agent jobs
   description: Create and manage SQL Agent jobs
-  ms.date: 08/10/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: module

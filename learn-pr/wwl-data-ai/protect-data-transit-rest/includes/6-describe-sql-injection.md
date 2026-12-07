@@ -31,6 +31,8 @@ SELECT @v = cast(0x73705F68656C706462 AS VARCHAR(255))
 EXEC (@v)
 ```
 
-When accepting data from a user, whether a customer or an employee, it's crucial to validate that the input matches the expected data type to prevent SQL injection attacks. If a number is expected, the client application should verify that the input is indeed a number. If a text string is expected, ensure it is of the correct length and doesn't contain any binary data. The client application should validate all user input. Validation can be done by either informing the user of the issue and allowing them to correct it, or by gracefully handling the error to ensure no commands are sent to the database or file system.
+Use parameterized queries instead of concatenating user input into SQL statements. Stored procedures must also use parameters safely rather than concatenate input into dynamic SQL. Input validation provides an additional layer of protection, not a replacement for parameterization.
+
+When accepting data from a user, whether a customer or an employee, validate that the input matches the expected data type. If a number is expected, the client application should verify that the input is indeed a number. If a text string is expected, ensure it is of the correct length and doesn't contain any binary data. The client application should validate all user input. Validation can be done by either informing the user of the issue and allowing them to correct it, or by gracefully handling the error to ensure no commands are sent to the database or file system.
 
 While fixing your application code should always be the priority, there may be cases where it's not possible. In such cases, Advanced Threat Protection can offer an extra layer of security for your sensitive data.

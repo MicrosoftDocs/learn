@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="354" viewBox="0 0 1024 354" role="img" aria-labelledby="sources-title"
+     font-family="Segoe UI, Arial, sans-serif" fill="#172b3b">
+  <title id="sources-title">Diagram that shows how Windows Server and Ubuntu VMs get updates from separate sources using Azure Update Manager guest extensions.</title>
+  <defs>
+    <!-- Azure-Icons: compute/10021-icon-service-Virtual-Machine.svg -->
+    <linearGradient id="screen" x1="8.88" y1="12.21" x2="8.88" y2=".21" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0078d4"/><stop offset=".82" stop-color="#5ea0ef"/>
+    </linearGradient>
+    <linearGradient id="stand" x1="8.88" y1="16.84" x2="8.88" y2="12.21" gradientUnits="userSpaceOnUse">
+      <stop offset=".15" stop-color="#ccc"/><stop offset="1" stop-color="#707070"/>
+    </linearGradient>
+    <symbol id="vm" viewBox="0 0 18 18">
+      <rect x="-.12" y=".21" width="18" height="12" rx=".6" fill="url(#screen)"/>
+      <polygon points="11.88 4.46 11.88 7.95 8.88 9.71 8.88 6.21 11.88 4.46" fill="#50e6ff"/>
+      <polygon points="11.88 4.46 8.88 6.22 5.88 4.46 8.88 2.71 11.88 4.46" fill="#c3f1ff"/>
+      <polygon points="8.88 6.22 8.88 9.71 5.88 7.95 5.88 4.46 8.88 6.22" fill="#9cebff"/>
+      <polygon points="5.88 7.95 8.88 6.21 8.88 9.71 5.88 7.95" fill="#c3f1ff"/>
+      <polygon points="11.88 7.95 8.88 6.21 8.88 9.71 11.88 7.95" fill="#9cebff"/>
+      <path d="M12.49,15.84c-1.78-.28-1.85-1.56-1.85-3.63H7.11c0,2.07-.06,3.35-1.84,3.63a1,1,0,0,0-.89,1h9A1,1,0,0,0,12.49,15.84Z" fill="url(#stand)"/>
+    </symbol>
+    <marker id="control-tip" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#286792"/>
+    </marker>
+    <marker id="source-tip" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#347668"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1024" height="354" fill="#ffffff"/>
+  <text x="32" y="49" font-size="29" font-weight="600">Where Windows and Ubuntu VMs get updates</text>
+  <g font-size="16" font-weight="600" fill="#465f70">
+    <text x="32" y="88">1. Orchestrates the run</text>
+    <text x="337" y="88">2. Assesses and installs</text>
+    <text x="731" y="88">3. Supplies the updates</text>
+  </g>
+  <g id="orchestrator">
+    <rect x="32" y="151" width="238" height="86" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="151" y="200" text-anchor="middle" font-size="20" font-weight="600">Azure Update Manager</text>
+  </g>
+  <g id="windows-guest">
+    <rect x="337" y="108" width="334" height="78" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <use xlink:href="#vm" x="353" y="130" width="36" height="36"/>
+    <text x="402" y="140" font-size="21" font-weight="600">Windows Server 2025</text>
+    <text x="402" y="166" font-size="16">Guest extension + update client</text>
+  </g>
+  <g id="windows-source">
+    <rect x="731" y="108" width="261" height="78" rx="8" fill="#f3f9f7" stroke="#99bcae"/>
+    <text x="861" y="154" text-anchor="middle" font-size="19" font-weight="600">Windows Update or WSUS</text>
+  </g>
+  <g id="ubuntu-guest">
+    <rect x="337" y="203" width="334" height="78" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <use xlink:href="#vm" x="353" y="225" width="36" height="36"/>
+    <text x="402" y="235" font-size="21" font-weight="600">Ubuntu Linux</text>
+    <text x="402" y="261" font-size="16">Guest extension + APT</text>
+  </g>
+  <g id="ubuntu-source">
+    <rect x="731" y="203" width="261" height="78" rx="8" fill="#f3f9f7" stroke="#99bcae"/>
+    <text x="861" y="249" text-anchor="middle" font-size="19" font-weight="600">Configured APT repositories</text>
+  </g>
+  <g id="routes" fill="none" stroke-width="2.25" stroke-linejoin="round" aria-hidden="true">
+    <path d="M271 194H301M301 147V242" stroke="#286792"/>
+    <path d="M301 147H333" stroke="#286792" marker-end="url(#control-tip)"/>
+    <path d="M301 242H333" stroke="#286792" marker-end="url(#control-tip)"/>
+    <path d="M730 147H675" stroke="#347668" marker-end="url(#source-tip)"/>
+    <path d="M730 242H675" stroke="#347668" marker-end="url(#source-tip)"/>
+  </g>
+  <g id="takeaway">
+    <rect x="32" y="299" width="960" height="39" rx="6" fill="#f4f7f9"/>
+    <text x="512" y="324" text-anchor="middle" font-size="17">Assess each OS separately. A schedule cannot supply missing packages or repair an update source.</text>
+  </g>
+</svg>

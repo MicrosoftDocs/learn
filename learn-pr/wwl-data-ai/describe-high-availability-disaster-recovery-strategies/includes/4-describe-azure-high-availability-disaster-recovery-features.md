@@ -6,7 +6,7 @@ Azure provides three main options to enhance availability for IaaS deployments:
 
 - Azure Site Recovery
 
-All three of these options are external to the virtual machine (VM) and don't know what kind of workload is running inside of it.
+Availability sets and availability zones protect the virtual machine (VM) at the infrastructure level. Azure Site Recovery replicates VM disks and can use application-consistent recovery points for supported workloads.
 
 ## Availability sets
 
@@ -24,10 +24,10 @@ Availability sets aren't the only way to separate IaaS VMs. Azure also provides 
 
 ## Availability zones
 
-Availability zones account for data center-level failure in Azure. Each Azure region consists of many data centers with low latency network connections between them. When you deploy VM resources in a region that supports Availability Zones, you have the option to deploy those resources into Zone 1, 2, or 3. A zone is a unique physical location, that is, a data center, within an Azure region.
+Availability zones account for data center-level failure in Azure. Each Azure region consists of many data centers with low latency network connections between them. When you deploy VM resources in a region that supports Availability Zones, you have the option to deploy those resources into Zone 1, 2, or 3. An availability zone is a logical grouping of one or more physically separate data centers within an Azure region, with independent power, cooling, and networking.
 
 Zone numbers are logical representations. For example, if two Azure subscribers both deploy a VM into Zone 1 in their own subscriptions, that doesn't mean those VMs exist in the same physical Azure data center. Additionally, because of the distance there can be some extra latency introduced into zonal deployments. You should test the latency between your VMs to ensure that the latency meets performance targets. In most cases round-trip latency will be less than 1 millisecond, which supports synchronous data movement in features like availability groups. You can also deploy Azure SQL Database into Availability Zones.
 
 ## Azure Site Recovery
 
-Azure Site Recovery provides enhanced availability for VMs at the Azure level and can work with VMs hosting SQL Server. Azure Site Recovery replicates a VM from one Azure region to another to create a disaster recovery solution for that VM. As noted earlier, this feature doesn't know that SQL Server is running in the VM and knows nothing about transactions. While Azure Site Recovery may meet RTO, it may not meet RPO since it isn't accounting for where data is inside SQL Server. Azure Site Recovery has a stated monthly RTO of two hours. While most database professionals may prefer to use a database-based method for disaster recovery, Azure Site Recovery works well if it meets your RTO and RPO needs.
+Azure Site Recovery provides enhanced availability for VMs at the Azure level and can work with VMs hosting SQL Server. Azure Site Recovery replicates a VM from one Azure region to another to create a disaster recovery solution for that VM. You can configure application-consistent recovery points that use Volume Shadow Copy Service (VSS) to coordinate with SQL Server. These recovery points don't provide the transaction-log-based point-in-time recovery available through SQL Server backups. Test the recovery point frequency, replication lag, and recovery process against your RTO and RPO requirements. For details, see [Azure to Azure disaster recovery architecture](/azure/site-recovery/azure-to-azure-architecture).

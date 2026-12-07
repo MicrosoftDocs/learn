@@ -25,22 +25,31 @@ metadata:
   description: Learn how to use a trained machine learning model to generate batch predictions in Microsoft Fabric.
   author: JulianePadrao
   ms.author: jupadrao
-  ms.date: 5/9/2025
+  ms.date: 12/01/2026
   ms.service: fabric
   ms.topic: module
   ms.collection:
     - wwl-ai-copilot
 
 title: Generate batch predictions using a deployed model in Microsoft Fabric
-summary: Save and use your machine learning models in Microsoft Fabric to generate batch predictions and enrich your data.
+summary: Register a trained model, align new data with its signature, and save batch predictions to a Delta table in Microsoft Fabric.
 abstract: |
-  In this module, you'll learn how to:
-  - Save a model in the Microsoft Fabric workspace
-  - Prepare a dataset for batch predictions
-  - Apply the model to dataset to generate new predictions
-  - Save the predictions to a Delta table
+  In this module, you learn how to:
+  - Log a model signature and register a specific model version in Microsoft Fabric.
+  - Prepare a dataset that matches the model's feature schema and preprocessing.
+  - Apply a registered model version with PREDICT to generate batch predictions.
+  - Save the scored data to a Delta table for further analysis.
 prerequisites: |
-  Before starting this module, you should be familiar with the data science process.
+  Before you start this module, you should be familiar with:
+
+  - Python notebooks.
+  - pandas and Spark DataFrames.
+  - Training and tracking regression models with MLflow.
+
+  To complete the exercise, you need:
+
+  - Access to a Microsoft Fabric workspace assigned to a paid Fabric capacity or a Fabric trial capacity.
+  - Permissions to create the workspace and lab items.
 iconUrl: /training/achievements/generic-badge.svg
 levels:
 - beginner

@@ -4,9 +4,9 @@ title: CREATE EXTERNAL TABLE AS SELECT (CETAS)
 metadata:
   title: CREATE EXTERNAL TABLE AS SELECT (CETAS)
   description: "Learn about the use cases for CETAS, its structure, and how to enable it in SQL Server 2025."
-  ms.date: 08/11/2026
-  author: HugoMSFT
-  ms.author: hudequei
+  ms.date: 12/02/2026
+  author: JulianePadrao
+  ms.author: jupadrao
   ms.topic: unit
   ms.custom:
     - build-2023

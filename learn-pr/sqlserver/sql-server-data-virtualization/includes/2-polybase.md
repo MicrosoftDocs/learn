@@ -1,12 +1,15 @@
 PolyBase is the feature that SQL Server uses to enable the data virtualization concept. PolyBase was originally released in SQL Server 2016 and is improved in each later version of SQL Server. However, the general concept of accessing data remotely without having to copy the data dates from SQL Server 7.0 with the introduction of Linked Server.
 
-The following table lists the first SQL Server version to support various PolyBase features.
+The following table summarizes supported data virtualization options in SQL Server 2022 and SQL Server 2025.
 
-|SQL Server 2016|SQL Server 2017|SQL Server 2019|SQL Server 2022|SQL Server 2025|
-|-----|-----|-----|-----|-----|
-|• Hadoop (removed in 2022)<br>• Azure Blob Storage (`wasbs`)|• OPENROWSET enhancements<br>• CSV for Azure Blob Storage<br>• Database Scoped Credential|• SQL Server<br>• Oracle<br>• Azure Cosmos DB<br>• MongoDB<br>• Teradata<br>• Linux support<br>• Generic ODBC|• S3-compatible object storage<br>• Azure Blob Storage connector (`abs`)<br>• Azure Data Lake Storage connector (`adls`)<br>• Parquet<br>• Delta (read-only)<br>• CETAS<br>• Hadoop removed|• Native CSV, Parquet, & Delta without PolyBase services<br>• Managed Identity (Azure Arc or Azure VM)<br>• TDS 8.0 support<br>• Generic ODBC on Linux|
+| Capability | SQL Server 2022 | SQL Server 2025 |
+|---|---|---|
+| Object storage connectors | Azure Blob Storage (`abs`), Azure Data Lake Storage Gen2 (`adls`), and S3-compatible object storage | Azure Blob Storage (`abs`), Azure Data Lake Storage Gen2 (`adls`), and S3-compatible object storage |
+| File-based data access | Requires installation of the PolyBase feature | Native access to CSV, Parquet, and Delta files without installing the PolyBase feature |
+| Database connectivity | Requires PolyBase services for sources such as SQL Server, Oracle, MongoDB, and generic ODBC | Requires PolyBase services for sources such as SQL Server, Oracle, MongoDB, and generic ODBC |
+| Generic ODBC sources on Linux | Not available | Supported |
 
-For more information about PolyBase, see [PolyBase features and limitations](/sql/relational-databases/polybase/polybase-versioned-feature-summary).
+For more information about supported connectors and version differences, see [PolyBase overview](/sql/relational-databases/polybase/polybase-guide).
 
 ## PolyBase enhancements in SQL Server 2025
 

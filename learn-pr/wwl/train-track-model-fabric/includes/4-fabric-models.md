@@ -1,85 +1,58 @@
-The integration of MLflow in Microsoft Fabric makes it easy to track and manage your machine learning models.
+After you compare training runs, you register a suitable model for reuse. MLflow packages the model and its dependencies, while a Fabric ML model item organizes registered versions.
 
-## Track model artifacts with MLflow
+## Understand the logged model package
 
-After you train a model, you want to use the model for scoring and generating new predictions. To easily integrate your model, you need to store your model so that you can load the model in a different environment. A common approach is to store a model as a *pickle file*, a serialized object.
+Logging only parameters and metrics doesn't necessarily save a trained model. Autologging with model logging enabled, or an explicit flavor-specific call such as `mlflow.sklearn.log_model()`, creates a model package.
 
-> [!Note]
-> The format of your stored model depends on the machine learning framework you're using. For example, when training a deep learning model, you may opt to store your model using the Open Neural Network Exchange (ONNX) format instead.
+The package's **`MLmodel` file** describes how compatible tools load and use the model. Depending on the flavor and logging options, the package includes:
 
-MLflow adds another layer to your model's output by adding the **MLmodel** file. The MLmodel file specifies the model's metadata, like how and when the model was trained, as well as the model's expected input and output.
+- **Flavors** that describe supported loading interfaces, such as `sklearn` and `python_function`.
+- **Model files**, such as `model.pkl` for a serialized scikit-learn estimator.
+- **Environment files**, such as `conda.yaml`, `python_env.yaml`, and `requirements.txt`, that describe dependencies.
+- **A signature**, when you log one, that defines the input and output schema.
+- **An input example**, when you log one, that illustrates valid input.
 
-### Understand the MLmodel file
+The exact files and metadata vary by framework and MLflow version. The `model_uuid` field identifies a logged model, not a registered model name or version. A `run_id` associates model metadata with its source run. Configure signatures and dependencies when you log the model rather than editing the generated `MLmodel` file.
 
-When you log a model with MLflow, all relevant model assets are stored in the `model` folder with your experiment run.
+In an MLflow 2 workflow, `artifact_path="model"` stores the package under the run's `model` artifact path. MLflow 3 represents the logged model as a **LoggedModel** entity linked to the run, rather than only as a run artifact folder. Don't assume every model appears in an identical folder layout.
 
-The `model` folder includes the MLmodel file, a single source of truth about how the model should be loaded and consumed.
+## Register a model in your workspace
 
-The MLmodel file may include:
+An **ML model item** in Fabric contains **registered model versions**. Registration creates a named model if it doesn't exist, or adds a version to an existing model. It doesn't retrain the model.
 
-- `artifact_path`: During training, the model is logged to this path.
-- `flavor`: The machine learning library with which the model was created.
-- `model_uuid`: The unique identifier of the registered model.
-- `run_id`: The unique identifier of job run during which the model was created.
-- `signature`: Specifies the schema of the model's inputs and outputs:
-    - `inputs`: Valid input to the model. For example, a subset of the training dataset.
-    - `outputs`: Valid model output. For example, model predictions for the input dataset.
+Continue with the candidates from the previous unit. Select the higher held-out R-squared score from those two candidates, and register its model URI:
 
-Imagine you trained a regression model to predict diabetes in patients, the logged MLmodel file may look like:
-
-```yml
-artifact_path: model
-flavors:
-  python_function:
-    env:
-      conda: conda.yaml
-      virtualenv: python_env.yaml
-    loader_module: mlflow.sklearn
-    model_path: model.pkl
-    predict_fn: predict
-    python_version: 3.10.10
-  sklearn:
-    code: null
-    pickled_model: model.pkl
-    serialization_format: cloudpickle
-    sklearn_version: 1.2.0
-mlflow_version: 2.1.1
-model_uuid: 8370150f4e07495794c3b80bcaf07e52
-run_id: 14cdf02f-119b-4b8d-90f3-044987c29bce
-signature:
-  inputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float64", "shape": [-1, 10]}}]'
-  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float64", "shape": [-1]}}]'
+```python
+best_candidate = max(candidates, key=lambda candidate: candidate["test_r2"])
+model_version = mlflow.register_model(
+    model_uri=best_candidate["model_uri"],
+    name="diabetes-model",
+)
+print(f"Registered model: {model_version.name}, version: {model_version.version}")
 ```
 
-When you choose to use MLflow's autologging function in Microsoft Fabric, the MLmodel file is automatically created for you. If you want to change the file to change the model's behavior during scoring, you can change how the MLmodel file is logged.
+Use the URI returned by `log_model()` instead of guessing an artifact location. In MLflow 2, a run-relative URI such as `runs:/<run-id>/model` identifies the package logged at `artifact_path="model"`. A registered version uses a different URI, `models:/<model-name>/<version>`.
 
-> [!Tip]
-> Learn more about [MLflow model files and how to customize the fields](https://www.mlflow.org/docs/latest/models.html#model-signature?azure-portal=true).
+You also register models through the Fabric user interface:
 
-## Manage models in Microsoft Fabric
+- In the MLflow 2 experiment experience, open a run with a logged model, select **Save** in **Save run as model**, and choose the model artifact folder.
+- In the MLflow 3 experience, open a LoggedModel and select **Register model**.
 
-When you track a model with MLflow during training in Microsoft Fabric, all model artifacts are stored in the `model` folder. You can find the `model` folder in the experiment run:
+In either experience, choose a new ML model or add a version to an existing model. Logging a model doesn't automatically register a version unless you explicitly request registration. See [Machine learning models in Fabric](/fabric/data-science/machine-learning-model) and [Register a LoggedModel](/fabric/data-science/mlflow-3-overview#register-a-loggedmodel).
 
-:::image type="content" source="../media/model-folder-experiment.png" alt-text="Screenshot of the model folder overview in an experiment run.":::
+## Reuse the correct version and schema
 
-The model folder contains:
+Open the ML model item to inspect a version's source run, parameters, metrics, signature, and files. Compare versions using the same evaluation data and metric definitions. Select a version based on your task's requirements, not only its creation time.
 
-- `MLmodel`: Contains the model's metadata.
-- `conda.yaml`: Contains the Anaconda environment needed to run the model.
-- `model.pkl`: Contains the trained model
-- `python_env.yaml`: Describes the Python environment needed to run the model. References the `requirements.txt` file.
-- `requirements.txt`: Lists Python packages required to run the model.
+Use the version returned by registration when you load a model:
 
-All these model artifacts are necessary when you want to use your model to generate predictions on new data.
+```python
+model_uri = f"models:/{model_version.name}/{model_version.version}"
+loaded_model = mlflow.pyfunc.load_model(model_uri)
+sample_predictions = loaded_model.predict(X_test.head(3))
+print(sample_predictions)
+```
 
-### Save a model your workspace
+This version-specific URI avoids assuming that version `1` exists or that the newest version is the one you validated. A model registered from these examples expects the ten named, lowercase numeric columns from `load_diabetes(as_frame=True)`, including the dataset's scaled feature values. Preserve the same names, types, and preprocessing when you generate predictions. A model trained from different source data or NumPy arrays can have a different signature even if it predicts the same label.
 
-When you choose the model you want to use, you can save the model in the workspace from the experiment run. By saving a model, you create a new versioned model in the workspace that contains all the model artifacts and metadata.
-
-Select the experiment run that represent the model you trained, and select the **Save** option to save the run as a model.
-
-:::image type="content" source="../media/save-model.png" alt-text="Screenshot of the save as model pop-up in Microsoft Fabric.":::
-
-By selecting an existing model, you create a new version of a model under the same name. Model versioning allows you to compare models that serve a similar purpose, after which you can choose the best performing model to generate predictions.
-
-:::image type="content" source="../media/models.png" alt-text="Screenshot of the model overview in Microsoft Fabric.":::
+The output signature inferred from `model.predict(X_train)` describes one double-valued tensor, and the loaded model returns a one-dimensional array. This unit demonstrates local MLflow loading, not a batch-scoring handoff. The batch-prediction lesson trains and registers its own model version with a named output column and uses that returned version. The shared `diabetes-model` name doesn't imply identical signatures or interchangeable versions.

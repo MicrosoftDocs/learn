@@ -22,7 +22,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/get-started-sql-database-application-development/index.yml
   title: Get started with Azure SQL Database for modern application development
   description: "Learn how Azure SQL Database works, the key concepts, and practical examples to help developers effectively utilize Azure SQL Database in their cloud-based applications."
-  ms.date: 08/11/2026
+  ms.date: 12/02/2026
   ms.update-cycle: 180-days
   author: jupadrao
   ms.author: jupadrao

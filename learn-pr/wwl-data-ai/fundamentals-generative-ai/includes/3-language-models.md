@@ -17,7 +17,7 @@ For example, consider the following sentence:
 
 > *:::no-loc text="I heard a dog bark loudly at a cat":::*
 
-Now, suppose you only heard the first few words: *:::no-loc text="\"I heard a dog ...\"":::*. You know that some of these words are more helpful clues as to what the next word might be than others. You know that :::no-loc text="\"heard\""::: and :::no-loc text="\"dog\""::: are strong indicators of what comes next, and that helps you narrow down the probabilities. You know that there's a good chance the sentence will continue as ":::no-loc text="I"::: *:::no-loc text="heard":::* a *:::no-loc text="dog":::* ***:::no-loc text="bark":::***".
+Now, suppose you only heard the first few words: *:::no-loc text="\"I heard a dog ...\"":::*. You know that some of these words are more helpful clues as to what the next word might be than others. You know that :::no-loc text="\"heard\""::: and :::no-loc text="\"dog\""::: are strong indicators of what comes next, and that helps you narrow down the probabilities. You know that there's a good chance the sentence will continue as ":::no-loc text="I"::: *:::no-loc text="heard":::* :::no-loc text="a"::: *:::no-loc text="dog":::* ***:::no-loc text="bark":::***".
 
 You're able to guess the next word because:
 
@@ -33,7 +33,7 @@ The first step is to provide the model with a large vocabulary of words and phra
 
 Wait a minute. *Tokens*?
 
-While we tend to think of language in terms of *words*, LLMs break down their vocabulary into *tokens*. Tokens include words, but also *sub*-words (like the "un" in "unbelievable" and "unlikely"), punctuation, and other commonly used sequences of characters. The first step in training a large language model therefore is to break down the training text into its distinct tokens, and assign a unique integer identifier to each one, like this:
+While we tend to think of language in terms of *words*, LLMs break down their vocabulary into *tokens*. Tokens include words, but also *sub*-words (like the :::no-loc text="\"un\""::: in :::no-loc text="\"unbelievable\""::: and :::no-loc text="\"unlikely\"":::), punctuation, and other commonly used sequences of characters. The first step in training a large language model therefore is to break down the training text into its distinct tokens, and assign a unique integer identifier to each one, like this:
 
 - :::no-loc text="I"::: (1)
 - :::no-loc text="heard"::: (2)

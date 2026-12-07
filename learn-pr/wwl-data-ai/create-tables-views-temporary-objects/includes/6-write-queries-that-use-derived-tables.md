@@ -1,6 +1,6 @@
 Derived tables allow you to write Transact-SQL statements that are more modular, helping you to break down complex queries into more manageable parts. Using derived tables in your queries can also provide workarounds for some of the restrictions imposed by the logical order of query processing, such as the use of column aliases.
 
-Like subqueries, you create derived tables in the `FROM` clause of an outer `SELECT` statement. Unlike subqueries, you write derived tables using a named expression that is logically equivalent to a table and may be referenced as a table elsewhere in the outer query.
+A derived table is a subquery in the `FROM` clause of an outer `SELECT` statement. You assign it a table alias so that the outer query can reference its columns.
 
 Derived tables are not stored in the database. Therefore, no special security privileges are required to write queries using derived tables, other than the rights to select from the source objects.
 A derived table is created at the time of execution of the outer query and goes out of scope when the outer query ends.

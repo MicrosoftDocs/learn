@@ -86,25 +86,25 @@ If the value is 10 or below, work with your Oracle DBA to increase it before run
 
 ## Choose the Oracle connectivity mode
 
-The tool supports two modes for connecting to your source Oracle database. It reads your `sqlnet.ora` and `tnsnames.ora` configuration and selects the mode automatically; the UI exposes no manual selector.
+The tool supports two modes for connecting to your source Oracle database. It selects the mode automatically based on detected Oracle Client libraries. The UI exposes no manual selector.
 
-### Use thin client mode (default)
+### Use thin client mode
 
-Thin mode connects to Oracle over standard TCP/IP without requiring Oracle Instant Client. It supports Oracle 12.1 and later and suits most environments. The tool uses thin mode by default, so no action is required to select it.
+Thin mode connects to Oracle over standard TCP/IP without requiring Oracle Instant Client. It supports Oracle 12.1 and later. The tool uses thin mode when no Oracle Client is detected. Connections that require Oracle native network encryption or checksumming need thick mode.
 
 ### Use thick client mode
 
-Thick mode uses Oracle Instant Client libraries. The tool switches to thick mode automatically when it detects that your Oracle network configuration requires it, specifically when `sqlnet.ora` sets `SQLNET.CRYPTO_CHECKSUM_CLIENT` or `SQLNET.ENCRYPTION_CLIENT` to `REQUIRED` or `REQUESTED` (indicating native network encryption is in use).
+Thick mode uses Oracle Instant Client libraries. The tool uses thick mode when it detects libraries that it can load. A detected client that can't load causes a configuration error, not a successful fallback to thin mode.
 
 If your environment requires thick mode, install Oracle Instant Client before starting the conversion:
 
-1. Download Oracle Instant Client Basic or Basic Light from Oracle's website for your operating system.
+1. Download Oracle Instant Client Basic or Basic Light from Oracle's website for your operating system and architecture.
 2. Extract it to a local directory.
 3. Add that directory to the system `PATH` environment variable (and `LD_LIBRARY_PATH` on Linux).
 4. Restart VS Code to pick up the updated environment variables.
 
 > [!NOTE]
-> The schema conversion feature isn't supported on ARM64 architecture on either Windows or Linux, in thin or thick mode. For supported platforms and client installation guidance, see [Oracle connectivity modes](/azure/postgresql/migrate/oracle-conversions-schema/schema-conversions-overview#oracle-connectivity-modes).
+> The schema conversion feature supports Windows and Linux on x64 or Arm64. Windows Arm64 requires Windows 11, and Linux requires `glibc` 2.35 or later. For supported platforms and client installation guidance, see the [conversion prerequisites](/azure/postgresql/migrate/oracle-conversions-schema/schema-conversions-tutorial#prerequisites).
 
 ## Configure Microsoft Foundry authentication
 
@@ -141,7 +141,7 @@ Microsoft Entra ID provides token-based, identity-driven access without managing
 
 The tool runs in VS Code and establishes outbound connections to three endpoints: your source Oracle database, your Azure Database for PostgreSQL flexible server, and the Microsoft Foundry endpoint. Confirm that each connection is reachable from the machine running VS Code before you start a conversion.
 
-During the transformation stage, the conversion sends schema metadata to the Microsoft Foundry model: DDL, table and column names, function bodies, view definitions, and trigger code. The model needs that context to produce accurate PostgreSQL output. Row-level application data is never sent. The model runs in your own Azure environment through your Foundry deployment, so data residency follows the region you deploy to. As an added control, consider enabling [Foundry content filtering](/azure/ai-foundry/concepts/content-filtering).
+During the transformation stage, the conversion sends schema metadata to the Microsoft Foundry model: DDL, table and column names, function bodies, view definitions, and trigger code. The model needs that context to produce accurate PostgreSQL output. The tool doesn't extract application rows, but schema definitions can contain sensitive literals or comments. Processing location depends on the Foundry deployment type, not just the resource region. Global, DataZone, and regional deployments have different processing-location guarantees. Review the [Foundry data-processing documentation](/azure/foundry/responsible-ai/openai/data-privacy) before you choose a deployment. As an added control, consider enabling [Foundry content filtering](/azure/ai-foundry/concepts/content-filtering).
 
 Microsoft recommends connecting to your Microsoft Foundry resource by using a **private endpoint** to keep inference traffic off the public internet. Apply private endpoints or firewall rules to the Azure Database for PostgreSQL flexible server as well. Store Oracle and PostgreSQL credentials in Azure Key Vault rather than in plain text, and don't commit credentials to source control.
 

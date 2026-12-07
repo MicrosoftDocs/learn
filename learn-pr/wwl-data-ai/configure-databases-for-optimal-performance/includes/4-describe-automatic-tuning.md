@@ -15,13 +15,7 @@ With the help of the Query Store data, the database engine can determine when qu
 
 :::image type="content" source="../media/module-44-optimize-resources-final-25.png" alt-text="Screenshot of the Query Store view for regressed plan correction." lightbox="../media/module-44-optimize-resources-final-25.png":::
 
-In the example above, you can see a check mark on **Plan ID 1**, which means that the plan has been forced. After the feature is enabled, the database engine will automatically force any recommended query execution plan, when:
-
-- The previous plan had a higher error rate than the recommended plan
-- The estimated CPU gain was greater than 10 seconds
-- The force plan has performed better than the previous one
-
-The plan will revert back to the last known good plan after 15 executions of the query.
+In the example above, a check mark on **Plan ID 1** means that the plan has been forced. When automatic plan correction is enabled, the database engine forces a recommended plan if the estimated CPU gain exceeds 10 seconds or the current plan has more errors than the recommended plan. It then verifies whether the forced plan performs better.
 
 When plan forcing happens automatically, the database engine applies the last known good plan and keeps an eye on query execution performance. If the forced plan doesn't perform better than the previous one, it's unforced, and a new plan is compiled. However, if the forced plan continues to outperform the previous bad plan, it stays in place until a recompile occurs.
 

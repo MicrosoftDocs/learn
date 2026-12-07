@@ -1,113 +1,79 @@
-[Notebooks](/fabric/data-engineering/how-to-use-notebook?toc=%2Ffabric%2Fdata-science%2Ftoc.json&bc=%2Ffabric%2Fdata-science%2Fbreadcrumb%2Ftoc.json?azure-portal=true) provide an interactive environment in which you can combine text and graphics in *Markdown* format with cells containing code that you run interactively in the notebook session. 
+[Notebooks](/fabric/data-engineering/how-to-use-notebook) combine executable code, results, visualizations, and explanatory Markdown in one document. You can use a notebook to inspect a dataset, test an assumption, and explain what the results mean without switching tools.
 
-As a data scientist, you may be most familiar with writing and executing code in notebooks. Microsoft Fabric offers a familiar notebook experience, powered by Apache Spark.
+For example, when you investigate customer loyalty data, you can place the question in a Markdown cell, load the data in a code cell, and display a chart below it. Keeping the explanation beside the code helps colleagues understand and reproduce your analysis.
 
-In Microsoft Fabric, data scientists, business users, and analysts all work on the same platform, enhancing data sharing and collaboration at scale. 
+## Choose a notebook kernel
 
-## Use of notebooks in data science
+The kernel determines how your code runs. Fabric supports Python, Spark, and T-SQL kernels. For data exploration, two common choices are:
 
-Notebooks are a common tool for data scientists as they allow combining code, explanatory text, and multimedia resources in a single document. This creates a narrative that can drive exploration by facilitating the sharing of codes, and quick prototyping. 
+- **Python:** Runs Python on a single machine. Use it for pandas-based analysis when the data fits in memory and you don't need Spark APIs.
+- **Spark:** Supports distributed data processing and lakehouse integration. Its supported languages include PySpark (Python), Spark SQL, Scala, and SparkR.
 
-Notebooks also allow data scientists to rapidly experiment and share insights through quick environment creation.
+Use a **Spark notebook with PySpark (Python)** for the lakehouse examples in this module. You can also use pandas, NumPy, seaborn, and scikit-learn in a PySpark notebook. Using these Python libraries doesn't automatically distribute their operations across Spark executors.
 
-## Notebooks in Microsoft Fabric
+For more information, see [Choose a notebook kernel in Microsoft Fabric](/fabric/data-engineering/fabric-notebook-selection-guide).
 
-You can get started with notebooks in Microsoft Fabric with zero setup effort. You can either create a new notebook or import an existing notebook. You can also select multiple notebooks and import them in a batch.
+## Create and explore a notebook
 
-:::image type="content" border="false" source="../media/2-new-notebook.png" alt-text="Screenshot of the actions available in a Data Science workspace in Microsoft Fabric.":::
+From your Fabric workspace, use the new-item creation experience to create a **Notebook**. You can also import an existing notebook or create one from a lakehouse. Confirm that the notebook uses the Spark kernel and that your code cells use PySpark.
 
-Microsoft Fabric notebooks currently support four Apache Spark languages:
+The notebook contains several areas you use during exploration:
 
-- PySpark (Python)
-- Spark (Scala)
-- Spark SQL
-- SparkR
+1. **Toolbar and menus:** Manage cells, run code, stop sessions, and configure the notebook.
+1. **Lakehouse explorer:** Attach a new or existing lakehouse and browse its tables and files. Set a default lakehouse when your code uses relative Spark paths.
+1. **Code and Markdown cells:** Run transformations and document the questions, assumptions, and conclusions behind them.
+1. **Cell output:** Inspect tables, charts, and errors immediately below the code.
 
-### Create a notebook
+You can generate loading code by dragging a supported file or table from the lakehouse explorer into a code cell. Inspect the generated path and API before running it.
 
-To create a new notebook, select **New** option in the **Home** in your Fabric enabled workspace.
+:::image type="content" source="../media/2-code-snippet.gif" alt-text="Animation of dragging a lakehouse file into a notebook to generate loading code.":::
 
-The screenshot below walks you through the main notebook components in Fabric.
+Code completion and syntax highlighting help you write code. The variable explorer also lets you inspect variables defined in the current PySpark session.
 
-:::image type="content" border="false" source="../media/2-notebook-options.png" alt-text="Screenshot of the options available in a Microsoft Fabric notebook.":::
+:::image type="content" border="false" source="../media/2-variable-explorer.png" alt-text="Screenshot of variable names, types, and values in the notebook variable explorer.":::
 
-1. The menu bar in a Microsoft Fabric notebook offers various features. It allows you to save and export your notebook, manage cells, terminate the session, schedule the execution of your notebook, launch [Data Wrangler](/fabric/data-science/data-wrangler/?azure-portal=true), adjust the layout, among others. To access all these features, simply switch between the **Home**, **Edit**, **Run**, **Data**, and **View** tabs.
-
-1. On the **Lakehouses** tab, you can add a new or existing [lakehouse](/fabric/data-engineering/lakehouse-overview/?azure-portal=true) from the lakehouse explorer. The **Resources** tab provides a Unix-like storage for small files like code, datasets, and images, accessible directly from the notebook.
-
-1. Run the current cell. Alternatively, you can press **Ctrl+Enter**, or press **Alt+Enter** to run the current cell and insert a new cell.
-
-1. Add a new code or markdown cell. This option is also available from the menu by selecting **Edit -> Add code cell**.
-
-1. It provides various options for managing a specific cell, such as repositioning the cell within the notebook, converting it to a markdown or code cell, clearing the output, adding comments, and more.
- 
-> [!Note] 
-> If you’re unable to find the notebook option, it could be because either the tenant or the workspace hasn’t been enabled for Fabric. To learn how to enable Fabric, see [Enable Microsoft Fabric for your organization](/fabric/admin/fabric-switch/?azure-portal=true).
-
-### Work with data in notebooks
-
-Drag and drop allows you to easily import data from the Lakehouse explorer. It supports various file types like text files, tables, images, etc. You can drop the data into an existing or new cell, and the notebook generates a code snippet to preview the data. 
-
-:::image type="content" source="../media/2-code-snippet.gif" alt-text="Example of the drag-and-drop feature generating the necessary code to read a file.":::
-
-Also, you can easily insert images into a markdown cell by dragging and dropping them from your browser or local computer.
-
-### Write code in notebooks
-
-The IntelliSense enhances code writing and error identification with features like syntax highlighting, error marking, and automatic code completions. As you type, it predicts what you’re trying to write and offers suggestions. This not only speeds up coding but also helps avoid typos and learn API calls.
-
-### Keep track of your variables in notebooks
-
-It’s not uncommon when working in a notebook to have hundreds of variables, each playing a crucial role in your data analysis or model development. Keeping track of all these variables can be a challenging task. This is where the built-in variables explorer in Microsoft Fabric notebook comes into play.
-
-As you execute code cells in your PySpark (Python) notebook in Microsoft Fabric, the variables you define are automatically tracked and listed in the variables explorer. This allows you to see the state of your variables at any point in your coding process.
-
-:::image type="content" border="false" source="../media/2-variable-explorer.png" alt-text="Screenshot of the variable explorer in a Microsoft Fabric notebook.":::
-
-For each variable, the explorer shows its name, type, length, and value. This gives you a quick overview of your data without needing to print or log these details manually.
+Run cells in order when they depend on earlier results. For example, a chart cell needs the DataFrame created by the loading cell. Restarting a session clears its in-memory state, so rerun the cells that create the required variables.
 
 ## Manage libraries and dependencies
 
-In Microsoft Fabric, you can [manage libraries and dependencies](/fabric/data-science/python-guide/python-library-management/?azure-portal=true) in two ways: through workspace settings or in-line within a notebook.
+Fabric Spark runtimes include many data science libraries. Check the runtime's installed packages before adding or upgrading a dependency.
 
-### Workspace settings
+### Use an environment item for reusable configuration
 
-Libraries installed at the workspace level can be used by all notebooks and Spark jobs within that workspace, and are accessible across different sessions. So, if you need to create a common environment for all sessions in a workspace, it's best to use workspace-level libraries.
+An [environment item](/fabric/data-engineering/create-and-use-environment) defines the Spark runtime, compute settings, and libraries for notebooks and Spark job definitions. To share a repeatable configuration:
 
-1. From the left navigation pane, select **Workspaces**. This displays a list of your workspaces. Select the workspace you want to work with.
+1. Create an environment in the workspace.
+1. Add the required public or custom libraries.
+1. Publish the environment, using Full mode for a stable library snapshot.
+1. Attach the environment to the notebook before starting its Spark session.
 
-1. Select **Workspace settings** for your current workspace, and then select **Data Engineering/Science**.
+A workspace administrator can also set an environment as the workspace default. The former workspace **Library management** feature is no longer the place to install libraries. For current options, see [Manage libraries in Fabric environments](/fabric/data-engineering/environment-manage-library).
 
-    :::image type="content" border="false" source="../media/2-library-management.png" alt-text="Screenshot of the library management option in a Data Science workspace in Microsoft Fabric.":::
+### Use inline installation for an interactive session
 
-1. Select **Library management** to install both Python feed and custom libraries.
-
-### In-line installation
-
-The `%pip` command in Microsoft Fabric works the same as pip command in many data science notebooks. Use %pip commands to directly install feed libraries into your notebook.
-
-> [!NOTE]
-> Any libraries installed with the `%pip` command are only available for the current session. Also, running a `%pip` command will restart the Python interpreter, which means any variables defined before running the command will be lost.
-
-The %pip install command is used to install the latest versions of these libraries. The import statement is then used to import these libraries into the current Python environment.
+For a one-time experiment, use `%pip` in a notebook cell. For example, if scikit-learn isn't available in the selected runtime, install its distribution by its package name:
 
 ```python
-%pip install seaborn
-%pip install sklearn
-
-import seaborn as sns
-from sklearn import datasets
+%pip install scikit-learn
 ```
 
-> [!Tip]
-> It's a good practice to put all the commands for adding, deleting, or updating Python packages at the beginning of your notebook.
+In a subsequent cell, import the library by its Python module name:
 
-## Collaborate in notebooks
+```python
+from sklearn.decomposition import PCA
+```
 
-Sharing and collaborating on notebooks allow for collective problem-solving, and efficiency in data science projects. Microsoft Fabric notebooks offer a powerful feature where multiple users can simultaneously edit the same document. This functionality is useful in scenarios such as pair programming, remote troubleshooting, and knowledge sharing.
+The distribution name is `scikit-learn`, but the import name is `sklearn`.
 
-In our scenario, imagine you and your colleague are working on a project using Microsoft Fabric notebooks. You're stuck on a piece of code and ask your colleague for help. Your colleague opens the same notebook and you see their profile appear. As your colleague reviews and edits the code, you can see their cursor movements, selections, and changes in real-time. This immediate feedback helps you identify and understand the solution quickly.
+> [!IMPORTANT]
+> Inline installations apply only to the current session. Python library changes restart the interpreter and clear previously defined variables, so put installation cells before imports and analysis. Prefer a published environment for shared or scheduled workloads. Inline installation is disabled by default in pipeline runs.
 
-This real-time collaboration feature of Microsoft Fabric notebooks not only helps you solve your coding problem but also provides an excellent opportunity for learning from your more experienced colleague.
+For details and execution-mode restrictions, see [Manage Apache Spark libraries](/fabric/data-engineering/library-management).
 
-To learn more about all the features available Microsoft Fabric notebooks, see [Develop, execute, and manage Microsoft Fabric notebooks](/fabric/data-engineering/author-execute-notebook?toc=%2Ffabric%2Fdata-science%2Ftoc.json&bc=%2Ffabric%2Fdata-science%2Fbreadcrumb%2Ftoc.json?azure-portal=true).
+## Collaborate and review coding assistance
+
+With appropriate permissions, colleagues can edit the same notebook and see each other's changes. Use this capability for pair programming and reviewing an analysis. Share the notebook's code and explanations, but don't assume that sharing a document also reproduces every in-memory variable in another session.
+
+[Copilot in notebooks (preview)](/fabric/data-engineering/copilot-notebooks-overview) can help generate code, explain results, and diagnose errors. It requires an eligible capacity and tenant configuration. Review generated code, verify column names and library calls, and check the results against your data before accepting a suggestion. Copilot is optional and isn't required for this module's exercise.
+
+For more notebook features, see [Develop and execute Fabric notebooks](/fabric/data-engineering/author-execute-notebook).

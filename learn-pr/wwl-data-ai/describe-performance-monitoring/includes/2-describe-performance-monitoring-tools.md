@@ -1,20 +1,20 @@
 Azure provides multiple methods to monitor the performance of your resources and create a baseline. Each method can be tailored for a specific metric. The metrics that you can monitor vary depending on the type of Azure resource you're monitoring. For example, Azure SQL Database and SQL Server on an Azure Virtual Machine have different metrics available in the Azure portal.
 
-The following examples are focused on an Azure Virtual Machine. When you deploy an Azure Virtual Machine from Azure Marketplace, an agent is installed in the virtual machine that provides a basic set of operating system metrics that are presented to you in the Azure portal. This agent supplies metrics to a service called Azure Monitor, which is a comprehensive platform monitoring solution that collects and displays a standard set of metrics from Azure resources. If you're using a virtual machine, the default metrics captured include CPU usage, network utilization, and disk read and write operations. You can capture extra metrics beyond what is captured in Azure monitor by enabling Monitoring Insights for your virtual machine as shown in the following image.
+The following examples focus on an Azure Virtual Machine. Azure Monitor automatically collects host-level platform metrics, including CPU usage, network utilization, and disk read and write operations, without an agent in the virtual machine. To collect performance counters from the guest operating system and its workloads, install Azure Monitor Agent and configure data collection rules. [VM insights](/azure/azure-monitor/vm/monitor-virtual-machine#vm-insights) simplifies this configuration and provides predefined performance charts.
 
 ![Screenshot of Azure monitor displaying logical disk performance, CPU Utilization, and Available memory.](../media/module-44-optimize-resources-final-01.png#lightbox)
 
 These metrics pertain to the operating system, not SQL Server. Notice that the namespace for each metric is the virtual machine host, not SQL Server.
 
-You're unable to view SQL Server-specific metrics from within the portal. For detailed SQL Server-specific metrics, you need to gather them from the virtual machine itself.
+The default host metrics don't include SQL Server-specific performance counters. You can collect these counters from within the virtual machine by using Azure Monitor Agent and data collection rules, then query the collected data in the Azure portal.
 
-Azure Monitoring Insights allows you to collect extra data points like storage latency, available memory, and disk capacity. These Azure Monitor Insights can be one way of viewing a baseline of performance for your Azure Virtual Machine including I/O performance, memory, and CPU utilization. This data is stored in an Azure Log Analytics workspace. Azure Log Analytics is the primary tool in Azure for storing and querying log files of all kinds. Log Analytics is queried by a SQL-like language called Kusto Query Language (KQL).
+VM insights allows you to collect extra data points like storage latency, available memory, and disk capacity. These metrics help you establish a performance baseline for your Azure Virtual Machine. The data is stored in an Azure Log Analytics workspace. Use Log Analytics in the Azure portal to query the data with Kusto Query Language (KQL).
 
 If you create a virtual machine with one of the preconfigured SQL Server images in Azure Marketplace, you can also get the SQL virtual machine resource provider as shown in the following image.
 
 ![Screenshot of SQL VM resource provider.](../media/module-44-optimize-resources-final-02.png#lightbox)
 
-You can launch this screen in the Azure portal by navigating to the **Settings** section of the main blade for an Azure Virtual Machine, and then selecting the **SQL Server configuration** option.
+To open the management resource in the Azure portal, search for **SQL virtual machines** and select your SQL Server VM.
 
 ![Screenshot of directions to register with SQL IaaS Agent Extension.](../media/install-extension-img.png#lightbox)
 

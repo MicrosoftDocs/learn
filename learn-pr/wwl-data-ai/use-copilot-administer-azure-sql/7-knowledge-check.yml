@@ -4,7 +4,7 @@ title: Knowledge check
 metadata:
   title: Knowledge Check
   description: Knowledge check for using Microsoft Copilot to administer Azure SQL.
-  ms.date: 06/02/2026
+  ms.date: 12/04/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -23,7 +23,7 @@ quiz:
       explanation: "Correct. Copilot identifies candidates and hypotheses; the DBA validates before acting. Always confirm the plan regression in Query Store and test any plan forcing in nonproduction."
     - content: "Dismiss the recommendation. Copilot portal diagnostics aren't reliable for production databases."
       isCorrect: false
-      explanation: "Incorrect. Copilot in Azure SQL Database is generally available and reads real diagnostic data from your database. The recommendation is worth investigating, but requires validation before applying."
+      explanation: "Incorrect. Copilot can use database diagnostic context to suggest an investigation. Evaluate its recommendation against Query Store evidence rather than accepting or dismissing it automatically."
   - content: "You ask GitHub Copilot in SSMS to generate a stored procedure. The generated code includes `GRANT EXECUTE ON SCHEMA::dbo TO AppServiceAccount`. What should you do?"
     choices:
     - content: "Accept the grant. Schema-level permission is standard practice."

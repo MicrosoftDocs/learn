@@ -11,7 +11,7 @@
 
 Azure SQL Managed Instance link feature offers a true online migration option compared to all other services and tools available. In addition, by partially running workloads on Azure, organizations can adopt a phased approach to cloud migration while still taking advantage of the benefits that Azure provides.
 
-While the link is designed to replicate one database per link, it can be configured to replicate multiple databases from a single SQL Server instance to one or more SQL managed instances, or even replicate the same database to multiple SQL managed instances. This is achieved by setting up multiple links, each corresponding to a database-managed instance pair.
+In single-database mode, each link replicates one database. You can replicate multiple databases from a single SQL Server instance to one or more SQL managed instances, or even replicate the same database to multiple SQL managed instances. In this mode, you set up multiple links, each corresponding to a database-managed instance pair.
 
 ### Hybrid flexibility with Azure SQL Managed Instance link feature
 
@@ -21,13 +21,13 @@ One of the advantages of using Azure SQL Managed Instance is that it's a platfor
 
 :::image type="content" source="../media/module-2-sql-managed-instance-link-feature.png" alt-text="Diagram showing the replication of databases from the primary replica to the secondary replica through the distributed availability group (AG).":::
 
-As we can see above, the link feature uses distributed availability group (DAG) and it's scoped per database (one link per one database). This allows you to consolidate multiple parallel SQL Server databases into an Azure SQL Managed Instance or scale them out across multiple instances and regions worldwide.
+The diagram shows a single-database link that uses a distributed availability group (DAG), with one database per link. This allows you to consolidate multiple parallel SQL Server databases into an Azure SQL Managed Instance or scale them out across multiple instances and regions worldwide.
 
 The link feature provides two types of replication:
 
-- **One-way replication**. One-way replication is available for SQL Server versions 2016 and 2019 and allows you to replicate data one way from a SQL Server instance to your managed instance. 
+- **One-way replication**. One-way replication is available for SQL Server versions 2016, 2017, and 2019 and allows you to replicate data one way from a SQL Server instance to your managed instance.
 
-- **Two-way replication**. SQL Server 2022 provides a two-way replication feature, where you can replicate data between your managed instance and SQL Server instances, manually fail over during a disaster, and manually fail back after the disaster is mitigated. With SQL Server 2022, it supports online failover to Azure SQL Managed Instance and online failback to SQL Server by using the link directly. You can also fail back offline by backing up the database on the managed instance and restoring it to SQL Server.
+- **Two-way replication**. SQL Server 2022 supports two-way replication with a managed instance configured with the matching SQL Server 2022 update policy. You can manually fail over during a disaster and manually fail back after the disaster is mitigated. You can also fail back offline by backing up the database on the managed instance and restoring it to SQL Server. Check the [link supportability requirements](/azure/azure-sql/managed-instance/managed-instance-link-feature-overview#version-supportability) for the required SQL Server updates and matching managed instance update policy.
 
 ### Extended capabilities to the cloud
 
@@ -36,7 +36,7 @@ In addition to migrate workloads, there are several ways to use the link feature
 | Feature | Description |
 | --- | --- |
 | **Offload read-only workloads** | You may want to configure secondary replicas on your SQL Server to Azure to offload reporting needs. The link feature is database scoped, allowing for consolidation of read-only workloads in Azure, which can be used to bring data closer to customers in any supported region worldwide with minimum effort. |
-| **Automated backups** | Secondary replicas running on Azure SQL Managed Instance are automatically backed up to your Azure Blob Storage account, which significantly reduces administrative efforts and improve reliability. |
+| **Automated backups** | Databases replicated to Azure SQL Managed Instance are automatically backed up to service-managed Azure storage, whether the managed instance is primary or secondary. |
 | **Business continuity** | As a disaster recovery solution, the link feature allows you to fail over to Azure SQL Managed Instance and fail back after the disaster is mitigated. |
 
 ### Enable the link feature
@@ -63,9 +63,9 @@ The choice between Managed Instance link and LRS depends on your specific requir
 | --- | --- | --- |
 | **Minimum downtime required** | Best choice - cutover in seconds | Longer cutover, especially for Business Critical tier |
 | **Need to read data during migration** | Supported | Not available - database is in restoring state |
-| **SQL Server version** | 2016 and later | 2012 and later |
+| **SQL Server version** | 2016 and later, with required updates | 2008 and later |
 | **SQL Server edition** | Enterprise, Standard, Developer | All editions |
-| **Network configuration** | Requires VPN or private endpoint setup | Works with public endpoint by default |
+| **Network configuration** | Requires network connectivity between SQL Server and the managed instance virtual network | Requires backup files in Azure Blob Storage, without a direct source-to-instance connection |
 | **Migration duration** | Unlimited | Maximum 30 days |
 | **Reverse migration needed** | Supported (depends on SQL MI update policy) | Not supported |
 

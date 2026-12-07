@@ -1,0 +1,39 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-deployment-models.sovereign-cloud-continuum
+title: Understand the sovereign cloud continuum
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Understand the sovereign cloud continuum
+  description: Compare public, private, and partner operating models without treating them as maturity levels.
+  ms.date: 11/18/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 6
+content: |
+  [!include[](includes/02-sovereign-cloud-continuum.md)]
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: A transport operator's ticketing portal meets its public cloud requirements, but local signaling needs tested continuity without external connectivity. Which recommendation best fits?
+    choices:
+    - content: Retain suitable portal controls and assess supported local operation for signaling.
+      isCorrect: true
+      explanation: Different workload requirements can justify different models within the same estate.
+    - content: Move both workloads to disconnected infrastructure because they share an owner.
+      isCorrect: false
+      explanation: A common owner doesn't establish identical continuity or placement requirements.
+    - content: Retain one public cloud design because the portal already passes its assessment.
+      isCorrect: false
+      explanation: The portal's evidence doesn't establish that signaling meets its separate continuity requirement.
+  - content: A procurement rule requires national ownership but permits connectivity. What should the architecture team assess?
+    choices:
+    - content: A disconnected platform selected only for its ability to operate without Azure.
+      isCorrect: false
+      explanation: Disconnected operation doesn't establish who owns or operates an environment.
+    - content: A public cloud region selected only for its distance from the customer.
+      isCorrect: false
+      explanation: Geographic proximity doesn't demonstrate national ownership or operating authority.
+    - content: A national partner offering's ownership and operations, with connectivity assessed separately.
+      isCorrect: true
+      explanation: Ownership and disconnected operation are independent requirements that need their own evidence.

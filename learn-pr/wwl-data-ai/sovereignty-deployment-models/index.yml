@@ -1,0 +1,51 @@
+### YamlMime:Module
+uid: learn.wwl.sovereignty-deployment-models
+metadata:
+  title: Choose a Microsoft Sovereign Cloud deployment model
+  description: Compare sovereign public, private, national partner, and US government cloud options and build an evidence-backed recommendation for workload placement and support.
+  ms.date: 11/18/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: module-standard-concept-based
+  ms.service: microsoft-sovereign-cloud
+  ai-usage: ai-assisted
+title: Choose a Microsoft Sovereign Cloud deployment model
+summary: Choose cloud deployment models that meet each workload's sovereignty requirements. Compare public, private, national partner, and US government options, then document controls, operational responsibilities, support, and evidence.
+abstract: |
+  By the end of this module, you can:
+  - Explain the workload-based Microsoft Sovereign Cloud continuum.
+  - Map public cloud requirements to controls and evidence, accounting for regional scope.
+  - Plan private and hybrid workload placement with supported disconnected capabilities.
+  - Evaluate National Partner Clouds against ownership and operating authority requirements.
+  - Recommend deployment models with documented trade-offs and residual risks.
+  - Compare US government cloud options against workload obligations and mission needs.
+  - Plan support access, diagnostic handling, escalation, and continuity across models.
+prerequisites: |
+  - Familiarity with public, private, and hybrid cloud concepts.
+  - Basic knowledge of Azure services, identity, encryption, and shared responsibility.
+  - Understanding of data residency, operational sovereignty, key custody, and workload dependency assessment.
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+- beginner
+roles:
+- solution-architect
+- administrator
+products:
+- azure
+subjects:
+- security
+- compliance
+- information-protection-governance
+units:
+- learn.wwl.sovereignty-deployment-models.introduction
+- learn.wwl.sovereignty-deployment-models.sovereign-cloud-continuum
+- learn.wwl.sovereignty-deployment-models.sovereign-public-cloud
+- learn.wwl.sovereignty-deployment-models.sovereign-private-cloud
+- learn.wwl.sovereignty-deployment-models.national-partner-clouds
+- learn.wwl.sovereignty-deployment-models.model-selection
+- learn.wwl.sovereignty-deployment-models.us-government-landscape
+- learn.wwl.sovereignty-deployment-models.support
+- learn.wwl.sovereignty-deployment-models.check
+- learn.wwl.sovereignty-deployment-models.summary
+badge:
+  uid: learn.wwl.sovereignty-deployment-models.badge

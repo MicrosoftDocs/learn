@@ -1,13 +1,22 @@
 
 [SQL Server 2025](/sql/sql-server/what-s-new-in-sql-server-2025?azure-portal=true) provides native support for connecting to external AI models and services directly from [T-SQL](/sql/t-sql/language-reference?azure-portal=true). This integration eliminates the complexity of managing separate infrastructure while maintaining enterprise-grade security and compliance standards.
 
-The ability to connect SQL Server to external AI services means you can use models from [Azure OpenAI](/azure/ai-services/openai/overview?azure-portal=true), custom [ONNX](/sql/machine-learning/sql-server-machine-learning-services?azure-portal=true) models, or any REST-based AI endpoint without moving your data out of the database. This approach keeps your data secure, reduces latency, and simplifies your application architecture by centralizing AI operations within your data platform.
+You can call models from [Azure OpenAI](/azure/ai-services/openai/overview?azure-portal=true) or other supported REST endpoints, or use local [ONNX](/sql/machine-learning/sql-server-machine-learning-services?azure-portal=true) embedding models. External REST calls send the input data to the configured endpoint. Review its trust, privacy, and network requirements before sending sensitive data.
 
 ## Connect to external AI models using REST APIs
 
-SQL Server 2025 builds on the [`sp_invoke_external_rest_endpoint`](/sql/relational-databases/system-stored-procedures/sp-invoke-external-rest-endpoint-transact-sql?azure-portal=true) system stored procedure (introduced in SQL Server 2022) to enable integration with AI services. This capability allows you to call REST APIs directly from T-SQL for integrating with AI services like [Azure OpenAI](/azure/ai-services/openai/overview?azure-portal=true), [Microsoft Foundry](/azure/foundry/what-is-foundry?azure-portal=true), and custom AI endpoints without leaving the database context.
+SQL Server 2025 introduces the [`sp_invoke_external_rest_endpoint`](/sql/relational-databases/system-stored-procedures/sp-invoke-external-rest-endpoint-transact-sql) system stored procedure for SQL Server to enable integration with AI services. This capability allows you to call REST APIs directly from T-SQL for integrating with AI services like [Azure OpenAI](/azure/ai-services/openai/overview?azure-portal=true), [Microsoft Foundry](/azure/foundry/what-is-foundry?azure-portal=true), and custom AI endpoints without leaving the database context.
 
 ### Invoke REST endpoints for AI inference
+
+External REST invocation is disabled by default. An administrator must enable it before running these examples:
+
+```sql
+EXEC sp_configure 'external rest endpoint enabled', 1;
+RECONFIGURE;
+```
+
+Before creating a credential with a secret, create a database master key if the database doesn't already have one. Create the credential shown in the next section before executing the REST call.
 
 The basic pattern for calling an external AI service involves constructing a JSON payload and sending it to a REST endpoint:
 
@@ -20,7 +29,7 @@ DECLARE @ret INT;
 EXEC @ret = sp_invoke_external_rest_endpoint
     @url = @url,
     @method = 'POST',
-    @credential = [MyAzureOpenAICredential],
+    @credential = [https://myopenai.openai.azure.com/],
     @payload = @payload,
     @response = @response OUTPUT;
 
@@ -37,7 +46,7 @@ To call external services securely, you can create [database-scoped credentials]
 
 ```sql
 -- Create a credential for Azure OpenAI
-CREATE DATABASE SCOPED CREDENTIAL [MyAzureOpenAICredential]
+CREATE DATABASE SCOPED CREDENTIAL [https://myopenai.openai.azure.com/]
 WITH IDENTITY = 'HTTPEndpointHeaders',
 SECRET = '{"api-key":"your-api-key-here"}';
 ```
@@ -59,7 +68,7 @@ WITH (
     API_FORMAT = 'Azure OpenAI',
     MODEL_TYPE = EMBEDDINGS,
     MODEL = 'text-embedding-ada-002',
-    CREDENTIAL = [MyAzureOpenAICredential]
+    CREDENTIAL = [https://myopenai.openai.azure.com/]
 );
 ```
 
@@ -86,7 +95,9 @@ You can update or remove external model definitions as your requirements change:
 ```sql
 -- Alter an existing external model
 ALTER EXTERNAL MODEL Ada2Embeddings
-SET LOCATION = 'https://newendpoint.openai.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2023-05-15';
+SET (
+    LOCATION = 'https://myopenai.openai.azure.com/openai/deployments/text-embedding-ada-002/embeddings?api-version=2024-02-01'
+);
 
 -- Drop an external model when no longer needed
 DROP EXTERNAL MODEL Ada2Embeddings;
@@ -102,10 +113,16 @@ When integrating with external services, SQL Server 2025 provides multiple authe
 
 [Managed identities](/entra/identity/managed-identities-azure-resources/overview?azure-portal=true) eliminate the need to store credentials by using Azure's identity infrastructure. With [SQL Server enabled by Azure Arc](/sql/sql-server/azure-arc/overview?azure-portal=true), you can use managed identities for both inbound and outbound connections:
 
+For this alternative, configure the instance's managed identity first and grant it access to the Azure OpenAI resource. In SQL Server 2025, enable server-scoped identity use in database credentials:
+
 ```sql
--- Create a credential using managed identity
-CREATE DATABASE SCOPED CREDENTIAL [AzureOpenAIManagedIdentity]
-WITH IDENTITY = 'Managed Identity';
+EXEC sp_configure 'allow server scoped db credentials', 1;
+RECONFIGURE;
+
+-- Use a URL-scoped credential and specify the token resource
+CREATE DATABASE SCOPED CREDENTIAL [https://myopenai.openai.azure.com/openai]
+WITH IDENTITY = 'Managed Identity',
+SECRET = '{"resourceid":"https://cognitiveservices.azure.com"}';
 
 -- Use the managed identity credential with external models
 CREATE EXTERNAL MODEL SecureEmbeddingModel
@@ -114,7 +131,7 @@ WITH (
     API_FORMAT = 'Azure OpenAI',
     MODEL_TYPE = EMBEDDINGS,
     MODEL = 'text-embedding-ada-002',
-    CREDENTIAL = [AzureOpenAIManagedIdentity]
+    CREDENTIAL = [https://myopenai.openai.azure.com/openai]
 );
 ```
 
@@ -125,6 +142,8 @@ This approach uses the managed identity assigned to your SQL Server instance for
 SQL Server 2025 integrates with the full suite of [Foundry Tools](/azure/ai-services/what-are-ai-services?azure-portal=true), enabling AI scenarios directly from your database.
 
 ### Connect to Azure OpenAI
+
+Replace sample hostnames and deployment names with resources you provision. The `gpt-4` path segment in these examples is a deployment name; use the name of your deployed chat-completion model.
 
 [Azure OpenAI](/azure/ai-services/openai/overview?azure-portal=true) provides access to language models like GPT-4, GPT-3.5, and embedding models. For chat completion calls, use `sp_invoke_external_rest_endpoint` directly — `CREATE EXTERNAL MODEL` only supports embedding endpoints:
 
@@ -139,9 +158,9 @@ DECLARE @prompt NVARCHAR(MAX) = JSON_OBJECT(
 DECLARE @response NVARCHAR(MAX);
 
 EXEC sp_invoke_external_rest_endpoint
-    @url = N'https://myopenai.openai.azure.com/openai/deployments/gpt-4/chat/completions?api-version=2024-02-15-preview',
+    @url = N'https://myopenai.openai.azure.com/openai/deployments/gpt-4/chat/completions?api-version=2024-10-21',
     @method = 'POST',
-    @credential = [MyAzureOpenAICredential],
+    @credential = [https://myopenai.openai.azure.com/],
     @payload = @prompt,
     @response = @response OUTPUT;
 
@@ -154,18 +173,19 @@ This example demonstrates calling the Azure OpenAI chat completion API. The resp
 
 [Microsoft Foundry](/azure/foundry/what-is-foundry?azure-portal=true) provides a comprehensive platform for building, training, and deploying custom AI models that address specific business requirements beyond what general-purpose models can offer. While Azure OpenAI provides access to pretrained models like GPT-4 and text-embedding-ada-002, Microsoft Foundry enables you to create specialized models trained on your proprietary data, industry-specific terminology, and unique use cases.
 
-The integration between SQL Server 2025 and Microsoft Foundry allows you to bring domain-specific intelligence directly to your data without data movement or synchronization. For example, you might train a custom classification model to categorize customer support tickets based on your company's specific products and services, or create a sentiment analysis model tuned to your industry's language patterns. Once deployed in Microsoft Foundry, these models become accessible through the same `CREATE EXTERNAL MODEL` syntax you use for Azure OpenAI.
+The integration between SQL Server 2025 and Microsoft Foundry lets you call domain-specific models from T-SQL without maintaining a separate analytical database. Request data is still sent to the model endpoint. For example, you might train a custom classification model to categorize customer support tickets based on your company's specific products and services, or create a sentiment analysis model tuned to your industry's language patterns. Use `CREATE EXTERNAL MODEL` only for supported embedding endpoints. For classification or other inference tasks, use `sp_invoke_external_rest_endpoint` with the deployed endpoint's request and response schema.
 
 ```sql
 -- Call a custom classification model deployed in Microsoft Foundry
+-- Replace the URL, credential, payload, and response paths with your deployed model's contract
 DECLARE @input_text NVARCHAR(MAX) = N'Customer reports slow query performance in production database';
 DECLARE @request NVARCHAR(MAX) = JSON_OBJECT('input': @input_text);
 DECLARE @response NVARCHAR(MAX);
 
 EXEC sp_invoke_external_rest_endpoint
-    @url = N'https://myaifoundry.cognitiveservices.azure.com/models/classifier/predict?api-version=1.0',
+    @url = N'https://<custom-model-host>/<scoring-path>',
     @method = 'POST',
-    @credential = [AzureAIFoundryCredential],
+    @credential = [https://<custom-model-host>/],
     @payload = @request,
     @response = @response OUTPUT;
 
@@ -174,7 +194,7 @@ SELECT JSON_VALUE(@response, '$.result.category') AS ticket_category,
        JSON_VALUE(@response, '$.result.priority') AS priority_level;
 ```
 
-This approach enables you to maintain a single source of truth for your data in SQL Server while using AI capabilities that understand your specific business context. The benefit extends beyond technical convenience: by keeping your data in SQL Server and calling AI models through secure API endpoints, you maintain full control over data governance, compliance, and access policies. Your sensitive business data never needs to leave your database infrastructure, yet you can still apply AI models that were trained to understand your unique requirements.
+This approach enables you to maintain a single source of truth for your data in SQL Server while using AI capabilities that understand your specific business context. The benefit extends beyond technical convenience: by keeping your data in SQL Server and calling AI models through secure API endpoints, you maintain full control over data governance, compliance, and access policies. The request input leaves the database when you call an external model. Only send data that the endpoint is authorized to process.
 
 ## Deploy ONNX models
 
@@ -182,16 +202,20 @@ This approach enables you to maintain a single source of truth for your data in 
 
 ### Use ONNX runtime for local inference
 
-ONNX models can run directly within SQL Server without external dependencies:
+Local ONNX embedding inference is a preview capability on Windows. It requires SQL Server Machine Learning Services, the ONNX Runtime and tokenization libraries, and appropriate directory permissions. Follow the [local ONNX setup instructions](/sql/t-sql/statements/create-external-model-transact-sql#example-with-onnx-runtime-running-locally) and enable the required options:
 
 ```sql
--- Reference a local ONNX model file
-CREATE EXTERNAL MODEL LocalSentimentModel
+ALTER DATABASE SCOPED CONFIGURATION SET PREVIEW_FEATURES = ON;
+EXEC sp_configure 'external AI runtimes enabled', 1;
+RECONFIGURE;
+
+-- Reference a local embedding model
+CREATE EXTERNAL MODEL LocalEmbeddingModel
 WITH (
-    LOCATION = 'C:\Models\sentiment_analysis',
+    LOCATION = 'C:\Models\embedding_model',
     API_FORMAT = 'ONNX Runtime',
     MODEL_TYPE = EMBEDDINGS,
-    MODEL = 'sentiment-model',
+    MODEL = 'embedding-model',
     PARAMETERS = '{"valid":"JSON"}',
     LOCAL_RUNTIME_PATH = 'C:\onnx_runtime\'
 );
@@ -228,7 +252,6 @@ FOR SERVER AUDIT [MyServerAudit]
 ADD (DATABASE_OBJECT_ACCESS_GROUP);
 ```
 
-Auditing captures all interactions with external models and REST endpoints, providing visibility into AI usage patterns and supporting compliance requirements.
+Configure and enable the server audit and its specification, then verify which model and endpoint operations it captures. Use appropriate Extended Events or application telemetry for additional coverage rather than assuming this action group records every REST call.
 
 By implementing these secure integration patterns, you can deploy AI-powered solutions with SQL Server 2025 that meet enterprise security, compliance, and governance requirements.
-

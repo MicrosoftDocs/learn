@@ -24,7 +24,7 @@ Many options previously configured on the server can now be configured at the da
 
 - **Legacy Cardinality Estimation –** Allows for the database to use the older cardinality estimator. Some queries may have degraded performance under the newer cardinality estimator, and may benefit from it. You should note that if you use this option with a newer compatibility level, you can still get the benefits of Intelligent Query Processing in compatibility level 140, 150, or 160.
 
-- **Last Query Plan Stats –** Allows you to capture the values of the last actual execution plan for a query. This feature is only active in compatibility level 150.
+- **Last Query Plan Stats –** Enables collection of the last known actual execution plan through `sys.dm_exec_query_plan_stats`. This opt-in feature is available in SQL Server 2019 and later, Azure SQL Database, and Azure SQL Managed Instance; it isn't restricted to compatibility level 150.
 
 - **Optimize for Ad Hoc Workloads –** Uses the optimizer to store a stub query plan in the plan cache. This can help reduce the size of the plan cache for workloads that have numerous single use queries.
 
