@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.dpu.microsoft-agent-365.use-microsoft-agent-365-with-familiar-management-tools
+title: Use Microsoft Agent 365 with familiar management tools
+metadata:
+  title: Use Microsoft Agent 365 With Familiar Management Tools
+  description: This content is part of the "Get started with Microsoft Agent 365" module.
+  ms.date: 12/07/2026
+  author: ozahran7
+  ms.author: v-zahranomar
+  ms.topic: unit
+durationInMinutes: 3
+content: |
+  [!include[](includes/6-use-microsoft-agent-365-with-familiar-management-tools.md)]
