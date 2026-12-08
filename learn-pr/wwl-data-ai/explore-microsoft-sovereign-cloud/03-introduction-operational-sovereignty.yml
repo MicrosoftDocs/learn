@@ -1,0 +1,31 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-microsoft-sovereign-cloud.introduction-operational-sovereignty
+title: "Understand operational sovereignty"
+metadata:
+  zone_pivot_groups: video-or-text
+  title: "Understand operational sovereignty"
+  description: Apply an operational sovereignty decision workflow and map control needs, evidence, and shared responsibilities to Microsoft capabilities.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 12
+content: |
+  [!include[](includes/03-introduction-operational-sovereignty.md)]
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: Which is the best first step in determining operational sovereignty controls for an application?
+    choices:
+    - content: Move directly to private cloud.
+      isCorrect: false
+      explanation: Incorrect. Choose a deployment model after classifying the workload's requirements and evaluating whether baseline controls meet them.
+    - content: Apply all available controls by default.
+      isCorrect: false
+      explanation: Incorrect. Applying every control adds unnecessary cost and complexity. Select the minimum sufficient controls for the workload.
+    - content: Classify the workload's sovereignty obligations, then map to testable operational controls.
+      isCorrect: true
+      explanation: Correct. Begin with data sensitivity, regulatory exposure, continuity, jurisdiction, and operator-access requirements, then translate them into controls you can test.
+    - content: Start with encryption key tooling.
+      isCorrect: false
+      explanation: Incorrect. Key management is one possible control. Understand the workload's obligations before selecting tools.

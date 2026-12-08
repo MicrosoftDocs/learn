@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-policy-compliance-mapping.us-compliance-overlays-in-workload-decisions
+title: "US compliance overlays in workload decisions"
+metadata:
+  zone_pivot_groups: video-or-text
+  title: "US compliance overlays in workload decisions"
+  description: "Learn about US compliance overlays in workload decisions in a sovereign cloud governance program."
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 10
+content: |
+  [!include[](includes/08-us-compliance-overlays-in-workload-decisions.md)]
