@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-risk-resilience-framework.introduction-framework
+title: Introduction to the sovereignty risk & resilience framework
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Introduction to the sovereignty risk & resilience framework
+  description: 'Learn to apply the Sovereignty Risk & Resilience Framework: Introduction to the Sovereignty Risk & Resilience Framework.'
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+  ms.service: microsoft-sovereign-cloud
+durationInMinutes: 6
+content: |
+  [!include[](includes/02-introduction-framework.md)]

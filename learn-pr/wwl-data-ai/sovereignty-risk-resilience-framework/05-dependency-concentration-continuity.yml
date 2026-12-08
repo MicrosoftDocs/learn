@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-risk-resilience-framework.dependency-concentration-continuity
+title: Dependency, concentration, and continuity design
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Dependency, concentration, and continuity design
+  description: 'Learn to apply the Sovereignty Risk & Resilience Framework: Dependency, Concentration, and Continuity Design.'
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+  ms.service: microsoft-sovereign-cloud
+durationInMinutes: 6
+content: |
+  [!include[](includes/05-dependency-concentration-continuity.md)]
