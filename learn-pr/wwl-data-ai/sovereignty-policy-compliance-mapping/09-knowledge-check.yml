@@ -1,0 +1,92 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-policy-compliance-mapping.knowledge-check
+title: Check your knowledge
+metadata:
+  title: Check your knowledge
+  description: Assess your understanding of sovereign governance, policy enforcement, compliance mapping, and evidence.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+  ai-usage: ai-generated
+durationInMinutes: 7
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: A workload requires residency and operator auditing but has no mandate for customer-owned infrastructure. Which approach follows Sovereign CAF guidance?
+    choices:
+    - content: Start with Sovereign Public Cloud controls and escalate only if they cannot meet the requirements.
+      isCorrect: true
+      explanation: Sovereign CAF favors the least restrictive model that meets mandatory workload requirements, with governance and evidence baselines established before onboarding.
+    - content: Move all workloads to disconnected private cloud regardless of their requirements.
+      isCorrect: false
+      explanation: A disconnected private cloud is not the default for every workload. Deployment choices should follow the workload's mandatory requirements.
+    - content: Select National Partner Cloud before identifying operator or jurisdiction obligations.
+      isCorrect: false
+      explanation: National Partner Cloud is considered when national or local operator independence is required, not as a default without obligation analysis.
+  - content: How should an organization structure policy enforcement for different sovereign workload classes?
+    choices:
+    - content: Apply individual policies ad hoc and leave exclusions without an expiry date.
+      isCorrect: false
+      explanation: Ad hoc policies and unbounded exclusions cause drift and weaken traceability. Exceptions need explicit ownership, approval, and review.
+    - content: Group policies into class-based initiatives, assign at the highest practical scope, and govern exceptions explicitly.
+      isCorrect: true
+      explanation: Initiatives package control baselines for consistent inherited enforcement. Exceptions should be time-bound with risk acceptance, compensating controls, and review.
+    - content: Enforce every enterprise baseline only at resource-group scope.
+      isCorrect: false
+      explanation: Management-group assignments support organization-wide baselines, while subscription and resource-group scopes support appropriate specialization.
+  - content: After evaluating deployment impact, which policy effect prevents creation of resources that violate a mandatory sovereignty guardrail?
+    choices:
+    - content: Audit, because recording a violation prevents the deployment.
+      isCorrect: false
+      explanation: Audit provides detection and gap visibility but does not block resource creation.
+    - content: DeployIfNotExists, because it blocks every noncompliant creation request.
+      isCorrect: false
+      explanation: DeployIfNotExists supports deployment of required baseline resources. It is not the deny effect used for preventive guardrails.
+    - content: Deny, with tightly governed exceptions where approved.
+      isCorrect: true
+      explanation: Deny provides preventive guardrails. Assessing impact before enforcement and governing exceptions helps avoid uncontrolled disruption.
+  - content: Which responsibility belongs to Microsoft Purview Compliance Manager in a sovereign compliance program?
+    choices:
+    - content: Map obligations, track control implementation, and organize evidence for assurance.
+      isCorrect: true
+      explanation: Compliance Manager provides assessment, improvement-action tracking, and evidence organization. Enforcement remains with policy and platform controls.
+    - content: Replace Azure Policy as the resource deployment enforcement engine.
+      isCorrect: false
+      explanation: Compliance Manager complements Azure Policy and does not replace its enforcement.
+    - content: Remove the need for workload architecture and continuity decisions.
+      isCorrect: false
+      explanation: Architecture, incident response, and continuity remain required controls outside Compliance Manager's assurance role.
+  - content: Which mapping provides the strongest traceability for sovereign compliance reviews?
+    choices:
+    - content: A service inventory without control owners or evidence references.
+      isCorrect: false
+      explanation: A service inventory alone cannot show how a regulatory obligation is implemented or proven.
+    - content: Regulation to data class to control to policy or process to evidence.
+      isCorrect: true
+      explanation: This chain connects obligations to implementations and proof. Reverse tracing also helps identify regulations and classes affected by an evidence gap.
+    - content: A one-time assessment detached from current policy and operational evidence.
+      isCorrect: false
+      explanation: Sovereign compliance requires current, maintained traceability and evidence rather than an isolated historical report.
+  - content: Which outcome best demonstrates effective compliance remediation?
+    choices:
+    - content: An increase in dashboard widgets and open tickets.
+      isCorrect: false
+      explanation: Dashboard and ticket counts do not demonstrate that required controls have been restored.
+    - content: Closure of tickets without revalidating policy state.
+      isCorrect: false
+      explanation: Remediation requires a validation method and an evidence artifact, not just administrative closure.
+    - content: Reduction of high-risk gaps through validated fixes with accountable ownership and auditable evidence.
+      isCorrect: true
+      explanation: Effective remediation prioritizes regulatory and workload risk, restores control effectiveness, and stores evidence of the validated outcome.
+  - content: How should FedRAMP, DoD IL, CJIS, and ITAR-style requirements influence workload decisions?
+    choices:
+    - content: Translate applicable obligations into control outcomes, evaluate deployment fit, and define evidence before approval.
+      isCorrect: true
+      explanation: Overlays are workload-specific decision inputs. They inform control depth and evidence expectations but do not replace formal compliance interpretation.
+    - content: Treat every overlay name as a complete architecture to apply unchanged to every workload.
+      isCorrect: false
+      explanation: Overlays are not interchangeable, and a compliance label is not an architecture. Applicable obligations must be evaluated for each workload.
+    - content: Choose the deployment model first and consider obligations only during an audit.
+      isCorrect: false
+      explanation: Obligation fit should guide deployment and control decisions during design, with evidence requirements defined before approval.
