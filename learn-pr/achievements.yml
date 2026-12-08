@@ -9096,3 +9096,8 @@ achievements:
   title: Implement Retrieval Augmented Generation (RAG) with Azure Databricks
   summary: Retrieval Augmented Generation (RAG) is an advanced technique in natural language processing that enhances the capabilities of generative models by integrating external information retrieval mechanisms. When you use both generative models and retrieval systems, RAG dynamically fetches relevant information from external data sources to augment the generation process, leading to more accurate and contextually relevant outputs.
   iconUrl: /learn/achievements/azure-databricks.svg
+- uid: learn.wwl.evaluate-strategies-for-migrating-to-azure-sql.badge
+  type: badge
+  title: Evaluate strategies for migrating to Azure SQL
+  summary: Describe database migration options and tools on Azure. Understand how compatibility level affects database behavior. Describe Azure private and public preview options.
+  iconUrl: /training/achievements/4-evaluate-strategies-for-moving-to-azure.svg
