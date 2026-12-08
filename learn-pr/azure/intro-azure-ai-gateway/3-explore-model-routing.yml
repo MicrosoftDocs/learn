@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.intro-azure-ai-gateway.explore-model-routing
+title: Explore model connections and routing
+metadata:
+  title: Explore model connections and routing
+  description: Explain how providers, registered models, aliases, and routing separate application-facing model names from backend deployments in Azure AI Gateway.
+  ms.date: 12/02/2026
+  author: vrapolinario
+  ms.author: viniap
+  ms.topic: unit
+durationInMinutes: 4
+content: |
+  [!include[](includes/3-explore-model-routing.md)]

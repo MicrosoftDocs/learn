@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.intro-azure-ai-gateway.what-is-azure-ai-gateway
+title: What is Azure AI Gateway?
+metadata:
+  title: What is Azure AI Gateway?
+  description: Describe Azure AI Gateway as a dedicated managed service for model and tool traffic, and distinguish its purpose from comprehensive API lifecycle management.
+  ms.date: 12/02/2026
+  author: vrapolinario
+  ms.author: viniap
+  ms.topic: unit
+durationInMinutes: 4
+content: |
+  [!include[](includes/2-what-is-azure-ai-gateway.md)]
