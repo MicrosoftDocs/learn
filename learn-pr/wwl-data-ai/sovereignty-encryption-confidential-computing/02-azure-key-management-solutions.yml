@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-encryption-confidential-computing.azure-key-management-solutions
+title: Azure key management solutions
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Azure key management solutions
+  description: Learn about Azure key management solutions.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 7
+content: |
+  [!include[](includes/02-azure-key-management-solutions.md)]
