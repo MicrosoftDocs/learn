@@ -1,0 +1,46 @@
+### YamlMime:Module
+uid: learn.wwl.explore-microsoft-sovereign-cloud
+metadata:
+  title: Explore Microsoft Sovereign Cloud
+  description: Explore Microsoft Sovereign Cloud capability layers, operational sovereignty, AI sovereignty, and workload-level data residency controls.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: module-standard-concept-based
+  ms.service: microsoft-sovereign-cloud
+title: Explore Microsoft Sovereign Cloud
+summary: Map workload sovereignty requirements to Microsoft Sovereign Cloud capabilities, select the minimum sufficient operational, AI, and residency controls, and define evidence before production.
+abstract: |
+  By the end of this module, you're able to:
+  - Describe Microsoft Sovereign Cloud capability layers and core deployment components.
+  - Map workload requirements to Sovereign Public Cloud, Sovereign Private Cloud, and National Partner Cloud capabilities.
+  - Apply an operational sovereignty decision workflow and explain shared responsibilities.
+  - Define AI sovereignty requirements for data, models, operator access, and evidence.
+  - Distinguish regional and non-regional service behaviors when selecting data residency controls.
+  - Document residency scope, exceptions, and evidence for audit and regulator review.
+prerequisites: |
+  - Familiarity with public, private, and hybrid cloud concepts.
+  - Basic knowledge of Azure security, identity, encryption, and governance.
+  - An understanding of digital sovereignty requirements and workload-based deployment model selection.
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+- beginner
+roles:
+- solution-architect
+- administrator
+products:
+- azure
+subjects:
+- security
+- compliance
+- information-protection-governance
+units:
+- learn.wwl.explore-microsoft-sovereign-cloud.introduction
+- learn.wwl.explore-microsoft-sovereign-cloud.understand-microsoft-sovereign-cloud-capabilities-core-components
+- learn.wwl.explore-microsoft-sovereign-cloud.introduction-operational-sovereignty
+- learn.wwl.explore-microsoft-sovereign-cloud.introduction-ai-sovereignty
+- learn.wwl.explore-microsoft-sovereign-cloud.data-residency-design-controls
+- learn.wwl.explore-microsoft-sovereign-cloud.check
+- learn.wwl.explore-microsoft-sovereign-cloud.summary
+badge:
+  uid: learn.wwl.explore-microsoft-sovereign-cloud.badge
