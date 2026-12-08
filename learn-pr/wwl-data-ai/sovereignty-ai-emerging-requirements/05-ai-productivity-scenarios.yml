@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-ai-emerging-requirements.ai-productivity-scenarios
+title: "AI productivity scenarios"
+metadata:
+  zone_pivot_groups: video-or-text
+  title: "AI productivity scenarios"
+  description: "Learn AI productivity scenarios for workload-based AI sovereignty."
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 10
+content: |
+  [!include[](includes/05-ai-productivity-scenarios.md)]

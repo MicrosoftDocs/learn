@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-risk-resilience-framework.risk-scenarios-workload-impact
+title: Define sovereignty risk scenarios and workload impact
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Define sovereignty risk scenarios and workload impact
+  description: 'Learn to apply the Sovereignty Risk & Resilience Framework: Define Sovereignty Risk Scenarios and Workload Impact.'
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+  ms.service: microsoft-sovereign-cloud
+durationInMinutes: 6
+content: |
+  [!include[](includes/03-risk-scenarios-workload-impact.md)]

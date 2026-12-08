@@ -1,0 +1,53 @@
+### YamlMime:Module
+uid: learn.wwl.sovereignty-risk-resilience-framework
+metadata:
+  title: Sovereignty risk & resilience framework
+  description: Assess workload sovereignty risks, map scenarios to controls, design continuity, and document evidence-backed deployment and residual-risk decisions.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: module-standard-concept-based
+  ms.service: microsoft-sovereign-cloud
+  ai-usage: ai-assisted
+title: Sovereignty risk & resilience framework
+summary: Apply a workload-first framework to assess sovereignty risks, choose sufficient controls and deployment models, test continuity, and document accountable residual-risk decisions.
+abstract: |
+  By the end of this module, you're able to:
+  - Define sovereignty risk scenarios and prioritize them using workload criticality, impact, and likelihood.
+  - Map risks to residency, confidentiality, operator oversight, governance, and continuity controls.
+  - Identify dependency concentration and design control-preserving degraded operation and recovery.
+  - Establish operational response governance, evidence packs, and recurring assurance.
+  - Select risk response postures and sovereign deployment models with explicit residual-risk ownership.
+  - Assess six risk and resilience domains and produce an executive decision package in an applied workshop.
+prerequisites: |
+  - Familiarity with public, private, and hybrid cloud concepts.
+  - Basic knowledge of Microsoft Sovereign Cloud, Azure governance, identity, and key management.
+  - Familiarity with workload classification, risk assessment, and business continuity concepts.
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+- intermediate
+roles:
+- solution-architect
+- administrator
+- security-engineer
+products:
+- azure
+subjects:
+- security
+- compliance
+- information-protection-governance
+units:
+- learn.wwl.sovereignty-risk-resilience-framework.introduction
+- learn.wwl.sovereignty-risk-resilience-framework.introduction-framework
+- learn.wwl.sovereignty-risk-resilience-framework.risk-scenarios-workload-impact
+- learn.wwl.sovereignty-risk-resilience-framework.map-risks-control-stack
+- learn.wwl.sovereignty-risk-resilience-framework.dependency-concentration-continuity
+- learn.wwl.sovereignty-risk-resilience-framework.operational-response-evidence-assurance
+- learn.wwl.sovereignty-risk-resilience-framework.risk-posture-tiering-decisions
+- learn.wwl.sovereignty-risk-resilience-framework.sovereignty-continuum-deployment-choice
+- learn.wwl.sovereignty-risk-resilience-framework.risk-resilience-domains
+- learn.wwl.sovereignty-risk-resilience-framework.applied-risk-workshop
+- learn.wwl.sovereignty-risk-resilience-framework.check
+- learn.wwl.sovereignty-risk-resilience-framework.summary
+badge:
+  uid: learn.wwl.sovereignty-risk-resilience-framework.badge

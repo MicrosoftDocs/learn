@@ -1,0 +1,17 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-open-source-portability.data-ai-portability
+title: Data and AI portability
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Data and AI portability
+  description: Design portability for data platforms and AI workloads in sovereign contexts; Identify model, inference,
+    and runtime portability constraints; Map cryptographic/key dependencies that can block portability; Define readiness
+    checks for data and AI migration across sovereign models.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 7
+content: '[!include[](includes/06-data-ai-portability.md)]
+
+  '

@@ -31,7 +31,7 @@ metadata:
   title: Run VMware resources on Azure VMware Solution
   description: Learn about Azure VMware Solution, how to deploy the resource, and how to migrate VMware virtual machines on-premises.
   brand: azure
-  ms.date: 02/20/2026
+  ms.date: 12/05/2026
   author: Orin-Thomas
   ms.author: orthomas
   ms.topic: learning-path

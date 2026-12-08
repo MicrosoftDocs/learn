@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-encryption-confidential-computing.certificate-management
+title: Certificate management
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Certificate management
+  description: Learn about certificate management.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 7
+content: |
+  [!include[](includes/04-certificate-management.md)]
