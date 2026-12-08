@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-readiness.workload-trust
+metadata:
+  title: "Workloads and Trust"
+  description: "Trace a payroll update from publisher to laptop and test trust, renewal, revocation, recovery, and rollback."
+  ms.date: 12/05/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Workloads and trust"
+durationInMinutes: 9
+content: |
+  [!include[](includes/5-workload-trust.md)]

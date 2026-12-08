@@ -73961,6 +73961,41 @@
       "source_path": "learn-pr/wwl-data-ai/retrieval-augmented-generation-azure-databricks/2-workflow.md",
       "redirect_url": "/training/paths/build-operate-machine-learning-solutions-azure-databricks/",
       "redirect_document_id": false
+    },
+    {
+      "source_path": "learn-pr/wwl-data-ai/evaluate-strategies-for-migrating-to-azure-sql/index.md",
+      "redirect_url": "/training/paths/migrate-sql-workloads-azure/",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "learn-pr/wwl-data-ai/evaluate-strategies-for-migrating-to-azure-sql/4-describe-azure-database-migration-options.md",
+      "redirect_url": "/training/paths/migrate-sql-workloads-azure/",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "learn-pr/wwl-data-ai/evaluate-strategies-for-migrating-to-azure-sql/1-introduction.md",
+      "redirect_url": "/training/paths/migrate-sql-workloads-azure/",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "learn-pr/wwl-data-ai/evaluate-strategies-for-migrating-to-azure-sql/5-knowledge-check.md",
+      "redirect_url": "/training/paths/migrate-sql-workloads-azure/",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "learn-pr/wwl-data-ai/evaluate-strategies-for-migrating-to-azure-sql/6-summary.md",
+      "redirect_url": "/training/paths/migrate-sql-workloads-azure/",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "learn-pr/wwl-data-ai/evaluate-strategies-for-migrating-to-azure-sql/3-understand-azure-preview-features.md",
+      "redirect_url": "/training/paths/migrate-sql-workloads-azure/",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "learn-pr/wwl-data-ai/evaluate-strategies-for-migrating-to-azure-sql/2-understand-compatibility-level.md",
+      "redirect_url": "/training/paths/migrate-sql-workloads-azure/",
+      "redirect_document_id": false
     }
   ]
 }

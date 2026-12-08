@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-readiness.summary
+metadata:
+  title: "Summary"
+  description: "Review when to pilot a post-quantum signing workload, when to retain classical signatures, and where to find supporting documentation."
+  ms.date: 12/05/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Summary"
+durationInMinutes: 2
+content: |
+  [!include[](includes/8-summary.md)]

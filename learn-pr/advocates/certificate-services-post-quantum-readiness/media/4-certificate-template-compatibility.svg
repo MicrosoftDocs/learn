@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="436" viewBox="0 0 1024 436" role="img" aria-labelledby="template-title" font-family="Segoe UI, Arial, sans-serif" fill="#101820">
+  <title id="template-title">Diagram that shows which purpose, key usages, and application policies to select or exclude for an ML-DSA certificate template, and cross-references the prerequisite Compatibility settings for Code Signing and Web Server duplicates. These template feature gates are not host OS or update requirements.</title>
+  <rect width="1024" height="436" fill="#ffffff"/>
+    <svg aria-hidden="true" data-source="Certificate.svg" x="24" y="13" width="35" height="35" viewBox="184 125 485 420"><g>
+	<g>
+		<g>
+			<path fill="#2A3282" d="M382.9,379.5H234.6c-7.7,0-13.7-6-13.7-13.7V212.4h42.8v-42h275.1c7.7,0,13.7,6,13.7,13.7v1.7
+				c6.9,1.7,14.6,5.1,21.4,7.7v-10.3c0-18.9-15.4-35.1-35.1-35.1H251.8l-51.4,52.3v165.4c0,18.9,15.4,35.1,35.1,35.1h161.1
+				C390.6,394.1,386.3,387.3,382.9,379.5z"/>
+		</g>
+		<g transform="translate(59.286,-2749.37)">
+			
+			<g transform="translate(1.9875,4.54747E-013)">
+				
+				<path fill="#2A3282" d="M507.4,3166.4l51.4,77.1l-48-12.9l-13.7,38.6l-51.4-68.6l-38.6,68.6l-18-41.1l-48,12.9l47.1-81.4
+					c0,0,12.9,22.3,59.1,22.3C494.5,3181.8,507.4,3166.4,507.4,3166.4z"/>
+			</g>
+			<g transform="translate(5.3475,-13.3447)">
+				
+				<path fill="#2A3282" d="M447.9,3165.5c-45.4,0-82.3-36.8-82.3-81.4c0-44.6,36.8-81.4,82.3-81.4s82.3,36.8,82.3,81.4
+					C529.4,3128.7,493.4,3165.5,447.9,3165.5z M447.9,3020.7c-35.1,0-64.3,28.3-64.3,63.4s29.1,63.4,64.3,63.4s64.3-28.3,64.3-63.4
+					S483.1,3020.7,447.9,3020.7z"/>
+			</g>
+			<g transform="translate(-5.79536E-014,-8.08875)">
+				
+				<path fill="#2A3282" d="M452.9,3203.5c-69.4,0-126-55.7-126-124.3s56.6-124.3,126-124.3s126,55.7,126,124.3
+					C578.9,3146.9,522.3,3203.5,452.9,3203.5z M452.9,2973c-59.1,0-108,48-108,106.3c0,58.3,48,106.3,108,106.3s108-48,108-106.3
+					C560.9,3020.1,512.9,2973,452.9,2973z"/>
+			</g>
+		</g>
+	</g>
+	
+	
+</g></svg>
+    <text id="heading" x="72" y="38" font-size="23" font-weight="600">Checks for an ML-DSA certificate template</text>
+  <g id="head-0">
+    <rect id="head-0-bg" x="24" y="59" width="223" height="34" rx="6" fill="#e4e9ed" stroke="none" stroke-width="1.4"/>
+    <text id="head-0-text" x="37" y="82" font-size="17" font-weight="600">Template setting</text>
+  </g>
+  <g id="head-1">
+    <rect id="head-1-bg" x="255" y="59" width="369" height="34" rx="6" fill="#cfebe5" stroke="none" stroke-width="1.4"/>
+    <text id="head-1-text" x="268" y="82" font-size="17" font-weight="600">Select for the workload</text>
+  </g>
+  <g id="head-2">
+    <rect id="head-2-bg" x="632" y="59" width="368" height="34" rx="6" fill="#f7e4c5" stroke="none" stroke-width="1.4"/>
+    <text id="head-2-text" x="645" y="82" font-size="17" font-weight="600">Exclude from the template</text>
+  </g>
+  <g id="row-0-col-0">
+    <rect id="row-0-col-0-bg" x="24" y="99" width="223" height="59" rx="6" fill="#f4f6f8" stroke="none" stroke-width="1.4"/>
+    <text id="row-0-col-0-text-0" x="37" y="122" font-size="17" font-weight="600">1. Purpose</text>
+    <text id="row-0-col-0-text-1" x="37" y="146" font-size="16">Request Handling</text>
+  </g>
+  <g id="row-0-col-1">
+    <rect id="row-0-col-1-bg" x="255" y="99" width="369" height="59" rx="6" fill="#f1faf8" stroke="none" stroke-width="1.4"/>
+    <text id="row-0-col-1-text-0" x="268" y="122" font-size="16">Signature</text>
+    <text id="row-0-col-1-text-1" x="268" y="146" font-size="16">ML-DSA-capable CNG key storage provider</text>
+  </g>
+  <g id="row-0-col-2">
+    <rect id="row-0-col-2-bg" x="632" y="99" width="368" height="59" rx="6" fill="#fff8ec" stroke="none" stroke-width="1.4"/>
+    <text id="row-0-col-2-text-0" x="645" y="122" font-size="16">Encryption</text>
+    <text id="row-0-col-2-text-1" x="645" y="146" font-size="16">Signature and encryption</text>
+  </g>
+  <g id="row-1-col-0">
+    <rect id="row-1-col-0-bg" x="24" y="164" width="223" height="59" rx="6" fill="#f4f6f8" stroke="none" stroke-width="1.4"/>
+    <text id="row-1-col-0-text-0" x="37" y="199" font-size="17" font-weight="600">2. Key Usage</text>
+  </g>
+  <g id="row-1-col-1">
+    <rect id="row-1-col-1-bg" x="255" y="164" width="369" height="59" rx="6" fill="#f1faf8" stroke="none" stroke-width="1.4"/>
+    <text id="row-1-col-1-text-0" x="268" y="187" font-size="16">Publisher or TLS server: digitalSignature</text>
+    <text id="row-1-col-1-text-1" x="268" y="211" font-size="16">CA: keyCertSign and cRLSign</text>
+  </g>
+  <g id="row-1-col-2">
+    <rect id="row-1-col-2-bg" x="632" y="164" width="368" height="59" rx="6" fill="#fff8ec" stroke="none" stroke-width="1.4"/>
+    <text id="row-1-col-2-text-0" x="645" y="187" font-size="16">keyEncipherment, dataEncipherment,</text>
+    <text id="row-1-col-2-text-1" x="645" y="211" font-size="16">keyAgreement, encipherOnly, decipherOnly</text>
+  </g>
+  <g id="row-2-col-0">
+    <rect id="row-2-col-0-bg" x="24" y="229" width="223" height="59" rx="6" fill="#f4f6f8" stroke="none" stroke-width="1.4"/>
+    <text id="row-2-col-0-text-0" x="37" y="252" font-size="17" font-weight="600">3. Application Policies</text>
+    <text id="row-2-col-0-text-1" x="37" y="276" font-size="16">Enhanced key usage (EKU)</text>
+  </g>
+  <g id="row-2-col-1">
+    <rect id="row-2-col-1-bg" x="255" y="229" width="369" height="59" rx="6" fill="#f1faf8" stroke="none" stroke-width="1.4"/>
+    <text id="row-2-col-1-text-0" x="268" y="252" font-size="16">Code Signing for a publisher</text>
+    <text id="row-2-col-1-text-1" x="268" y="276" font-size="16">Server Authentication for a TLS server</text>
+  </g>
+  <g id="row-2-col-2">
+    <rect id="row-2-col-2-bg" x="632" y="229" width="368" height="59" rx="6" fill="#fff8ec" stroke="none" stroke-width="1.4"/>
+    <text id="row-2-col-2-text-0" x="645" y="252" font-size="16">Encrypting File System</text>
+    <text id="row-2-col-2-text-1" x="645" y="276" font-size="16">Secure E-mail</text>
+  </g>
+  <g id="compatibility-note">
+    <text id="compatibility-prerequisite" x="37" y="320" font-size="16">Prerequisite: Compatibility settings for Code Signing and Web Server duplicates (see module).</text>
+    <text id="compatibility-boundary" x="37" y="344" font-size="16">Template feature gates for CNG choices, not actual host OS/update requirements.</text>
+  </g>
+  <g id="retain-keys">
+    <rect id="retain-bg" x="24" y="366" width="976" height="51" rx="9" fill="#f2f8fd" stroke="#30618b" stroke-width="1.4"/>
+    <svg aria-hidden="true" data-source="Key, permissions.svg" x="40" y="375" width="32" height="32" viewBox="302 143 187 330"><g>
+	<g transform="translate(1.50075,-1.50075)">
+		
+		<path fill="#2A3282" d="M455.7,152.9H334.5c-11.1,0-20.5,9.4-20.5,20.5v84.5c0,11.1,9.4,19.6,21.3,19.6h23.9v151.1
+			c0,19.6,12,33.3,29,33.3c15.4,0,27.3-12,29-28.2c4.3-0.9,7.7-0.9,7.7-0.9s0.9-15.4,0-20.5c-0.9-5.1,9.4-11.1,9.4-11.1
+			s0.9-8.5,0-9.4c-9.4-4.3-14.5-8.5-17.1-12v-10.2c2.6-3.4,6-6,7.7-7.7c3.4-4.3,11.1-16.2,11.1-16.2s-8.5-12-11.1-14.5
+			c-4.3-5.1-6.8-10.2-7.7-14.5v-7.7c2.6-17.1,22.2-31.6,22.2-31.6h-22.2l0,0h39.3c10.2,0,19.6-8.5,19.6-19.6v-84.5
+			C475.3,162.2,466.8,152.9,455.7,152.9z M385.7,432.9c0,5.1-0.9,11.1-6.8,11.1c-6,0-6.8-6-6.8-11.1v-140c0-5.1,1.7-11.1,6.8-11.1
+			s6.8,6,6.8,11.1V432.9z M395.1,204.1c-10.2,0-18.8-8.5-18.8-18.8c0-10.2,8.5-18.8,18.8-18.8c10.2,0,18.8,8.5,18.8,18.8
+			C413.9,195.5,405.3,204.1,395.1,204.1z"/>
+	</g>
+</g></svg>
+    <text id="retain-note" x="87" y="398" font-size="17">Keep existing encryption certificates and private keys to decrypt older files or messages.</text>
+  </g>
+</svg>

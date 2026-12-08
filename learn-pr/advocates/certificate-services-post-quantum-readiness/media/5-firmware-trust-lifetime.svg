@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="340" viewBox="0 0 970 340" role="img" aria-labelledby="trust-title" font-family="Segoe UI, Arial, sans-serif" fill="#101820">
+  <title id="trust-title">Diagram that shows a signing certificate expiring in one year, ten years of trust in its RSA root, and a firmware update to introduce ML-DSA.</title>
+  <rect width="970" height="340" fill="#ffffff"/>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#31556c"/></marker></defs>
+  <text id="timeline-title" x="24" y="34" font-size="23" font-weight="600">Remaining trust lifetime: a firmware example</text>
+  <text id="now-label" x="343" y="64" font-size="15" text-anchor="middle">Now</text>
+  <rect id="now-tick" x="342" y="73" width="2" height="9" rx="0" fill="#526678" stroke="none" stroke-width="1.6"/>
+  <text id="year-one-label" x="400" y="64" font-size="15" text-anchor="middle">+1 year</text>
+  <rect id="year-one-tick" x="399" y="73" width="2" height="9" rx="0" fill="#526678" stroke="none" stroke-width="1.6"/>
+  <text id="year-ten-label" x="913" y="64" font-size="15" text-anchor="middle">+10 years</text>
+  <rect id="year-ten-tick" x="912" y="73" width="2" height="9" rx="0" fill="#526678" stroke="none" stroke-width="1.6"/>
+  <rect id="axis" x="343" y="76" width="570" height="2" rx="0" fill="#526678" stroke="none" stroke-width="1.6"/>
+  <svg x="24" y="88" width="33" height="33" viewBox="184 125 485 420" aria-hidden="true" data-source="Certificate.svg"><g>
+	<g>
+		<g>
+			<path fill="#2A3282" d="M382.9,379.5H234.6c-7.7,0-13.7-6-13.7-13.7V212.4h42.8v-42h275.1c7.7,0,13.7,6,13.7,13.7v1.7
+				c6.9,1.7,14.6,5.1,21.4,7.7v-10.3c0-18.9-15.4-35.1-35.1-35.1H251.8l-51.4,52.3v165.4c0,18.9,15.4,35.1,35.1,35.1h161.1
+				C390.6,394.1,386.3,387.3,382.9,379.5z"/>
+		</g>
+		<g transform="translate(59.286,-2749.37)">
+			
+			<g transform="translate(1.9875,4.54747E-013)">
+				
+				<path fill="#2A3282" d="M507.4,3166.4l51.4,77.1l-48-12.9l-13.7,38.6l-51.4-68.6l-38.6,68.6l-18-41.1l-48,12.9l47.1-81.4
+					c0,0,12.9,22.3,59.1,22.3C494.5,3181.8,507.4,3166.4,507.4,3166.4z"/>
+			</g>
+			<g transform="translate(5.3475,-13.3447)">
+				
+				<path fill="#2A3282" d="M447.9,3165.5c-45.4,0-82.3-36.8-82.3-81.4c0-44.6,36.8-81.4,82.3-81.4s82.3,36.8,82.3,81.4
+					C529.4,3128.7,493.4,3165.5,447.9,3165.5z M447.9,3020.7c-35.1,0-64.3,28.3-64.3,63.4s29.1,63.4,64.3,63.4s64.3-28.3,64.3-63.4
+					S483.1,3020.7,447.9,3020.7z"/>
+			</g>
+			<g transform="translate(-5.79536E-014,-8.08875)">
+				
+				<path fill="#2A3282" d="M452.9,3203.5c-69.4,0-126-55.7-126-124.3s56.6-124.3,126-124.3s126,55.7,126,124.3
+					C578.9,3146.9,522.3,3203.5,452.9,3203.5z M452.9,2973c-59.1,0-108,48-108,106.3c0,58.3,48,106.3,108,106.3s108-48,108-106.3
+					C560.9,3020.1,512.9,2973,452.9,2973z"/>
+			</g>
+		</g>
+	</g>
+	
+	
+</g></svg>
+  <text id="current-certificate" x="70" y="111" font-size="17" font-weight="600">Publisher's signing certificate</text>
+  <rect id="cert-duration" x="343" y="99" width="57" height="14" rx="4" fill="#30618b" stroke="none" stroke-width="1.6"/>
+  <svg x="24" y="134" width="33" height="33" viewBox="302 143 187 330" aria-hidden="true" data-source="Key, permissions.svg"><g>
+	<g transform="translate(1.50075,-1.50075)">
+		
+		<path fill="#2A3282" d="M455.7,152.9H334.5c-11.1,0-20.5,9.4-20.5,20.5v84.5c0,11.1,9.4,19.6,21.3,19.6h23.9v151.1
+			c0,19.6,12,33.3,29,33.3c15.4,0,27.3-12,29-28.2c4.3-0.9,7.7-0.9,7.7-0.9s0.9-15.4,0-20.5c-0.9-5.1,9.4-11.1,9.4-11.1
+			s0.9-8.5,0-9.4c-9.4-4.3-14.5-8.5-17.1-12v-10.2c2.6-3.4,6-6,7.7-7.7c3.4-4.3,11.1-16.2,11.1-16.2s-8.5-12-11.1-14.5
+			c-4.3-5.1-6.8-10.2-7.7-14.5v-7.7c2.6-17.1,22.2-31.6,22.2-31.6h-22.2l0,0h39.3c10.2,0,19.6-8.5,19.6-19.6v-84.5
+			C475.3,162.2,466.8,152.9,455.7,152.9z M385.7,432.9c0,5.1-0.9,11.1-6.8,11.1c-6,0-6.8-6-6.8-11.1v-140c0-5.1,1.7-11.1,6.8-11.1
+			s6.8,6,6.8,11.1V432.9z M395.1,204.1c-10.2,0-18.8-8.5-18.8-18.8c0-10.2,8.5-18.8,18.8-18.8c10.2,0,18.8,8.5,18.8,18.8
+			C413.9,195.5,405.3,204.1,395.1,204.1z"/>
+	</g>
+</g></svg>
+  <text id="device-root" x="70" y="157" font-size="17" font-weight="600">Device trust in the RSA root</text>
+  <rect id="root-duration" x="343" y="145" width="570" height="14" rx="4" fill="#31766f" stroke="none" stroke-width="1.6"/>
+  <text id="renewal" x="24" y="193" font-size="16">Renewing the signing certificate under the same root keeps the RSA dependency.</text>
+  <text id="priority" x="24" y="239" font-size="22" font-weight="600">Migrate long-lived, hard-to-update devices first</text>
+  <g id="sign">
+  <rect id="sign-card" x="24" y="254" width="386" height="68" rx="9" fill="#f2f8fd" stroke="#30618b" stroke-width="1.6"/>
+  <text id="sign-title" x="40" y="282" font-size="19" font-weight="600">1. Sign a transition update</text>
+  <text id="sign-detail" x="40" y="307" font-size="16">Use the publisher's current signing key.</text>
+  </g>
+  <path id="transition" aria-hidden="true" d="M422 288H510" fill="none" stroke="#31556c" stroke-width="2.5" marker-end="url(#head)"/>
+  <g id="install">
+  <rect id="install-card" x="522" y="254" width="424" height="68" rx="9" fill="#f2f8fd" stroke="#30618b" stroke-width="1.6"/>
+  <text id="install-title" x="538" y="282" font-size="19" font-weight="600">2. Update the device firmware</text>
+  <text id="install-detail" x="538" y="307" font-size="16">Install the new root and ML-DSA verification support.</text>
+  </g>
+</svg>
