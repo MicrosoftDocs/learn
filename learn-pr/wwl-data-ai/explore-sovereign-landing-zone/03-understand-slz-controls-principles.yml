@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-sovereign-landing-zone.understand-slz-controls-principles
+title: Understand SLZ controls and principles
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Understand SLZ controls and principles
+  description: Understand SLZ controls and principles.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 10
+content: |
+  [!include[](includes/03-understand-slz-controls-principles.md)]

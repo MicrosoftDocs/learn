@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-ai-emerging-requirements.us-federal-regulated-ai-sovereignty-patterns
+title: "US federal and regulated AI sovereignty patterns"
+metadata:
+  zone_pivot_groups: video-or-text
+  title: "US federal and regulated AI sovereignty patterns"
+  description: "Learn US Federal and regulated AI sovereignty patterns for workload-based AI sovereignty."
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 10
+content: |
+  [!include[](includes/06-us-federal-regulated-ai-sovereignty-patterns.md)]
