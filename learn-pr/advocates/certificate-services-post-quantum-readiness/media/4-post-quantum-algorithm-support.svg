@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" aria-labelledby="support-title" font-family="Segoe UI, Arial, sans-serif" fill="#101820">
+  <title id="support-title">Diagram that shows pure ML-DSA available in AD CS phase 1, with ML-KEM and both composite algorithms planned for phase 2. Composite ML-DSA references RFC 10073; Composite ML-KEM remains an IETF Internet-Draft. Standards publication does not establish AD CS implementation, conformance, or support.</title>
+  <rect width="960" height="344" fill="#ffffff"/>
+    <text id="heading" x="24" y="34" font-size="23" font-weight="600">AD CS support for post-quantum algorithms</text>
+    <text id="pure" x="299" y="70" font-size="19" font-weight="600">Pure</text>
+    <text id="pure-format" x="299" y="92" font-size="15">One post-quantum algorithm</text>
+    <text id="composite" x="603" y="70" font-size="19" font-weight="600">Composite</text>
+    <text id="composite-format" x="603" y="92" font-size="15">Classical + post-quantum</text>
+    <svg x="24" y="127" width="34" height="34" viewBox="184 125 485 420" aria-hidden="true" data-source="Certificate.svg"><g>
+	<g>
+		<g>
+			<path fill="#2A3282" d="M382.9,379.5H234.6c-7.7,0-13.7-6-13.7-13.7V212.4h42.8v-42h275.1c7.7,0,13.7,6,13.7,13.7v1.7
+				c6.9,1.7,14.6,5.1,21.4,7.7v-10.3c0-18.9-15.4-35.1-35.1-35.1H251.8l-51.4,52.3v165.4c0,18.9,15.4,35.1,35.1,35.1h161.1
+				C390.6,394.1,386.3,387.3,382.9,379.5z"/>
+		</g>
+		<g transform="translate(59.286,-2749.37)">
+			
+			<g transform="translate(1.9875,4.54747E-013)">
+				
+				<path fill="#2A3282" d="M507.4,3166.4l51.4,77.1l-48-12.9l-13.7,38.6l-51.4-68.6l-38.6,68.6l-18-41.1l-48,12.9l47.1-81.4
+					c0,0,12.9,22.3,59.1,22.3C494.5,3181.8,507.4,3166.4,507.4,3166.4z"/>
+			</g>
+			<g transform="translate(5.3475,-13.3447)">
+				
+				<path fill="#2A3282" d="M447.9,3165.5c-45.4,0-82.3-36.8-82.3-81.4c0-44.6,36.8-81.4,82.3-81.4s82.3,36.8,82.3,81.4
+					C529.4,3128.7,493.4,3165.5,447.9,3165.5z M447.9,3020.7c-35.1,0-64.3,28.3-64.3,63.4s29.1,63.4,64.3,63.4s64.3-28.3,64.3-63.4
+					S483.1,3020.7,447.9,3020.7z"/>
+			</g>
+			<g transform="translate(-5.79536E-014,-8.08875)">
+				
+				<path fill="#2A3282" d="M452.9,3203.5c-69.4,0-126-55.7-126-124.3s56.6-124.3,126-124.3s126,55.7,126,124.3
+					C578.9,3146.9,522.3,3203.5,452.9,3203.5z M452.9,2973c-59.1,0-108,48-108,106.3c0,58.3,48,106.3,108,106.3s108-48,108-106.3
+					C560.9,3020.1,512.9,2973,452.9,2973z"/>
+			</g>
+		</g>
+	</g>
+	
+	
+</g></svg>
+    <text id="sign" x="72" y="150" font-size="18" font-weight="600">Sign data</text>
+  <g id="pure-sign">
+    <rect x="286" y="107" width="285" height="72" rx="9" fill="#e9f6f2" stroke="#31766f" stroke-width="1.6"/>
+    <text id="pure-sign-algorithm" x="302" y="135" font-size="19" font-weight="600">Pure ML-DSA (FIPS 204)</text>
+    <text id="pure-sign-phase" x="302" y="161" font-size="16">Phase 1: available</text>
+  </g>
+  <g id="composite-sign">
+    <rect x="590" y="107" width="346" height="72" rx="9" fill="#fff8ec" stroke="#966525" stroke-width="1.6"/>
+    <text id="composite-sign-algorithm" x="606" y="135" font-size="19" font-weight="600">Composite ML-DSA</text>
+    <text id="composite-sign-phase" x="606" y="161" font-size="16">Phase 2: planned</text>
+  </g>
+    <svg x="24" y="211" width="34" height="34" viewBox="302 143 187 330" aria-hidden="true" data-source="Key, permissions.svg"><g>
+	<g transform="translate(1.50075,-1.50075)">
+		
+		<path fill="#2A3282" d="M455.7,152.9H334.5c-11.1,0-20.5,9.4-20.5,20.5v84.5c0,11.1,9.4,19.6,21.3,19.6h23.9v151.1
+			c0,19.6,12,33.3,29,33.3c15.4,0,27.3-12,29-28.2c4.3-0.9,7.7-0.9,7.7-0.9s0.9-15.4,0-20.5c-0.9-5.1,9.4-11.1,9.4-11.1
+			s0.9-8.5,0-9.4c-9.4-4.3-14.5-8.5-17.1-12v-10.2c2.6-3.4,6-6,7.7-7.7c3.4-4.3,11.1-16.2,11.1-16.2s-8.5-12-11.1-14.5
+			c-4.3-5.1-6.8-10.2-7.7-14.5v-7.7c2.6-17.1,22.2-31.6,22.2-31.6h-22.2l0,0h39.3c10.2,0,19.6-8.5,19.6-19.6v-84.5
+			C475.3,162.2,466.8,152.9,455.7,152.9z M385.7,432.9c0,5.1-0.9,11.1-6.8,11.1c-6,0-6.8-6-6.8-11.1v-140c0-5.1,1.7-11.1,6.8-11.1
+			s6.8,6,6.8,11.1V432.9z M395.1,204.1c-10.2,0-18.8-8.5-18.8-18.8c0-10.2,8.5-18.8,18.8-18.8c10.2,0,18.8,8.5,18.8,18.8
+			C413.9,195.5,405.3,204.1,395.1,204.1z"/>
+	</g>
+</g></svg>
+    <text id="establish" x="72" y="224" font-size="17" font-weight="600">Establish a shared secret</text>
+    <text id="encapsulate" x="72" y="248" font-size="15">by key encapsulation</text>
+  <g id="pure-kem">
+    <rect x="286" y="193" width="285" height="72" rx="9" fill="#fff8ec" stroke="#966525" stroke-width="1.6"/>
+    <text id="pure-kem-algorithm" x="302" y="221" font-size="19" font-weight="600">ML-KEM (FIPS 203)</text>
+    <text id="pure-kem-phase" x="302" y="247" font-size="16">Phase 2: planned</text>
+  </g>
+  <g id="composite-kem">
+    <rect x="590" y="193" width="346" height="72" rx="9" fill="#fff8ec" stroke="#966525" stroke-width="1.6"/>
+    <text id="composite-kem-algorithm" x="606" y="221" font-size="19" font-weight="600">Composite ML-KEM</text>
+    <text id="composite-kem-phase" x="606" y="247" font-size="16">Phase 2: planned</text>
+  </g>
+    <text id="composite-standards" x="24" y="297" font-size="15">Standards: Composite ML-DSA - RFC 10073; Composite ML-KEM - IETF Internet-Draft.</text>
+    <text id="support-boundary" x="24" y="321" font-size="15">Standards publication does not establish AD CS implementation, conformance, or support.</text>
+</svg>

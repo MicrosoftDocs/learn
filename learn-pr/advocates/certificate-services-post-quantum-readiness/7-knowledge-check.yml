@@ -1,0 +1,72 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-readiness.knowledge-check
+metadata:
+  title: "Module Assessment"
+  description: "Apply what you learned about signature verification, trust chains, key establishment, and certificate enrollment."
+  ms.date: 12/05/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+  module_assessment: true
+title: "Module assessment"
+durationInMinutes: 5
+content: |
+  [!include[](includes/7-knowledge-check.md)]
+quiz:
+  questions:
+    - content: "A laptop meets the Windows build requirement. Which result shows that it can receive ML-DSA-signed payroll updates?"
+      choices:
+        - content: "Windows builds the pilot chain and shows the Code Signing usage on the publisher's certificate."
+          isCorrect: false
+          explanation: "Incorrect. Chain validation and the Code Signing usage don't show that the updater verified the package or enforced its publisher policy."
+        - content: "The actual updater verifies the ML-DSA signature, validates the pilot chain and authorized publisher, accepts the genuine test package, and rejects altered signed content and unauthorized signers."
+          isCorrect: true
+          explanation: "Correct. The updater must verify the package and chain, enforce the authorized publisher, and reject tampered packages and unauthorized signers. A Windows build or a successful RSA test doesn't prove that it does."
+        - content: "The payroll app's updater accepts the same package when the publisher signs it with its existing RSA key."
+          isCorrect: false
+          explanation: "Incorrect. A successful RSA test shows that the classical release works. It doesn't exercise the ML-DSA signature or the new chain."
+    - content: "Someone records a payslip connection to a server that uses an ML-DSA certificate. What should IT check to assess the risk of future decryption?"
+      choices:
+        - content: "Whether the server certificate will have expired by the time someone tries to decrypt the recording."
+          isCorrect: false
+          explanation: "Incorrect. Certificate expiration doesn't change the secrets used to encrypt traffic that someone already recorded."
+        - content: "Which ML-DSA parameter set the issuing CA used to sign the server certificate."
+          isCorrect: false
+          explanation: "Incorrect. The parameter set affects resistance to signature forgery. It doesn't determine how the connection established its traffic secrets."
+        - content: "How the recorded traffic's secrets were established, including any resumption PSK and fresh key exchange."
+          isCorrect: true
+          explanation: "Correct. ML-DSA can contribute to server authentication when the endpoints support it and validation succeeds. Recorded-traffic confidentiality depends on the traffic-secret derivation, including resumption history and any early data, not the server certificate alone."
+    - content: "IT wants an entirely ML-DSA certificate chain for the pilot without disrupting RSA clients. Which design meets both goals?"
+      choices:
+        - content: "Install a parallel ML-DSA root and issuing CA. Add the new root to pilot clients and keep the RSA hierarchy in service."
+          isCorrect: true
+          explanation: "Correct. A parallel hierarchy leaves RSA clients unchanged and removes the RSA dependency from the pilot chain. AD CS doesn't support converting the existing CA in place."
+        - content: "Patch the production RSA root and renew its CA certificate in place with ML-DSA before issuing pilot certificates."
+          isCorrect: false
+          explanation: "Incorrect. A Windows update enables support for the new algorithm. It doesn't convert an existing RSA certification authority to ML-DSA."
+        - content: "Put a new ML-DSA issuing CA beneath the existing RSA root so pilot clients can keep their current trust anchor."
+          isCorrect: false
+          explanation: "Incorrect. The subordinate signs with ML-DSA, but its own certificate still depends on the RSA root's signature."
+    - content: "The payroll publisher must meet at least NIST category 3. Its updater accepts at most 3,500 bytes per package signature. Which parameter set meets both requirements? Assume the provider and other package-format requirements already meet the policy, and that the limit applies to the raw ML-DSA signature."
+      choices:
+        - content: "ML-DSA-87: category 5, with a 4,627-byte signature."
+          isCorrect: false
+          explanation: "Incorrect. Category 5 satisfies the security policy, but a 4,627-byte signature exceeds the 3,500-byte limit."
+        - content: "ML-DSA-44: category 2, with a 2,420-byte signature."
+          isCorrect: false
+          explanation: "Incorrect. The signature fits the size limit, but category 2 doesn't meet the minimum of category 3."
+        - content: "ML-DSA-65: category 3, with a 3,309-byte signature."
+          isCorrect: true
+          explanation: "Correct. ML-DSA-65 meets the policy and fits the updater's size limit. ML-DSA-87 is too large, and ML-DSA-44 falls below the required category."
+    - content: "A device needs its own ML-DSA client authentication certificate but can enroll only through NDES. A test enrollment through Certificates MMC succeeds. What should IT do about the device?"
+      choices:
+        - content: "Defer the device until it can use a supported ML-DSA enrollment route."
+          isCorrect: true
+          explanation: "Correct. The MMC test proves that the template works through MMC. Neither template permissions nor trust in the root adds ML-DSA enrollment support to NDES."
+        - content: "Grant the device Enroll permission on the tested template and retry the request through NDES."
+          isCorrect: false
+          explanation: "Incorrect. Enroll permission controls who can request the template. It doesn't add ML-DSA support to NDES."
+        - content: "Install the pilot root in the device's trust store and retry the request through NDES."
+          isCorrect: false
+          explanation: "Incorrect. Trusting the root helps validate issued certificates. It doesn't enable the device to enroll through NDES."

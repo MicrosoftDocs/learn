@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-readiness.introduction
+metadata:
+  title: "Introduction"
+  description: "Distinguish two payroll pilot goals: verify who published a software update and protect payslip traffic from future decryption."
+  ms.date: 12/05/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Introduction"
+durationInMinutes: 2
+content: |
+  [!include[](includes/1-introduction.md)]

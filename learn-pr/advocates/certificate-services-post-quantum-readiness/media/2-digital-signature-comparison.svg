@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" role="img" aria-labelledby="diagram-title" font-family="Segoe UI, Arial, sans-serif" fill="#101820">
+  <title id="diagram-title">Diagram that shows how RSA and ML-DSA sign payroll updates and compares their purposes, keys, signature sizes, and hashing.</title>
+  <rect width="960" height="400" fill="#ffffff"/>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#31556c"/></marker></defs>
+    <text id="workflow" x="24" y="35" font-size="23" font-weight="600">RSA and ML-DSA use the same signing workflow</text>
+  <g id="signer">
+    <rect id="signer-box" x="24" y="52" width="296" height="78" rx="10" fill="#f2f8fd" stroke="#30618b" stroke-width="1.6"/>
+    <svg aria-hidden="true" data-icon="Certificate.svg" x="39" y="70" width="42" height="42" viewBox="184 125 485 420"><g>
+	<g>
+		<g>
+			<path fill="#2A3282" d="M382.9,379.5H234.6c-7.7,0-13.7-6-13.7-13.7V212.4h42.8v-42h275.1c7.7,0,13.7,6,13.7,13.7v1.7
+				c6.9,1.7,14.6,5.1,21.4,7.7v-10.3c0-18.9-15.4-35.1-35.1-35.1H251.8l-51.4,52.3v165.4c0,18.9,15.4,35.1,35.1,35.1h161.1
+				C390.6,394.1,386.3,387.3,382.9,379.5z"/>
+		</g>
+		<g transform="translate(59.286,-2749.37)">
+			
+			<g transform="translate(1.9875,4.54747E-013)">
+				
+				<path fill="#2A3282" d="M507.4,3166.4l51.4,77.1l-48-12.9l-13.7,38.6l-51.4-68.6l-38.6,68.6l-18-41.1l-48,12.9l47.1-81.4
+					c0,0,12.9,22.3,59.1,22.3C494.5,3181.8,507.4,3166.4,507.4,3166.4z"/>
+			</g>
+			<g transform="translate(5.3475,-13.3447)">
+				
+				<path fill="#2A3282" d="M447.9,3165.5c-45.4,0-82.3-36.8-82.3-81.4c0-44.6,36.8-81.4,82.3-81.4s82.3,36.8,82.3,81.4
+					C529.4,3128.7,493.4,3165.5,447.9,3165.5z M447.9,3020.7c-35.1,0-64.3,28.3-64.3,63.4s29.1,63.4,64.3,63.4s64.3-28.3,64.3-63.4
+					S483.1,3020.7,447.9,3020.7z"/>
+			</g>
+			<g transform="translate(-5.79536E-014,-8.08875)">
+				
+				<path fill="#2A3282" d="M452.9,3203.5c-69.4,0-126-55.7-126-124.3s56.6-124.3,126-124.3s126,55.7,126,124.3
+					C578.9,3146.9,522.3,3203.5,452.9,3203.5z M452.9,2973c-59.1,0-108,48-108,106.3c0,58.3,48,106.3,108,106.3s108-48,108-106.3
+					C560.9,3020.1,512.9,2973,452.9,2973z"/>
+			</g>
+		</g>
+	</g>
+	
+	
+</g></svg>
+    <text id="signer-name" x="94" y="83" font-size="20" font-weight="600">Payroll publisher</text>
+    <text id="signer-action" x="94" y="108" font-size="16">Signs with its private key</text>
+  </g>
+    <text id="package" x="441" y="83" font-size="16" text-anchor="middle">Signed payroll update</text>
+  <path id="delivery" aria-hidden="true" d="M334 98H548" fill="none" stroke="#31556c" stroke-width="2.5" marker-end="url(#head)"/>
+  <g id="verifier">
+    <rect id="verifier-box" x="562" y="52" width="374" height="78" rx="10" fill="#f2f8fd" stroke="#30618b" stroke-width="1.6"/>
+    <svg aria-hidden="true" data-icon="Client application.svg" x="577" y="70" width="42" height="42" viewBox="119 118 556 361"><g>
+	<g>
+		<path fill="#2A3282" d="M246,169.7v206h309v-206H246z M331.8,358.5h-68.7V229.8h68.7V358.5z M537.8,358.5H349V229.8h188.8V358.5z"
+			/>
+		<polygon fill="#2A3282" points="400.5,264.1 494.9,264.1 494.9,246.9 400.5,246.9 		"/>
+		<polygon fill="#2A3282" points="400.5,289.9 494.9,289.9 494.9,272.7 400.5,272.7 		"/>
+		<polygon fill="#2A3282" points="400.5,315.6 494.9,315.6 494.9,298.4 400.5,298.4 		"/>
+		<polygon fill="#2A3282" points="400.5,341.4 494.9,341.4 494.9,324.2 400.5,324.2 		"/>
+		<g>
+			<path fill="#2A3282" d="M623.6,395.4c0-237.8,0-237.8,0-237.8c0-11.2-5.1-30.9-18-30.9c-29.2,0-410.3,0-410.3,0
+				c-12.9,0-25.7,19.7-25.7,30.9c0,237.8,0,237.8,0,237.8c-46.3,49.8-43.8,49.8-43.8,49.8c0,13.7,6.9,24.9,26.6,24.9
+				c137.3,0,489.2,0,489.2,0c15.4,0,25.7-11.2,25.7-24.9L623.6,395.4z M439.1,449.5c-85,0-85,0-85,0c-4.3,0-8.6-1.7-8.6-4.3
+				c9.4-15.4,9.4-15.4,9.4-15.4c0-1.7,3.4-2.6,6.9-2.6c68.7,0,68.7,0,68.7,0c3.4,0,6.9,0.9,6.9,2.6c10.3,16.3,10.3,16.3,10.3,16.3
+				C447.7,447.8,443.4,449.5,439.1,449.5z M606.4,392L606.4,392c-60.1,0.9-420.6,0.9-420.6,0.9c0-226.6,0-231.7,0-231.7l0,0l0,0
+				c0-6,5.1-17.2,12-17.2c394,0,398.3,0,398.3,0c6.9,0,11.2,7.7,11.2,12.9V392H606.4z"/>
+		</g>
+	</g>
+	
+	
+</g></svg>
+    <text id="verifier-name" x="632" y="83" font-size="20" font-weight="600">Payroll app updater</text>
+    <text id="verifier-action" x="632" y="108" font-size="16">Verifies with the certified public key</text>
+  </g>
+  <g id="cell-0-0">
+    <rect id="cell-0-0-bg" x="24" y="152" width="176" height="36" rx="0" fill="#e8edf1" stroke="none" stroke-width="1.6"/>
+    <text id="cell-0-0-text" x="38" y="176" font-size="18" font-weight="600">Feature</text>
+  </g>
+  <g id="cell-0-1">
+    <rect id="cell-0-1-bg" x="202" y="152" width="332" height="36" rx="0" fill="#e1eff9" stroke="none" stroke-width="1.6"/>
+    <text id="cell-0-1-text" x="216" y="176" font-size="18" font-weight="600">RSA</text>
+  </g>
+  <g id="cell-0-2">
+    <rect id="cell-0-2-bg" x="536" y="152" width="398" height="36" rx="0" fill="#dff2ee" stroke="none" stroke-width="1.6"/>
+    <text id="cell-0-2-text" x="550" y="176" font-size="18" font-weight="600">ML-DSA</text>
+  </g>
+  <g id="cell-1-0">
+    <rect id="cell-1-0-bg" x="24" y="190" width="176" height="36" rx="0" fill="#f4f7f9" stroke="none" stroke-width="1.6"/>
+    <text id="cell-1-0-text" x="38" y="214" font-size="16" font-weight="600">Math</text>
+  </g>
+  <g id="cell-1-1">
+    <rect id="cell-1-1-bg" x="202" y="190" width="332" height="36" rx="0" fill="#f4f7f9" stroke="none" stroke-width="1.6"/>
+    <text id="cell-1-1-text" x="216" y="214" font-size="16">Integer factorization</text>
+  </g>
+  <g id="cell-1-2">
+    <rect id="cell-1-2-bg" x="536" y="190" width="398" height="36" rx="0" fill="#f4f7f9" stroke="none" stroke-width="1.6"/>
+    <text id="cell-1-2-text" x="550" y="214" font-size="16">Lattice problems</text>
+  </g>
+  <g id="cell-2-0">
+    <rect id="cell-2-0-bg" x="24" y="228" width="176" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+    <text id="cell-2-0-text" x="38" y="252" font-size="16" font-weight="600">Purpose</text>
+  </g>
+  <g id="cell-2-1">
+    <rect id="cell-2-1-bg" x="202" y="228" width="332" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+    <text id="cell-2-1-text" x="216" y="252" font-size="16">Signing or encryption (separate schemes)</text>
+  </g>
+  <g id="cell-2-2">
+    <rect id="cell-2-2-bg" x="536" y="228" width="398" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+    <text id="cell-2-2-text" x="550" y="252" font-size="16">Signing only; requires a new key pair</text>
+  </g>
+  <g id="cell-3-0">
+    <rect id="cell-3-0-bg" x="24" y="266" width="176" height="36" rx="0" fill="#f4f7f9" stroke="none" stroke-width="1.6"/>
+    <text id="cell-3-0-text" x="38" y="290" font-size="16" font-weight="600">Key choice</text>
+  </g>
+  <g id="cell-3-1">
+    <rect id="cell-3-1-bg" x="202" y="266" width="332" height="36" rx="0" fill="#f4f7f9" stroke="none" stroke-width="1.6"/>
+    <text id="cell-3-1-text" x="216" y="290" font-size="16">Modulus length in bits</text>
+  </g>
+  <g id="cell-3-2">
+    <rect id="cell-3-2-bg" x="536" y="266" width="398" height="36" rx="0" fill="#f4f7f9" stroke="none" stroke-width="1.6"/>
+    <text id="cell-3-2-text" x="550" y="290" font-size="16">Fixed parameter sets: 44, 65, 87</text>
+  </g>
+  <g id="cell-4-0">
+    <rect id="cell-4-0-bg" x="24" y="304" width="176" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+    <text id="cell-4-0-text" x="38" y="328" font-size="16" font-weight="600">Signature size</text>
+  </g>
+  <g id="cell-4-1">
+    <rect id="cell-4-1-bg" x="202" y="304" width="332" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+    <text id="cell-4-1-text" x="216" y="328" font-size="16">RSA-2048: 256 bytes</text>
+  </g>
+  <g id="cell-4-2">
+    <rect id="cell-4-2-bg" x="536" y="304" width="398" height="36" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+    <text id="cell-4-2-text" x="550" y="328" font-size="16">ML-DSA-44: 2,420 bytes</text>
+  </g>
+  <g id="cell-5-0">
+    <rect id="cell-5-0-bg" x="24" y="342" width="176" height="36" rx="0" fill="#f4f7f9" stroke="none" stroke-width="1.6"/>
+    <text id="cell-5-0-text" x="38" y="366" font-size="16" font-weight="600">CA hash setting</text>
+  </g>
+  <g id="cell-5-1">
+    <rect id="cell-5-1-bg" x="202" y="342" width="332" height="36" rx="0" fill="#f4f7f9" stroke="none" stroke-width="1.6"/>
+    <text id="cell-5-1-text" x="216" y="366" font-size="16">Select a hash, such as SHA-256</text>
+  </g>
+  <g id="cell-5-2">
+    <rect id="cell-5-2-bg" x="536" y="342" width="398" height="36" rx="0" fill="#f4f7f9" stroke="none" stroke-width="1.6"/>
+    <text id="cell-5-2-text" x="550" y="366" font-size="16">NoHash: ML-DSA hashes internally</text>
+  </g>
+</svg>

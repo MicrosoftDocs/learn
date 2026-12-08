@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-readiness.parallel-certificate-hierarchies
+metadata:
+  title: "ML-DSA and Existing AD CS Deployments"
+  description: "Plan a parallel certificate hierarchy and choose signature parameters that satisfy policy and fit the verifier."
+  ms.date: 12/05/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "ML-DSA and existing AD CS deployments"
+durationInMinutes: 8
+content: |
+  [!include[](includes/3-parallel-certificate-hierarchies.md)]
