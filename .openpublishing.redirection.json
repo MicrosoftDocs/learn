@@ -125,6 +125,41 @@
       "redirect_document_id": true
     },
     {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-keras/1-introduction.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-keras/2-data.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-keras/3-neural-network.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-keras/4-train.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-keras/5-predict.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-keras/6-summary.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-keras/index.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
       "source_path": "learn-pr/device-partner-university/introducton-to-arm-surface/4-when-to-use-surface-with-arm.yml",
       "redirect_url": "/training/modules/introducton-to-arm-surface/5-when-to-use-surface-with-arm/",
       "redirect_document_id": true
