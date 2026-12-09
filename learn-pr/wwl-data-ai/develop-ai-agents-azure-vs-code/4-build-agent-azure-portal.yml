@@ -6,8 +6,8 @@ metadata:
   title: Build Your First Agent in Microsoft Foundry
   description: Learn how to create and configure AI agents using the Azure portal.
   ms.date: 10/16/2026
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.topic: unit
   ai-usage: ai-generated
 durationInMinutes: 8

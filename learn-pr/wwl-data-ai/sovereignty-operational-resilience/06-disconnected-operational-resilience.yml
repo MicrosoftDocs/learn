@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-operational-resilience.disconnected-operational-resilience
+title: "Operational resilience in disconnected environments"
+metadata:
+  zone_pivot_groups: video-or-text
+  title: "Operational resilience in disconnected environments"
+  description: "Design trusted offline updates, isolation-ready incident runbooks, and recurring recovery drills for disconnected environments."
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 12
+content: |
+  [!include[](includes/06-disconnected-operational-resilience.md)]

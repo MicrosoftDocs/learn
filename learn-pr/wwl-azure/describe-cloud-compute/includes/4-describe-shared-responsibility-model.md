@@ -25,13 +25,15 @@ When using a cloud provider, you’ll always be responsible for:
  -  Devices that are allowed to connect to your cloud (cell phones, computers, and so on)
  -  The accounts and identities of the people, services, and devices within your environment
 
+> [!NOTE]
+> You always manage your accounts and decide who can access your resources. Depending on the cloud service model, the provider might operate the underlying identity platform. This distinction is why the diagram shows identity and access as shared in PaaS and SaaS.
+
 ## What the provider always owns
 
 The cloud provider is always responsible for:
  -  The physical datacenter
  -  The physical network
  -  The physical hosts
- -  Infrastructure
 
 ## What depends on the service type
 
@@ -41,5 +43,5 @@ Your service model will determine responsibility for things like:
  -  Applications
  -  Identity and access
 
-For example, identity and access is shared in PaaS and SaaS—you manage your own users, roles, and policies, while the provider runs the authentication platform (such as Microsoft Entra ID). Infrastructure, on the other hand, shifts entirely to the provider as soon as you move off-premises to IaaS.
+In IaaS, the provider manages the physical infrastructure and virtualization layer. You remain responsible for your virtual machines' operating systems, network configuration, applications, and access controls.
 

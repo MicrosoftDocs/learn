@@ -6,7 +6,7 @@ Azure Container Instances offers the fastest and simplest way to run a container
 
 All containers are created from container images. A container image is a lightweight, standalone, executable package of software that encapsulates everything needed to run an application. It includes the following components:
 
-- **Code**: The application’s source code.
+- **Code**: The application code, such as compiled binaries or scripts, needed to run the application.
 - **Runtime**: The environment required to execute the application.
 - **System tools**: Utilities necessary for the application to function.
 - **System libraries**: Shared libraries used by the application.
