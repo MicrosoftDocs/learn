@@ -32,8 +32,8 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/develop-ai-agents-azure-vs-code/index.yml
   title: Develop AI agents with Microsoft Foundry and Visual Studio Code
   description: Learn how to build, test, and deploy AI agents using Microsoft Foundry Agent Service through both the Azure portal and the Foundry Toolkit for Visual Studio Code.
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.date: 10/16/2026
   ms.service: microsoft-foundry
   ms.topic: module-standard-task-based

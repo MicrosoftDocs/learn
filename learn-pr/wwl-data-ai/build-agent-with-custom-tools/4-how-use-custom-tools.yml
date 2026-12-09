@@ -6,8 +6,8 @@ metadata:
   title: How to integrate custom tools
   description: "Learn how to integrate custom tools into your agent. This unit covers function calling, Azure Function integration, and OpenAPI specification integration."
   ms.date: 10/16/2026
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.topic: unit
 durationInMinutes: 7
 content: |
