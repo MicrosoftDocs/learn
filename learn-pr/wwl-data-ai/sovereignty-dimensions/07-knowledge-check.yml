@@ -1,0 +1,71 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-dimensions.check
+title: Module assessment
+metadata:
+  title: Module assessment
+  description: Assess workload-based decisions across data, operational, and technical sovereignty dimensions.
+  ms.date: 11/16/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+  module_assessment: true
+  ai_generated_module_assessment: false
+durationInMinutes: 6
+quiz:
+  title: Check what you learned
+  questions:
+  - content: A public agency keeps records in-country but hasn't assessed operator access or cross-border legal obligations. Which statement best describes its position?
+    choices:
+    - content: Residency alone proves that all sovereignty requirements are satisfied.
+      isCorrect: false
+      explanation: Location doesn't establish access authority, legal obligations, or operational controls.
+    - content: Residency addresses location, while broader sovereignty requirements remain unverified.
+      isCorrect: true
+      explanation: Sovereignty assessment also considers applicable law, access governance, cryptographic control, and continuity.
+    - content: Local storage removes the need to review provider operations.
+      isCorrect: false
+      explanation: Operator access and operational authority require assessment regardless of data location.
+  - content: A financial organization needs evidence that its key custody and recovery requirements are met. Which artifact best supports the assessment?
+    choices:
+    - content: A requirement-to-control record with key ownership and tested recovery results.
+      isCorrect: true
+      explanation: This record connects obligations to accountable controls and evidence of their effectiveness.
+    - content: A regional deployment inventory with the names of all application users.
+      isCorrect: false
+      explanation: A deployment inventory doesn't demonstrate key custody or recovery.
+    - content: A general privacy statement with the organization's preferred cloud provider.
+      isCorrect: false
+      explanation: A privacy statement doesn't establish how encryption keys are controlled or recovered.
+  - content: A regulator needs to reconstruct a qualifying provider support session. Which control combination best addresses that requirement?
+    choices:
+    - content: Approved-region deployment and encryption of the application's stored database.
+      isCorrect: false
+      explanation: Location and encryption don't reconstruct privileged approval decisions or session activity.
+    - content: Standard resource tags and a dashboard of infrastructure utilization.
+      isCorrect: false
+      explanation: Tags and utilization metrics don't demonstrate authorization or actions performed during access.
+    - content: Time-bound access approvals, applicable oversight, and tamper-evident activity records.
+      isCorrect: true
+      explanation: Together, these controls support traceability across authorization, operations, and evidence retention.
+  - content: A critical local workload must operate during prolonged loss of Azure connectivity. What should its architecture review prioritize?
+    choices:
+    - content: Local data placement while retaining untested external identity and key dependencies.
+      isCorrect: false
+      explanation: Local storage alone doesn't establish that essential dependencies work without connectivity.
+    - content: Supported local control, identity and key dependencies, and tested disconnected recovery.
+      isCorrect: true
+      explanation: Disconnected continuity requires a suitable platform and verification of the full dependency chain.
+    - content: Cloud management integration while assuming local runtime removes external dependencies.
+      isCorrect: false
+      explanation: A local runtime can still depend on external management, authentication, and cryptographic services.
+  - content: A ministry's citizen portal meets its requirements with enhanced public cloud controls, but a separate system requires national ownership. Which decision is proportionate?
+    choices:
+    - content: Keep suitable public cloud controls for the portal and evaluate a national partner offering for the separate system.
+      isCorrect: true
+      explanation: Models are selected per workload; national ownership requirements don't automatically apply to every application.
+    - content: Move the portal and the separate system to disconnected infrastructure because they belong to the same ministry.
+      isCorrect: false
+      explanation: Shared organizational ownership doesn't establish a common requirement for disconnected operation.
+    - content: Retain one public cloud design for both systems because the portal already demonstrates sufficient controls.
+      isCorrect: false
+      explanation: Evidence for the portal doesn't satisfy the separate system's national ownership requirement.
