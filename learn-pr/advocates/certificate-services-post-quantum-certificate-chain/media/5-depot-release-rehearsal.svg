@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="928" height="456" viewBox="0 0 928 456" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">Diagram that shows four depot release trials for installation, package size and timing, integrity, trust and publisher authorization, and current-time revocation without a trusted timestamp.</title>
+<rect width="928" height="456" fill="#ffffff"/>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#36586e"/></marker></defs>
+<!-- Azure Icons: CnE_Enterprise/Laptop.svg -->
+<svg x="18" y="12" viewBox="165 155 465 303" width="46" height="46" aria-hidden="true"><g>
+	
+</g>
+
+
+
+<g>
+	<path fill="#2A3282" d="M579.7,383.7c0-189.7,0-189.7,0-189.7c0-9.4-8.6-24.9-18.9-24.9c-23.2,0-328.7,0-328.7,0
+		c-10.3,0-20.6,15.5-20.6,24.9c0,189.7,0,189.7,0,189.7c-36.9,39.5-35.2,39.5-35.2,39.5c0,11.2,10.3,19.7,23.2,19.7
+		c394,0,394,0,394,0c12.9,0,23.2-9.4,23.2-19.7L579.7,383.7L579.7,383.7L579.7,383.7z M426.9,426.6c-68.7,0-68.7,0-68.7,0
+		c-3.4,0-6.9-1.7-6.9-3.4c7.7-12.9,7.7-12.9,7.7-12.9c0-1.7,2.6-2.6,6-2.6c54.9,0,54.9,0,54.9,0c2.6,0,5.2,0.9,5.2,2.6
+		c8.6,12.9,8.6,12.9,8.6,12.9C433.8,425.7,430.3,426.6,426.9,426.6L426.9,426.6z M563.4,382.8c-338.2,0-335.6,0-335.6,0
+		c0-187.1,0-187.1,0-187.1c0-4.3,4.3-10.3,9.4-10.3c319.3,0,317.6,0,317.6,0c5.2,0,8.6,6,8.6,10.3V382.8L563.4,382.8L563.4,382.8
+		L563.4,382.8z"/>
+</g></svg>
+<text x="78" y="33" font-size="25" font-weight="650" fill="#142d3c" text-anchor="start">Payday release rehearsal</text>
+<text x="78" y="68" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">Run on the oldest supported depot laptop and a current model.</text>
+<rect class="card" x="16" y="84" width="440" height="156" rx="12" fill="#eff7fc" stroke="#34718d" stroke-width="1.6"/>
+<text x="36" y="119" font-size="22" font-weight="650" fill="#142d3c" text-anchor="start">1. Genuine update</text>
+<text x="36" y="160" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">Verify chain, signature and publisher policy.</text>
+<text x="36" y="190" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">Install and check the overtime amount for</text>
+<text x="36" y="220" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">a shift that crosses midnight.</text>
+<rect class="card" x="472" y="84" width="440" height="156" rx="12" fill="#eff7fc" stroke="#34718d" stroke-width="1.6"/>
+<text x="492" y="119" font-size="22" font-weight="650" fill="#142d3c" text-anchor="start">2. Largest supported package</text>
+<text x="492" y="160" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">Measure signed package and chain sizes.</text>
+<text x="492" y="190" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">Time verification and installation on a depot link.</text>
+<text x="492" y="220" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">Fit the size limit and finish before shift handover.</text>
+<rect class="card" x="16" y="254" width="440" height="186" rx="12" fill="#eff7fc" stroke="#34718d" stroke-width="1.6"/>
+<text x="36" y="289" font-size="22" font-weight="650" fill="#142d3c" text-anchor="start">3. Integrity, trust and publisher</text>
+<text x="36" y="330" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">Changed signed contents: reject.</text>
+<text x="36" y="360" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">No trusted path to the pilot root: reject.</text>
+<text x="36" y="390" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">Trusted CA, unauthorized publisher: reject.</text>
+<rect class="card" x="472" y="254" width="440" height="186" rx="12" fill="#eff7fc" stroke="#34718d" stroke-width="1.6"/>
+<text x="492" y="289" font-size="22" font-weight="650" fill="#142d3c" text-anchor="start">4. Certificate revocation</text>
+<text x="492" y="330" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">Fresh evidence must reflect the revocation.</text>
+<text x="492" y="360" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">Current-time check, no trusted timestamp.</text>
+<text x="492" y="390" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">Revoked disposable publisher: reject.</text>
+<text x="492" y="420" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">Unknown or unavailable: follow policy.</text>
+</svg>
