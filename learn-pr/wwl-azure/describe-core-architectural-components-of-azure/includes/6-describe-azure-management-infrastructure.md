@@ -54,7 +54,7 @@ You can build a flexible structure of management groups and subscriptions to org
 
 Examples of how you could use management groups:
 
- -  **Apply a policy across subscriptions**. You could limit VM locations to the US West Region in a group called Production. This policy inherits to all subscriptions under that management group and applies to all VMs in those subscriptions. The resource or subscription owner can't override it, which strengthens governance.
+ -  **Apply a policy across subscriptions**. You could limit VM locations to the US West Region in a group called Production. All subscriptions under that management group inherit the policy, which applies to all VMs in those subscriptions. The resource or subscription owner can't override it, which strengthens governance.
  -  **Grant access to multiple subscriptions at once**. By placing subscriptions under a management group, you can create one Azure RBAC assignment on the group. All sub-management groups, subscriptions, resource groups, and resources underneath inherit those permissions — no need to script Azure RBAC across individual subscriptions.
 
 Important facts about management groups:
