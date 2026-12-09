@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-operational-resilience.capacity-planning-risk-management
+title: "Capacity planning and capacity risk management"
+metadata:
+  zone_pivot_groups: video-or-text
+  title: "Capacity planning and capacity risk management"
+  description: "Plan capacity for demand, dependencies, concentration, recovery, and governance overhead under disruption."
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 12
+content: |
+  [!include[](includes/08-capacity-planning-risk-management.md)]

@@ -6,8 +6,8 @@ metadata:
   description: Learn how to use prompt engineering techniques including system
     messages, prompt patterns, and model parameters to optimize language model
     output.
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.date: 10/16/2026
   ms.topic: unit
   ai-usage: ai-assisted

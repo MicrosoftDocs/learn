@@ -29,8 +29,8 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/ai-agent-fundamentals/index.yml
   title: Get started with AI agent development on Azure
   description: AI agents represent the next generation of intelligent applications. Learn how they can be developed and used on Microsoft Azure.
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.date: 10/16/2026
   ms.service: microsoft-foundry
   ms.topic: module-standard-task-based

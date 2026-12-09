@@ -5,6 +5,16 @@ achievements:
 #  title: Module template
 #  summary: Module template badge.
 #  iconUrl: http://via.placeholder.com/120x120
+- uid: learn.tensorflow.intro-machine-learning-tensorflow.badge  
+  type: badge
+  title: "Go beyond Keras: Customize with TensorFlow" 
+  summary: If you've completed the first module and realized that you need extra flexibility to build or debug your model, then this module is for you. We'll show how you can create a simple neural network for image classification, but this time we'll use lower-level TensorFlow code and explain the foundational concepts needed to understand it. 
+  iconUrl: /training/achievements/tensor-intro.svg 
+- uid: learn.tensorflow.intro-machine-learning-keras.badge  
+  type: badge
+  title: Introduction to TensorFlow using Keras 
+  summary: This module provides all the concepts and practical knowledge you need to get started with TensorFlow. We explore Keras, a high-level API released as part of TensorFlow, and use it to build a neural network for image classification. 
+  iconUrl: /training/achievements/keras-intro.svg
 - uid: learn.deploy-built-module-iot-edge.badge  
   type: badge
   title: Deploy a pre-built module to the Edge device 

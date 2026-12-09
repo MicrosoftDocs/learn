@@ -4,8 +4,8 @@ title: Exercise - Use Azure Speech in an agent
 metadata:
   title: Exercise - Use Azure Speech in an agent
   description: Use the Azure Speech MCP server to create an AI agent that performs speech-to-text and text-to-speech tasks.
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.date: 10/16/2026
   ms.topic: unit
   ai-usage: ai-generated

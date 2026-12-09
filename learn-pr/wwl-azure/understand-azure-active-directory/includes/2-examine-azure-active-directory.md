@@ -36,14 +36,18 @@ Implementing Microsoft Entra ID isn't the same as deploying virtual machines in 
 
 ### Microsoft Entra tenants
 
-Unlike AD DS, Microsoft Entra ID is multi-tenant by design and is implemented specifically to ensure isolation between its individual directory instances. It’s the world’s largest multi-tenant directory, hosting over a million directory services instances, with billions of authentication requests per week. The term tenant in this context typically represents a company or organization that signed up for a subscription to a Microsoft cloud-based service such as Microsoft 365, Intune, or Azure, each of which uses Microsoft Entra ID. However, from a technical standpoint, the term tenant represents an individual Microsoft Entra instance. Within an Azure subscription, you can create multiple Microsoft Entra tenants. Having multiple Microsoft Entra tenants might be convenient if you want to test Microsoft Entra functionality in one tenant without affecting the others.
+A **Microsoft Entra tenant** is a dedicated instance of Microsoft Entra ID. It contains directory objects such as users, groups, and applications, and provides a security boundary that separates them from objects in other tenants.
 
-At any given time, an Azure subscription must be associated with one, and only one, Microsoft Entra tenant. This association allows you to grant permissions to resources in the Azure subscription (via RBAC) to users, groups, and applications that exist in that particular Microsoft Entra tenant. 
+An organization can use multiple tenants. For example, you might use one tenant for production and another to test identity features without affecting production users.
 
-> [!NOTE]
-> You can associate the same Microsoft Entra tenant with multiple Azure subscriptions. This allows you to use the same users, groups, and applications to manage resources across multiple Azure subscriptions.
+**Tenants and Azure subscriptions serve different purposes:**
 
-Each Microsoft Entra tenant is assigned the default Domain Name System (DNS) domain name, consisting of a unique prefix. The prefix, derived from the name of the Microsoft account you use to create an Azure subscription or provided explicitly when creating a Microsoft Entra tenant, is followed by the **onmicrosoft.com** suffix. Adding at least one custom domain name to the same Microsoft Entra tenant is possible and common. This name utilizes the DNS domain namespace that the corresponding company or organization owns. The Microsoft Entra tenant serves as the security boundary and a container for Microsoft Entra objects such as users, groups, and applications. A single Microsoft Entra tenant can support multiple Azure subscriptions.
+- A **tenant** manages identities and access.
+- An **Azure subscription** organizes Azure resources and their billing.
+
+Each Azure subscription is associated with **one tenant at a time**, but a single tenant can be associated with **multiple subscriptions**. You use Azure role-based access control (Azure RBAC) to grant identities in that tenant access to resources in each subscription. Associating subscriptions with the same tenant doesn't automatically grant access to their resources.
+
+Each tenant also has a unique default domain name, such as **contoso.onmicrosoft.com**. You can add custom domain names that your organization owns, such as **contoso.com**.
 
 <a name='azure-ad-schema'></a>
 

@@ -13,6 +13,5 @@ To go deeper, try these ideas:
 ## Related learning
 
 - [TensorFlow fundamentals](/training/paths/tensorflow-fundamentals/) learning path
-- [Introduction to TensorFlow using Keras](/training/modules/intro-machine-learning-keras/)
 - [Introduction to computer vision with TensorFlow](/training/modules/intro-computer-vision-tensorflow/)
 - [Go beyond Keras: Customize with TensorFlow](/training/modules/intro-machine-learning-tensorflow/)
