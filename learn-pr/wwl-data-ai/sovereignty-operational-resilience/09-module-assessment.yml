@@ -1,0 +1,115 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-operational-resilience.assessment
+title: Module assessment
+metadata:
+  title: "Module assessment"
+  description: "Assess operational sovereignty, access governance, security response, disconnected resilience, continuity, and capacity planning."
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+  ai-usage: ai-generated
+  module_assessment: true
+  ai_generated_module_assessment: true
+durationInMinutes: 8
+quiz:
+  title: Check what you learned
+  questions:
+  - content: "A workload meets architecture standards, but during incidents privileged access is granted informally and evidence is inconsistent. What is the primary gap?"
+    choices:
+    - content: "Need for a different cloud deployment model"
+      isCorrect: false
+      explanation: "Incorrect. Operational sovereignty requires governed privileged access and consistent evidence in incident runbooks, not architecture alone."
+    - content: "Missing operational sovereignty controls and runbook governance"
+      isCorrect: true
+      explanation: "Correct. Operational sovereignty requires governed privileged access and consistent evidence in incident runbooks, not architecture alone."
+    - content: "Insufficient network bandwidth"
+      isCorrect: false
+      explanation: "Incorrect. Operational sovereignty requires governed privileged access and consistent evidence in incident runbooks, not architecture alone."
+    - content: "Overly strict data classification"
+      isCorrect: false
+      explanation: "Incorrect. Operational sovereignty requires governed privileged access and consistent evidence in incident runbooks, not architecture alone."
+  - content: "A team uses strong RBAC roles, but admins keep permanent elevated access and emergency changes are only documented in chat messages. What is the primary governance gap?"
+    choices:
+    - content: "Need for more network segmentation"
+      isCorrect: false
+      explanation: "Incorrect. Least-privilege RBAC must be combined with just-in-time activation, auditable approvals, and emergency access review."
+    - content: "Missing just-in-time control and auditable approval/evidence workflow"
+      isCorrect: true
+      explanation: "Correct. Least-privilege RBAC must be combined with just-in-time activation, auditable approvals, and emergency access review."
+    - content: "Need to move workload to private cloud immediately"
+      isCorrect: false
+      explanation: "Incorrect. Least-privilege RBAC must be combined with just-in-time activation, auditable approvals, and emergency access review."
+    - content: "Insufficient encryption at rest"
+      isCorrect: false
+      explanation: "Incorrect. Least-privilege RBAC must be combined with just-in-time activation, auditable approvals, and emergency access review."
+  - content: "During a major incident, a team restores service quickly but uses undocumented privileged access and can’t prove where sensitive telemetry was processed. What is the main issue?"
+    choices:
+    - content: "Recovery took too long"
+      isCorrect: false
+      explanation: "Incorrect. Sovereign security operations must restore services while preserving jurisdiction-aware data handling, governed access, and traceable evidence."
+    - content: "Security operations succeeded technically but failed sovereign control integrity and auditability"
+      isCorrect: true
+      explanation: "Correct. Sovereign security operations must restore services while preserving jurisdiction-aware data handling, governed access, and traceable evidence."
+    - content: "Need for more encryption at rest"
+      isCorrect: false
+      explanation: "Incorrect. Sovereign security operations must restore services while preserving jurisdiction-aware data handling, governed access, and traceable evidence."
+    - content: "Need to change cloud provider"
+      isCorrect: false
+      explanation: "Incorrect. Sovereign security operations must restore services while preserving jurisdiction-aware data handling, governed access, and traceable evidence."
+  - content: "During a sovereign incident, which practice is most critical to preserve compliance integrity?"
+    choices:
+    - content: "Use time-bound, approved, and logged emergency privileged access with post-incident review"
+      isCorrect: true
+      explanation: "Correct. Time-bound, approved, logged emergency access with post-incident review preserves control integrity under pressure."
+    - content: "Prioritize speed and document approvals later if needed"
+      isCorrect: false
+      explanation: "Incorrect. Time-bound, approved, logged emergency access with post-incident review preserves control integrity under pressure."
+    - content: "Disable policy guardrails temporarily for all responders"
+      isCorrect: false
+      explanation: "Incorrect. Time-bound, approved, logged emergency access with post-incident review preserves control integrity under pressure."
+    - content: "Treat sovereignty impact as optional if uptime is restored"
+      isCorrect: false
+      explanation: "Incorrect. Time-bound, approved, logged emergency access with post-incident review preserves control integrity under pressure."
+  - content: "Which practice best demonstrates strong disconnected-environment resilience?"
+    choices:
+    - content: "Delay patching until connectivity is restored to reduce operational complexity"
+      isCorrect: false
+      explanation: "Incorrect. Trusted offline updates, offline-capable incident response, and full-isolation recovery drills demonstrate resilience without internet dependencies."
+    - content: "Use connected-environment IR runbooks and adapt them during incidents"
+      isCorrect: false
+      explanation: "Incorrect. Trusted offline updates, offline-capable incident response, and full-isolation recovery drills demonstrate resilience without internet dependencies."
+    - content: "Rely on annual tabletop continuity reviews rather than operational drills"
+      isCorrect: false
+      explanation: "Incorrect. Trusted offline updates, offline-capable incident response, and full-isolation recovery drills demonstrate resilience without internet dependencies."
+    - content: "Implement trusted offline update pipelines, isolation-ready IR runbooks, and recurring full-condition recovery drills with auditable evidence"
+      isCorrect: true
+      explanation: "Correct. Trusted offline updates, offline-capable incident response, and full-isolation recovery drills demonstrate resilience without internet dependencies."
+  - content: "A critical sovereign workload fails over successfully, but the recovery path temporarily disables key governance controls and lacks approval records. What is the best assessment?"
+    choices:
+    - content: "Continuity succeeded because uptime was restored"
+      isCorrect: false
+      explanation: "Incorrect. Sovereign continuity requires both restored availability and preserved key governance, approval evidence, and auditability."
+    - content: "Only logging failed; continuity objective was met"
+      isCorrect: false
+      explanation: "Incorrect. Sovereign continuity requires both restored availability and preserved key governance, approval evidence, and auditability."
+    - content: "The event is acceptable if it happened during emergency mode"
+      isCorrect: false
+      explanation: "Incorrect. Sovereign continuity requires both restored availability and preserved key governance, approval evidence, and auditability."
+    - content: "Continuity is incomplete because sovereign control integrity and auditability were not maintained"
+      isCorrect: true
+      explanation: "Correct. Sovereign continuity requires both restored availability and preserved key governance, approval evidence, and auditability."
+  - content: "A team sized a critical sovereign workload for average demand only. During an incident, recovery succeeded partially but logging and governance controls degraded due to resource exhaustion. What is the most accurate conclusion?"
+    choices:
+    - content: "Capacity planning was incomplete because it did not include disruption-mode and control-overhead requirements"
+      isCorrect: true
+      explanation: "Correct. Capacity planning must include disruption modes and logging, monitoring, and governance overhead, not just average application demand."
+    - content: "The plan is acceptable because core application traffic recovered"
+      isCorrect: false
+      explanation: "Incorrect. Capacity planning must include disruption modes and logging, monitoring, and governance overhead, not just average application demand."
+    - content: "The issue is only a monitoring configuration problem"
+      isCorrect: false
+      explanation: "Incorrect. Capacity planning must include disruption modes and logging, monitoring, and governance overhead, not just average application demand."
+    - content: "Capacity planning is unrelated to sovereignty controls"
+      isCorrect: false
+      explanation: "Incorrect. Capacity planning must include disruption modes and logging, monitoring, and governance overhead, not just average application demand."

@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-operational-resilience.security-operations-sovereign-requirements
+title: "Security operations under sovereign requirements"
+metadata:
+  zone_pivot_groups: video-or-text
+  title: "Security operations under sovereign requirements"
+  description: "Preserve jurisdiction, access governance, data-handling constraints, and auditability throughout security operations."
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 10
+content: |
+  [!include[](includes/04-security-operations-sovereign-requirements.md)]
