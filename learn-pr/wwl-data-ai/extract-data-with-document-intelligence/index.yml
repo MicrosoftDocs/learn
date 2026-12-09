@@ -24,8 +24,8 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/extract-data-with-document-intelligence/index.yml
   title: Extract data with Azure Document Intelligence
   description: Azure Document Intelligence uses OCR and deep learning to extract text, key-value pairs, tables, and structured data from documents. Learn how to use prebuilt models, train custom models, and build document processing solutions.
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.date: 10/16/2026
   ms.service: azure-document-intelligence-foundry-tools
   ms.topic: module-standard-task-based

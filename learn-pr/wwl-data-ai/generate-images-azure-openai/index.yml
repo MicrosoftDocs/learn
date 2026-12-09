@@ -23,8 +23,8 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/generate-images-azure-openai/index.yml
   title: Generate images with AI
   description: Use models in Microsoft Foundry to generate images
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.date: 10/16/2026
   ms.service: microsoft-foundry
   ms.topic: module-standard-task-based

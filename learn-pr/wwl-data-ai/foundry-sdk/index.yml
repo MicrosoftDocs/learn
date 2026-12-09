@@ -24,8 +24,8 @@ metadata:
   title: Develop a generative AI chat app with Microsoft Foundry
   description: Use Microsoft Foundry to develop generative AI chat applications
     with projects and the Responses API.
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.date: 10/16/2026
   ms.service: microsoft-foundry
   ms.topic: module-standard-task-based
