@@ -58,6 +58,6 @@ modules:
 - learn.tensorflow.intro-computer-vision
 - learn.tensorflow.intro-natural-language-processing
 - learn.tensorflow.intro-audio-classification
-- learn.tensorflow.intro-machine-learning-tensorflow
+# - learn.tensorflow.intro-machine-learning-tensorflow
 trophy:
   uid: learn.tensorflow.tensorflow-fundamentals.trophy
