@@ -1,0 +1,39 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-dimensions.operational-sovereignty
+title: Explore operational sovereignty
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Explore operational sovereignty
+  description: Connect privileged access governance, regional oversight, audit evidence, policy enforcement, and continuity.
+  ms.date: 11/16/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 7
+content: |
+  [!include[](includes/04-operational-sovereignty.md)]
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: A manufacturer needs auditable provider access and continuity for selected plant systems during temporary connectivity loss. Which approach best fits?
+    choices:
+    - content: Govern and record qualifying access, enforce policy, and test selected systems' continuity.
+      isCorrect: true
+      explanation: These controls address the access and continuity requirements without imposing permanent disconnection on unrelated workloads.
+    - content: Move every workload offline and use isolation as the only access evidence.
+      isCorrect: false
+      explanation: Isolation doesn't replace approval records, monitoring, or continuity testing and isn't required for every workload.
+    - content: Retain access logs and assume every plant system remains operational during disruption.
+      isCorrect: false
+      explanation: Logs don't establish whether a workload's dependencies support continued operation.
+  - content: An auditor asks who approved a qualifying support request and what happened during access. Which evidence best answers both questions?
+    choices:
+    - content: A regional deployment record and a list of supported cloud services.
+      isCorrect: false
+      explanation: Deployment location and service lists don't reconstruct approval decisions or operational activity.
+    - content: A policy compliance score and the application's infrastructure cost report.
+      isCorrect: false
+      explanation: A compliance score doesn't replace records of specific access decisions and actions.
+    - content: Correlated access approval records and protected records of the operational activity.
+      isCorrect: true
+      explanation: Linking approval and activity records supports reconstruction of the access lifecycle.

@@ -2,17 +2,18 @@
 uid: learn.wwl.get-started-sovereignty
 metadata:
   title: Get Started with Microsoft Sovereign Cloud
-  description: Explore digital sovereignty and Microsoft Sovereign Cloud, choose workload deployment models, then examine Azure Policy, key management, and confidential computing controls.
+  description: Assess sovereignty requirements, choose workload deployment models, and explore Azure Policy, key management, and confidential computing controls in Microsoft Sovereign Cloud.
   ms.date: 11/30/2026
   author: salisburysimon
   ms.author: sidicken
   ms.topic: learning-path
 title: Get started with Microsoft Sovereign Cloud
 summary: |
-  Learn how Microsoft Sovereign Cloud helps organizations balance innovation with control over data, operations, and technology dependencies. Start with deployment models, country/region and European digital commitments, and evidence-based risk and resilience decisions. Compare public, private, national partner, and US government cloud options to choose a model for each workload. Then explore Azure Policy initiatives, Azure key and certificate management, and Azure confidential computing.
+  Learn how Microsoft Sovereign Cloud helps organizations balance innovation with control over data, operations, and technology dependencies. Start with deployment models, country/region and European digital commitments, and evidence-based risk and resilience decisions. Examine data, operational, and technical sovereignty dimensions to map workload requirements to controls and evidence. Compare public, private, national partner, and US government cloud options to choose a model for each workload. Then explore Azure Policy initiatives, Azure key and certificate management, and Azure confidential computing.
 
   In this learning path, you:
   - Compare sovereignty controls and cloud models for different workload requirements.
+  - Map data, operational, and technical sovereignty requirements to proportionate controls and evidence.
   - Choose workload deployment models using requirements, controls, evidence, and operational trade-offs.
   - Explore policy-based governance and compliance assessment with Azure Policy initiatives.
   - Describe key and certificate management options for protecting sensitive cloud data.
@@ -37,6 +38,7 @@ subjects:
 - information-protection-governance
 modules:
 - learn.wwl.sovereignty-overview
+- learn.wwl.sovereignty-dimensions
 - learn.wwl.sovereignty-deployment-models
 - learn.wwl.sovereignty-policy-initiatives
 - learn.wwl.sovereignty-key-management
