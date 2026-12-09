@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="928" height="328" viewBox="0 0 928 328" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">Diagram that shows the Code Signing policy and Digital Signature key usage for the publisher, followed by an ML-DSA updater test.</title>
+<rect width="928" height="328" fill="#ffffff"/>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#36586e"/></marker></defs>
+<!-- Azure Icons: CnE_Enterprise/Certificate.svg -->
+<svg x="18" y="8" viewBox="184 125 485 420" width="46" height="46" aria-hidden="true"><g>
+	<g>
+		<g>
+			<path fill="#2A3282" d="M382.9,379.5H234.6c-7.7,0-13.7-6-13.7-13.7V212.4h42.8v-42h275.1c7.7,0,13.7,6,13.7,13.7v1.7
+				c6.9,1.7,14.6,5.1,21.4,7.7v-10.3c0-18.9-15.4-35.1-35.1-35.1H251.8l-51.4,52.3v165.4c0,18.9,15.4,35.1,35.1,35.1h161.1
+				C390.6,394.1,386.3,387.3,382.9,379.5z"/>
+		</g>
+		<g transform="translate(59.286,-2749.37)">
+			
+			<g transform="translate(1.9875,4.54747E-013)">
+				
+				<path fill="#2A3282" d="M507.4,3166.4l51.4,77.1l-48-12.9l-13.7,38.6l-51.4-68.6l-38.6,68.6l-18-41.1l-48,12.9l47.1-81.4
+					c0,0,12.9,22.3,59.1,22.3C494.5,3181.8,507.4,3166.4,507.4,3166.4z"/>
+			</g>
+			<g transform="translate(5.3475,-13.3447)">
+				
+				<path fill="#2A3282" d="M447.9,3165.5c-45.4,0-82.3-36.8-82.3-81.4c0-44.6,36.8-81.4,82.3-81.4s82.3,36.8,82.3,81.4
+					C529.4,3128.7,493.4,3165.5,447.9,3165.5z M447.9,3020.7c-35.1,0-64.3,28.3-64.3,63.4s29.1,63.4,64.3,63.4s64.3-28.3,64.3-63.4
+					S483.1,3020.7,447.9,3020.7z"/>
+			</g>
+			<g transform="translate(-5.79536E-014,-8.08875)">
+				
+				<path fill="#2A3282" d="M452.9,3203.5c-69.4,0-126-55.7-126-124.3s56.6-124.3,126-124.3s126,55.7,126,124.3
+					C578.9,3146.9,522.3,3203.5,452.9,3203.5z M452.9,2973c-59.1,0-108,48-108,106.3c0,58.3,48,106.3,108,106.3s108-48,108-106.3
+					C560.9,3020.1,512.9,2973,452.9,2973z"/>
+			</g>
+		</g>
+	</g>
+	<g>
+		
+		
+	</g>
+	
+</g></svg>
+<text x="78" y="42" font-size="26" font-weight="650" fill="#142d3c" text-anchor="start">Publisher certificate template</text>
+<rect class="card" x="16" y="68" width="440" height="132" rx="12" fill="#eff7fc" stroke="#34718d" stroke-width="1.6"/>
+<text x="38" y="102" font-size="22" font-weight="650" fill="#142d3c" text-anchor="start">Application Policies</text>
+<text x="38" y="146" font-size="21" font-weight="400" fill="#142d3c" text-anchor="start">Task: Code Signing</text>
+<text x="38" y="180" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">Exclude: Encrypting File System, Secure E-mail</text>
+<rect class="card" x="472" y="68" width="440" height="132" rx="12" fill="#eff7fc" stroke="#34718d" stroke-width="1.6"/>
+<text x="494" y="102" font-size="22" font-weight="650" fill="#142d3c" text-anchor="start">Key Usage</text>
+<text x="494" y="146" font-size="21" font-weight="400" fill="#142d3c" text-anchor="start">Operation: Digital Signature</text>
+<text x="494" y="180" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">Exclude: Key Encipherment, Key Agreement</text>
+<rect class="card" x="16" y="220" width="896" height="92" rx="12" fill="#f4faf8" stroke="#47736c" stroke-width="1.6"/>
+<!-- Azure Icons: CnE_Enterprise/Laptop.svg -->
+<svg x="37" y="244" viewBox="165 155 465 303" width="46" height="46" aria-hidden="true"><g>
+	
+</g>
+
+
+
+<g>
+	<path fill="#2A3282" d="M579.7,383.7c0-189.7,0-189.7,0-189.7c0-9.4-8.6-24.9-18.9-24.9c-23.2,0-328.7,0-328.7,0
+		c-10.3,0-20.6,15.5-20.6,24.9c0,189.7,0,189.7,0,189.7c-36.9,39.5-35.2,39.5-35.2,39.5c0,11.2,10.3,19.7,23.2,19.7
+		c394,0,394,0,394,0c12.9,0,23.2-9.4,23.2-19.7L579.7,383.7L579.7,383.7L579.7,383.7z M426.9,426.6c-68.7,0-68.7,0-68.7,0
+		c-3.4,0-6.9-1.7-6.9-3.4c7.7-12.9,7.7-12.9,7.7-12.9c0-1.7,2.6-2.6,6-2.6c54.9,0,54.9,0,54.9,0c2.6,0,5.2,0.9,5.2,2.6
+		c8.6,12.9,8.6,12.9,8.6,12.9C433.8,425.7,430.3,426.6,426.9,426.6L426.9,426.6z M563.4,382.8c-338.2,0-335.6,0-335.6,0
+		c0-187.1,0-187.1,0-187.1c0-4.3,4.3-10.3,9.4-10.3c319.3,0,317.6,0,317.6,0c5.2,0,8.6,6,8.6,10.3V382.8L563.4,382.8L563.4,382.8
+		L563.4,382.8z"/>
+</g></svg>
+<text x="104" y="255" font-size="22" font-weight="650" fill="#142d3c" text-anchor="start">Enrollment alone doesn't prove updater support</text>
+<text x="104" y="290" font-size="20" font-weight="400" fill="#142d3c" text-anchor="start">Use the updater to verify an ML-DSA-signed payroll update.</text>
+</svg>

@@ -5,6 +5,11 @@ achievements:
 #  title: Module template
 #  summary: Module template badge.
 #  iconUrl: http://via.placeholder.com/120x120
+- uid: learn.deploy-built-module-iot-edge.badge  
+  type: badge
+  title: Deploy a pre-built module to the Edge device 
+  summary: Deploy a pre-built temperature simulator module to an IoT Edge device using a container. Check that the module was successfully created and deployed and view simulated data. 
+  iconUrl: /training/achievements/student-evangelism/deploy-pre-built-module-iot-edge.svg 
 - uid: learn.oxford.introduction-to-mlops-iot-edge.badge 
   type: badge
   title: Introduction to MLOps for IoT Edge 

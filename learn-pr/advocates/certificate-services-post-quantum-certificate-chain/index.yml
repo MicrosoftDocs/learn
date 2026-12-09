@@ -1,0 +1,50 @@
+### YamlMime:Module
+uid: learn.devrel.certificate-services-post-quantum-certificate-chain
+metadata:
+  title: Select an ML-DSA Parameter Set in an Active Directory Certificate Services Deployment
+  description: Select an ML-DSA parameter set for an Active Directory Certificate Services pilot and distinguish issuer signatures from subject keys in a certificate chain.
+  ms.date: 12/06/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: module-standard-concept-based
+  ms.service: windows-server
+  ai-usage: ai-assisted
+title: Select an ML-DSA parameter set in an Active Directory Certificate Services deployment
+summary: |
+  You're piloting post-quantum signatures for payroll app updates: you want laptops to recognize a genuine update from a forged one even if attackers gain access to powerful quantum computers. Your security policy sets a minimum strength for the signature on the publisher's certificate, but older laptops limit how large a signed update can be. How do you meet both constraints, and which key does the laptop use to check the update itself?
+
+  In this pilot, you use Active Directory Certificate Services (AD CS), the Windows Server role for issuing and managing certificates. You'll choose a suitable parameter set for the Module-Lattice-Based Digital Signature Algorithm (ML-DSA) and inspect three certificates to identify who signed each one.
+abstract: |
+  By the end of this module, you can:
+
+  - Choose an ML-DSA parameter set against a security requirement and a size constraint.
+  - Match certificates, revocation lists, code, and status responses to the keys that sign them.
+  - Distinguish two keys with different roles from a composite signature made with more than one algorithm.
+prerequisites: |
+  You should have this background before you start:
+
+  - Experience administering Active Directory Certificate Services and certificate templates.
+  - Familiarity with certificate chains, revocation checking, and Windows Server administration.
+
+  This module uses prepared certificates and a worked pilot scenario. You don't need to build a hierarchy to follow the explanations.
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+  - advanced
+roles:
+  - administrator
+  - identity-access-admin
+  - security-engineer
+products:
+  - windows-server
+subjects:
+  - security
+units:
+  - learn.devrel.certificate-services-post-quantum-certificate-chain.introduction
+  - learn.devrel.certificate-services-post-quantum-certificate-chain.compare-parameter-sets
+  - learn.devrel.certificate-services-post-quantum-certificate-chain.identify-signature-roles
+  - learn.devrel.certificate-services-post-quantum-certificate-chain.interpret-certificate-fields
+  - learn.devrel.certificate-services-post-quantum-certificate-chain.select-payroll-signature-parameters
+  - learn.devrel.certificate-services-post-quantum-certificate-chain.knowledge-check
+  - learn.devrel.certificate-services-post-quantum-certificate-chain.summary
+badge:
+  uid: learn.devrel.certificate-services-post-quantum-certificate-chain.badge
