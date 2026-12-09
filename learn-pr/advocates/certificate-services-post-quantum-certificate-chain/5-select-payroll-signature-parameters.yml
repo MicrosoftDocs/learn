@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-certificate-chain.select-payroll-signature-parameters
+title: Choose signing keys for Friday's payroll update
+metadata:
+  title: Choose Signing Keys for Friday's Payroll Update
+  description: Select signing parameters and define supported, authorized, and revocation-aware release trials for the payroll update.
+  ms.date: 12/06/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+durationInMinutes: 6
+content: |
+  [!include[](includes/5-select-payroll-signature-parameters.md)]
