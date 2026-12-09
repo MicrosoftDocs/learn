@@ -1,0 +1,39 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-dimensions.technical-infrastructure-sovereignty
+title: Explore technical and infrastructure sovereignty
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Explore technical and infrastructure sovereignty
+  description: Assess control-plane authority, infrastructure dependencies, key custody, and supported disconnected operating models.
+  ms.date: 11/16/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/05-technical-infrastructure-sovereignty.md)]
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: A local application stores data on-site but needs an external identity provider and management endpoint. What should the team assess before claiming disconnected continuity?
+    choices:
+    - content: Whether the application has enough local storage for its expected growth.
+      isCorrect: false
+      explanation: Capacity matters, but it doesn't establish how external authentication and management dependencies behave during disconnection.
+    - content: Whether authentication and required administrative actions work without those external services.
+      isCorrect: true
+      explanation: Local data placement doesn't remove external control-plane or identity dependencies.
+    - content: Whether the application's approved region matches its users' normal sign-in location.
+      isCorrect: false
+      explanation: Matching locations doesn't provide independent authentication or management when connectivity fails.
+  - content: A team selects external key custody for a sensitive workload. Which responsibility needs explicit continuity planning?
+    choices:
+    - content: Maintaining external HSM availability, connectivity, key recovery, and operational ownership.
+      isCorrect: true
+      explanation: External key custody introduces dependencies that can affect access to protected data.
+    - content: Replacing all application authorization checks with possession of the encryption key.
+      isCorrect: false
+      explanation: Key custody doesn't replace application identity, authorization, or least-privilege controls.
+    - content: Treating the external HSM as independent of workload availability and recovery.
+      isCorrect: false
+      explanation: Unavailable key services can prevent cryptographic operations and disrupt the workload.

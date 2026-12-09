@@ -1,0 +1,47 @@
+### YamlMime:Module
+uid: learn.wwl.sovereignty-dimensions
+metadata:
+  title: Assess sovereignty requirements for cloud workloads
+  description: Translate data, operational, and technical sovereignty requirements into workload-specific controls, evidence, and cloud operating models.
+  ms.date: 11/16/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: module-standard-concept-based
+  ms.service: microsoft-sovereign-cloud
+  ai-usage: ai-assisted
+title: Assess sovereignty requirements for cloud workloads
+summary: Assess a cloud workload's data, operational, and technical sovereignty requirements. Identify the controls, evidence, and public, private, or partner operating model needed to meet them.
+abstract: |
+  By the end of this module, you can:
+  - Distinguish data residency, data privacy, and data sovereignty.
+  - Map workload requirements to controls for jurisdiction, location, access, encryption, and continuity.
+  - Explain how access governance, oversight, evidence, and policy support operational sovereignty.
+  - Assess control-plane, infrastructure, key custody, and supply-chain dependencies.
+  - Select proportionate sovereign operating models for public sector and regulated industry scenarios.
+prerequisites: |
+  - Familiarity with public, private, and hybrid cloud concepts.
+  - Basic knowledge of Azure services, identity, encryption, and cloud security responsibilities.
+  - Understanding of Microsoft Sovereign Cloud deployment models, as covered in the preceding introduction module.
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+- beginner
+roles:
+- solution-architect
+- administrator
+products:
+- azure
+subjects:
+- security
+- compliance
+- information-protection-governance
+units:
+- learn.wwl.sovereignty-dimensions.introduction
+- learn.wwl.sovereignty-dimensions.data-residency
+- learn.wwl.sovereignty-dimensions.data-sovereignty
+- learn.wwl.sovereignty-dimensions.operational-sovereignty
+- learn.wwl.sovereignty-dimensions.technical-infrastructure-sovereignty
+- learn.wwl.sovereignty-dimensions.scenario-mapping
+- learn.wwl.sovereignty-dimensions.check
+- learn.wwl.sovereignty-dimensions.summary
+badge:
+  uid: learn.wwl.sovereignty-dimensions.badge
