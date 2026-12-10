@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.quantum.explain-foundations-quantum-computing.why-quantum-computing
+title: Explain why researchers study quantum computing
+metadata:
+  title: Explain why researchers study quantum computing
+  description: Explain why molecular simulation and growing quantum state descriptions motivate quantum computing.
+  author: GraemeMalcolm
+  ms.author: gmalc
+  ms.date: 11/01/2026
+  ms.topic: unit
+  zone_pivot_groups: video-or-text
+  ai-usage: ai-assisted
+durationInMinutes: 4
+content: |
+  [!include[](includes/2-why-quantum-computing.md)]

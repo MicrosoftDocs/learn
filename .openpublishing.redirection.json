@@ -205,6 +205,66 @@
       "redirect_document_id": true
     },
     {
+      "source_path": "learn-pr/student-evangelism/void-detection-edge-devices-live-video-analytics/1-introduction.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/student-evangelism/void-detection-edge-devices-live-video-analytics/2-build-video-analytics-solution.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/student-evangelism/void-detection-edge-devices-live-video-analytics/3-how-deploy-edge-device.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/student-evangelism/void-detection-edge-devices-live-video-analytics/4-exercise-deploy-edge-device.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/student-evangelism/void-detection-edge-devices-live-video-analytics/5-how-install-edge-solution.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/student-evangelism/void-detection-edge-devices-live-video-analytics/6-exercise-install-vision-edge-shell.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/student-evangelism/void-detection-edge-devices-live-video-analytics/7-how-upload-video-edge.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/student-evangelism/void-detection-edge-devices-live-video-analytics/8-exercise-upload-video-edge-device.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/student-evangelism/void-detection-edge-devices-live-video-analytics/9-how-deploy-solution.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/student-evangelism/void-detection-edge-devices-live-video-analytics/10-exercise-deploy-solution.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/student-evangelism/void-detection-edge-devices-live-video-analytics/11-summary.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/student-evangelism/void-detection-edge-devices-live-video-analytics/index.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },
+    {
       "source_path": "learn-pr/device-partner-university/introducton-to-arm-surface/4-when-to-use-surface-with-arm.yml",
       "redirect_url": "/training/modules/introducton-to-arm-surface/5-when-to-use-surface-with-arm/",
       "redirect_document_id": true
