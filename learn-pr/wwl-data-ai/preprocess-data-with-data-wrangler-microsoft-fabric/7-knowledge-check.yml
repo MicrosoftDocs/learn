@@ -3,10 +3,10 @@ uid: learn-wwl.preprocess-data-with-data-wrangler-microsoft-fabric.knowledge-che
 title: Module assessment
 metadata:
   title: Module assessment
-  description: Knowledge check
+  description: Assess Data Wrangler sampling, entry points, generated code, categorical encoding, and consistent feature scaling.
   author: JulianePadrao
   ms.author: jupadrao
-  ms.date: 1/24/2025
+  ms.date: 12/01/2026
   ms.topic: unit
   ms.collection:
     - wwl-ai-copilot
@@ -15,36 +15,58 @@ metadata:
 durationInMinutes: 8
 quiz:
   questions:
-  - content: What type of data does Data Wrangler currently support?
+  - content: "An analyst opens a large Spark DataFrame in Data Wrangler. The preview shows no missing values. Which conclusion is justified?"
     choices:
-    - content: Only Pandas DataFrames.
+    - content: "The complete Spark DataFrame has no missing values."
       isCorrect: false
-      explanation: Incorrect. Data Wrangler supports Pandas DataFrames and Spark DataFrames.
-    - content: Only Spark DataFrames.
-      isCorrect: false
-      explanation: Incorrect. Data Wrangler supports Pandas DataFrames and Spark DataFrames.
-    - content: Both Pandas and Spark DataFrames.
+      explanation: "The interactive grid profiles a pandas sample of the Spark data, so it doesn't establish the missing-value count for the entire dataset."
+    - content: "The selected sample has no missing values, so the full data needs checking."
       isCorrect: true
-      explanation: Correct. Both Pandas and Spark DataFrames are supported.
-  - content: How can you launch Data Wrangler from a Microsoft Fabric notebook?
+      explanation: "Sample statistics describe the selected rows. Full-data Spark checks are needed before extending the conclusion to the whole dataset."
+    - content: "Data Wrangler has already removed all missing values from Spark."
+      isCorrect: false
+      explanation: "Opening a preview doesn't clean the original Spark DataFrame or execute exported transformations."
+  - content: "A notebook cell is still creating a pandas DataFrame, and Data Wrangler can't open. What should the analyst do?"
     choices:
-    - content: By selecting the DataFrame you wish to open in Data Wrangler from the "Data" tab under the notebook ribbon.
+    - content: "Export the unfinished DataFrame to a CSV file first."
+      isCorrect: false
+      explanation: "A CSV export isn't required, and the executing cell must still finish before Data Wrangler can open."
+    - content: "Move the DataFrame to another workspace before opening it."
+      isCorrect: false
+      explanation: "Changing workspaces doesn't address a busy notebook kernel."
+    - content: "Wait for the cell to finish, then select the DataFrame from Home > Data Wrangler."
       isCorrect: true
-      explanation: Correct. Users can launch Data Wrangler directly from a Microsoft Fabric notebook to explore and transform any Pandas DataFrame.
-    - content: By right-clicking on the DataFrame and selecting "Open in Data Wrangler".
-      isCorrect: false
-      explanation: Incorrect. The correct way to launch Data Wrangler from a notebook is by using the "Data" tab under the notebook ribbon.
-    - content: By double-clicking on the DataFrame.
-      isCorrect: false
-      explanation: Incorrect. Double-clicking on the DataFrame won't launch Data Wrangler.
-  - content: What is the purpose of one-hot encoding in machine learning?
+      explanation: "Data Wrangler requires an idle kernel. The Home dropdown lists active DataFrames after the cell completes."
+  - content: "An analyst applies a median fill operation in Data Wrangler, but the original notebook DataFrame still has missing values. What should the analyst do next?"
     choices:
-    - content: To handle missing values in the dataset.
-      isCorrect: false
-      explanation: Incorrect. One-hot encoding doesn't handle missing values. It's used for converting categorical data.
-    - content: To convert categorical data into a format that can be provided to machine learning algorithms to improve prediction accuracy.
+    - content: "Export the cleaning code, review it, and run it to produce a transformed DataFrame."
       isCorrect: true
-      explanation: Correct. One-hot encoding is a process of converting categorical data variables so they can be provided to machine learning algorithms to improve prediction accuracy.
-    - content: To increase the dimensionality of the dataset.
+      explanation: "Apply updates the working preview. The notebook changes only when the exported code runs, and the original variable isn't overwritten automatically."
+    - content: "Close Data Wrangler and assume the original DataFrame now contains the filled values."
       isCorrect: false
-      explanation: Incorrect. While one-hot encoding does increase the dimensionality of the dataset, its primary purpose is to convert categorical data for machine learning algorithms. Increasing dimensionality is a side effect and can sometimes lead to the curse of dimensionality.
+      explanation: "Closing the interface doesn't execute the transformation against the notebook DataFrame."
+    - content: "Rerun the data-loading cell and assume the preview steps are applied to the new data."
+      isCorrect: false
+      explanation: "Loading the source data again doesn't run the cleaning function or apply the saved preview steps."
+  - content: "A pandas column contains values such as Italian|Fine dining, where a row can have multiple labels. Which transformation represents those labels separately?"
+    choices:
+    - content: "Use one category code for each complete text string."
+      isCorrect: false
+      explanation: "A code for the whole string doesn't expose the individual labels shared across rows."
+    - content: "Use Multi-label binarizer with the pipe character as the delimiter."
+      isCorrect: true
+      explanation: "Splitting on the delimiter creates an indicator for each label and allows multiple active indicators in a row."
+    - content: "Use min-max scaling on the complete category text."
+      isCorrect: false
+      explanation: "Min-max scaling operates on numeric measurements, not sets of text labels."
+  - content: "A model uses min-max parameters fitted on training data. A new scoring value exceeds the training maximum. How should the scoring pipeline handle the transformation consistently?"
+    choices:
+    - content: "Refit the minimum and maximum on every scoring batch."
+      isCorrect: false
+      explanation: "Refitting changes the numerical representation between training and scoring, so the model receives inconsistently transformed features."
+    - content: "Reject the feature because scaled values must always remain below one."
+      isCorrect: false
+      explanation: "A value above one is possible when a scoring value exceeds the training maximum and doesn't by itself mean the transformation is invalid."
+    - content: "Reuse the training parameters, accepting that the scaled value can exceed one."
+      isCorrect: true
+      explanation: "The same fitted parameters preserve a consistent representation. Handling out-of-range values is a separate policy rather than a reason to refit on each batch."

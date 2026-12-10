@@ -16,7 +16,7 @@ In both the Azure portal and SQL Server Management Studio, you can configure dat
 
 In the example, there are five columns recommended for classification. The **Information Type** and **Sensitivity label** properties seem consistent with the column name and overall purpose. However, since the recommendations are based on the column name, a column named *column1* that contains email addresses wouldn't be recommended as sensitive personal information.
 
-Columns can also be classified using the sensitivity wizard in SQL Server Management Studio, or by using the `ADD SENSITIVITY CLASSFICATION` T-SQL command as follows.
+Columns can also be classified using the sensitivity wizard in SQL Server Management Studio, or by using the `ADD SENSITIVITY CLASSIFICATION` T-SQL command as follows.
 
 ```sql
 ADD SENSITIVITY CLASSIFICATION TO

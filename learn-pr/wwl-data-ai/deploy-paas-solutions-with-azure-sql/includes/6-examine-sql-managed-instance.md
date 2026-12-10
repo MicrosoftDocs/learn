@@ -15,7 +15,7 @@ While many organizations initially migrate to Azure using IaaS offerings, the pl
 
 ### Azure SQL Managed Instance capabilities
 
-Azure SQL Managed Instance offers a seamless migration path for existing applications by enabling restores from on-premises backups. Unlike Azure SQL Database, which is designed for single database structures, SQL Managed Instance provides a full SQL Server instance, supporting up to 100 databases and granting access to system databases. It also includes features not available in Azure SQL Database, such as cross-database queries, common language runtime (CLR), and the use of SQL Agent through the msdb system database.
+Azure SQL Managed Instance offers a seamless migration path for existing applications by enabling restores from on-premises backups. Unlike Azure SQL Database, which is designed for single database structures, SQL Managed Instance provides an instance that supports multiple user databases and access to system databases. It also includes features not available in Azure SQL Database, such as native cross-database queries, common language runtime (CLR), and the use of SQL Agent through the msdb system database.
 
 When creating an Azure SQL Managed Instance, you can choose between two service tiers: Business Critical and General Purpose. These tiers align with the Azure SQL Database vCore model, as SQL Managed Instances are purchased using this model. The primary differences between the two tiers are that Business Critical includes In-Memory OLTP and provides a readable secondary, features not available in the General Purpose tier. Both tiers offer high availability, with the Business Critical tier using Always On Availability Groups for higher resilience. Additionally, both tiers allow for independent configuration of storage and compute resources.
 
@@ -41,7 +41,7 @@ To learn how to deploy an instance pool for SQL Managed Instance, see [Deploy Az
 
 Azure SQL Managed Instance, as a PaaS service, inherently provides high availability. A standalone SQL Managed Instance offers a 99.99% Service Level Agreement (SLA), ensuring a maximum of 52.60 minutes of downtime per year. The architecture mirrors that of Azure SQL Database: the General Purpose tier uses storage replication for availability, while the Business Critical tier employs multiple replicas for enhanced resilience.
 
-Azure SQL Managed Instance offers auto-failover groups for disaster recovery, protecting the entire managed instance and all its databases. This feature asynchronously replicates data from the primary Azure SQL Managed Instance to a secondary instance, but it's currently limited to the paired Azure region of the primary instance, with only one replica allowed.
+Azure SQL Managed Instance offers failover groups for disaster recovery, replicating all user databases from a primary managed instance to one secondary instance in a different Azure region. The secondary instance doesn't have to be in the paired region, although paired regions are recommended. Instance-level objects, such as logins and SQL Agent jobs, must be synchronized separately.
 
 Similar to Azure SQL Database, auto-failover groups provide read-write and read-only listener endpoints, simplifying connection string management. If there's a failover, the application connection strings are automatically routed to the appropriate instance. However, these endpoints follow slightly different formats. For SQL Managed Instance, the read/write listener endpoint uses `<fog-name>.dns-zone.database.windows.net`, and the read-only listener endpoint uses `<fog-name>.secondary.dns-zone.database.windows.net`. For Azure SQL Database, the corresponding endpoints are `<fog-name>.database.windows.net` and `<fog-name>.secondary.database.windows.net`.
 
@@ -51,15 +51,15 @@ Both the primary and secondary managed instances must be within the same DNS zon
 
 Automatic backups are configured by default for Azure SQL Managed Instance. A key difference between Azure SQL Managed Instance and Azure SQL Database is that with SQL Managed Instance, you can manually create a copy-only backup of a database. These backups must be stored to a URL, as local storage access isn't permitted. Additionally, you can configure long-term retention (LTR) to retain automatic backups for up to 10 years in geo-redundant Azure Blob storage.
 
-Database backups follow the same schedule as Azure SQL Database, and these schedules can't be adjusted.
+Database backups follow this schedule:
 
 - **Full –** Once a week
-- **Differential –** Every 12 hours
+- **Differential –** Every 12 or 24 hours
 - **Transaction Log –** Every 5-10 minutes depending on transaction log usage
 
-Restoring a database to an Azure SQL Managed Instance is similar to the process with Azure SQL Database. You can use Azure portal, PowerShell, or Azure CLI. To restore from one instance to another, both instances must reside within the same Azure subscription and region. Additionally, you can't restore the entire managed instance, only individual databases within the SQL Managed Instance.
+Restoring a database to an Azure SQL Managed Instance is similar to the process with Azure SQL Database. You can use Azure portal, PowerShell, or Azure CLI. Point-in-time restore supports a target instance in the same region, including another subscription in the same tenant. Geo-restore supports recovery in another region when geo-redundant backups are available. These operations restore individual databases, not the entire managed instance.
 
-As with Azure SQL Database, you can't restore over an existing database. You need to drop or rename the existing database before restoring it from backup. Since SQL Managed Instance is a fully functional SQL Server instance, you can execute a `RESTORE` command, which isn't possible with Azure SQL Database. However, as a PaaS service, there are some limitations:
+As with Azure SQL Database, you can't restore over an existing database. Restore to a new database with a different name, without dropping or renaming the existing database first. SQL Managed Instance supports a `RESTORE` command, which isn't possible with Azure SQL Database. However, as a PaaS service, there are some limitations:
 
 - You must restore from a URL endpoint, as local drives aren't accessible.
 - You can use the following options (in addition to specifying the database):
@@ -69,11 +69,11 @@ As with Azure SQL Database, you can't restore over an existing database. You nee
     - VERIFYONLY
 - Backup files containing multiple log files can't be restored
 - Backup files containing multiple backup sets can't be restored
-- Backups containing In-Memory/FILESTREAM can't be restored
+- Backups containing active In-Memory OLTP objects can't be restored to General Purpose. Business Critical supports In-Memory OLTP within its resource limits.
+- Backups containing FILESTREAM data can't be restored.
 
-By default, databases in a managed instance are encrypted using [Transparent Data Encryption (TDE)](/sql/relational-databases/security/encryption/transparent-data-encryption?azure-portal=true) with a Microsoft-managed key. To take a user-initiated copy-only backup, you must disable TDE for the specific database. If a database is encrypted, you can restore it, but you need access to either the certificate or asymmetric key used for encryption. Without these, you can't restore the database to a SQL Managed Instance.
+By default, databases in a managed instance are encrypted using [Transparent Data Encryption (TDE)](/sql/relational-databases/security/encryption/transparent-data-encryption?azure-portal=true) with a Microsoft-managed key. User-initiated copy-only backups aren't supported with service-managed TDE. Use customer-managed TDE or disable TDE before taking a copy-only backup. Restoring an encrypted SQL Server backup requires access to the certificate or asymmetric key used for encryption.
 
 To learn the new features for Azure SQL Managed Instance, see [What's new in Azure SQL Managed Instance?](/azure/azure-sql/managed-instance/doc-changes-updates-release-notes-whats-new?azure-portal=true).
 
 ::: zone-end
-

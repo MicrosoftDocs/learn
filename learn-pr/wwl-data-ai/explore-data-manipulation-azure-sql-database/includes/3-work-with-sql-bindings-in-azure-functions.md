@@ -8,10 +8,7 @@ Depending on the binding mode you're using in your function app, there are exten
 
 ## Understand Azure SQL bindings
 
-There are two recommended modes for creating a C# function.
-
-- The [isolated worker model](/azure/azure-functions/dotnet-isolated-process-guide?azure-portal=true), which is a compiled function that runs in a worker process isolated from the runtime. This model supports C# functions running on both LTS and non-LTS versions of .NET and the .NET Framework.
-- A [C# script](/azure/azure-functions/functions-dotnet-class-library?azure-portal=true), which is primarily used when creating C# functions in the Azure portal.
+Use the [isolated worker model](/azure/azure-functions/dotnet-isolated-process-guide?azure-portal=true) for C# functions. A compiled function runs in a worker process isolated from the runtime. This model supports C# functions running on supported LTS and non-LTS versions of .NET and the .NET Framework.
 
 > [!IMPORTANT]
 > Editing .NET isolated Function Apps is not supported in the Azure portal. Use your local development environment to edit the Function App. 
@@ -31,7 +28,7 @@ The first step is to create a Function App. In this example, we use the Azure po
 
 ## Add connection string
 
-You can add the Azure SQL Database connection string in the left-hand menu of your function app, under the **Settings** section. Select **Environment variables**. On the **Connection strings** tab, select **+ Add** to add a new connection string. Provide a name, enter the connection string value, and select the **SQLAzure** type.
+Add the Azure SQL Database connection string under **Settings** > **Environment variables** in your function app. On the **App settings** tab, add an application setting named `SqlConnectionString` whose value is the database connection string. This name matches `connectionStringSetting` in the following bindings. For local development, add the same key to the `Values` collection in `local.settings.json`. See [Azure SQL binding connections](/azure/azure-functions/functions-bindings-azure-sql#connections).
 
 :::image type="content" source="../media/3-connection-string.png" alt-text="Screenshot showing how to add a connection string for Azure SQL Database on the Azure Function.":::
 
@@ -43,11 +40,12 @@ The function operates in an [input binding mode](/azure/azure-functions/function
 
 In this example, we demonstrate how to create an Azure Function in C# that retrieves a single record from an Azure SQL database. This function is triggered by an HTTP request, making it a practical solution for scenarios where you need to fetch specific data based on user input or other parameters. 
 
-The following code snippet shows a C# function that retrieves a single record from the `Employee` table. The function is triggered by an HTTP request that uses a query string to specify the `EmployeeId`. The query string parameter is case-sensitive.
+The following code snippet shows a C# function that retrieves a single record from the `Employee` table. It uses the `Employee` class defined later in this unit, with a `Guid` identifier. The function is triggered by an HTTP request that uses a query string to specify the `EmployeeId`. The query string parameter is case-sensitive. For the `HttpRequest` and `IActionResult` types, configure [ASP.NET Core integration](/azure/azure-functions/dotnet-isolated-process-guide#aspnet-core-integration) in the isolated worker project.
 
 ```csharp
 using System.Collections.Generic;
 using System.Linq;
+using AzureSQL.Employee;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Functions.Worker;
@@ -79,7 +77,7 @@ namespace AzureSQLSamples
 To trigger and validate the `GetEmployee` function, you need to send an HTTP GET request to the function's endpoint with the `EmployeeId` specified in the query string. You can use many tools to send the HTTP GET request, such as a web browser, Postman, or cURL. To use a web browser, enter the URL in the address bar of your web browser.
 
 ```
-https://<your-function-app>.azurewebsites.net/api/getemployee?EmployeeId=123
+https://<your-function-app>.azurewebsites.net/api/getemployee?EmployeeId=550e8400-e29b-41d4-a716-446655440000
 ```
 
 When the function `GetEmployee` is triggered by an HTTP GET request, the following sequence of events occurs.
@@ -93,7 +91,7 @@ When the function `GetEmployee` is triggered by an HTTP GET request, the followi
 
 The Azure SQL output binding for Azure Functions allows you to write data to an Azure SQL database. 
 
-When you use the Azure SQL output binding, you define the SQL command that you want to execute, such as an `INSERT`, `UPDATE`, or `DELETE` statement. The binding takes care of executing the SQL command with the provided parameters.
+When you use the Azure SQL output binding, specify the target table and return objects whose properties match its columns. The binding uses a T-SQL `MERGE` statement to insert or update rows based on the primary key. It doesn't accept arbitrary SQL commands or perform deletes.
 
 ### Write a single record to an Azure SQL database
 
@@ -119,7 +117,7 @@ namespace AzureSQL.Employee
         // create a new Employee from body object
         // uses output binding to insert new item into Employee table
         [Function("AddEmployee")]
-        public static async Task Run(
+        public static async Task<OutputType> Run(
             [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "AddEmployee")] HttpRequestData req,
                 FunctionContext executionContext)
         {
@@ -185,7 +183,7 @@ An [Azure SQL trigger](/azure/azure-functions/functions-bindings-azure-sql-trigg
 
 The trigger uses [SQL change tracking](/sql/relational-databases/track-changes/work-with-change-tracking-sql-server?azure-portal=true) to detect changes in the table by monitoring and responding to `INSERT`, `UPDATE`, and `DELETE` events efficiently.
 
-It operates on a polling loop that periodically checks for changes and triggers the function accordingly. If multiple changes are made during one polling interval, these changes are applied by the trigger in the order that the changes were originally made.
+It operates on a polling loop that periodically checks for changes and triggers the function accordingly. Changes are processed with the oldest changes first, but multiple changes to the same row between polls are combined into a single entry representing its latest state. The trigger isn't a history of every intermediate row change.
 
 You can configure the `Sql_Trigger_MaxBatchSize` setting to control the number of changes processed at a time, and the `Sql_Trigger_PollingIntervalMs` setting to set the delay between polling intervals.
 
@@ -207,6 +205,8 @@ ENABLE CHANGE_TRACKING;
 Now, let's defines a C# class named `Employee` within the `AzureSQL.Employee` namespace. The `Employee` class represents the structure of an employee record.
 
 ```csharp
+using System;
+
 namespace AzureSQL.Employee
 {
     public class Employee

@@ -22,7 +22,7 @@ The current preview includes two experiences:
 
 Large language models (LLMs) enable developers to create AI-powered applications with a familiar user experience. Using LLMs in applications brings greater value and an improved user experience when the models can access the right data, at the right time, from your application's database. This process is known as Retrieval Augmented Generation (RAG), and Azure SQL Database has many features that support this new pattern, making it a great database to build intelligent applications.
 
-Azure SQL Database offers various options to build intelligent applications, including generating embeddings for RAG with Azure OpenAI, storing and querying vectors, and using Azure AI Search to train LLMs on your data. Additionally, Copilot skills in Azure SQL Database streamline the design, operation, optimization, and health of Azure SQL Database-driven applications.
+Azure SQL Database offers various options to build intelligent applications, including generating embeddings for RAG with Azure OpenAI, storing and querying vectors, and using Foundry IQ (Azure AI Search) to retrieve relevant data for LLM prompts. RAG supplies context at query time rather than training the model on your data. Additionally, Copilot skills in Azure SQL Database streamline the design, operation, optimization, and health of Azure SQL Database-driven applications.
 
 Key concepts for implementing RAG with Azure SQL Database and Azure OpenAI include:
 

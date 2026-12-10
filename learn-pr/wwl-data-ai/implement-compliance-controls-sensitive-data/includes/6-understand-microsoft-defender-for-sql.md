@@ -4,7 +4,7 @@
 
 SQL vulnerability assessment is a service that uses a knowledge base of security rules to flag items that don't comply when they're scanned. It checks your database for security best practices, and providing visibility into your security state, such as misconfigurations, excessive permissions, and exposure of sensitive data.
 
-To see recommendations for SQL Database and SQL Managed Instance, you must enable Microsoft Defender for SQL at the subscription level (recommended). You also need to provide a storage account. Alternatively, you can choose to receive emails with a summary of the scan results.
+To see recommendations for SQL Database and SQL Managed Instance, enable Microsoft Defender for SQL at the subscription level (recommended) or for the individual server or managed instance. Vulnerability assessment express configuration uses Microsoft-managed storage and doesn't require a customer-managed storage account. Classic configuration requires a storage account that you provide.
 
 The vulnerability assessment feature can detect potential risks in your environment, and help you enhance database security. It also provides insight into your security state and actionable steps to resolve security alerts.
 
@@ -12,7 +12,7 @@ To learn more about SQL vulnerability assessment, see [SQL vulnerability assessm
 
 ## Advanced Threat Protection
 
-Advanced Threat Protection monitors the database connections and the queries that are executed in order to detect potentially harmful activities. You can manage and access Advanced Threat Protection via the central Microsoft Defender for SQL portal.
+Advanced Threat Protection monitors the database connections and the queries that are executed in order to detect potentially harmful activities. You can manage and access Advanced Threat Protection through Microsoft Defender for Cloud.
 
 The following threats are supported by Advanced Threat Protection:
 

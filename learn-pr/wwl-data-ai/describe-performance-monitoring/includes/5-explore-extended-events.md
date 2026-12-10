@@ -1,6 +1,6 @@
 The extended events engine in Azure SQL is a lightweight and powerful monitoring system that allows you to capture granular information about activity in your databases and servers. The monitoring solutions on the Azure platform allow you to easily configure powerful monitoring for your environment and provide automated responses to error conditions.
 
-Extended events replace the deprecated SQL Server Profiler by providing enhanced tracing capabilities and exposing extra data (events) that you can monitor. Some examples of issues you might troubleshoot with Extended Events include:
+Extended events provide tracing capabilities and expose data (events) that you can monitor. Some examples of issues you might troubleshoot with Extended Events include:
 
 - Troubleshooting blocking and deadlocking performance issues.
 - Identifying long-running queries.
@@ -48,7 +48,7 @@ ORDER BY obj.object_type,
 
 ## Create extended events session
 
-The following example shows the basic process of creating an extended events session using the *New Session* dialog from SQL Server Management Studio. You can get to this screen by expanding the *Management* node in SSMS, expanding the Extended Events node, select **Sessions**, and then **New Session**.
+The following example shows the basic process of creating a server-scoped extended events session for SQL Server using the *New Session* dialog in SQL Server Management Studio. Expand **Management**, expand **Extended Events**, right-click **Sessions**, and select **New Session**. In Azure SQL Database, sessions are database-scoped, and the **Extended Events** node is under the database instead.
 
 :::image type="content" source="../media/module-66-automation-final-11.png" alt-text="Creating an Extended Events Session":::
 
@@ -87,7 +87,7 @@ Once you have defined an event session, you define a storage target, as shown in
 
 :::image type="content" source="../media/module-66-automation-final-16.png" alt-text="Storage target selection for Extended Events":::
 
-An extended event session has a target, which is a place for the engine to keep track of occurrences of an event. Two of the more common targets are *event file* which is a file on the file system that can store events, and in Azure SQL PaaS offerings this data is written to a blob storage. Another common target is the *ring buffer* which is within SQL Server's memory. The *ring buffer* is most commonly used for live observation of an event session as it’s a circular buffer, and data isn't persisted beyond a session. Most targets process data asynchronously, which means that the event data is written to memory before being persisted to disk. The exception is the Event Tracing for Windows target (ETW), and Event Counter targets, which are processed synchronously.
+An extended event session has a target, which is a place for the engine to keep track of occurrences of an event. Two of the more common targets are *event file* which is a file on the file system that can store events, and in Azure SQL PaaS offerings this data is written to a blob storage. Another common target is the *ring buffer* which is within SQL Server's memory. The *ring buffer* is most commonly used for live observation of an event session as it’s a circular buffer, and data isn't persisted beyond a session. Most targets process data asynchronously. The Event Tracing for Windows (ETW), Event Counter, and Histogram targets process data synchronously.
 
 The following table contains information, and uses for each type of Extended Events target.
 
@@ -97,10 +97,10 @@ The following table contains information, and uses for each type of Extended Eve
 |**Event File**|Writes event session output from memory onto persistent file on disk.|Asynchronous |
 |**Event Pairing**|Many events that generally occur in pairs (for example, lock acquire, lock release), and this collection can be used to identity when those events do no occur in a matched set.|Asynchronous |
 |**Event Tracing for Windows (ETW)**|Used to correlate SQL Server events with the Windows OS event data.|Synchronous |
-|**Histogram**|This is similar to event counter, which counts the occurrences of an event. The difference is that the histogram can count based on a specific event column or action.|Asynchronous |
+|**Histogram**|This is similar to event counter, which counts the occurrences of an event. The difference is that the histogram can count based on a specific event column or action.|Synchronous |
 |**Ring Buffer**|Used to hold data in memory. Data isn't persisted to disk and maybe frequently flushed from the buffer|Asynchronous |
 
-Alternatively, you can create an extended events session using T-SQL. The following T-SQL commands provide an example of how to create an extended events session:
+Alternatively, you can create an extended events session using T-SQL. The following example targets SQL Server on Windows because the ETW target isn't available in Azure SQL Database or Azure SQL Managed Instance. Create the target directory and ensure the SQL Server service account has write access before running it:
 
 ```sql
 IF EXISTS (SELECT * FROM sys.server_event_sessions WHERE name='test_session')

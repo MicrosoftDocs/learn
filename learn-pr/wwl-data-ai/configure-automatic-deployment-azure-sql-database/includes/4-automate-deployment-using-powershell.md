@@ -10,13 +10,13 @@ Some key benefits of PowerShell include:
 - Pipeline for chaining commands
 - In-console help system
 
-PowerShell's core module, the Az PowerShell module, is an open-source set of cmdlets. It allows you to manage Azure resources directly from PowerShell, enabling resource creation, modification, status retrieval, and template-based deployments.
+The Az PowerShell module is an open-source rollup module for managing Azure resources. It allows you to manage Azure resources directly from PowerShell, enabling resource creation, modification, status retrieval, and template-based deployments.
 
 ## Az.Sql PowerShell module
 
 The **Az.Sql** PowerShell module is a subset of the Az PowerShell module, enabling you to manage and deploy Azure SQL resources. With **Az.Sql** cmdlets, you can handle everything from creating databases to configuring geo-replication and full Azure SQL management.
 
-You can use the **Az.Sql** PowerShell module in various environments, including PowerShellGet, Azure Cloud Shell, and an Az PowerShell Docker container.
+You can use the **Az.Sql** PowerShell module in a local PowerShell installation, Azure Cloud Shell, or an Az PowerShell Docker container.
 
 No matter how you use PowerShell, the syntax remains consistent with the verb-noun structure.
 

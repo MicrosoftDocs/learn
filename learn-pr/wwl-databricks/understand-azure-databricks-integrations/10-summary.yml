@@ -2,13 +2,14 @@
 uid: learn.wwl.understand-azure-databricks-integrations.summary
 title: Summary
 metadata:
+  zone_pivot_groups: video-or-text
   title: Summary
-  description: "Summary"
-  ms.date: 10/02/2026
+  description: Review the purposes of the seven integrations and their main conceptual differences in data movement, platform responsibilities, and governance.
+  ms.date: 12/3/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit
   ai-usage: ai-generated
-durationInMinutes: 3
+durationInMinutes: 2
 content: |
   [!include[](includes/10-summary.md)]

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="370" viewBox="0 0 880 370" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif" fill="#172c3c">
+  <title id="title">Diagram that shows two CAs signing certificates and the payroll publisher signing the app update with its own key.</title>
+  <rect width="880" height="370" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#486174"/>
+    </marker>
+    <symbol id="certificate" data-source="CnE_Enterprise/Certificate.svg" viewBox="187 130 446 408" fill="#2a3282">
+      <path d="M382.9,379.5H234.6c-7.7,0-13.7-6-13.7-13.7V212.4h42.8v-42h275.1c7.7,0,13.7,6,13.7,13.7v1.7 c6.9,1.7,14.6,5.1,21.4,7.7v-10.3c0-18.9-15.4-35.1-35.1-35.1H251.8l-51.4,52.3v165.4c0,18.9,15.4,35.1,35.1,35.1h161.1 C390.6,394.1,386.3,387.3,382.9,379.5z"/>
+      <g transform="translate(59.286,-2749.37)">
+        <path transform="translate(1.9875,0)" d="M507.4,3166.4l51.4,77.1l-48-12.9l-13.7,38.6l-51.4-68.6l-38.6,68.6l-18-41.1l-48,12.9l47.1-81.4 c0,0,12.9,22.3,59.1,22.3C494.5,3181.8,507.4,3166.4,507.4,3166.4z"/>
+        <path transform="translate(5.3475,-13.3447)" d="M447.9,3165.5c-45.4,0-82.3-36.8-82.3-81.4c0-44.6,36.8-81.4,82.3-81.4s82.3,36.8,82.3,81.4 C529.4,3128.7,493.4,3165.5,447.9,3165.5z M447.9,3020.7c-35.1,0-64.3,28.3-64.3,63.4s29.1,63.4,64.3,63.4s64.3-28.3,64.3-63.4 S483.1,3020.7,447.9,3020.7z"/>
+        <path transform="translate(0,-8.08875)" d="M452.9,3203.5c-69.4,0-126-55.7-126-124.3s56.6-124.3,126-124.3s126,55.7,126,124.3 C578.9,3146.9,522.3,3203.5,452.9,3203.5z M452.9,2973c-59.1,0-108,48-108,106.3c0,58.3,48,106.3,108,106.3s108-48,108-106.3 C560.9,3020.1,512.9,2973,452.9,2973z"/>
+      </g>
+    </symbol>
+    <symbol id="application" data-source="CnE_Enterprise/Generic app.svg" viewBox="184 157 424 297" fill="#2a3282">
+      <path d="M198.7,172.9v266.1h394.8V172.9H198.7z M573.8,417.5H213.3V228.6h360.5V417.5z"/>
+      <polygon points="247.7,383.1 367.8,383.1 367.8,263 247.7,263"/>
+      <polygon points="410.7,383.1 539.5,383.1 539.5,366 410.7,366"/>
+      <polygon points="410.7,348.8 539.5,348.8 539.5,331.6 410.7,331.6"/>
+      <polygon points="410.7,314.5 539.5,314.5 539.5,297.3 410.7,297.3"/>
+      <polygon points="410.7,280.1 539.5,280.1 539.5,263 410.7,263"/>
+    </symbol>
+  </defs>
+  <text x="32" y="46" font-size="30" font-weight="600">Who signs what in the payroll pilot?</text>
+  <text x="32" y="86" font-size="17" font-weight="600">Signer and key (pilot example)</text>
+  <text x="462" y="86" font-size="17" font-weight="600">What it signs</text>
+
+  <g id="root-step">
+    <rect x="32" y="100" width="348" height="72" rx="8" fill="#f3f8fc" stroke="#9cb6cf"/>
+    <text x="52" y="143" font-size="18" font-weight="700" fill="#165680">01</text>
+    <text x="100" y="131" font-size="22" font-weight="600">Offline root CA</text>
+    <text x="100" y="156" font-size="17">ML-DSA-87 private key</text>
+    <line x1="390" y1="136" x2="451" y2="136" stroke="#486174" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="462" y="100" width="386" height="72" rx="8" fill="#ffffff" stroke="#9cb6cf"/>
+    <use x="482" y="116" width="40" height="40" xlink:href="#certificate" aria-hidden="true"/>
+    <text x="542" y="144" font-size="22" font-weight="600">Issuing CA certificate</text>
+  </g>
+  <g id="issuer-step">
+    <rect x="32" y="186" width="348" height="72" rx="8" fill="#f3f8fc" stroke="#9cb6cf"/>
+    <text x="52" y="229" font-size="18" font-weight="700" fill="#165680">02</text>
+    <text x="100" y="217" font-size="22" font-weight="600">Issuing CA</text>
+    <text x="100" y="242" font-size="17">ML-DSA-65 private key</text>
+    <line x1="390" y1="222" x2="451" y2="222" stroke="#486174" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="462" y="186" width="386" height="72" rx="8" fill="#ffffff" stroke="#9cb6cf"/>
+    <use x="482" y="202" width="40" height="40" xlink:href="#certificate" aria-hidden="true"/>
+    <text x="542" y="230" font-size="22" font-weight="600">Payroll publisher certificate</text>
+  </g>
+  <g id="publisher-step">
+    <rect x="32" y="272" width="348" height="72" rx="8" fill="#eff9f7" stroke="#89b8b2"/>
+    <text x="52" y="315" font-size="18" font-weight="700" fill="#09625a">03</text>
+    <text x="100" y="303" font-size="22" font-weight="600">Payroll publisher</text>
+    <text x="100" y="328" font-size="17">Publisher's own private key</text>
+    <line x1="390" y1="308" x2="451" y2="308" stroke="#486174" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="462" y="272" width="386" height="72" rx="8" fill="#ffffff" stroke="#89b8b2"/>
+    <use x="482" y="288" width="40" height="40" xlink:href="#application" aria-hidden="true"/>
+    <text x="542" y="316" font-size="22" font-weight="600">Payroll app update</text>
+  </g>
+</svg>

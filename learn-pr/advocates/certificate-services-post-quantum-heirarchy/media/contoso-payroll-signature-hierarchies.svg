@@ -1,0 +1,82 @@
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='1040' height='528' viewBox='0 0 1040 528' role='img' aria-labelledby='title' font-family='Segoe UI, Arial, sans-serif'>
+<title id='title'>Diagram that shows Contoso Bakeries keeping its RSA payroll signing hierarchy and adding a separate ML-DSA hierarchy for pilot laptops.</title>
+<rect width='1040' height='528' fill='#ffffff'/>
+<defs><marker id='head' markerUnits='userSpaceOnUse' viewBox='0 0 8 8' refX='7' refY='4' markerWidth='8' markerHeight='8' orient='auto'><path d='M0 0 L8 4 L0 8 Z' fill='#486174'/></marker>
+<symbol id='icon-certificate' data-source='CnE_Enterprise/Certificate.svg' viewBox='187 130 446 408'> <g> </g> <g> <g> <g> <path fill="#2A3282" d="M382.9,379.5H234.6c-7.7,0-13.7-6-13.7-13.7V212.4h42.8v-42h275.1c7.7,0,13.7,6,13.7,13.7v1.7 c6.9,1.7,14.6,5.1,21.4,7.7v-10.3c0-18.9-15.4-35.1-35.1-35.1H251.8l-51.4,52.3v165.4c0,18.9,15.4,35.1,35.1,35.1h161.1 C390.6,394.1,386.3,387.3,382.9,379.5z" /> </g> <g transform="translate(59.286,-2749.37)"> <g transform="translate(1.9875,4.54747E-013)"> <path fill="#2A3282" d="M507.4,3166.4l51.4,77.1l-48-12.9l-13.7,38.6l-51.4-68.6l-38.6,68.6l-18-41.1l-48,12.9l47.1-81.4 c0,0,12.9,22.3,59.1,22.3C494.5,3181.8,507.4,3166.4,507.4,3166.4z" /> </g> <g transform="translate(5.3475,-13.3447)"> <path fill="#2A3282" d="M447.9,3165.5c-45.4,0-82.3-36.8-82.3-81.4c0-44.6,36.8-81.4,82.3-81.4s82.3,36.8,82.3,81.4 C529.4,3128.7,493.4,3165.5,447.9,3165.5z M447.9,3020.7c-35.1,0-64.3,28.3-64.3,63.4s29.1,63.4,64.3,63.4s64.3-28.3,64.3-63.4 S483.1,3020.7,447.9,3020.7z" /> </g> <g transform="translate(-5.79536E-014,-8.08875)"> <path fill="#2A3282" d="M452.9,3203.5c-69.4,0-126-55.7-126-124.3s56.6-124.3,126-124.3s126,55.7,126,124.3 C578.9,3146.9,522.3,3203.5,452.9,3203.5z M452.9,2973c-59.1,0-108,48-108,106.3c0,58.3,48,106.3,108,106.3s108-48,108-106.3 C560.9,3020.1,512.9,2973,452.9,2973z" /> </g> </g> </g> <g> <g> </g> <g> </g> </g> <g> </g> </g> </symbol>
+<symbol id='icon-directory' data-source='CnE_Enterprise/Server directory.svg' viewBox='23 19 37 46'> <g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> <g> <path fill="#2A3282" d="M43.7,21.2h-16c-1.1,0-2,0.9-2,2v39h11v-4h-8v-2h8v-2h-8v-2h8v-6h1v-1h6c0.6,0,1,0,2,0v-22 C45.7,22.1,44.8,21.2,43.7,21.2z M42.7,29.2h-14v-2h14V29.2z" /> </g> <g> <path fill-rule="evenodd" clip-rule="evenodd" fill="#2A3282" d="M44.2,50.1c0.7,0,1.3,0.6,1.3,1.2c0,0.7-0.6,1.2-1.3,1.2 c-0.7,0-1.3-0.6-1.3-1.2C43,50.6,43.5,50.1,44.2,50.1L44.2,50.1z" /> <path fill-rule="evenodd" clip-rule="evenodd" fill="#2A3282" d="M46.5,54.4c-0.2-1-0.3-1.1-1.3-1.3c0,0,0,0-0.1,0 c-0.1,0-0.2,0-0.2,0c-0.1,0.3-0.6,1-0.7,1.2c0,0,0,0,0,0h0h0c0,0,0,0,0,0C44,54,43.5,53.3,43.4,53c0,0-0.1,0-0.2,0 c0,0-0.1,0-0.1,0c-1,0.2-1.1,0.3-1.3,1.3c0,0.2,0,0.3,0,0.4c0,0.4,1.1,0.6,2.3,0.6h0h0c1.3,0,2.3-0.3,2.3-0.6 C46.6,54.7,46.6,54.6,46.5,54.4L46.5,54.4z" /> <path fill-rule="evenodd" clip-rule="evenodd" fill="#2A3282" d="M52.1,50c0.7,0,1.3,0.5,1.3,1.2c0,0.7-0.6,1.2-1.3,1.2 c-0.7,0-1.3-0.5-1.3-1.2C50.9,50.6,51.4,50,52.1,50L52.1,50z" /> <path fill-rule="evenodd" clip-rule="evenodd" fill="#2A3282" d="M54.5,54.4c-0.2-1-0.3-1.1-1.3-1.3c0,0,0,0-0.1,0 c-0.1,0-0.2,0-0.2,0c-0.1,0.3-0.6,1-0.8,1.2c0,0,0,0,0,0h0h0c0,0,0,0,0,0C52,54,51.4,53.3,51.3,53c0,0-0.1,0-0.2,0 c0,0-0.1,0-0.1,0c-1,0.2-1.1,0.3-1.3,1.3c0,0.2,0,0.3,0,0.3c0,0.4,1.1,0.6,2.4,0.6h0h0c1.3,0,2.3-0.3,2.4-0.6 C54.5,54.7,54.5,54.6,54.5,54.4L54.5,54.4z" /> <rect x="49.7" y="57" fill-rule="evenodd" clip-rule="evenodd" fill="#2A3282" width="5" height="1" /> <rect x="49.7" y="59" fill-rule="evenodd" clip-rule="evenodd" fill="#2A3282" width="5" height="1" /> <rect x="41.7" y="57" fill-rule="evenodd" clip-rule="evenodd" fill="#2A3282" width="5" height="1" /> <rect x="41.7" y="59" fill-rule="evenodd" clip-rule="evenodd" fill="#2A3282" width="5" height="1" /> <path fill-rule="evenodd" clip-rule="evenodd" fill="#2A3282" d="M57.7,51.2v-3h-1v-1h-4.8c-1.2,0-2.5,0.4-3.5,0.9H48 c-1.1-0.5-2.3-0.9-3.5-0.9h-4.8v1h-1v14h18.4V60h-0.5v-0.8h1v-3h-1v-1h1v-2.9h-1v-1.1H57.7z M44.7,61.1h-4.3V47.9h4.3 c1.1,0,2.3,0.4,3.3,0.9v13.1C46.9,61.4,45.8,61.1,44.7,61.1z M55.9,61.1h-4.3c-1.1,0-2.3,0.2-3.3,0.7V48.8c1-0.5,2.1-0.9,3.3-0.9 h4.3V61.1z" /> </g> </g> </g> <g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> </g> <g> </g> <g> </g> </symbol>
+<symbol id='icon-publisher' data-source='CnE_Enterprise/Application server.svg' viewBox='207 106 329 377'> <g> </g> <g> </g> <g> </g> <g> <g> <g> <path fill="#2A3282" d="M374.2,118.3H236.9c-9.4,0-17.2,7.7-17.2,17.2v334.8h94.4v-34.3h-68.7v-17.2h68.7v-17.2h-68.7v-17.2h68.7 v-51.5v-8.6h8.6h51.5c5.2,0,8.6,0,17.2,0V135.5C391.4,126,383.6,118.3,374.2,118.3z M365.6,187H245.4v-17.2h120.2 C365.6,169.8,365.6,187,365.6,187z" /> </g> <g> <path fill="#2A3282" d="M326.1,337.2v133h197.4v-133H326.1z M514.1,459.9H333.9v-94.4h180.3V459.9z" /> <polygon fill="#2A3282" points="351,442.8 411.1,442.8 411.1,382.7 351,382.7 " /> <polygon fill="#2A3282" points="432.6,442.8 496.9,442.8 496.9,434.2 432.6,434.2 " /> <polygon fill="#2A3282" points="432.6,425.6 496.9,425.6 496.9,417 432.6,417 " /> <polygon fill="#2A3282" points="432.6,408.4 496.9,408.4 496.9,399.8 432.6,399.8 " /> <polygon fill="#2A3282" points="432.6,391.3 496.9,391.3 496.9,382.7 432.6,382.7 " /> </g> </g> </g> </symbol>
+<symbol id='icon-laptop' data-source='CnE_Enterprise/Laptop computer.svg' viewBox='164 155 465 302'> <g> <g> </g> </g> <g> </g> <g> </g> <g> </g> <g> <path fill="#2A3282" d="M579.7,383.7c0-189.7,0-189.7,0-189.7c0-9.4-8.6-24.9-18.9-24.9c-23.2,0-328.7,0-328.7,0 c-10.3,0-20.6,15.5-20.6,24.9c0,189.7,0,189.7,0,189.7c-36.9,39.5-35.2,39.5-35.2,39.5c0,11.2,10.3,19.7,23.2,19.7 c394,0,394,0,394,0c12.9,0,23.2-9.4,23.2-19.7L579.7,383.7L579.7,383.7L579.7,383.7z M426.9,426.6c-68.7,0-68.7,0-68.7,0 c-3.4,0-6.9-1.7-6.9-3.4c7.7-12.9,7.7-12.9,7.7-12.9c0-1.7,2.6-2.6,6-2.6c54.9,0,54.9,0,54.9,0c2.6,0,5.2,0.9,5.2,2.6 c8.6,12.9,8.6,12.9,8.6,12.9C433.8,425.7,430.3,426.6,426.9,426.6L426.9,426.6z M563.4,382.8c-338.2,0-335.6,0-335.6,0 c0-187.1,0-187.1,0-187.1c0-4.3,4.3-10.3,9.4-10.3c319.3,0,317.6,0,317.6,0c5.2,0,8.6,6,8.6,10.3V382.8L563.4,382.8L563.4,382.8 L563.4,382.8z" /> </g> <g> </g> <g> </g> </symbol>
+<symbol id='icon-server' data-source='CnE_Enterprise/Windows server.svg' viewBox='249 130 279 352'> <g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> </g> <g> <g> <g> <path fill="#00188F" d="M333.5,387.9v-79.6l86.6-13.4V159.5c0-8.7-7.1-15.8-15.8-15.8h-126c-8.7,0-15.8,7.1-15.8,15.8v307.2 h130.7l-59.9-8.7v-22.8h-47.3v-15.8h47.3v-15.8h-47.3v-15.8L333.5,387.9L333.5,387.9z M286.2,191h110.3v15.8H286.2V191z" /> </g> <polygon fill="#00188F" points="420.1,379.3 514.7,379.3 514.7,298.9 420.1,311.5 420.1,379.3 " /> <polygon fill="#00188F" points="412.3,379.3 412.3,312.3 349.3,321 349.3,379.3 412.3,379.3 " /> <polygon fill="#00188F" points="412.3,387.9 349.3,387.9 349.3,444.6 412.3,454.1 412.3,387.9 " /> <polygon fill="#00188F" points="420.1,387.9 420.1,454.9 514.7,468.3 514.7,387.9 420.1,387.9 " /> </g> </g> </symbol>
+</defs>
+<text id='heading' x='40' y='49' font-size='31' font-weight='650' fill='#132e40' data-width='950'>Contoso Bakeries payroll signing</text>
+<rect id='production-tag' x='40' y='78' width='38' height='29' rx='6' fill='#e4f0fb' stroke='none'/>
+<text id='production-number' x='49' y='99' font-size='17' font-weight='700' fill='#164c7b' data-width='23'>01</text>
+<text id='production-heading' x='89' y='100' font-size='23' font-weight='600' fill='#172c3c' data-width='725'>Current: RSA production stays in service</text>
+<g class='card' id='group-rsa-ca'>
+<rect id='rsa-ca-box' x='40' y='122' width='284' height='82' rx='8' fill='#ffffff' stroke='#9cb6cf'/>
+<rect id='rsa-ca-tile' x='53' y='141' width='44' height='44' rx='8' fill='#e4f0fb' stroke='none'/>
+<use id='rsa-ca-icon' x='58' y='146' width='34' height='34' href='#icon-certificate' xlink:href='#icon-certificate' aria-hidden='true'/>
+<text id='rsa-ca-name' x='110' y='158' font-size='20' font-weight='600' fill='#172c3c' data-width='203'>RSA CA hierarchy</text>
+<text id='rsa-ca-detail' x='110' y='182' font-size='15' font-weight='400' fill='#344e60' data-width='204'>Issues publisher certificates</text>
+</g>
+<polyline id='rsa-enroll' class='connector' points='328,163 373,163' fill='none' stroke='#486174' stroke-width='2' stroke-linejoin='round' marker-end='url(#head)'/>
+<g class='card' id='group-rsa-publisher'>
+<rect id='rsa-publisher-box' x='378' y='122' width='284' height='82' rx='8' fill='#ffffff' stroke='#9cb6cf'/>
+<rect id='rsa-publisher-tile' x='391' y='141' width='44' height='44' rx='8' fill='#e4f0fb' stroke='none'/>
+<use id='rsa-publisher-icon' x='396' y='146' width='34' height='34' href='#icon-publisher' xlink:href='#icon-publisher' aria-hidden='true'/>
+<text id='rsa-publisher-name' x='448' y='158' font-size='20' font-weight='600' fill='#172c3c' data-width='203'>Payroll publisher</text>
+<text id='rsa-publisher-detail' x='448' y='182' font-size='15' font-weight='400' fill='#344e60' data-width='204'>Signs production updates</text>
+</g>
+<polyline id='rsa-release' class='connector' points='666,163 711,163' fill='none' stroke='#486174' stroke-width='2' stroke-linejoin='round' marker-end='url(#head)'/>
+<g class='card' id='group-shop'>
+<rect id='shop-box' x='716' y='122' width='284' height='82' rx='8' fill='#ffffff' stroke='#9cb6cf'/>
+<rect id='shop-tile' x='729' y='141' width='44' height='44' rx='8' fill='#e4f0fb' stroke='none'/>
+<use id='shop-icon' x='734' y='146' width='34' height='34' href='#icon-laptop' xlink:href='#icon-laptop' aria-hidden='true'/>
+<text id='shop-name' x='786' y='158' font-size='20' font-weight='600' fill='#172c3c' data-width='203'>Shop laptops</text>
+<text id='shop-detail' x='786' y='182' font-size='15' font-weight='400' fill='#344e60' data-width='204'>Trust the RSA root</text>
+</g>
+<rect id='pilot-tag' x='40' y='239' width='38' height='29' rx='6' fill='#daf1ef' stroke='none'/>
+<text id='pilot-number' x='49' y='260' font-size='17' font-weight='700' fill='#095e58' data-width='23'>02</text>
+<text id='pilot-heading' x='89' y='261' font-size='23' font-weight='600' fill='#172c3c' data-width='725'>Proposed: add a separate ML-DSA pilot</text>
+<g class='card' id='group-root'>
+<rect id='root-box' x='40' y='283' width='284' height='82' rx='8' fill='#ffffff' stroke='#8dbbb6'/>
+<rect id='root-tile' x='53' y='302' width='44' height='44' rx='8' fill='#daf1ef' stroke='none'/>
+<use id='root-icon' x='58' y='307' width='34' height='34' href='#icon-certificate' xlink:href='#icon-certificate' aria-hidden='true'/>
+<text id='root-name' x='110' y='319' font-size='20' font-weight='600' fill='#172c3c' data-width='203'>Offline root CA</text>
+<text id='root-detail' x='110' y='343' font-size='15' font-weight='400' fill='#344e60' data-width='204'>Standalone | ML-DSA-87</text>
+</g>
+<g class='card' id='group-ad'>
+<rect id='ad-box' x='378' y='283' width='284' height='82' rx='8' fill='#ffffff' stroke='#8dbbb6'/>
+<rect id='ad-tile' x='391' y='302' width='44' height='44' rx='8' fill='#daf1ef' stroke='none'/>
+<use id='ad-icon' x='396' y='307' width='34' height='34' href='#icon-directory' xlink:href='#icon-directory' aria-hidden='true'/>
+<text id='ad-name' x='448' y='319' font-size='20' font-weight='600' fill='#172c3c' data-width='203'>Contoso AD domain</text>
+<text id='ad-detail' x='448' y='343' font-size='15' font-weight='400' fill='#344e60' data-width='204'>Domain controller</text>
+</g>
+<polyline id='root-issue' class='connector' points='80,369 80,426' fill='none' stroke='#486174' stroke-width='2' stroke-linejoin='round' stroke-dasharray='5 4' marker-end='url(#head)'/>
+<text id='root-transfer' x='94' y='397' font-size='14' font-weight='400' fill='#344e60' data-width='206'>CA certificate (offline transfer)</text>
+<polyline id='ad-templates' class='connector' points='510,369 510,403 298,403 298,426' fill='none' stroke='#486174' stroke-width='2' stroke-linejoin='round'/>
+<text id='templates' x='319' y='394' font-size='14' font-weight='400' fill='#344e60' data-width='183'>Enrollment templates</text>
+<g class='card' id='group-issuer'>
+<rect id='issuer-box' x='40' y='431' width='284' height='82' rx='8' fill='#ffffff' stroke='#8dbbb6'/>
+<rect id='issuer-tile' x='53' y='450' width='44' height='44' rx='8' fill='#daf1ef' stroke='none'/>
+<use id='issuer-icon' x='58' y='455' width='34' height='34' href='#icon-server' xlink:href='#icon-server' aria-hidden='true'/>
+<text id='issuer-name' x='110' y='467' font-size='20' font-weight='600' fill='#172c3c' data-width='203'>Enterprise issuing CA</text>
+<text id='issuer-detail' x='110' y='491' font-size='15' font-weight='400' fill='#344e60' data-width='204'>ML-DSA-65 | domain-joined</text>
+</g>
+<polyline id='pilot-enroll' class='connector' points='328,472 373,472' fill='none' stroke='#486174' stroke-width='2' stroke-linejoin='round' marker-end='url(#head)'/>
+<g class='card' id='group-pilot-publisher'>
+<rect id='pilot-publisher-box' x='378' y='431' width='284' height='82' rx='8' fill='#ffffff' stroke='#8dbbb6'/>
+<rect id='pilot-publisher-tile' x='391' y='450' width='44' height='44' rx='8' fill='#daf1ef' stroke='none'/>
+<use id='pilot-publisher-icon' x='396' y='455' width='34' height='34' href='#icon-publisher' xlink:href='#icon-publisher' aria-hidden='true'/>
+<text id='pilot-publisher-name' x='448' y='467' font-size='20' font-weight='600' fill='#172c3c' data-width='203'>Payroll publisher</text>
+<text id='pilot-publisher-detail' x='448' y='491' font-size='15' font-weight='400' fill='#344e60' data-width='204'>Signs pilot updates</text>
+</g>
+<polyline id='pilot-release' class='connector' points='666,472 711,472' fill='none' stroke='#486174' stroke-width='2' stroke-linejoin='round' marker-end='url(#head)'/>
+<g class='card' id='group-spares'>
+<rect id='spares-box' x='716' y='431' width='284' height='82' rx='8' fill='#ffffff' stroke='#8dbbb6'/>
+<rect id='spares-tile' x='729' y='450' width='44' height='44' rx='8' fill='#daf1ef' stroke='none'/>
+<use id='spares-icon' x='734' y='455' width='34' height='34' href='#icon-laptop' xlink:href='#icon-laptop' aria-hidden='true'/>
+<text id='spares-name' x='786' y='467' font-size='20' font-weight='600' fill='#172c3c' data-width='203'>Spare pilot laptops</text>
+<text id='spares-detail' x='786' y='491' font-size='15' font-weight='400' fill='#344e60' data-width='204'>Trust RSA and pilot roots</text>
+</g>
+</svg>

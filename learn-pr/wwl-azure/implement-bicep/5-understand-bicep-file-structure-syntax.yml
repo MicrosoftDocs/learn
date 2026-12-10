@@ -4,7 +4,7 @@ title: Understand Bicep file structure and syntax
 metadata:
   title: Understand Bicep File Structure and Syntax
   description: "Learn Bicep syntax including parameters, variables, resources, outputs, modules, and how to define dependencies between resources."
-  ms.date: 10/08/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

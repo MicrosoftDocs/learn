@@ -4,7 +4,7 @@ The `UNION` operator allows two or more query result sets to be combined into a 
 * `UNION ALL` – the combined result set **does** include duplicates.
 
 > [!TIP] 
-> A `NULL` in one set is treated as being equal to a `NULL` in another set.
+> When `UNION` removes duplicate rows, it treats two `NULL` values in corresponding columns as equal. `UNION ALL` retains all rows, including duplicates containing `NULL`.
 
 There are two rules when combining result sets using `UNION`:
 

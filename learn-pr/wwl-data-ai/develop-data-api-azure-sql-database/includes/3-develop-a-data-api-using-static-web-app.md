@@ -10,7 +10,7 @@ Azure Static Web Apps is a service in Azure designed to make it simpler to code 
 :::image type="content" source="../media/3-azure-static-web-apps-overview.png" alt-text="Diagram showing how Azure Static Web Apps eases the deployment of static web apps from repositories." lightbox="../media/3-azure-static-web-apps-overview.png":::
 
 > [!NOTE]
-> The **Database Connections** feature that previously let Azure Static Web Apps host Data API builder (DAB) directly was retired on **November 30, 2025**. The current pattern is to host DAB as a standalone service in Azure Container Apps or Azure App Service (see the next unit), and have your Static Web App front end call that endpoint over HTTPS. For details, see [Database Connections retirement](/azure/static-web-apps/database-overview?azure-portal=true).
+> Host Data API builder (DAB) as a standalone service in Azure Container Apps or Azure App Service, and have your Static Web App front end call its HTTPS endpoint. See [Deploy Data API builder to Azure Container Apps](/azure/data-api-builder/deployment/azure-container-apps), or follow the App Service container deployment in the next unit.
 
 ## Create a static web app
 
@@ -24,12 +24,12 @@ Under **Deployment details**, specify the type of repository that contains your 
 
 ## Deploy the data API separately
 
-Because DAB is no longer hosted inside Azure Static Web Apps, deploy it as its own service. The two supported options are:
+Deploy DAB as its own service, separate from the Static Web App front end. Two supported hosting options are:
 
 - **Azure Container Apps** — recommended for most workloads. Uses the official `mcr.microsoft.com/azure-databases/data-api-builder` container image and integrates with managed identity, Key Vault, and revisions.
 - **Azure App Service** — useful if you already run other web workloads on App Service and want to standardize on it.
 
-The next unit walks through the Azure Container Apps deployment step by step. When the deployment finishes, note the public FQDN of your DAB endpoint — for example, `https://<container-app-name>.<region>.azurecontainerapps.io`. You reference this URL from the Static Web App.
+The next unit describes deployment to Azure App Service. When the deployment finishes, note the default domain of your DAB web app from its **Overview** page. You reference this HTTPS URL from the Static Web App. For the Container Apps alternative, see [Deploy Data API builder to Azure Container Apps](/azure/data-api-builder/deployment/azure-container-apps).
 
 ## Configure the front end to call the DAB endpoint
 
@@ -51,16 +51,16 @@ Once your DAB service is deployed, you can call its REST or GraphQL endpoints fr
 1. **Reference the DAB endpoint from your front-end code.** Store the base URL in a config file or build-time variable, then call the REST or GraphQL endpoint with `fetch`. For example, to read the `Address` entity:
 
     ```javascript
-    const DAB_ENDPOINT = "https://<container-app-name>.<region>.azurecontainerapps.io";
+    const DAB_ENDPOINT = "https://<your-dab-app-default-domain>";
     const response = await fetch(`${DAB_ENDPOINT}/api/Address`);
     const data = await response.json();
     ```
 
 > [!NOTE]
-> To avoid exposing your DAB endpoint to anonymous callers on the public internet, restrict inbound traffic to the Static Web App's outbound IPs, or protect the endpoint with Microsoft Entra ID authentication and validate the caller's token in DAB.
+> These requests originate in each user's browser, not from a Static Web Apps outbound IP address. For nonpublic data, protect the endpoint with [Microsoft Entra ID authentication](/azure/data-api-builder/concept/security/authenticate-entra), send the user's access token with API requests, and configure DAB entity permissions for authenticated callers. CORS isn't an authentication mechanism.
 
 ## Validate access to the API
 
 To validate that the two services work together, browse the Static Web App URL from the [Azure portal](https://portal.azure.com?azure-portal=true) **Essentials** section. Confirm that the page loads and that the browser network log shows successful requests to the DAB endpoint (HTTP 200 responses containing your entity JSON).
 
-You can also test the DAB endpoint directly by opening `https://<container-app-name>.<region>.azurecontainerapps.io/api/Address` in a browser or with `curl` — you should receive a JSON response listing rows from the `Address` table.
+With the anonymous read permissions used in this example, you can also test the DAB endpoint directly by opening `https://<your-dab-app-default-domain>/api/Address` in a browser or with `curl`. You should receive a JSON response listing rows from the `Address` table.

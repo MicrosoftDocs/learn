@@ -6,8 +6,8 @@ metadata:
   title: What is Content Safety
   description: As both user-generated and AI-generated online content grow, there's a need to automatically detect harmful content. Microsoft Foundry Content Safety includes features to detect problem content automatically and at scale.
   ms.date: 10/16/2026
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.topic: unit
 durationInMinutes: 5
 content: |

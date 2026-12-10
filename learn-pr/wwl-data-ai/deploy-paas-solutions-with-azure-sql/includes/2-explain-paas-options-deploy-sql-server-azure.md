@@ -53,9 +53,9 @@ You can purchase vCore databases in three different service tiers as well:
 
 | Service Tier       | Best For                     | Storage Type         | Latency          | Compute Tiers       | Resilience Features                                      | Max Database Size |
 |--------------------|------------------------------|----------------------|------------------|---------------------|---------------------------------------------------------|-------------------|
-| General Purpose    | General-purpose workloads    | Azure premium storage| Higher than BC   | Provisioned, Serverless | N/A                                                     | 4 TB              |
+| General Purpose    | General-purpose workloads    | Azure premium storage| Higher than BC   | Provisioned, Serverless | Built-in high availability using storage redundancy      | 4 TB              |
 | Business Critical  | High-performing workloads    | Local SSDs           | Lowest           | Provisioned          | Built-in read-only replica, highest resilience to failure | 4 TB              |
-| Hyperscale         | Large-scale databases        | Azure premium storage| Varies           | Provisioned          | Unique architecture for scaling                          | 100 TB            |
+| Hyperscale         | Large-scale databases        | Azure premium storage| Varies           | Provisioned, Serverless | Unique architecture for scaling                          | 128 TB            |
 
 The General Purpose service tier offers two compute options: **Provisioned** and **Serverless**. Provisioned resources are preallocated and billed hourly based on vCores configured, ideal for consistent workloads. Serverless resources autoscale based on demand and are billed per second, making it cost-efficient for variable workloads.
 
@@ -65,7 +65,7 @@ The term "Serverless" can be misleading because you still deploy your Azure SQL 
 
 :::image type="content" source="../media/module-22-plan-implement-final-24.png" alt-text="Serverless usage example for Azure SQL Database":::
 
-The setting to control pausing is called the autopause delay, with a minimum value of 60 minutes and a maximum value of seven days. If the database remains idle for that duration, it pauses.
+The setting to control pausing is called the autopause delay. Its minimum is 15 minutes for General Purpose and 60 minutes for Hyperscale, and its maximum is seven days. If the database remains idle for that duration and meets the auto-pause conditions, it pauses.
 
 Once the database is inactive for the specified time, it pauses until a subsequent connection attempt. Configuring a compute autoscaling range and an autopause delay affects database performance and compute costs.
 
@@ -77,7 +77,7 @@ Another difference between serverless and the standard vCore model of Azure SQL 
 
 The image shows the configuration screen for a serverless database in the Azure portal. You have the option to select a minimum as low as half of a vCore and a maximum as high as 16 vCores.
 
-Serverless isn't fully compatible with all the features in Azure SQL Database since some of them require background processes to run constantly, such as:
+Some features prevent a serverless database from auto-pausing. You can use these features with auto-pause disabled:
 
 - Geo-replication
 - Long-term backup retention
@@ -85,25 +85,25 @@ Serverless isn't fully compatible with all the features in Azure SQL Database si
 - The sync database in SQL Data Sync (Data Sync is a service that replicates data between a group of databases)
 
 > [!NOTE]
-> The serverless compute tier is available in both the General Purpose and Hyperscale service tiers of the vCore purchasing model. Auto-pause and auto-resume are currently only supported in the General Purpose tier.
+> The serverless compute tier is available in both the General Purpose and Hyperscale service tiers of the vCore purchasing model. Auto-pause and auto-resume are generally available in General Purpose and are in preview in Hyperscale. For details, see [Auto-pause and auto-resume](/azure/azure-sql/database/serverless-tier-auto-pause-resume).
 
 ## Backups
 
-One of the most important features of the Platform as a Service offering is backups. In this case, the system automatically performs backups without any intervention from you. Azure blob geo-redundant storage stores these backups, and by default, retains them for between 7 and 35 days, depending on the service tier of the database. Basic and vCore databases default to seven days of retention, and administrators can adjust this value for vCore databases. You can extend the retention time by configuring long-term retention (LTR), allowing you to retain backups for up to 10 years.
+Azure SQL Database automatically performs backups without any intervention from you. By default, new databases use geo-redundant backup storage and retain backups for seven days. You can configure short-term retention from one to 35 days, except for Basic databases, which support one to seven days. You can extend the retention time by configuring long-term retention (LTR), allowing you to retain backups for up to 10 years.
 
-In order to provide redundancy, you're also able to use read-accessible geo-redundant blob storage. This storage would replicate your database backups to a secondary region of your preference. It would also allow you to read from that secondary region if needed. Manual backups of databases aren't supported, and the platform will deny any request to do so.
+Geo-redundant backup storage replicates backups to the Azure paired region, not a secondary region that you select. You can use geo-restore to recover a database from these backups in another supported region. Manual backups aren't supported in Azure SQL Database.
 
-Database Backups are taken on a given schedule:
+For General Purpose and Business Critical databases, backups follow this schedule. Hyperscale uses snapshot-based backups instead:
 
 - **Full –** Once a week
-- **Differential –** Every 12 hours
+- **Differential –** Every 12 or 24 hours, depending on the configured frequency
 - **Log –** Every 5-10 minutes depending on transaction log activity
 
 This backup schedule should meet the needs of most recovery point/time objectives (RPO/RTO), however, each customer should evaluate whether they meet your business requirements.
 
-There are several options available for restoring a database. Due to the nature of Platform as a Service, you can't manually restore a database using conventional methods, such as issuing the T-SQL command `RESTORE DATABASE`.
+There are several options available for restoring an Azure SQL Database. You can't issue the T-SQL command `RESTORE DATABASE` in Azure SQL Database.
 
-Regardless of which restore method is implemented, it isn't possible to restore over an existing database. If a database needs to be restored, the existing database must be dropped or renamed prior to initiating the restore process. Furthermore, keep in mind that depending on the platform service tier, restore times aren't guaranteed and could fluctuate. It's recommended that you test the restore process to obtain a baseline metric on how long a restore could potentially take.
+Regardless of which restore method is implemented, it isn't possible to restore over an existing database. Restore to a new database with a different name. You don't need to drop or rename the existing database first. Furthermore, keep in mind that depending on the platform service tier, restore times aren't guaranteed and could fluctuate. It's recommended that you test the restore process to obtain a baseline metric on how long a restore could potentially take.
 
 - **Restore using the Azure portal –** Using the Azure portal you have the option of restoring a database to the same logical server for Azure SQL Database, or you can use the restore to create a new database on a new server in any Azure region.
 
@@ -127,4 +127,3 @@ You can initiate a failover either manually by the user or programmatically by t
 [Failover groups](/azure/azure-sql/database/failover-group-sql-db?azure-portal=true) are built on top of the technology used in geo-replication but provide a single endpoint for connection. The major reason for using failover groups is that they provide endpoints that can be utilized to route traffic to the appropriate replica. Your application can then connect after a failover without connection string changes.
 
 ::: zone-end
-

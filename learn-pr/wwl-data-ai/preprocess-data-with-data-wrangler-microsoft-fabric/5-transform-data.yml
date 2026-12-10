@@ -3,14 +3,14 @@ uid: learn-wwl.preprocess-data-with-data-wrangler-microsoft-fabric.transform-dat
 title: Transform data with operators
 metadata:
   title: Transform data with operators
-  description: Learn how to transform data with operators in Data Wrangler.
+  description: Encode categories, scale numerical features, and reuse consistent transformation parameters and schemas.
   author: JulianePadrao
   ms.author: jupadrao
-  ms.date: 1/24/2025
+  ms.date: 12/01/2026
   ms.topic: unit
   ms.collection:
     - wwl-ai-copilot
 
-durationInMinutes: 7
+durationInMinutes: 9
 content: |
   [!include[](includes/5-transform-data.md)]

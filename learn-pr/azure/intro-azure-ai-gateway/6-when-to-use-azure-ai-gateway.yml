@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.intro-azure-ai-gateway.when-to-use-azure-ai-gateway
+title: When to use Azure AI Gateway
+metadata:
+  title: When to use Azure AI Gateway
+  description: Apply workload and organizational criteria to decide whether Azure AI Gateway, direct model access, Azure API Management, or both products fit your needs.
+  ms.date: 12/02/2026
+  author: vrapolinario
+  ms.author: viniap
+  ms.topic: unit
+durationInMinutes: 4
+content: |
+  [!include[](includes/6-when-to-use-azure-ai-gateway.md)]

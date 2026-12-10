@@ -27,7 +27,7 @@ metadata:
   description: GitHub Copilot is an AI-powered coding assistant that helps you write, understand, refactor, and maintain code directly from your editor and chat interface.
   author: a-a-ron
   ms.author: aastewar
-  ms.date: 09/12/2024
+  ms.date: 11/27/2026
   ms.update-cycle: 180-days
   ms.service: github-copilot
   ms.topic: module

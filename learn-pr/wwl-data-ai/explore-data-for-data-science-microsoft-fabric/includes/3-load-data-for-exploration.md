@@ -1,74 +1,69 @@
-Loading and exploring data are the first steps in any data science project. They involve understanding the data’s structure, content, and source, which are crucial for subsequent analysis.
+Before analyzing a dataset, identify its source, structure, and access requirements. A Fabric [lakehouse](/fabric/data-engineering/lakehouse-overview) stores files and tables that you can explore from a notebook. You can also access supported external data through [OneLake shortcuts](/fabric/onelake/onelake-shortcuts), without first copying all of it into the lakehouse.
 
-After connecting to a data source, you can save the data into a Microsoft Fabric [**lakehouse**](/fabric/data-engineering/lakehouse-overview/?azure-portal=true). You can use the lakehouse as a central location to store any structured, semi-structured, and unstructured files. You can then easily connect to the lakehouse whenever you want to access your data for exploration or transformation.
+Consider customer loyalty data that a data engineer prepares for analysis. You need to inspect its columns, confirm data types, and check values before deciding how to use it in a model.
 
-## Load data using notebooks
+## Attach a lakehouse and choose a path
 
-Notebooks in Microsoft Fabric facilitate the process of handling your data assets. Once your data assets are located in the lakehouse, you can easily generate code within the notebook to ingest these assets. 
+For the following examples, use a Spark notebook with PySpark and attach a lakehouse as the **default lakehouse**. You need permission to read and write its Files area. If you change the default lakehouse while a session is running, restart the session.
 
-Consider a scenario where a data engineer has already transformed customer data and stored it in the lakehouse. A data scientist can easily load the data using notebooks for further exploration to build a machine learning model. This enables work to start immediately, whether that involves additional data manipulations, exploratory data analysis, or model development.
+Use a path that matches the API:
 
-Let's create a sample parquet file to illustrate the load operation. The following PySpark code creates a dataframe of customer data and writes it to a Parquet file in the lakehouse.
+| API | Path for the sample in the default lakehouse |
+| --- | --- |
+| Spark file reader or writer | `Files/exploration-demo/customers` |
+| pandas file API in a Spark notebook | `/lakehouse/default/Files/exploration-demo/customers` |
 
-[Apache Parquet](https://parquet.apache.org/?azure-portal=true) is an open-source, column-oriented data storage format. It’s designed for efficient data storage and retrieval, and is known for its high performance and compatibility with many data processing frameworks.
+For another lakehouse, copy its ABFS path from the lakehouse explorer rather than assuming a relative path points to it. You can also generate loading code from a file or table in the explorer and inspect the generated API and path.
+
+For more information about pandas access and memory limits, see [Read and write data with pandas](/fabric/data-science/read-write-pandas).
+
+## Create and load sample data
+
+The following code creates four sample customer records and writes them as Parquet data in the default lakehouse. Parquet is a column-oriented file format supported by Spark.
+
+> [!IMPORTANT]
+> This example uses overwrite mode so you can rerun it. It replaces data only in the sample directory `Files/exploration-demo/customers`. Don't point it at a directory containing data you need to preserve.
 
 ```python
-from pyspark.sql import Row
-
-Customer = Row("firstName", "lastName", "email", "loyaltyPoints")
-
-customer_1 = Customer('John', 'Smith', 'john.smith@contoso.com', 15)
-customer_2 = Customer('Anna', 'Miller', 'anna.miller@contoso.com', 65)
-customer_3 = Customer('Sam', 'Walters', 'sam@contoso.com', 6)
-customer_4 = Customer('Mark', 'Duffy', 'mark@contoso.com', 78)
-
-customers = [customer_1, customer_2, customer_3, customer_4]
-df = spark.createDataFrame(customers)
-
-df.write.parquet("<path>/customers")
+customers = spark.createDataFrame(
+    [(1, 15), (2, 65), (3, 6), (4, 78)],
+    ["customerId", "loyaltyPoints"]
+)
+sample_path = "Files/exploration-demo/customers"
+customers.write.mode("overwrite").parquet(sample_path)
 ```
 
-To generate the path for your Parquet file, select the ellipsis in the lakehouse explorer, and then choose either **Copy ABFS path** or **Copy relative path for Spark**. If writing Python code, you can use either the **Copy File API** or **Copy ABFS path** option.
-
-:::image type="content" border="false" source="../media/3-copy-path-lakehouse.png" alt-text="Screenshot of the copy path options on the lakehouse explorer.":::
-
-The following code loads the parquet file into a DataFrame. 
+Read the saved Parquet data into a Spark DataFrame:
 
 ```python
-df = spark.read.parquet("<path>/customers")
-
+df = spark.read.parquet(sample_path)
+df.printSchema()
 display(df)
 ```
 
-Alternatively, you can also generate the code to load the data in the notebook automatically. Choose the data file, then select **Load data**. After that, you’ll need to choose the API you wish to use.
+Check that the result contains four rows and the expected `customerId` and `loyaltyPoints` columns. Inspecting the schema helps you identify unexpected types before applying statistics or transformations.
 
-While the parquet file in the previous example is stored in the lakehouse, it's also possible to load data from external sources like Azure Blob Storage.
+Spark also provides `spark.read.csv`, `spark.read.json`, and `spark.read.text` for other formats. CSV files often require options for headers and a schema; don't assume that a column containing digits is already a numeric column.
 
-```Python
-blob_account_name = ""
-blob_container_name = ""
-blob_relative_path = ""
-blob_sas_token = ""
+## Choose Spark or pandas for exploration
 
-wasbs = f'wasbs://{blob_container_name}@{blob_account_name}.blob.core.windows.net/{blob_relative_path}?{blob_sas_token}'
+Spark DataFrames support distributed processing. pandas operates in the notebook's Python process, so the data must fit in that process's memory.
 
-df = spark.read.parquet(wasbs)
-df.show()
-
-```
-
-You can follow similar steps to load other file types like `.csv`, `.json`, and `.txt` files. Just replace the `.parquet` method with the appropriate method for your file type, for example:
+For the small sample, convert selected columns to pandas:
 
 ```python
-# For CSV files
-df_csv = spark.read.csv('<path>')
-
-# For JSON files
-df_json = spark.read.json('<path>')
-
-# For text files
-df_text = spark.read.text('<path>')
+customer_sample = (
+    df.select("customerId", "loyaltyPoints")
+    .limit(1000)
+    .toPandas()
+)
+print(customer_sample.describe())
 ```
 
-> [!Tip]
-> Learn more about how to [ingest and orchestrate data from various sources with Microsoft Fabric](/training/paths/ingest-data-with-microsoft-fabric/?azure-portal=true).
+`toPandas()` collects the Spark result into driver memory. For larger datasets, filter, aggregate, or sample in Spark before converting. A row limit bounds the row count, but doesn't guarantee a representative sample or a fixed memory size. For example, a few rows with large text or binary columns can still require substantial memory.
+
+## Explore an optional Power Query route
+
+[Power Query in notebooks (preview)](/fabric/data-engineering/notebookutils/notebookutils-power-query) provides another route for analysts who already use Power Query M. You can execute an M query with `notebookutils.powerquery.executeQuery`; a single query name returns a PySpark DataFrame for further exploration.
+
+The preview supports read-only queries and can use existing Fabric connections, subject to their permissions and supported connection types. It doesn't replace the Spark examples in this module, and the exercise doesn't require it.

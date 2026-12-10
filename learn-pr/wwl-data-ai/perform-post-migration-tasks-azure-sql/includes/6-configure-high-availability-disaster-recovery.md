@@ -6,9 +6,9 @@ Next, we'll explore the specific solutions for disaster recovery and high availa
 
 ## Continuous backup
 
-Azure SQL Database ensures regular and [continuous backups](/azure/azure-sql/database/automated-backups-overview) of databases, which are then replicated to a read-access geo-redundant storage (RA-GRS).
+Azure SQL Database provides [automated backups](/azure/azure-sql/database/automated-backups-overview), with backup storage redundancy determined by the database's configuration. Geo-redundant storage supports recovery to another region; locally redundant and zone-redundant storage keep backups within the primary region.
 
-Weekly full backups, differential backups every 12 to 24 hours, and transaction log backups every 5 to 10 minutes are part of the automated backup strategy. For extended backup availability (up to 10 years), long-term retention (LTR) can be configured for both single and pooled databases.
+For service tiers other than Hyperscale, weekly full backups, differential backups every 12 to 24 hours, and transaction log backups approximately every 10 minutes are part of the automated backup strategy. Hyperscale uses storage snapshots instead. For extended backup availability (up to 10 years), long-term retention (LTR) can be configured for both single and pooled databases.
 
 ### Long-term retention (LTR)
 
@@ -22,9 +22,9 @@ For more information about long-term retention, see [Long-term retention - Azure
 
 ## Geo-restore
 
-Backups for SQL Database and SQL Managed Instance are geo-redundant by default. This allows you to easily restore databases to a different geographical region, a feature that is useful for less stringent disaster recovery scenarios.
+Geo-restore for SQL Database and SQL Managed Instance requires geo-redundant backups. Verify the configured backup storage redundancy rather than assuming that every database has backups available in another region. Geo-restore is useful for less stringent disaster recovery scenarios.
 
-Backup storage is billed apart from regular database files storage. However, when provisioning a SQL Database, the backup storage is created with the maximum size of the data tier selected for your database at no extra cost.
+Backup storage charges depend on the purchasing model, service tier, redundancy, and retention. In the DTU model, point-in-time restore backup storage is included in the database price. In the vCore model for non-Hyperscale databases, backup storage up to the configured maximum data storage is included, and excess usage is billed separately. LTR storage is billed separately.
 
 The duration of a geo-restore operation can be affected by several underlying components including the size of the database, the number of transaction logs involved in a restore operation, and the amount of simultaneous restore requests being processed in the target region.
 
@@ -60,13 +60,13 @@ Once the secondary replica is established, you have the option to manually initi
 In certain scenarios, you may need to configure a secondary replica on a different subscription than the primary database. This is where the feature of cross-subscription geo-replication comes into play. 
 
 >[!NOTE]
-> Cross-subscription geo-replication is only available programmatically.
+> You can configure cross-subscription geo-replication in the Azure portal when both subscriptions are in the same Microsoft Entra tenant. For subscriptions in different tenants, use SQL authentication and T-SQL.
 
 To learn more about the steps required to configure a cross-subscription geo-replication, see [Cross-subscription geo-replication](/azure/azure-sql/database/active-geo-replication-overview#cross-subscription-geo-replication).
 
-## Auto failover groups
+## Failover groups
 
-An [auto-failover group](/azure/azure-sql/database/auto-failover-group-sql-db) is a high availability feature supported by both Azure SQL Database and Azure SQL Managed Instance. Auto-failover groups let you manage how databases are replicated to another region, and how failover could happen. The name assigned to the auto-failover group must be unique within the **.database.windows.net* domain. 
+A [failover group](/azure/azure-sql/database/failover-group-sql-db) is a disaster recovery feature supported by both Azure SQL Database and Azure SQL Managed Instance. Failover groups let you manage how databases are replicated to another region, and how failover happens. For SQL Database, the failover group name must be unique within the **.database.windows.net** domain.
 
 An auto-failover group can include multiple databases. Both the primary and secondary have the same database size.
 
@@ -74,16 +74,20 @@ An auto-failover group can include multiple databases. Both the primary and seco
 
 Auto-failover groups provide AG-like functionality called a listener, which allows both read-write and read-only activity. There are two different types of listeners: one for read-write and one for read-only traffic. Behind the scenes in a failover, DNS is updated so clients are able to point to the abstracted listener name and not need to know anything else. The database server containing the read-write copies is the primary, and the server that is receiving the transactions from the primary is a secondary.
 
-There are two different policies for auto-failover groups.
+Failover groups support two failover policies.
 
 | Policy Type | Description |
 |-------------|-------------|
-| **Automatic** | When a failure is detected, the system triggers a failover automatically by default. However, if needed, you can disable the automatic failover. |
-| **Read-only** | During a failover, the engine disables the read-only listener by default to maintain the performance of the new primary when the secondary is down. However, you can change this behavior to allow both types of traffic after a failover. |
+| **Customer managed (manual)** | You decide when to initiate failover. This is the recommended policy. |
+| **Microsoft managed (automatic)** | Microsoft can initiate forced failover during a widespread regional outage after the configured grace period. It isn't triggered for every individual database failure. |
+
+The read-only listener has a separate failover setting. By default, it doesn't redirect read-only traffic to the primary when the secondary is unavailable.
+
+Existing client connections can be interrupted during failover. Applications must retry connections to the unchanged listener endpoint, which resolves to the new primary.
 
 Failover is a process that can be manually initiated, even when automatic failover is enabled. However, the type of failover can influence whether data loss occurs. For instance, an unplanned failover might lead to data loss if it's forced and the secondary database hasn't fully synchronized with the primary.
 
-The `GracePeriodWithDataLossHours` determines the duration Azure waits before initiating a failover, with the default value set to one hour. If your Recovery Point Objective (RPO) is stringent and data loss isn't an option, you can set this value higher. While this means Azure waits longer before initiating a failover, it could potentially reduce data loss as it provides more time for the secondary database to synchronize fully with the primary.
+For Microsoft-managed failover, `GracePeriodWithDataLossHours` sets the minimum time Azure waits before initiating a forced failover, with a minimum of one hour. A longer grace period can allow more time for replication to recover, but it doesn't guarantee zero data loss or a specific recovery time.
 
 >[!NOTE]
 > The secondary database is created automatically through a process known as seeding, which can take time depending on the database size. So, it's important to plan ahead, considering factors like network speed.

@@ -4,7 +4,7 @@ title: Examine Kusto Query Language (KQL)
 metadata:
   title: Examine Kusto Query Language (KQL)
   description: "Examine Kusto Query Language (KQL) for querying and analyzing large volumes of telemetry data in Azure Monitor and Log Analytics."
-  ms.date: 10/13/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

@@ -1,0 +1,58 @@
+### YamlMime:ModuleUnit
+uid: learn.intro-azure-ai-gateway.knowledge-check
+title: Module assessment
+metadata:
+  title: Module Assessment
+  description: Apply your understanding of Azure AI Gateway to scenarios involving model changes, tool permissions, estimated spend, and product selection.
+  ms.date: 12/02/2026
+  author: vrapolinario
+  ms.author: viniap
+  ms.topic: unit
+durationInMinutes: 4
+quiz:
+  title: Check your understanding
+  questions:
+    - content: Your application calls a chat model through an alias. The platform team wants to replace its backend deployment. What should the team do before directing production traffic to the replacement?
+      choices:
+        - content: Register the replacement and assume that using the same alias preserves all model behavior.
+          isCorrect: false
+          explanation: An alias preserves a callable name, not the backend's API compatibility or response behavior. You still need to evaluate the replacement.
+        - content: Verify the replacement's API compatibility and application behavior, then update the alias mapping.
+          isCorrect: true
+          explanation: Aliases separate the application-facing name from backend configuration, but changing models still requires compatibility and quality testing.
+        - content: Give every application the replacement provider's credentials before updating the alias.
+          isCorrect: false
+          explanation: The gateway separates caller access from backend credentials. Applications don't need provider credentials merely because an alias points to a different backend.
+    - content: An agent can invoke a published tool through a shared backend connection. Its user has fewer permissions in the backend system than that shared connection. Which access assumption is appropriate?
+      choices:
+        - content: The shared backend connection's permissions can determine what the tool can do, so its scope needs review.
+          isCorrect: true
+          explanation: Caller access to the gateway and gateway access to the backend are separate. A shared connection doesn't automatically enforce the signed-in user's backend permissions.
+        - content: The gateway automatically intersects the shared connection's permissions with the user's backend permissions.
+          isCorrect: false
+          explanation: You can't assume user-specific authorization with a shared backend connection. Review the backend authentication design and supported identity options.
+        - content: Publishing the tool grants the user an Azure management role on the backend resource.
+          isCorrect: false
+          explanation: Runtime tool access doesn't grant Azure management permissions. Management access and backend authorization are separate relationships.
+    - content: Your finance team wants to use gateway estimated model-spend controls as the authoritative record of provider charges. How should you respond?
+      choices:
+        - content: Treat estimates as final charges once all applications use a model alias.
+          isCorrect: false
+          explanation: Model aliases organize routing. They don't turn gateway estimates into provider billing records.
+        - content: Replace spend estimates with request counts because each request has the same cost.
+          isCorrect: false
+          explanation: Request counts alone don't establish cost. Model choice and consumption can differ between requests.
+        - content: Use gateway estimates for consumption governance and reconcile actual charges against provider billing.
+          isCorrect: true
+          explanation: Estimated spend helps you govern usage, but provider billing remains the source for actual charges.
+    - content: Your organization already manages partner-facing business APIs in Azure API Management. A platform team now needs shared access controls for AI models and agent tools. Which approach best fits these requirements?
+      choices:
+        - content: Migrate all business APIs to Azure AI Gateway before introducing governed model access.
+          isCorrect: false
+          explanation: Azure AI Gateway focuses on model and tool traffic. Adopting it doesn't require moving an existing API lifecycle management program.
+        - content: Retain Azure API Management for business APIs and evaluate Azure AI Gateway for model and tool traffic.
+          isCorrect: true
+          explanation: The products are complementary. You can preserve comprehensive API management while adopting dedicated AI traffic governance.
+        - content: Keep all new AI traffic outside gateway controls because Azure API Management is already deployed.
+          isCorrect: false
+          explanation: An existing API Management deployment doesn't prevent adopting Azure AI Gateway. Evaluate governance needs and product fit for the new workload.

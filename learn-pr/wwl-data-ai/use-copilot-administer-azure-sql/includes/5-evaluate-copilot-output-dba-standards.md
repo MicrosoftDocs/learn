@@ -31,7 +31,7 @@ That grant gives `MonitoringServiceAccount` execute permission on every procedur
 GRANT EXECUTE ON OBJECT::dbo.usp_CollectHealthMetrics TO MonitoringServiceAccount;
 ```
 
-Apply the smallest scope that satisfies the requirement. Grant on the object, not the schema, unless schema-level access is explicitly required and documented. The same principle applies to database roles. Don't add a service account to `db_owner` when `db_executor` or a custom role covers the actual need.
+Apply the smallest scope that satisfies the requirement. Grant on the object, not the schema, unless schema-level access is explicitly required and documented. The same principle applies to database roles. Don't add a service account to `db_owner` when a narrowly scoped custom role covers the need. `db_executor` isn't a built-in fixed database role.
 
 ## Performance baseline comparison
 
@@ -47,7 +47,7 @@ For any Copilot-generated query or stored procedure:
 > [!TIP]
 > For any Copilot-generated index recommendation, test the index against your real production data distribution in a nonproduction copy before you apply it. Estimated impact shown by DMVs like `sys.dm_db_missing_index_details` is based on cached plan statistics, not a simulation of your full workload.
 
-When you review execution plans for Copilot-generated queries, look for table scans, implicit type conversions in predicates, and parameter sniffing behavior if the query uses parameters. Copilot can't see your statistics, but you can.
+When you review execution plans, look for table scans, implicit type conversions in predicates, and parameter-sensitive behavior. Copilot's access to runtime evidence depends on the selected context and tools. Even when agent tools retrieve plans or statistics, independently validate the interpretation and the proposed change.
 
 ## Security review
 
@@ -55,7 +55,7 @@ Check every Copilot-generated script for these security risks before it moves to
 
 1. **No hardcoded credentials or connection strings.** Copilot sometimes includes placeholder connection strings in generated scripts. Those placeholders can be committed to source control accidentally. If you see a connection string in generated output, remove it before saving.
 
-2. **No unparameterized dynamic SQL.** If Copilot generates `EXEC ('SELECT * FROM ' + @tableName)`, flag it for SQL injection risk. The correct pattern uses [`sp_executesql`](/sql/relational-databases/system-stored-procedures/sp-executesql-transact-sql?azure-portal=true) with a parameterized statement. Dynamic SQL is sometimes necessary, but it must always be parameterized.
+2. **No unchecked dynamic SQL.** Parameterize data values with [`sp_executesql`](/sql/relational-databases/system-stored-procedures/sp-executesql-transact-sql?azure-portal=true). Parameters can't stand in for table or column identifiers. If an identifier must be dynamic, validate it against an allow list and delimit each identifier with `QUOTENAME`. Don't concatenate untrusted input into a statement.
 
 3. **No `NOLOCK` hints on write-sensitive tables.** Copilot occasionally adds `WITH (NOLOCK)` to improve query performance. Before you accept that hint, verify that dirty reads are acceptable for the specific query. `NOLOCK` on financial or audit data is rarely appropriate.
 

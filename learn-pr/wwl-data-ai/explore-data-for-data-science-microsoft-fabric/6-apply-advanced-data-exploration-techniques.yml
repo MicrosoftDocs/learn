@@ -3,10 +3,10 @@ uid: learn-wwl.explore-data-for-data-science-microsoft-fabric.apply-advanced-dat
 title: Apply advanced data exploration techniques
 metadata:
   title: Apply advanced data exploration techniques
-  description: Learn how to apply advanced data exploration techniques with Microsoft Fabric notebooks.
+  description: Use correlation and scaled principal component analysis to explore measurement features in Microsoft Fabric notebooks.
   author: JulianePadrao
   ms.author: jupadrao
-  ms.date: 5/15/2025
+  ms.date: 12/01/2026
   ms.topic: unit
   ms.collection:
     - wwl-ai-copilot

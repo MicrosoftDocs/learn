@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="624" viewBox="0 0 1024 624" role="img" aria-labelledby="troubleshooting-title"
+     font-family="Segoe UI, Arial, sans-serif" fill="#172b3b">
+  <title id="troubleshooting-title">Diagram that shows six patching problems, what to investigate first, and when to defer, cancel, escalate, or recover.</title>
+  <defs>
+    <!-- Azure-Icons: compute/10021-icon-service-Virtual-Machine.svg -->
+    <symbol id="vm" viewBox="0 0 18 18">
+      <defs>
+        <linearGradient id="screen" x1="8.88" y1="12.21" x2="8.88" y2=".21" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#0078d4"/><stop offset=".82" stop-color="#5ea0ef"/>
+        </linearGradient>
+        <linearGradient id="stand" x1="8.88" y1="16.84" x2="8.88" y2="12.21" gradientUnits="userSpaceOnUse">
+          <stop offset=".15" stop-color="#ccc"/><stop offset="1" stop-color="#707070"/>
+        </linearGradient>
+      </defs>
+      <rect x="-.12" y=".21" width="18" height="12" rx=".6" fill="url(#screen)"/>
+      <polygon points="11.88 4.46 11.88 7.95 8.88 9.71 8.88 6.21 11.88 4.46" fill="#50e6ff"/>
+      <polygon points="11.88 4.46 8.88 6.22 5.88 4.46 8.88 2.71 11.88 4.46" fill="#c3f1ff"/>
+      <polygon points="8.88 6.22 8.88 9.71 5.88 7.95 5.88 4.46 8.88 6.22" fill="#9cebff"/>
+      <polygon points="5.88 7.95 8.88 6.21 8.88 9.71 5.88 7.95" fill="#c3f1ff"/>
+      <polygon points="11.88 7.95 8.88 6.21 8.88 9.71 11.88 7.95" fill="#9cebff"/>
+      <path d="M12.49,15.84c-1.78-.28-1.85-1.56-1.85-3.63H7.11c0,2.07-.06,3.35-1.84,3.63a1,1,0,0,0-.89,1h9A1,1,0,0,0,12.49,15.84Z" fill="url(#stand)"/>
+    </symbol>
+  </defs>
+  <rect x="0" y="0" width="1024" height="624" fill="#ffffff"/>
+  <use xlink:href="#vm" x="32" y="18" width="42" height="42"/>
+  <text x="89" y="49" font-size="29" font-weight="600">Troubleshoot the first failed condition</text>
+
+  <text x="32" y="91" font-size="21" font-weight="600">1. Resolve readiness problems before scheduling</text>
+  <g id="source">
+    <rect x="32" y="105" width="468" height="120" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="51" y="136" font-size="20" font-weight="600">Update source failed</text>
+    <text x="51" y="164" font-size="17">Inspect guest source, proxy, repository, and scan errors.</text>
+    <text x="51" y="187" font-size="17">Repair and reassess. Defer scheduling until</text>
+    <text x="51" y="214" font-size="17">you know which updates are eligible.</text>
+  </g>
+  <g id="orchestration">
+    <rect x="520" y="105" width="472" height="120" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="539" y="136" font-size="20" font-weight="600">Patch settings don't support the schedule</text>
+    <text x="539" y="164" font-size="17">Check image and settings. With approval, set Customer</text>
+    <text x="539" y="187" font-size="17">Managed Schedules on target VMs. With pre-events,</text>
+    <text x="539" y="210" font-size="17">finish more than 40 min before start or defer.</text>
+  </g>
+
+  <text x="32" y="265" font-size="21" font-weight="600">2. Cancel the verified run while there is still time</text>
+  <g id="membership">
+    <rect x="32" y="279" width="468" height="107" rx="8" fill="#f7f4fb" stroke="#baabcd"/>
+    <text x="51" y="311" font-size="20" font-weight="600">Wrong targets or incomplete visibility</text>
+    <text x="51" y="341" font-size="17">Compare VM IDs. Inspect scope, access, and query pages.</text>
+    <text x="51" y="369" font-size="17">Cancel the run; get approval for the corrected VM list.</text>
+  </g>
+  <g id="handler">
+    <rect x="520" y="279" width="472" height="107" rx="8" fill="#f7f4fb" stroke="#baabcd"/>
+    <text x="539" y="311" font-size="20" font-weight="600">Handler missing or failed</text>
+    <text x="539" y="341" font-size="17">Check delivery, job errors, identity, and modules.</text>
+    <text x="539" y="369" font-size="17">On-call: identify the run in History and cancel it directly.</text>
+  </g>
+  <g id="deadline">
+    <rect x="32" y="396" width="960" height="36" rx="6" fill="#fff8ef" stroke="#bc915a"/>
+    <text x="51" y="420" font-size="16" font-weight="600">Request cancellation before the earlier of the event cutoff and start minus ten minutes. Confirm the run status is Cancelled.</text>
+  </g>
+
+  <text x="32" y="473" font-size="21" font-weight="600">3. Hold later waves if execution or recovery is unresolved</text>
+  <g id="unconfirmed">
+    <rect x="32" y="487" width="468" height="113" rx="8" fill="#fff8ef" stroke="#bc915a"/>
+    <text x="51" y="519" font-size="20" font-weight="600">Cutoff missed or cancellation unconfirmed</text>
+    <text x="51" y="548" font-size="17">Match timestamps and run status to VM install history.</text>
+    <text x="51" y="578" font-size="17">Escalate and monitor what actually runs.</text>
+  </g>
+  <g id="recovery">
+    <rect x="520" y="487" width="472" height="113" rx="8" fill="#fff8ef" stroke="#bc915a"/>
+    <text x="539" y="519" font-size="20" font-weight="600">Reboot pending or application unhealthy</text>
+    <text x="539" y="548" font-size="17">Check boot time, service, last success, and guest logs.</text>
+    <text x="539" y="578" font-size="17">Use the approved recovery plan with the workload owner.</text>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-readiness.assess-pilot-readiness
+metadata:
+  title: "Determining the Answers to the Pilot"
+  description: "Use Windows build, provider, and application evidence to decide which laptops can join the pilot and what protects payslip traffic."
+  ms.date: 12/05/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Determining the answers to the pilot"
+durationInMinutes: 6
+content: |
+  [!include[](includes/6-assess-pilot-readiness.md)]

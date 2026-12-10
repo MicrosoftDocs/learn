@@ -1,0 +1,50 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-deployment-models.support
+title: Plan support across sovereign cloud models
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Plan support across sovereign cloud models
+  description: Define incident access, diagnostic data boundaries, shared responsibilities, escalation, and continuity evidence.
+  ms.date: 11/18/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 7
+content: |
+  [!include[](includes/08-support.md)]
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: Support requests diagnostic logs from a disconnected workload with restricted data-transfer obligations. Which action best fits the support plan?
+    choices:
+    - content: Send the complete bundle immediately because diagnostic data is outside sovereignty requirements.
+      isCorrect: false
+      explanation: Diagnostic artifacts can contain sensitive data and need handling against the workload's obligations.
+    - content: Refuse every diagnostic request because disconnected operation makes support transfers impossible.
+      isCorrect: false
+      explanation: A disconnected deployment can have an authorized diagnostic collection and transfer procedure.
+    - content: Review contents and authorize a protected transfer through the documented support procedure.
+      isCorrect: true
+      explanation: Support needs appropriate diagnostic evidence while respecting data boundaries, approvals, and retention.
+  - content: An incident runbook assumes Customer Lockbox provides customer approval before every provider emergency action. What correction is needed?
+    choices:
+    - content: Retain that assumption whenever the workload uses customer-managed encryption keys.
+      isCorrect: false
+      explanation: Key management doesn't remove Customer Lockbox scope limitations or emergency exclusions.
+    - content: Document Lockbox applicability and exclusions, with separate emergency procedures and review.
+      isCorrect: true
+      explanation: Customer Lockbox doesn't cover every operation or emergency scenario, so the runbook needs explicit treatment.
+    - content: Remove customer-side access controls because the provider handles every incident decision.
+      isCorrect: false
+      explanation: Customer-side approvals, access controls, and evidence remain part of shared responsibility.
+  - content: A major incident requires customer break-glass access while a national operator escalates a platform problem. Which runbook best preserves shared accountability?
+    choices:
+    - content: Let all administrators use emergency access permanently and ask the provider to reconstruct events.
+      isCorrect: false
+      explanation: Broad, persistent access undermines control; the customer must retain evidence of its own actions.
+    - content: Delegate every decision to the operator because it owns the underlying infrastructure.
+      isCorrect: false
+      explanation: Customer identity, approvals, workload recovery, and risk decisions remain explicitly assigned responsibilities.
+    - content: Use authorized, time-bound, logged, and reviewed access with named customer, operator, and provider duties.
+      isCorrect: true
+      explanation: Sovereign support must preserve both restoration and control integrity through explicit accountability and evidence.

@@ -72,11 +72,11 @@ The initial phase of any database performance optimization task involves pinpoin
 
 Azure SQL Database offers a tool called [Query Performance Insight](/azure/azure-sql/database/query-performance-insight-use) that allows the administrator to quickly identity expensive queries. You find it in your Azure SQL Database’s main blade, under the **Intelligent Performance** section.
 
-Query Performance Insight in Azure SQL Database provides three filtering options: for long-running queries, top resource-consuming queries (which is the default), or a custom filter. It displays the top five queries sorted by a chosen resource, such as CPU, Data IO, or Log IO. You can drill into individual queries by selecting the row within the lower grid. Each row is marked with a distinct color that matches the color in the bar graph.
+Query Performance Insight in Azure SQL Database provides three filtering options: for long-running queries, top resource-consuming queries (which is the default), or a custom filter. By default, it displays the top five CPU-consuming queries. You can drill into individual queries by selecting the row within the lower grid. Each row is marked with a distinct color that matches the color in the bar graph.
 
 :::image type="content" source="../media/5-performance-monitor.png" alt-text="Screenshot of Query Performance Insights dashboard from Azure portal." lightbox="../media/5-performance-monitor.png":::
 
-The custom tab offers more flexibility than the other options. It allows for a more tailored examination of performance data with several drop-down menus influencing data visualization. Key metrics include **CPU**, **Log IO**, **Data IO**, and **memory**, which are performance aspects capped by your Azure SQL Database's service tier and compute resources.
+The custom tab offers more flexibility than the other options. It allows for a more tailored examination of performance data with several drop-down menus influencing data visualization. Available query metrics are **CPU**, **duration**, and **execution count**.
 
 :::image type="content" source="../media/5-performance-monitor-dashboard.png" alt-text="Screenshot of a custom dashboard in Query Performance Insight." lightbox="../media/5-performance-monitor-dashboard.png":::
 
@@ -94,25 +94,9 @@ The process for setting up alerts is similar between SQL Database and SQL Manage
 
 For more information on alerts for Azure SQL Managed Instance, you can visit [Create alerts for Azure SQL Managed Instance using the Azure portal](/azure/azure-sql/managed-instance/alerts-create). If you're interested in Azure SQL Database, see [Create alerts for Azure SQL Database and Azure Synapse Analytics using the Azure portal](/azure/azure-sql/database/alerts-insights-configure-portal).
 
-## Azure SQL Insights
+## Choose monitoring tools
 
-[Azure SQL Insights](/azure/azure-sql/database/sql-insights-overview) enhances your monitoring experience by providing interactive and ready-to-use visualizations. You can customize telemetry collection and frequency, and combine data from multiple sources into a single monitoring experience. It also retains a set of metrics over time, which allows you to investigate performance issues that you may have encountered in the past.
-
-> [!IMPORTANT]
-> We suggest setting up Azure SQL Insights only after the migrated database has been fully integrated into production. This prevents the tool from capturing noisy data during the migration and testing phase.
-
-To get started with SQL Insights, you need a dedicated virtual machine that monitors and remotely collect data from your SQL servers. This dedicated virtual machine needs to have the following components installed:
-
-- Azure Monitor agent
-- Workload Insights extension
-
-Additionally, the following components are required to set up SQL Insights.
-
-**Monitoring profile –** group servers, instances or databases to monitor.
-
-**Log Analytics workspace –** where to send the SQL monitoring data to.
-
-**Collection settings –** you can customize the data collection for your profile. The default settings cover most monitoring scenarios and usually don't need to be changed.
+Use the monitoring tools described in this unit, including Azure Monitor metrics and alerts, Query Store, and Query Performance Insight. For more information, see [Monitor and tune Azure SQL](/azure/azure-sql/database/monitor-tune-overview).
 
 ## Extended events
 

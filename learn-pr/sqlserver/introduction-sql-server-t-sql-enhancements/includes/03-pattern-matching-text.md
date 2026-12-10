@@ -71,8 +71,8 @@ FROM dbo.CustomerMessages;
 
 | MessageID | RawNumber | DigitsOnly | PhoneStatus |
 |------------|------------|-------------|--------------|
-| 1 | (713) 555-1298 | 7135551298 | Valid |
-| 2 | +1-832-555-7821 | 18325557821 | Valid |
+| 1 | 713) 555-1298 | 7135551298 | Valid |
+| 2 | 832-555-7821 | 8325557821 | Valid |
 | 3 | 713-555-9876 | 7135559876 | Valid |
 | 4 | NULL | NULL | Missing |
 
@@ -82,7 +82,7 @@ This example uses `REGEXP_SUBSTR` to extract the first matching pattern, `REGEXP
 
 ## Example 2: Splitting Data with REGEXP_SPLIT_TO_TABLE and SUBSTRING
 
-Suppose another table, `CustomerFeedback`, stores comma-separated tags describing customer interests. You want to separate them into individual rows and extract the first keyword for quick indexing.
+Suppose another table, `CustomerFeedback`, stores comma-separated tags describing customer interests. You want to separate them into individual rows and demonstrate extracting text from the start of each tag.
 
 ```sql
 SELECT FeedbackID,

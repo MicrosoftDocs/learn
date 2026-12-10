@@ -10,7 +10,7 @@ Window functions can be categorized as:
 
 Aggregate functions return totals, averages, or counts of things. Aggregate functions perform a calculation and return a single value. With the exception of COUNT(*), aggregate functions do not count `NULL` values.
 
-Consider the following code, which applies some common aggregate functions to the prices of products in the products table:
+Consider the following code, which sums product weights by color in the products table:
 
 ```sql
 SELECT Name, ProductNumber, Color, SUM(Weight) 
@@ -60,7 +60,7 @@ Analytic functions calculate a value based on a group of rows. Analytic function
 `LAG`, `LEAD`, `FIRST_VALUE`, and `LAST_VALUE` return a value from another row relative to the current row:
 
 - `LAG` and `LEAD` operate on an offset to the current row and require the `ORDER BY` clause.
-- `FIRST_VALUE` and `LAST_VALUE` operate on an offset from the window frame.
+- `FIRST_VALUE` and `LAST_VALUE` return the first and last values in the window frame, respectively.
 
 The syntax for the `LAG` function is shown below. The `LEAD` function works in the same way.
 
@@ -80,11 +80,11 @@ SELECT [Year], Budget, LEAD(Budget, 1, 0) OVER (ORDER BY [Year]) AS 'Next'
 The syntax for `LAST_VALUE` is shown below. `FIRST_VALUE` works in the same way.
 
 ```sql
-LAST_VALUE ( [ scalar_expression ] )  
-OVER ( [ partition_by_clause ] order_by_clause rows_range_clause )  
+LAST_VALUE ( scalar_expression )
+OVER ( [ partition_by_clause ] order_by_clause [ rows_range_clause ] )
 ```
 
-The syntax is similar to `LAG` and `LEAD`, with the addition of the rows/range clause.
+The syntax includes an optional rows/range clause to define the window frame.
 
 > [!WARNING]
-> When you use `LAST_VALUE` with an `ORDER BY` clause and don't specify a frame, the default frame is `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`. With that default, `LAST_VALUE` returns the value of the *current* row — not the last value in the partition. To retrieve the actual last value in the window, always add an explicit frame: `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`.
+> When you use `LAST_VALUE` with an `ORDER BY` clause and don't specify a frame, the default frame is `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`. `LAST_VALUE` returns the last value in that frame, which includes all rows tied with the current row on the ordering columns. This isn't necessarily the last value in the partition. To include the entire partition, specify `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`.

@@ -22,11 +22,13 @@ def calculate_average(numbers):
 
 ## Command palette
 
-The command palette provides quick access to the various functions in Copilot, so you can perform complex tasks with only a few keystrokes.
+The command palette provides quick access to Copilot and chat commands, so you can perform tasks with only a few keystrokes.
 
 1. Open the command palette in Visual Studio Code by selecting `Ctrl+Shift+P` (Windows or Linux) or `Cmd+Shift+P` (Mac).
-1. Enter **Copilot** to see available commands.
-1. Select actions like **Explain This** or **Generate Unit Tests** to get assistance.
+1. Enter **Chat** or **Copilot** to see available commands, such as opening the Chat view, starting inline chat, or managing Copilot settings.
+1. Select a command to run it.
+
+For example, searching for **Copilot** can show commands such as **Chat: New Copilot CLI Session**, while searching for **Chat** can show **Chat: Open Chat** and session-management commands. Available commands vary depending on installed extensions and settings.
 
 ## Copilot chat
 
@@ -61,23 +63,19 @@ Inline chat enables context-specific conversations with Copilot directly within 
 1. Use the keyboard shortcut `Ctrl+I` (Windows or Linux) or `Cmd+I` (Mac) to open inline chat.
 1. Ask questions or request changes specific to that code location.
 
-Inline chat helps you focus on a specific section of your code and receive targeted advice. Additionally, you can utilize slash commands for more efficient interaction.
-
-Slash commands are shortcuts that allow you to quickly perform actions in Copilot. These commands provide a convenient way to interact with Copilot without needing to navigate through menus.
-
-Here are some common slash commands and their usage:
-
-- `/explain` - Provides an explanation of the selected code.
-- `/suggest` - Offers code suggestions based on the current context.
-- `/tests` - Generates unit tests for the selected function or class.
-- `/comment` - Converts comments into code snippets.
-
-To use a slash command, just type the command in your editor and press `Enter`. For example:
+Inline chat helps you focus on a specific section of your code and receive targeted advice. For example:
 
 ```python
-# Select the function, use the shortcut to open the inline chat, and type: /explain
+# Select the function, open inline chat, and enter: Explain what this function does
 def calculate_average(numbers):
 ```
+
+In the Chat view, you can also use slash commands, which are shortcuts for common actions. Type `/` in the chat input to see the commands and installed skills that are available to you. Available commands vary by IDE, app, and session type. For example, the GitHub Copilot app includes:
+
+- `/review`: Reviews changes in the current session.
+- `/fork`: Forks the current session at the latest turn, with an optional follow-up prompt.
+- `/clear`: Clears the current transcript and starts fresh in the same session.
+- `/skills`: Manages skills for enhanced capabilities.
 
 ## Comments to code
 
@@ -110,21 +108,32 @@ Multiple suggestions help you explore different coding approaches and select the
 
 ## Explanations
 
-Understanding existing code is crucial, especially in large projects. You can use the **Explain This** feature to get explanations for code snippets.
+Understanding existing code is crucial, especially in large projects. You can use the **Explain** action to get explanations for code snippets.
 
 1. Select a block of code.
-1. Right-click the code block, and then select **Copilot: Explain This** on the shortcut menu.
-1. Read the explanation that Copilot provides for the selected code.
+1. Right-click the code block, and then select **Explain** on the shortcut menu.
+1. Read the explanation that Copilot provides for the selected code, and ask follow-up questions in chat if needed.
 
 This feature is useful for learning purposes and when you're reviewing code that someone else wrote.
+
+## Code review
+
+You can also ask Copilot to review a selection of code and suggest improvements by using the **Review** action.
+
+1. Select a block of code.
+1. Right-click the code block, and then select **Review** on the shortcut menu.
+1. Inspect the review comments that appear inline in the editor and in the **Comments** panel.
+1. Apply or discard each suggestion, and then run your tests to confirm the changes.
+
+Copilot review can miss issues, so it doesn't replace running tests or a review by a teammate.
 
 ## Automated test generation
 
 Unit tests are essential for ensuring code quality and reliability. Copilot can save you time and effort by generating unit tests for your functions or classes.
 
 1. Select a function or class.
-1. Use the command palette to select **Copilot: Generate Unit Tests**.
-1. Review the test cases that Copilot suggests for your code.
+1. Open the Chat view or inline chat, and ask Copilot to write tests. For example, enter: "Write unit tests for this function using pytest."
+1. Review the test cases that Copilot suggests, and then run them to confirm that they pass and check the behavior you expect.
 
 Here's an example:
 

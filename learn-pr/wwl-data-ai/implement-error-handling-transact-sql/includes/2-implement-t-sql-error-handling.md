@@ -18,7 +18,7 @@ System errors are predefined, and you can view them in the **sys.messages** syst
 
 ## Custom errors
 
-You can generate errors in Transact-SQL code to respond to application-specific conditions or to customize information sent to client applications in response to system errors. These application errors can be defined inline where they're generated, or you can predefine them in the sys.messages table alongside the system-supplied errors. The error numbers used for custom errors must be 50001 or above.
+You can generate errors in Transact-SQL code to respond to application-specific conditions or to customize information sent to client applications in response to system errors. These application errors can be defined inline where they're generated, or you can predefine them in the sys.messages table alongside the system-supplied errors. Custom error messages stored in sys.messages must use error numbers 50001 or above.
 
 To add a custom error message to sys.messages, use sp_addmessage. The user for the message must be a member of the sysadmin or serveradmin fixed server roles.
 
@@ -34,16 +34,13 @@ sp_addmessage [ @msgnum= ] msg_id , [ @severity= ] severity , [ @msgtext= ] 'msg
 Here is an example of a custom error message using this syntax:
 
 ```sql
-sp_addmessage 50001, 10, N’Unexpected value entered’;
+sp_addmessage 50001, 10, N'Unexpected value entered';
 ```
 
 > [!NOTE]
 > `sp_addmessage` is supported on SQL Server only. On Azure SQL Database and Azure SQL Managed Instance, `sp_addmessage` isn't supported, so you can't reference a `msg_id` greater than 50000. On those platforms, use inline `RAISERROR` with a message string, or `THROW` combined with `FORMATMESSAGE()`, instead.
 
 In addition, you can define custom error messages, members of the *sysadmin server* role can also use an additional parameter, **@with_log**. When set to TRUE, the error will also be recorded in the Windows Application log. Any message written to the Windows Application log is also written to the SQL Server error log. Be judicious with the use of the @with_log option because network and system administrators tend to dislike applications that are “chatty” in the system logs. However, if the error needs to be trapped by an alert, the error must first be written to the Windows Application log.
-
-> [!NOTE]
-> Raising system errors is not supported.
 
 Messages can be replaced without deleting them first by using the @replace = ‘replace’ option.
 
@@ -55,7 +52,7 @@ The messages are customizable and different ones can be added for the same error
 ## Raise errors using RAISERROR
 
 > [!NOTE]
-> `RAISERROR` is deprecated for new development. Use `THROW` for new T-SQL code. `RAISERROR` remains useful for legacy code, for raising severity levels above 16 (which `THROW` can't do directly), and for `printf`-style dynamic message formatting (the modern alternative is `FORMATMESSAGE()` combined with `THROW`).
+> Use `THROW` for new T-SQL code. `RAISERROR` remains useful for legacy code, for raising severity levels above 16 (which `THROW` can't do directly), and for `printf`-style dynamic message formatting (the modern alternative is `FORMATMESSAGE()` combined with `THROW`).
 
 Both `PRINT` and `RAISERROR` can be used to return information or warning messages to applications. `RAISERROR` allows applications to raise an error that could then be caught by the calling process.
 

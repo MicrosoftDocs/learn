@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-update-strategy.handle-maintenance-events
+metadata:
+  title: "Handle Events, Deadlines, Cancellation, and Reporting"
+  description: "Use maintenance event deadlines, validate the run before taking action, and confirm whether a cancellation request stopped the run."
+  ms.date: 11/30/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Handle events, deadlines, cancellation, and reporting"
+durationInMinutes: 14
+content: |
+  [!include[](includes/6-handle-maintenance-events.md)]

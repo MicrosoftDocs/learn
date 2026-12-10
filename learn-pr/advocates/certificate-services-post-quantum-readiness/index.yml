@@ -1,0 +1,49 @@
+### YamlMime:Module
+uid: learn.devrel.certificate-services-post-quantum-readiness
+metadata:
+  title: Determine Active Directory Certificate Services Post-Quantum Readiness
+  description: Determine which workloads can use post-quantum signatures from Active Directory Certificate Services and what protects recorded traffic from future decryption.
+  ms.date: 12/05/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: module-standard-concept-based
+  ms.service: windows-server
+  ai-usage: ai-assisted
+title: Determine Active Directory Certificate Services post-quantum readiness
+summary: |
+  You manage the code-signing certificates for your company's payroll app. Your team wants to pilot the Module-Lattice-Based Digital Signature Algorithm (ML-DSA) as part of a transition to post-quantum cryptography in Active Directory Certificate Services (AD CS). Which laptops can verify the new update signature and validate the publisher's certificate chain? Which still need an RSA-signed release?
+
+  Employees also use the app to request payslips over TLS. If someone records that traffic today, would an ML-DSA server certificate keep them from decrypting it years later? Start with what each workload needs to protect, then check the enrollment route, the Windows platform, and the application that must trust the result.
+abstract: |
+  By the end of this module, you can:
+
+  - Explain the role of ML-DSA in post-quantum cryptography.
+  - Distinguish the risk of a forged signature from the risk of disclosing captured traffic.
+  - Identify which post-quantum algorithms and AD CS operations are available for a pilot.
+  - Use host and application evidence to recommend piloting or deferring a workload.
+prerequisites: |
+  Before you start, you should be familiar with:
+
+  - AD CS certification authorities, certificate templates, and enrollment.
+  - Code signing, certificate chains, and TLS server authentication.
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+  - advanced
+roles:
+  - administrator
+  - security-engineer
+products:
+  - windows-server
+subjects:
+  - security
+units:
+  - learn.devrel.certificate-services-post-quantum-readiness.introduction
+  - learn.devrel.certificate-services-post-quantum-readiness.post-quantum-cryptography
+  - learn.devrel.certificate-services-post-quantum-readiness.parallel-certificate-hierarchies
+  - learn.devrel.certificate-services-post-quantum-readiness.certificate-format-support
+  - learn.devrel.certificate-services-post-quantum-readiness.workload-trust
+  - learn.devrel.certificate-services-post-quantum-readiness.assess-pilot-readiness
+  - learn.devrel.certificate-services-post-quantum-readiness.knowledge-check
+  - learn.devrel.certificate-services-post-quantum-readiness.summary
+badge:
+  uid: learn.devrel.certificate-services-post-quantum-readiness.badge

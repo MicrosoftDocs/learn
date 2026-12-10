@@ -10,7 +10,7 @@ When automating database publishing with tools like [GitHub Actions](https://doc
 
 - **Firewall rules**: Configure firewall rules to allow only trusted IP addresses to access your Azure SQL Database. You can use Azure PowerShell scripts within your CI/CD pipeline to create and remove firewall rules dynamically. This ensures that only the necessary IP addresses have access during the deployment process.
 
-- **Secure connections**: Always use encrypted connections to your Azure SQL Database. Ensure that your connection strings specify encryption and trust server certificates. This helps protect data in transit from being intercepted by unauthorized parties.
+- **Secure connections**: Always use encrypted connections to your Azure SQL Database. Set `Encrypt=True;TrustServerCertificate=False` so the driver validates the server certificate rather than bypassing validation. See [TLS considerations for database connectivity](/azure/azure-sql/database/connect-query-content-reference-guide#tls-considerations-for-database-connectivity).
 
 - **Role-Based Access Control (RBAC)**: Implement role-based access control to control who has access to your Azure SQL Database and what actions they can perform. Assign roles and permissions based on the principle of least privilege, ensuring that users have only the access they need to perform their tasks.
 

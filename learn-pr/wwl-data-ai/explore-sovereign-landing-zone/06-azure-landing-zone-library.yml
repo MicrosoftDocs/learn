@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-sovereign-landing-zone.azure-landing-zone-library
+title: Understand the Azure landing zone library
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Understand the Azure landing zone library
+  description: Understand the Azure landing zone library.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 10
+content: |
+  [!include[](includes/06-azure-landing-zone-library.md)]

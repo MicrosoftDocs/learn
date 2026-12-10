@@ -4,7 +4,7 @@ title: Review, resolve, and finalize the converted schema
 metadata:
   title: Review, resolve, and finalize the converted schema
   description: "Learn how to review converted objects in Conversion Object Explorer, correct them with GitHub Copilot agent mode or manual edits, navigate conversion artifacts, plan around conversion limitations, and apply best practices before deployment."
-  ms.date: 11/02/2026
+  ms.date: 12/04/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit

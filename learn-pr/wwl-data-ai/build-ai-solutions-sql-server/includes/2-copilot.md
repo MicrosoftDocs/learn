@@ -32,13 +32,13 @@ GitHub Copilot also provides assistance troubleshooting query and database perfo
 
 To use GitHub Copilot in SQL Server Management Studio:
 
-1. Ensure you have [SSMS 22](/ssms/download-sql-server-management-studio-ssms?azure-portal=true) installed
+1. Ensure you have [SSMS 22.2 or later](/ssms/download-sql-server-management-studio-ssms) installed for inline code completion
 2. Install GitHub Copilot by selecting the **AI Assistance** workload in the [Visual Studio Installer](/ssms/github-copilot/installation-state?azure-portal=true)
 3. Sign in with your GitHub account that has an active [GitHub Copilot subscription](https://github.com/features/copilot/plans?azure-portal=true)
 4. Configure your preferences in **Tools > Options > GitHub > Copilot** and **Tools > Options > Text Editor > Inline Suggestions**
 
 > [!NOTE]
-> GitHub Copilot requires a subscription (Individual, Business, or Enterprise). Some organizations provide GitHub Copilot for their developers as part of their development tools license. A GitHub Copilot subscription can also be used with Visual Studio and VS Code.
+> A paid GitHub Copilot plan provides access according to its entitlements. Eligible users can also use [Copilot Free in SSMS](/ssms/github-copilot/free-plan), with monthly usage limits.
 
 ### Write code with inline suggestions
 
@@ -60,7 +60,8 @@ SELECT
 FROM Products p
 INNER JOIN OrderDetails od ON p.ProductID = od.ProductID
 INNER JOIN Orders o ON od.OrderID = o.OrderID
-WHERE o.OrderDate >= DATEADD(QUARTER, -1, GETDATE())
+WHERE o.OrderDate >= DATEADD(QUARTER, -1, DATETRUNC(QUARTER, GETDATE()))
+    AND o.OrderDate < DATETRUNC(QUARTER, GETDATE())
 GROUP BY p.Category
 ORDER BY TotalSales DESC;
 ```
@@ -168,8 +169,8 @@ SELECT
     COUNT(o.OrderID) AS OrderCount
 FROM Customers c
 INNER JOIN Orders o ON c.CustomerID = o.CustomerID
-WHERE o.OrderDate >= DATEADD(MONTH, -1, GETDATE())
-    AND o.OrderDate < DATEADD(DAY, 1, EOMONTH(DATEADD(MONTH, -1, GETDATE())))
+WHERE o.OrderDate >= DATEADD(MONTH, -1, DATETRUNC(MONTH, GETDATE()))
+    AND o.OrderDate < DATETRUNC(MONTH, GETDATE())
 GROUP BY c.CustomerID, c.CustomerName, c.Email
 HAVING COUNT(o.OrderID) > 5
 ORDER BY OrderCount DESC;

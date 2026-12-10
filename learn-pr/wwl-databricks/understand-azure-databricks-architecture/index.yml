@@ -24,7 +24,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-databricks/understand-azure-databricks-architecture/index.yml
   title: Understand Azure Databricks Architecture
   description: Learn about Azure Databricks architecture, including the account hierarchy, control and compute planes, and different storage options for managing data with Unity Catalog.
-  ms.date: 10/12/2026
+  ms.date: 11/30/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: module

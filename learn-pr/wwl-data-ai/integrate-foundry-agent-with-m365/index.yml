@@ -26,8 +26,8 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/integrate-foundry-agent-with-m365/index.yml
   title: Integrate your agent with Microsoft 365
   description: Learn how to publish Microsoft Foundry agents to Microsoft Teams and Microsoft 365 Copilot, access workplace data with Work IQ, and test your integrated agents.
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.date: 10/16/2026
   ms.service: microsoft-foundry
   ms.topic: module-standard-task-based

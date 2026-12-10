@@ -24,7 +24,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/use-copilot-administer-azure-sql/index.yml
   title: Accelerate Azure SQL tasks with Microsoft Copilot
   description: "Use Copilot in Azure SQL Database, GitHub Copilot in SSMS and VS Code, and GitHub Copilot for IaC to work faster as a DBA: diagnose performance issues, author T-SQL, automate deployments, and evaluate every suggestion before applying it."
-  ms.date: 06/02/2026
+  ms.date: 12/04/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: module
@@ -33,8 +33,8 @@ metadata:
 title: Accelerate Azure SQL tasks with Microsoft Copilot
 summary: Accelerate everyday DBA work with Copilot. Use Copilot in the Azure SQL Database portal to diagnose performance issues, use GitHub Copilot in SSMS and VS Code to author and optimize T-SQL, generate Bicep and PowerShell automation from natural-language descriptions, and apply a structured validation gate before deploying any Copilot-generated output to production.
 abstract: |
-  After completing this module, you'll be able to:
-  - Use Copilot in Azure SQL Database to identify slow queries, interpret database watcher signals, and evaluate index recommendations.
+  By the end of this module, you're able to:
+  - Use Copilot in Azure SQL Database to investigate slow queries and evaluate recommendations against Query Store and database diagnostics.
   - Use GitHub Copilot in SSMS to write DMV queries, generate stored procedures, explain errors, and optimize T-SQL using inline completion and chat.
   - Use GitHub Copilot in the VS Code mssql extension to author and refactor T-SQL with schema-aware suggestions.
   - Generate Bicep templates, PowerShell scripts, Azure CLI commands, and SQL Agent job scripts for DBA automation tasks using GitHub Copilot.

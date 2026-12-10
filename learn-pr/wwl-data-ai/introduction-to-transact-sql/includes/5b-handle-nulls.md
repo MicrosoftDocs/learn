@@ -75,7 +75,7 @@ The results from this query might look something like this:
 
 
 > [!NOTE]
-> The value substituted for NULL must be the same datatype as the expression being evaluated. In the above example, **MiddleName** is a *varchar*, so the replacement value could not be numeric. In addition, you'll need to choose a value that will not appear in the data as a regular value. It can sometimes be difficult to find a value that will never appear in your data.
+> The replacement value must be implicitly convertible to the data type of the expression being evaluated. ISNULL returns the data type of its first argument, so a replacement string can be truncated if it exceeds that argument's length. In addition, you'll need to choose a value that will not appear in the data as a regular value. It can sometimes be difficult to find a value that will never appear in your data.
 
 The previous example handled a NULL value in the source table, but you can use ISNULL with any expression that might return a NULL, including nesting a TRY\_CONVERT function within an ISNULL function.
 
@@ -83,7 +83,7 @@ The previous example handled a NULL value in the source table, but you can use I
 
 The ISNULL function is not ANSI standard, so you may wish to use the COALESCE function instead. COALESCE is a little more flexible in that it can take a variable number of arguments, each of which is an expression. It will return the first expression in the list that is not NULL.
 
-If there are only two arguments, COALESCE behaves like ISNULL. However, with more than two arguments, COALESCE can be used as an alternative to a multipart CASE expression using ISNULL.
+With two arguments, COALESCE and ISNULL both return the first non-NULL value, but their data type rules differ. COALESCE returns the data type with the highest precedence, while ISNULL normally uses the first argument's data type. With more than two arguments, COALESCE can be used as an alternative to a multipart CASE expression using ISNULL.
 
 If all arguments are NULL, COALESCE returns NULL. All the expressions must return the same or compatible data types.
 

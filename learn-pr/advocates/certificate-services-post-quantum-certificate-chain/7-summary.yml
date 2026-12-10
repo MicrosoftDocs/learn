@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-certificate-chain.summary
+title: Summary
+metadata:
+  title: Summary
+  description: Review parameter choices, certificate-chain interpretation, and safe pilot release criteria.
+  ms.date: 12/06/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+durationInMinutes: 2
+content: |
+  [!include[](includes/7-summary.md)]

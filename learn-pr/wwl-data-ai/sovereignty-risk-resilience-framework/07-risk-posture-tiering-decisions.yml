@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-risk-resilience-framework.risk-posture-tiering-decisions
+title: Risk posture, tiering, and decision framework
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Risk posture, tiering, and decision framework
+  description: 'Learn to apply the Sovereignty Risk & Resilience Framework: Risk posture, tiering, and decision framework.'
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+  ms.service: microsoft-sovereign-cloud
+durationInMinutes: 6
+content: |
+  [!include[](includes/07-risk-posture-tiering-decisions.md)]

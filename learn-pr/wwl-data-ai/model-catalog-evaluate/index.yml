@@ -28,8 +28,8 @@ metadata:
     using benchmarks, deploy them to endpoints, and evaluate their performance
     using manual and automated approaches in Microsoft Foundry portal.
   ms.date: 10/16/2026
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.topic: module-standard-task-based
   ai-usage: ai-assisted
   ms.service: microsoft-foundry

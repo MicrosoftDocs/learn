@@ -34,7 +34,7 @@ Ledger provides multiple benefits:
 
 ## Enable ledger on a SQL database
 
-You can enable the ledger capability only during the database creation process. Once the database is created, you cannot modify it.
+You can enable the ledger database option only during database creation. You can't change this option after the database is created. A database without this option can still contain individual ledger tables created with `LEDGER = ON`.
 
 1. During the dababase creation, select **Ledger** under the **Security** tab of the **Create SQL Database** page in Azure portal.
 

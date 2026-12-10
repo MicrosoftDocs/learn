@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-sovereign-landing-zone.summary
+title: Summary
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Summary
+  description: Review Sovereign Landing Zone architecture, controls, and implementation choices.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+  ai-usage: ai-assisted
+durationInMinutes: 2
+content: |
+  [!include[](includes/08-summary.md)]

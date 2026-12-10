@@ -3,10 +3,10 @@ uid: learn.wwl.generate-batch-predictions-fabric.fabric-models
 title: Customize the model's behavior for batch scoring
 metadata:
   title: Customize the model's behavior for batch scoring
-  description: Understand how to customize the model's behavior for batch scoring and save it to the Microsoft Fabric workspace.
+  description: Define a model signature that matches its features and predictions, and register the exact model artifact for batch scoring.
   author: JulianePadrao
   ms.author: jupadrao
-  ms.date: 5/9/2025
+  ms.date: 12/01/2026
   ms.topic: unit
   ms.collection:
     - wwl-ai-copilot

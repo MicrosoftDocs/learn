@@ -4,7 +4,7 @@ title: Examine environment configuration
 metadata:
   title: Examine Environment Configuration
   description: "Explore configuration management principles, automated configuration approaches, version-controlled configurations, and benefits including consistency, drift detection, and reduced documentation."
-  ms.date: 10/24/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

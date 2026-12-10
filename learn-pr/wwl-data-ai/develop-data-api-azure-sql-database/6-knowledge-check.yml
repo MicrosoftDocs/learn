@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 08/11/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -12,14 +12,14 @@ metadata:
 durationInMinutes: 6
 quiz:
   questions:
-  - content: "What are the steps to configure a connection between an Azure Static Web App and an Azure SQL Database using Data API Builder?"
+  - content: "How does an Azure Static Web Apps front end access Azure SQL Database through a separately hosted Data API builder service?"
     choices:
     - content: "Install the Data API Builder CLI, configure the local database, and create a stored procedure to push the data."
       isCorrect: false
       explanation: "When using Data API Builder, you don't need to use stored procedures."
-    - content: "Create a static web app, then create a Data API Builder configuration file. In the static web app, configure the connection to the database."
+    - content: "Host Data API builder separately, configure its database connection and CORS, and call its HTTPS endpoint from the static web app."
       isCorrect: true
-      explanation: "To configure a connection between an Azure Static Web App and an Azure SQL Database using Data API Builder, create a static web app, create a Data API Builder configuration file, in the static web app configure the connection to the database."
+      explanation: "The front end calls the HTTPS endpoint of a separately hosted Data API builder service. Database credentials remain on that service."
     - content: "Use the Azure Developer CLI to deploy the database, configure the database connection in the Azure portal, and create a database replica using the Data API Builder."
       isCorrect: false
       explanation: "Data API Builder doesn't use database replicas."
@@ -45,5 +45,4 @@ quiz:
     - content: By writing custom code for each endpoint
       isCorrect: false
       explanation: Incorrect. DAB allows defining endpoints without writing any code.
-
 

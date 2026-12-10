@@ -5,7 +5,7 @@ metadata:
   ai_generated_module_assessment: true
   title: Module assessment
   description: "Test your understanding of Azure Automation concepts including runbooks, source control integration, webhooks, and PowerShell workflows."
-  ms.date: 10/08/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

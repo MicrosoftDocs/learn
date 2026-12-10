@@ -1,6 +1,6 @@
-This unit takes a closer look at the CREATE EXTERNAL TABLE AS SELECT (CETAS) command and the benefits it provides.
+This unit takes a closer look at the [CREATE EXTERNAL TABLE AS SELECT (CETAS)](/sql/t-sql/statements/create-external-table-as-select-transact-sql) command and the benefits it provides.
 
-CETAS supports Azure Blob Storage, Azure Data Lake Storage, S3-compatible object storage, and external databases. CETAS also supports exporting file formats as either CSV or Parquet files.
+CETAS exports query results as CSV or Parquet files to Azure Blob Storage, Azure Data Lake Storage, or S3-compatible object storage. The source query can read local tables or supported external databases; external databases aren't CETAS export destinations.
 
 CETAS' most powerful capability is to combine with other SELECT operations, such as combining with OPENROWSET or with other external tables. This combination allows CETAS to be used in different and flexible ways.
 
@@ -35,10 +35,10 @@ To use CETAS in SQL Server 2025, you need to enable the property `ALLOW POLYBASE
 To use CETAS, you need three different levels of permission:
 
 - Permission to access and read the data source.
-  If the data resides outside of SQL Server, either on a network share or another database server, the SQL Server service account must have permission to access the data source.
+  If the data resides outside SQL Server, use the authentication method required by the source, such as a database scoped credential for an external database or object store.
 
 - Permission on SQL Server 2025 to use the CETAS command.
-  For the database user to execute the CETAS command, they need **ADMINISTER BULK OPERATIONS**, **ALTER ANY EXTERNAL DATA SOURCE**, and **ALTER ANY EXTERNAL FILE FORMAT** permissions.
+  The database user needs **CREATE TABLE**, **ALTER SCHEMA** on the target schema, and **SELECT** on the source objects, or equivalent role permissions. The login also needs **ADMINISTER BULK OPERATIONS**, **ALTER ANY EXTERNAL DATA SOURCE**, and **ALTER ANY EXTERNAL FILE FORMAT** permissions as described in the CETAS reference.
 
 - Write permission on the destination to write the CETAS results.
   To be able to write to the destination, Parquet, or CSV file, the user needs write permissions on the destination. For example, to write to Azure Blob Storage or Azure Data Lake Storage, the user needs **LIST**, **READ**, **CREATE**, and **WRITE** permissions on those destinations.

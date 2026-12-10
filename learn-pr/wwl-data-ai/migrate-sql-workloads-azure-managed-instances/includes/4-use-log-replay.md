@@ -18,7 +18,7 @@ LRS can be used directly with PowerShell, CLI cmdlets, or API, to manually build
 - More control over the database migration project
 - Little tolerance for downtime on migration cutover
 - Inability to install DMS executable in the environment
-- Lack of file access to database backups
+- The DMS executable lacks file access to database backups
 - Inability to open networking ports from the environment to Azure
 
 ## Understand migration types

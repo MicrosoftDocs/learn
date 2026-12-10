@@ -3,7 +3,7 @@ uid: learn.wwl.understand-azure-databricks-integrations
 metadata:
   gs-content.levels: 200
   gs-content.locale: en-us
-  gs-duration: 69
+  gs-duration: 35
   gs-last.refresh.date: null
   gs-modality: module
   gs-products:
@@ -30,25 +30,25 @@ metadata:
     - DevOps
   gs-solution.area: "Cloud & AI Platforms"
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-databricks/understand-azure-databricks-integrations/index.yml
-  title: Understand Azure Databricks Integrations
-  description: Learn how Azure Databricks integrates with Microsoft tools and services including Fabric, Power BI, VS Code, Power Platform, Copilot Studio, Purview, and Foundry to enable comprehensive data and AI solutions.
-  ms.date: 10/02/2026
+  title: Understand Azure Databricks integrations
+  description: Understand the roles of Microsoft services in Azure Databricks solutions, including common integration patterns and their data and governance trade-offs.
+  ms.date: 12/3/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: module
   ms.service: azure-databricks
   ai-usage: ai-generated
-title: Understand Azure Databricks Integrations
-summary: Azure Databricks integrates with multiple Microsoft services to provide end-to-end data engineering, analytics, and AI capabilities. This module explores how Azure Databricks works with Microsoft Fabric, Power BI, Visual Studio Code, Power Platform, Copilot Studio, Microsoft Purview, and Microsoft Foundry to enable comprehensive solutions that combine data lakehouse capabilities with business intelligence, application development, and conversational AI.
+title: Understand Azure Databricks integrations
+summary: Understand how Microsoft services complement Azure Databricks for reporting, business applications, AI agents, and governance. Follow a retail scenario to explore each integration's purpose, common use cases, and main trade-offs without configuring the services.
 abstract: |
-  By the end of this module, you'll be able to:
-  - Understand how Azure Databricks integrates with Microsoft Fabric for bidirectional data access
-  - Describe the integration capabilities between Power BI and Azure Databricks
-  - Explain how the Databricks extension for VS Code enables local development with remote execution
-  - Understand how Power Platform can work with Azure Databricks data
-  - Describe how AI agents in Copilot Studio can access Databricks data
-  - Understand data governance integration with Microsoft Purview
-  - Explain how Microsoft Foundry agents connect with Databricks Genie spaces
+  After completing this module, you can:
+  - Describe how Microsoft Fabric accesses Databricks data through shortcuts and OneLake outputs
+  - Explain the differences between Power BI Import and DirectQuery integration
+  - Describe the role of Visual Studio Code in local development with Azure Databricks
+  - Recognize how Power Apps and Power Automate use Databricks data and workloads
+  - Distinguish Copilot Studio knowledge sources from Genie analytical tools
+  - Explain how Microsoft Purview discovery and lineage differ from data access control
+  - Describe how Microsoft Foundry agents use Genie analytics through tools
 prerequisites: |
   The following prerequisites should be completed:
   * Basic understanding of Azure Databricks concepts

@@ -2,14 +2,14 @@ One of the benefits of using any of the products part of the Azure SQL family is
 
 [Database watcher](/azure/azure-sql/database-watcher-overview) is a robust monitoring solution designed specifically for [Azure SQL Database](https://azure.microsoft.com/products/azure-sql/database/) and [Azure SQL Managed Instance](https://azure.microsoft.com/products/azure-sql/managed-instance/). This tool provides comprehensive insights into the performance, configuration, and overall health of your databases. It collects detailed monitoring data from various sources, including databases, elastic pools, and SQL managed instances, and ensures that you have a clear and detailed view of your SQL estate.
 
-> [!NOTE]
-> Database watcher is currently in preview.
+> [!IMPORTANT]
+> Database watcher remains in preview and retires on April 30, 2027. Since November 9, 2026, you can't create new watcher resources or edit existing ones. Existing watchers continue collecting data until retirement. Plan a transition to Database Hub in Microsoft Fabric. For the timeline and transition guidance, see the [database watcher overview](/azure/azure-sql/database-watcher-overview).
 
 ## How database watcher works
 
 One of the key features of Database watcher is its ability to gather and store monitoring data in a central data store within your Azure subscription. This data can then be analyzed using tools like Azure Data Explorer or Real-Time Intelligence in Microsoft Fabric, allowing for quick ingestion and analysis of time-series monitoring data.
 
-Database watcher enables you to set targets, datasets, frequency, and retention according to your specific needs. It supports low latency, with data collection and ingestion happening within seconds. This ensures that you always have up-to-date information about your database's performance and health.
+Existing watchers collect predefined datasets at dataset-specific intervals, such as every 10 seconds for SQL performance counters or every five minutes for database configuration. Retention is configured in the data store. For details, see [Database watcher data collection and datasets](/azure/azure-sql/database-watcher-data).
 
 This tool also offers a range of dashboards in the Azure portal, providing a single-pane-of-glass view of your entire SQL estate. These dashboards offer detailed insights into each monitored resource, allowing you to quickly identify and address any issues. Additionally, Database Watcher supports parameterized templates for common alert rules, and the ability to create custom alerts, ensuring that you're always notified of critical events.
 
@@ -17,20 +17,8 @@ This tool also offers a range of dashboards in the Azure portal, providing a sin
 
 Database watcher requires a data store for the monitoring data it collects. You can use a database on an [Azure Data Explorer](/azure/data-explorer/data-explorer-overview) cluster or on a free Azure Data Explorer cluster or you can use a [Real-Time Intelligence](/fabric/real-time-intelligence/overview) database in Microsoft Fabric.
 
-## Configure database watcher
+## Plan for database watcher retirement
 
-Here's a simple guide to configure database watcher for Azure SQL Database and Azure SQL Managed Instance:
+The creation procedure is no longer available. Review your existing watchers and follow the transition guidance in the [database watcher overview](/azure/azure-sql/database-watcher-overview) before retirement.
 
-1. Go to the Azure portal and sign in with your credentials.
-
-1. In the Azure portal, search for "Database Watchers" and select it. Select **Create**.
-
-1. Select your subscription and resource group. Provide a name, and select the region where you want to deploy the database watcher.
-
-1. On the **Data store** tab, configure the data store for the monitoring data.
-
-1. On the **SQL targets** tab, choose the Azure SQL Database or Azure SQL Managed Instance you want to monitor.
-
-1. Review your configuration settings and select **Create** to deploy the database watcher resource.
-
-To learn more about database watcher, see [Quickstart: Create a database watcher to monitor Azure SQL](/azure/azure-sql/database-watcher-quickstart).
+Retirement doesn't delete the Azure Data Explorer or Fabric data store, and retained resources can continue to incur charges. Review retention settings and recreate and test any required alerts in the replacement monitoring solution.

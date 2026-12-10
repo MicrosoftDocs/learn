@@ -1,46 +1,61 @@
-To generate predictions, you need to apply a trained model to new data. The data you want to apply the model to should be stored in a Delta table, and the model should be saved in the Microsoft Fabric workspace. You can then use the PREDICT function to apply the model to the data and get batch predictions.
+With a registered model version and prepared features, you can generate batch predictions with PREDICT. In Microsoft Fabric, you can write the scoring code yourself or generate it from the model's item page.
 
-## Use the wizard to generate the PREDICT function
+## Generate scoring code with the wizard
 
-An easy way to develop the code to generate the batch predictions is to use the wizard available in Microsoft Fabric.
+The guided experience helps you map table columns to a model's signature:
 
-Once you've saved a model, you can navigate to the model's page in Microsoft Fabric. When you select the option to **Apply this version in wizard**, a pop-up appears:
+1. Open the intended model version in your Fabric workspace.
+1. From **Apply this version**, select **Apply this model in wizard**.
+1. Select the input table from a lakehouse in the current workspace.
+1. Map source columns to all required model inputs, and verify that the data types match.
+1. Specify a new output table and names for the prediction columns.
+1. Configure the generated notebook, review the settings, and select **Create notebook**.
 
-:::image type="content" source="../media/custom-wizard.png" alt-text="Screenshot of model wizard for a custom model.":::
+The wizard generates code. You still need to run the notebook to produce predictions. Review its model version, column mappings, destination, and write mode before you run it.
 
-Through the wizard you can select the input table, map the input columns to the model's expected inputs, and define the output table and columns. Finally, the code you need to run the batch predictions is generated for you.
+Alternatively, select **Copy code to apply** from **Apply this version** and customize the template in an existing notebook. For the complete guided procedure, see [Model scoring with PREDICT](/fabric/data-science/model-scoring-predict).
 
-## Run the PREDICT function to apply the model
+## Apply a specific model version
 
-You can use the wizard or directly create the code to generate predictions. To apply a model in a notebook, you create the `MLFlowTransformer` object with the following parameters:
+Continue the earlier example with the prepared Spark DataFrame `df` and the model version returned in `registered_model`. Create an `MLFlowTransformer` with these parameters:
 
-- `inputCols`: The column names of the dataframe passed as model inputs.
-- `outputCols`: The column(s) name of the output or predictions.
-- `modelName`: The name of the saved model in Microsoft Fabric.
-- `modelVersion`: The version of the saved model.
+- `inputCols`: The ordered feature column names passed to the model.
+- `outputCol`: The name of the new column that contains predictions.
+- `modelName`: The registered model's name in the Fabric workspace.
+- `modelVersion`: The specific registered version to apply.
 
 ```python
 from synapse.ml.predict import MLFlowTransformer
 
-model = MLFlowTransformer(
-    inputCols=["AGE","SEX","BMI","BP","S1","S2","S3","S4","S5","S6"],
-    outputCol='predictions',
-    modelName='diabetes-model',
-    modelVersion=1
+batch_model = MLFlowTransformer(
+    inputCols=feature_columns,
+    outputCol="prediction",
+    modelName=registered_model.name,
+    modelVersion=int(registered_model.version),
 )
+scored_df = batch_model.transform(df)
+scored_df.select("row_id", "prediction").show(5)
 ```
 
-After creating the `MLFlowTransformer` object, you can use it to generate the batch predictions on the dataframe `df` by running the following code:
+Use the singular parameter `outputCol`, not `outputCols`. The model's signature describes the prediction output. For this single-output regression model, each row receives one numeric prediction. `row_id` stays in the output but isn't passed to the model as a feature.
+
+The call to `transform` returns a new DataFrame. It doesn't add predictions to the original `df`. Keep the returned `scored_df` for validation and storage. Confirm that the output contains the expected rows and that the predictions are numeric before you use them downstream.
+
+The notebook needs a compatible runtime and the model's required libraries. Don't assume that a custom library used during training is present in every scoring session. Configure additional dependencies in a Fabric environment when necessary. See [Manage Apache Spark libraries](/fabric/data-engineering/library-management).
+
+## Save the scored DataFrame
+
+Save the returned DataFrame, including its features, row identifiers, and predictions, to a different Delta table from the input:
 
 ```python
-model.transform(df).show()
+output_table = "diabetes_batch_predictions"
+scored_df.write.format("delta").mode("overwrite").saveAsTable(output_table)
+saved_predictions = spark.table(output_table)
+saved_predictions.select("row_id", "prediction").show(5)
 ```
 
-Finally, you can save the predictions to a Delta table. You can choose to save it to a new table, or append the predictions to an existing table. If you want to specify an existing table:
+This example uses `overwrite` to replace the demonstration output on each run. Use `append` only when you intend to add rows and have a strategy to avoid duplicate batches. Don't overwrite a table that the same scoring query reads as its input.
 
-```python
-df.write.format("delta").mode("overwrite").save(f"Tables/your_delta_table")
-```
+The output table is ready for downstream analysis, such as a Power BI report. For a repeatable batch job, retain the input batch identity and the model name and version alongside the scoring results.
 
-> [!Note]
-> When accessing a Delta table through the user interface of the Microsoft Fabric workspace, you can easily copy the path of a Delta table. The path's format should be similar to `abfss://XXXX@msit-onelake.dfs.fabric.microsoft.com/XXX/Tables/your_delta_table` and can be used whenever you want to read data from or write data to the table.
+Batch scoring doesn't require an active real-time endpoint. [Model endpoints (preview)](/fabric/data-science/model-endpoints) address request-response serving and aren't part of this table-scoring procedure.

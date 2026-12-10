@@ -26,8 +26,8 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/ai-knowldge-mining/index.yml
   title: Create a knowledge mining solution with Azure AI Search
   description: Unlock the hidden insights in your data with Azure AI Search.
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.date: 10/16/2026
   ai-usage: ai-assisted
   ms.service: azure-ai-search

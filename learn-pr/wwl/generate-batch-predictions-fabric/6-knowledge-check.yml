@@ -3,10 +3,10 @@ uid: learn.wwl.generate-batch-predictions-fabric.knowledge-check
 title: Module assessment
 metadata:
   title: Module assessment
-  description: Knowledge check
+  description: Assess how to register a model, align feature schemas, and generate and save batch predictions in Microsoft Fabric.
   author: JulianePadrao
   ms.author: jupadrao
-  ms.date: 5/9/2025
+  ms.date: 12/01/2026
   ms.topic: unit
   ms.collection:
     - wwl-ai-copilot
@@ -15,36 +15,47 @@ metadata:
 durationInMinutes: 3
 quiz:
   questions:
-  - content: "How is the information about a machine learning model's expected inputs and outputs stored when tracking the model with MLflow in Microsoft Fabric?"
+  - content: "A data scientist logs a regression model that returns one floating-point prediction per row. Which signature matches named tabular features and the model's output?"
     choices:
-    - content: "In the logged parameters stored with an experiment run."
+    - content: "Named feature columns and an integer prediction column."
       isCorrect: false
-      explanation: "Incorrect. The logged parameters in an experiment run represent the values of the training parameters."
-    - content: "In the `MLmodel` file stored in the `model` folder."
+      explanation: "An integer output signature doesn't describe floating-point regression predictions and can cause schema mismatches."
+    - content: "Named feature columns and a double prediction column."
       isCorrect: true
-      explanation: "Correct. The `MLmodel` file contains the model's signature, which defines the model's expected inputs and outputs."
-    - content: "In the `pickle` file stored in the `model` folder."
+      explanation: "A column-based signature describes the named inputs, and a double output represents the scalar floating-point predictions."
+    - content: "Named feature columns and an array prediction column."
       isCorrect: false
-      explanation: "Incorrect. The `pickle` file contains the model itself."
-  - content: "In Microsoft Fabric, when working with tabular data, what type of model signature would be best to use?"
+      explanation: "An array output represents multiple values per row, rather than the single value that this regressor returns."
+  - content: "An engineer prepares raw measurements for a model trained on standardized features. The column names and data types match the signature. What else must the engineer check?"
     choices:
-    - content: "Column-based signature"
+    - content: "Apply the same preprocessing that the model uses during training."
       isCorrect: true
-      explanation: "Correct. Column-based signatures make for easier alignment with input columns."
-    - content: "Tensor-based signature"
+      explanation: "Schema compatibility doesn't guarantee matching feature values. Scoring must use the training transformations, either in the logged pipeline or in data preparation."
+    - content: "Fit new standardization parameters on each incoming scoring batch."
       isCorrect: false
-      explanation: "Incorrect. Tensor-based signatures provide greater flexibility and introduce unnecessary complexity."
-    - content: "Signature with params"
+      explanation: "Refitting on a new batch changes the feature transformation. The model needs the preprocessing parameters from training."
+    - content: "Change the signature to describe the raw scoring measurements."
       isCorrect: false
-      explanation: "Incorrect. The params field in signatures is optional and not necessary for tabular data."
-  - content: "Which parameters need to be specified when creating the `MLFlowTransformer` object?"
+      explanation: "Editing signature metadata doesn't change the trained model or transform raw measurements into standardized features."
+  - content: "A workspace contains several versions of a model. An engineer needs a repeatable scoring job with a new prediction column. Which MLFlowTransformer configuration meets this requirement?"
     choices:
-    - content: "`inputData`, `outputCols`, `modelName` and `modelVersion`"
+    - content: "Set `inputCols`, `outputCols`, `modelName`, and a specific `modelVersion`."
       isCorrect: false
-      explanation: "Incorrect. `inputData` isn't a required parameter for the `MLFlowTransformer` object."
-    - content: "`inputCols`, `outputCols`, `modelName`, and `modelVersion`"
+      explanation: "The Transformer API uses the singular parameter outputCol to name the prediction column."
+    - content: "Set `inputCols`, `outputCol`, `modelName`, and the newest version on each run."
+      isCorrect: false
+      explanation: "Automatically selecting the newest version can change the model between scoring runs. A repeatable job pins its intended version."
+    - content: "Set `inputCols`, `outputCol`, `modelName`, and a specific `modelVersion`."
       isCorrect: true
-      explanation: "Correct. All four parameters are used when creating the `MLFlowTransformer` object."
-    - content: "`inputData`, `predictions`, `modelName`, and `modelVersion`"
+      explanation: "These parameters identify the feature columns, name the prediction column, and select the registered model version for the job."
+  - content: "An analyst assigns `scored_df = model.transform(df)` and needs a Delta table with features and predictions. Which action preserves the scoring results?"
+    choices:
+    - content: "Save `df` to a separate Delta table after the transformation."
       isCorrect: false
-      explanation: "Incorrect. `inputData` and `predictions` aren't parameters when creating the `MLFlowTransformer` object."
+      explanation: "The original df doesn't gain a prediction column when transform returns a new DataFrame."
+    - content: "Save `scored_df` to a separate Delta table after the transformation."
+      isCorrect: true
+      explanation: "The returned DataFrame contains the input columns and predictions. Saving it to a separate table preserves the source data."
+    - content: "Save the registered model artifacts to the input Delta table."
+      isCorrect: false
+      explanation: "Model artifacts describe the model. They aren't the row-level scoring results that the analyst needs."

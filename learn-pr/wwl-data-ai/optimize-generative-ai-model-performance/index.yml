@@ -30,8 +30,8 @@ metadata:
     performance, including prompt engineering, system messages, model
     parameters, Retrieval Augmented Generation (RAG), and fine-tuning. Learn
     when to use each strategy and how to combine them.
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.date: 10/16/2026
   ms.service: microsoft-foundry
   ms.topic: module-standard-task-based

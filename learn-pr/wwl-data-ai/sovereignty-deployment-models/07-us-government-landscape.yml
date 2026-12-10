@@ -1,0 +1,39 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-deployment-models.us-government-landscape
+title: US sovereign cloud landscape for government
+metadata:
+  zone_pivot_groups: video-or-text
+  title: US Sovereign Cloud Landscape for Government
+  description: Compare public, government-specific, private, and applicable partner options against US public-sector obligations, eligibility, connectivity, and mission continuity.
+  ms.date: 11/18/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 6
+content: |
+  [!include[](includes/07-us-government-landscape.md)]
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: A US agency runs a public portal, regulated case management, and mission systems that must survive connectivity loss. Which selection approach is most defensible?
+    choices:
+    - content: Place every system in the most restrictive environment to avoid discussing residual risk.
+      isCorrect: false
+      explanation: Greater restriction can add operating burden without meeting different workload requirements or removing all risk.
+    - content: Map each workload's obligations, sensitivity, operations, connectivity, and continuity needs before selecting a model.
+      isCorrect: true
+      explanation: Workload-specific requirements and evidence support the least restrictive suitable model and a mixed portfolio when justified.
+    - content: Use existing contracts to select one environment, then add control justifications after deployment.
+      isCorrect: false
+      explanation: Contracts alone don't establish workload fit or evidence that mandatory controls can be met.
+  - content: A US public-sector team requires Azure Government. Which next step best supports its deployment decision?
+    choices:
+    - content: Validate eligibility, service availability, and applicable assurance in the separate Azure Government environment.
+      isCorrect: true
+      explanation: Azure Government has eligibility criteria and environment-specific capabilities that require verification.
+    - content: Enable sovereignty policies in commercial Azure and treat the environment as Azure Government.
+      isCorrect: false
+      explanation: Configuration policies don't convert a commercial Azure deployment into Azure Government.
+    - content: Select any commercial US region and assume its authorizations meet every government requirement.
+      isCorrect: false
+      explanation: Geographic location alone doesn't establish the required environment, authorization scope, or service eligibility.

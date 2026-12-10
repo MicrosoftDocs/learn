@@ -5,9 +5,9 @@ You first learned the similarities and differences of SQL Server 2025 from previ
 
 In this module, you also learned how SQL Server 2025 solves challenges for data professionals in the following areas:
 
-- **AI integration**: You learned about built-in vector search capabilities, native AI model integration through T-SQL, and how to use Azure AI Foundry and Azure OpenAI for intelligent data processing.
+- **AI integration**: You learned about built-in vector search capabilities, native AI model integration through T-SQL, and how to use Microsoft Foundry and Azure OpenAI for intelligent data processing.
 
-- **Performance and intelligence**: You learned about AI-driven intelligent query processing, enhanced Query Store capabilities, and advanced parameter sensitive plan optimization that improves query performance with minimal configuration.
+- **Performance and intelligence**: You learned about feedback-based intelligent query processing, enhanced Query Store capabilities, and advanced parameter sensitive plan optimization that improves query performance with minimal configuration.
 
 - **Security and scalability**: You learned about optimized security cache, enhanced encryption with OAEP, expanded managed identity integration, and modern protocol support including TDS 8.0 and TLS 1.3.
 
@@ -34,8 +34,7 @@ Consider these next steps:
 
 - Download and install SQL Server 2025
 - Explore the new AI capabilities with sample databases
-- Enable the `PREVIEW_FEATURES` database-scoped configuration to experiment with early-access capabilities such as vector indexes and fuzzy string matching
+- Enable the `PREVIEW_FEATURES` database-scoped configuration in a test database to evaluate preview capabilities such as vector indexes
 - Set up Microsoft Fabric mirroring for your databases
 - Experiment with the new developer tools and Python driver
 - Join the SQL Server community on GitHub and Microsoft Learn
-

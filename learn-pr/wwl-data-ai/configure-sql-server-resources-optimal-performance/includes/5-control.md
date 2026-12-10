@@ -12,10 +12,10 @@ A resource pool represents the physical resources available on the server. SQL S
 - NUMA node affinity
 - Min/Max IOPs per volume
 
->[!NOTE]
->Changes to a resource pool only impact new sessions, not those already in progress. Therefore, modifying a pool won't restrict the resources of a long-running process. The exception to this rule is external pools used with SQL Server Machine Learning Services, which can be limited by a pool change even for ongoing sessions.
+> [!NOTE]
+> Run `ALTER RESOURCE GOVERNOR RECONFIGURE` to apply resource pool and workload group configuration changes. Resource limits can affect existing requests. Changes to the classifier function apply only to new connections; existing sessions remain in their assigned workload groups.
 
-All resource pool settings, except for the minimum and maximum CPU percentage, represent hard limits that can't be exceeded. The min/max CPU percentage only applies when there's CPU contention. For instance, if you set a maximum of 70%, the workload may use up to 100% of available CPU cycles when there's no contention. However, if other workloads are running, the workload will be restricted to 70%.
+Resource pool settings have different semantics. Minimum settings reserve resources, while maximum settings limit consumption. `MAX_CPU_PERCENT` applies when there's CPU contention: a pool with a maximum of 70% can use more CPU when capacity is available. To enforce a hard CPU limit even without contention, use `CAP_CPU_PERCENT`.
 
 ## Workload group
 

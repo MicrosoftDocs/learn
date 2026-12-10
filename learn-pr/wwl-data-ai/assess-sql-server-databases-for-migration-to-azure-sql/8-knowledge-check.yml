@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 07/23/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -34,15 +34,15 @@ quiz:
       explanation: "Incorrect. While SSMS is a valuable tool for database management, it doesn't provide the automation capabilities needed for at-scale migration assessments across multiple instances."
     - content: "Azure portal and Azure Storage Explorer."
       isCorrect: false
-      explanation: "Incorrect. While Azure portal can be used for assessments through Azure Migrate and Azure Database Migration Service, Azure Storage Explorer isn't a relevant tool for migration assessments."
-  - content: "What factors are considered when calculating the estimated monthly cost for Azure SQL Database using the Azure SQL Assessment tool?"
+      explanation: "Incorrect. While the Azure portal provides assessments through Azure Migrate and SQL Server enabled by Azure Arc, Azure Storage Explorer isn't a relevant tool for migration assessments."
+  - content: "Which costs are included in an Azure SQL assessment's estimated monthly cost?"
     choices:
-    - content: "Database size, compute size, and storage size."
+    - content: "Only compute costs for the recommended configuration."
       isCorrect: false
-      explanation: "That's incorrect. While database size and compute size are part of the calculation, storage size isn't part of it."
-    - content: "Database size, compute size, and database activity."
+      explanation: "Incorrect. The estimate includes data storage costs as well as compute costs."
+    - content: "Compute and data storage costs for the recommended configuration."
       isCorrect: true
-      explanation: "That's correct. When calculating the estimated monthly cost for Azure SQL Database using the Azure SQL Assessment tool, the factors considered are the database size, compute size, and database activity."
-    - content: "Compute size, storage size, and database activity."
+      explanation: "Correct. The assessment estimates compute and data storage costs for the recommended Azure SQL configuration. Backup storage costs aren't included."
+    - content: "Only backup storage costs for the recommended configuration."
       isCorrect: false
-      explanation: "That's incorrect. While compute size and database activity are part of the calculation, storage size isn't part of it."
+      explanation: "Incorrect. Backup storage costs aren't included in the assessment estimate."

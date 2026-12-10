@@ -3,10 +3,10 @@ uid: learn.wwl.generate-batch-predictions-fabric.prepare-data
 title: Prepare data before generating predictions
 metadata:
   title: Prepare data before generating predictions
-  description: Understand how to present new data before applying a model to generate predictions.
+  description: Align feature names, data types, and preprocessing with a model signature, and prepare a Delta table for batch scoring.
   author: JulianePadrao
   ms.author: jupadrao
-  ms.date: 5/9/2025
+  ms.date: 12/01/2026
   ms.topic: unit
   ms.collection:
     - wwl-ai-copilot

@@ -4,7 +4,7 @@ title: Publish packages
 metadata:
   title: Publish Packages
   description: "Learn how to publish packages to GitHub Packages using authentication, package configuration, and GitHub Actions workflows for automated publishing."
-  ms.date: 10/13/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

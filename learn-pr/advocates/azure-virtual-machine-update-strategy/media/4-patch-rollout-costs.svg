@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="421" viewBox="0 0 1024 421" role="img" aria-labelledby="cost-title"
+     font-family="Segoe UI, Arial, sans-serif" fill="#172b3b">
+  <title id="cost-title">Diagram that shows Update Manager fees, rollout costs for 16 Azure VMs, and charges that continue after deallocation.</title>
+  <defs>
+    <!-- Azure-Icons: compute/10021 Virtual Machine and management + governance/01710 Arc Machines. -->
+    <linearGradient id="screen" x1="8.88" y1="12.21" x2="8.88" y2=".21" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0078d4"/><stop offset=".82" stop-color="#5ea0ef"/>
+    </linearGradient>
+    <linearGradient id="stand" x1="8.88" y1="16.84" x2="8.88" y2="12.21" gradientUnits="userSpaceOnUse">
+      <stop offset=".15" stop-color="#ccc"/><stop offset="1" stop-color="#707070"/>
+    </linearGradient>
+    <symbol id="vm" viewBox="0 0 18 18">
+      <rect x="-.12" y=".21" width="18" height="12" rx=".6" fill="url(#screen)"/>
+      <polygon points="11.88 4.46 11.88 7.95 8.88 9.71 8.88 6.21 11.88 4.46" fill="#50e6ff"/>
+      <polygon points="11.88 4.46 8.88 6.22 5.88 4.46 8.88 2.71 11.88 4.46" fill="#c3f1ff"/>
+      <polygon points="8.88 6.22 8.88 9.71 5.88 7.95 5.88 4.46 8.88 6.22" fill="#9cebff"/>
+      <polygon points="5.88 7.95 8.88 6.21 8.88 9.71 5.88 7.95" fill="#c3f1ff"/>
+      <polygon points="11.88 7.95 8.88 6.21 8.88 9.71 11.88 7.95" fill="#9cebff"/>
+      <path d="M12.49,15.84c-1.78-.28-1.85-1.56-1.85-3.63H7.11c0,2.07-.06,3.35-1.84,3.63a1,1,0,0,0-.89,1h9A1,1,0,0,0,12.49,15.84Z" fill="url(#stand)"/>
+    </symbol>
+    <linearGradient id="arc-fill" x1="9.004" x2="9.004" y2="13.433" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a67af4"/><stop offset=".999" stop-color="#773adc"/>
+    </linearGradient>
+    <symbol id="arc" viewBox="0 0 18 18">
+      <path d="M17.547,15.2c-.161.7-1.035,1.391-2.617,1.928a21.589,21.589,0,0,1-12.121.017C1.352,16.627.566,15.971.443,15.3c-.021-.118,0-1.966,0-1.966l17.131-.159S17.566,15.11,17.547,15.2Z" fill="#5ea0ef"/>
+      <ellipse cx="9.001" cy="13.295" rx="8.573" ry="2.964" transform="translate(-.133 .091) rotate(-.575)" fill="#50e6ff"/>
+      <path d="M13.364,12.978a.482.482,0,0,1-.5.455H5.146a.482.482,0,0,1-.5-.455V.456A.48.48,0,0,1,5.146,0h7.715a.481.481,0,0,1,.5.455Z" fill="url(#arc-fill)"/>
+      <path d="M11.212,6.791H6.872a1,1,0,0,1-.947-1.044h0A1,1,0,0,1,6.872,4.7h4.34a1,1,0,0,1,.948,1.045A1,1,0,0,1,11.212,6.791ZM12.16,2.64A1,1,0,0,0,11.212,1.6H6.872A1,1,0,0,0,5.925,2.64h0a1,1,0,0,0,.947,1.045h4.34A1,1,0,0,0,12.16,2.64Z" fill="#552f99"/>
+      <path d="M10.94,1.939a.7.7,0,1,1-.7.7A.7.7,0,0,1,10.94,1.939Zm-.7,3.8a.7.7,0,1,0,.7-.7A.7.7,0,0,0,10.239,5.743Z" fill="#50e6ff"/>
+    </symbol>
+  </defs>
+  <rect x="0" y="0" width="1024" height="421" fill="#ffffff"/>
+  <text x="32" y="48" font-size="29" font-weight="600">What does VM patching cost?</text>
+  <text x="32" y="90" font-size="21" font-weight="600">1. Distinguish the Update Manager fee</text>
+  <g id="azure-vms">
+    <rect x="32" y="106" width="468" height="89" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <use xlink:href="#vm" x="52" y="127" width="45" height="45"/>
+    <text x="116" y="143" font-size="21" font-weight="600">Contoso's 16 Azure VMs</text>
+    <text x="116" y="173" font-size="18">No extra Update Manager fee</text>
+  </g>
+  <g id="arc-servers">
+    <rect x="522" y="106" width="470" height="89" rx="8" fill="#f7f4fb" stroke="#baabcd"/>
+    <use xlink:href="#arc" x="542" y="127" width="43" height="43"/>
+    <text x="602" y="143" font-size="21" font-weight="600">Azure Arc-enabled servers</text>
+    <text x="602" y="173" font-size="17">Check machine type and subscription benefits.</text>
+  </g>
+  <text x="32" y="234" font-size="21" font-weight="600">2. Budget for the resources you use</text>
+  <g id="infrastructure">
+    <rect x="32" y="250" width="340" height="92" rx="8" fill="#f4f7f9" stroke="#c6d0da"/>
+    <text x="50" y="281" font-size="19" font-weight="600">Infrastructure</text>
+    <text x="50" y="306" font-size="17">VM compute and disks</text>
+    <text x="50" y="329" font-size="17">Private connectivity or Bastion</text>
+  </g>
+  <g id="events">
+    <rect x="388" y="250" width="280" height="92" rx="8" fill="#f4f7f9" stroke="#c6d0da"/>
+    <text x="406" y="281" font-size="19" font-weight="600">Event handling</text>
+    <text x="406" y="306" font-size="17">Automation jobs</text>
+    <text x="406" y="329" font-size="17">Event Grid</text>
+  </g>
+  <g id="recovery">
+    <rect x="684" y="250" width="308" height="92" rx="8" fill="#f4f7f9" stroke="#c6d0da"/>
+    <text x="702" y="281" font-size="19" font-weight="600">Recovery and records</text>
+    <text x="702" y="306" font-size="17">Recovery capacity</text>
+    <text x="702" y="329" font-size="17">Evidence storage</text>
+  </g>
+  <g id="deallocation">
+    <rect x="32" y="360" width="960" height="42" rx="6" fill="#fff8ef" stroke="#cda474"/>
+    <text x="50" y="387" font-size="18" font-weight="600">Deallocate a VM:</text>
+    <text x="213" y="387" font-size="18">Compute charges stop. Disk and network charges can continue.</text>
+  </g>
+</svg>

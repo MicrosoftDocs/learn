@@ -1,0 +1,31 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-microsoft-sovereign-cloud.data-residency-design-controls
+title: "Design data residency controls"
+metadata:
+  zone_pivot_groups: video-or-text
+  title: "Design data residency controls"
+  description: Evaluate residency scope, regional and non-regional services, exceptions, and evidence for each workload.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 12
+content: |
+  [!include[](includes/05-data-residency-design-controls.md)]
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: A workload is deployed in an approved region, but one supporting service is non-regional and replicates metadata globally. What is the best action?
+    choices:
+    - content: Assume residency is satisfied because the main app is regional.
+      isCorrect: false
+      explanation: Incorrect. Residency requirements can also cover supporting services and metadata. The main application's location doesn't establish compliance for every data path.
+    - content: Ignore it if metadata seems low risk.
+      isCorrect: false
+      explanation: Incorrect. Evaluate the metadata against the workload's defined data scope and document the decision rather than assuming it is out of scope.
+    - content: "Record an explicit decision: redesign to a residency-compatible service or approve a documented exception with compensating controls and evidence."
+      isCorrect: true
+      explanation: Correct. Address the non-regional dependency explicitly through a compatible design or an approved exception that meets the workload's obligations and includes supporting evidence.
+    - content: Move all workloads to private cloud.
+      isCorrect: false
+      explanation: Incorrect. Model changes depend on each workload's requirements. One application's dependency doesn't justify moving every workload.

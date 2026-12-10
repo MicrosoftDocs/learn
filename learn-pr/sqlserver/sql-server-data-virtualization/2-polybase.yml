@@ -4,9 +4,9 @@ title: Introduction to PolyBase
 metadata:
   title: Introduction to PolyBase
   description: "Learn about PolyBase and the evolution of PolyBase from SQL Server 2016 to SQL Server 2025."
-  ms.date: 08/11/2026
-  author: HugoMSFT
-  ms.author: hudequei
+  ms.date: 12/02/2026
+  author: JulianePadrao
+  ms.author: jupadrao
   ms.topic: unit
   ms.custom:
     - build-2023

@@ -23,8 +23,8 @@ If an error occurred within the transaction, use the `ROLLBACK` command.
 
 ## XACT_ABORT
 
-When `SET XACT_ABORT` is ON, if SQL Server raises an error, the entire transaction is rolled back. When `SET XACT_ABORT` is OFF, only the statement that raised the error is rolled back if the severity of the error is low.
+When `SET XACT_ABORT` is ON, a run-time error normally causes the entire transaction to be terminated and rolled back. Compile errors aren't affected, and `RAISERROR` doesn't honor this setting. When `SET XACT_ABORT` is OFF, some errors roll back only the failing statement, while others roll back the entire transaction.
 
-For example, when `SET XACT_ABORT` is OFF a transaction has three statements. Two have no errors, but the third one breaks a check constraint. In this example, even though the three statements are in a transaction, two of them are committed. In the same example, if the error had been caused by an incorrect data type, this would have been severe enough to issue a rollback and none of the statements would have committed.
+For example, with `SET XACT_ABORT` OFF, a check constraint violation can roll back only the failing statement. Successful statements in the explicit transaction remain uncommitted until you issue `COMMIT TRANSACTION`; you can instead roll them back with `ROLLBACK TRANSACTION`.
 
-Because it is not always clear whether the transaction will be committed or rolled back, it is essential to add error handling to transactions.
+Because errors can affect the transaction differently, it is essential to add error handling to transactions.

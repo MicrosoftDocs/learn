@@ -58,7 +58,7 @@ You can also edit the generated `.sql` file manually. Compile corrections in a n
 
 ### Prepare deployment
 
-The conversion generates PostgreSQL `.sql` files, a `deploy.sql` deployment script, reports, and setup instructions. Generating these files doesn't deploy them. Review the output and follow the setup instructions to deploy to a separate nonproduction database before functional and application validation.
+The conversion generates per-object PostgreSQL `.sql` files, reports, and setup instructions. Generating these files doesn't deploy them. The Setup Experience reads the latest saved contents of the tool-generated files in `postgres_ddl`, including your corrections. Review the output and follow the setup instructions to deploy to a separate nonproduction database before functional and application validation.
 
 ## Recognize where AI helps, and where it doesn't
 

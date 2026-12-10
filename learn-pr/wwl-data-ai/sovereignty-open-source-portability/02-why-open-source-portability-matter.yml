@@ -1,0 +1,17 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-open-source-portability.why-open-source-portability-matter
+title: Why open source and portability matter for sovereignty
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Why open source and portability matter for sovereignty
+  description: Explain why open source and portability are sovereignty enablers; Connect portability to risk reduction
+    and resilience outcomes; Identify where lock-in risk impacts sovereign control objectives; Define practical
+    principles for portability-by-design.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 7
+content: '[!include[](includes/02-why-open-source-portability-matter.md)]
+
+  '

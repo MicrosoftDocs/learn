@@ -21,10 +21,10 @@ The following summarize the benefits of deploying single and elastic pool databa
 | --- | --- |
 | **Backup and recovery** | Automatic backup |
 |  | Point-in-time restore |
-|  | Backup retention 7 days+ |
+|  | Configurable point-in-time backup retention |
 |  | Long-term backup retention stores backups for up to 10 years |
 | **High availability** | 99.99% availability guarantee |
-|  | Built-in availability with three secondary replicas |
+|  | Built-in availability with architecture that depends on the service tier |
 |  | Zone redundancy via Azure availability zones |
 | **Disaster recovery** | Geo-restore of database backups |
 |  | Active-geo replication between Azure regions |
@@ -52,7 +52,7 @@ Some features are supported in Azure SQL Database that aren't available in other
 | [**Hyperscale**](/azure/azure-sql/database/service-tier-hyperscale) | Cloud-native architecture that allows for independently scalable compute and storage, providing greater flexibility and resources than other tiers. |
 | [**Auto-scale**](/azure/azure-sql/database/serverless-tier-overview?tabs=general-purpose#autoscaling) | With serverless compute tier |
 | [**Automatic tuning (indexes)**](/azure/azure-sql/database/automatic-tuning-overview) | This built-in feature automatically identifies and creates indexes that can improve the performance of your workload. It also verifies that query performance has improved and removes unused or duplicate indexes. |
-| [**Elastic query**](/azure/azure-sql/database/elastic-query-overview) | Allows you to run T-SQL queries that bridge multiple databases in SQL Database. This feature is useful for applications using three- and four-part names that can't be changed. |
+| [**Elastic query**](/azure/azure-sql/database/elastic-query-overview) | Allows read-only T-SQL queries across multiple databases in SQL Database through external tables. Applications using three- and four-part names can require changes to use these external tables. |
 | [**Elastic jobs**](/azure/azure-sql/database/job-automation-overview) | The elastic job feature is the SQL Server Agent replacement for Azure SQL Database. To some extent, elastic job is equivalent to the Multi Server Administration feature available on SQL Server instance. |
 | [**Query Performance Insights (QPI)**](/azure/azure-sql/database/query-performance-insight-use) | This tool helps find the queries to optimize to improve overall workload performance and efficiently use the resource that you're paying for. |
 
@@ -102,4 +102,3 @@ We recommend waiting for 5 seconds at a minimum on your first retry. Each subseq
 To learn more about the connection retry principals, see [Troubleshoot transient connection errors in SQL Database and SQL Managed Instance](/azure/azure-sql/database/troubleshoot-common-connectivity-issues).
 
 ::: zone-end
-

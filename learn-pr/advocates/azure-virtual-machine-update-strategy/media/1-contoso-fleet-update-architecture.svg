@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1184" height="520" viewBox="0 0 1184 520" role="img" aria-labelledby="fleet-title"
+     font-family="Segoe UI, Arial, sans-serif" fill="#172b3b">
+  <title id="fleet-title">Diagram that shows Contoso scheduling updates for 16 Azure VMs across six workloads, with workload owners approving or holding the next wave.</title>
+  <defs>
+    <!-- Azure-Icons: identity/10230 Users, other/02846 Update Management Center, compute/10021 Virtual Machine. -->
+    <symbol id="person" viewBox="0 0 18 18">
+      <defs>
+        <linearGradient id="body" x1="9" y1="6.88" x2="9" y2="20.45" gradientUnits="userSpaceOnUse"><stop offset=".22" stop-color="#32d4f5"/><stop offset="1" stop-color="#198ab3"/></linearGradient>
+        <linearGradient id="head" x1="8.61" y1="-.4" x2="9.6" y2="11.92" gradientUnits="userSpaceOnUse"><stop offset=".22" stop-color="#32d4f5"/><stop offset="1" stop-color="#198ab3"/></linearGradient>
+      </defs>
+      <path d="M15.72,18a1.45,1.45,0,0,0,1.45-1.45.47.47,0,0,0,0-.17C16.59,11.81,14,8.09,9,8.09S1.34,11.24.83,16.39A1.46,1.46,0,0,0,2.14,18H15.72Z" fill="url(#body)"/>
+      <path d="M9,9.17a4.59,4.59,0,0,1-2.48-.73L9,14.86l2.44-6.38A4.53,4.53,0,0,1,9,9.17Z" fill="#fff" opacity=".8"/>
+      <circle cx="9.01" cy="4.58" r="4.58" fill="url(#head)"/>
+    </symbol>
+    <symbol id="update-manager" viewBox="0 0 18 18">
+      <defs>
+        <linearGradient id="gear" x1="9" y1="-.052" x2="9" y2="17.947" gradientUnits="userSpaceOnUse"><stop offset=".219" stop-color="#0078d4"/><stop offset="1" stop-color="#005ba1"/></linearGradient>
+        <linearGradient id="hub" x1="9.013" y1="4.425" x2="9.013" y2="13.575" gradientUnits="userSpaceOnUse"><stop offset=".191" stop-color="#005ba1"/><stop offset="1" stop-color="#003067"/></linearGradient>
+        <linearGradient id="top" x1="6.033" y1="4.66" x2="12.241" y2="4.66" gradientUnits="userSpaceOnUse"><stop offset=".314" stop-color="#9cebff"/><stop offset="1" stop-color="#50e6ff"/></linearGradient>
+        <linearGradient id="right" x1="8.633" y1="8.328" x2="14.824" y2="8.328" gradientUnits="userSpaceOnUse"><stop offset=".357" stop-color="#50e6ff"/><stop offset="1" stop-color="#32bedd"/></linearGradient>
+        <linearGradient id="bottom" x1="5.119" y1="13.34" x2="11.689" y2="13.34" gradientUnits="userSpaceOnUse"><stop offset=".314" stop-color="#9cebff"/><stop offset="1" stop-color="#50e6ff"/></linearGradient>
+        <linearGradient id="left" x1="6.164" y1="5.986" x2="6.164" y2="13.06" gradientUnits="userSpaceOnUse"><stop offset=".357" stop-color="#50e6ff"/><stop offset="1" stop-color="#32bedd"/></linearGradient>
+      </defs>
+      <path d="M18,9.617V8.4a.562.562,0,0,0-.385-.534l-2.029-.676a.284.284,0,0,1-.173-.166l-.437-1.136a.285.285,0,0,1,.011-.227L15.914,3.8a.562.562,0,0,0-.106-.648L14.9,2.246a.561.561,0,0,0-.649-.106l-1.858.927a.278.278,0,0,1-.226.01l-1.141-.439a.277.277,0,0,1-.162-.163L10.09.418A.563.563,0,0,0,9.564.053H8.344a.564.564,0,0,0-.532.378L7.135,2.376a.28.28,0,0,1-.148.163l-1.145.527a.283.283,0,0,1-.243,0L3.753,2.14a.563.563,0,0,0-.649.1l-.91.909a.565.565,0,0,0-.106.65L3.017,5.66a.285.285,0,0,1,.011.227l-.44,1.142a.282.282,0,0,1-.164.162L.365,7.963A.561.561,0,0,0,0,8.49V9.706a.561.561,0,0,0,.385.533l2.032.678a.282.282,0,0,1,.173.166l.438,1.137a.285.285,0,0,1-.011.227L2.088,14.3a.564.564,0,0,0,.1.65l.911.911a.561.561,0,0,0,.649.1l1.855-.928a.277.277,0,0,1,.227-.011l1.145.439a.283.283,0,0,1,.161.161l.767,1.962a.562.562,0,0,0,.524.358H9.655a.563.563,0,0,0,.534-.385l.677-2.029a.283.283,0,0,1,.166-.174l1.135-.436a.278.278,0,0,1,.226.01l1.858.926a.563.563,0,0,0,.649-.106l.9-.9a.562.562,0,0,0,.1-.658l-.913-1.745a.282.282,0,0,1-.013-.231l.438-1.14a.283.283,0,0,1,.164-.163l2.056-.77A.562.562,0,0,0,18,9.617ZM9.013,13.575A4.575,4.575,0,1,1,13.587,9,4.576,4.576,0,0,1,9.013,13.575Z" fill="url(#gear)"/>
+      <circle cx="9.013" cy="9" r="4.575" fill="url(#hub)"/>
+      <path d="M12.773,5.34c-.073-.039-.147-.076-.223-.112a4.661,4.661,0,0,0-3.917-.134A3.959,3.959,0,0,0,7,5.652a.318.318,0,0,1-.444-.131c-.115-.229-.231-.458-.352-.7a.319.319,0,0,1,.121-.417,4.8,4.8,0,0,1,4.753-.281A5.612,5.612,0,0,1,12.773,5.34Z" fill="url(#top)"/>
+      <path d="M12.541,11.755l-.976-1.947a.319.319,0,0,1,.35-.454l.584.123a3.376,3.376,0,0,0-.691-3.04A3.549,3.549,0,0,0,8.633,5.094a4.661,4.661,0,0,1,3.917.134c.076.036.15.073.223.112a5.045,5.045,0,0,1,1.256,3.774q-.012.327-.051.669l.124.026.47.1a.319.319,0,0,1,.138.556l-1.34,1.11c-.114.094-.227.189-.343.284A.318.318,0,0,1,12.541,11.755Z" fill="url(#right)"/>
+      <path d="M5.119,12.66c.073.039.147.076.224.112a4.661,4.661,0,0,0,3.917.134,3.955,3.955,0,0,0,1.633-.558.318.318,0,0,1,.444.131l.352.7a.319.319,0,0,1-.121.417,4.8,4.8,0,0,1-4.753.281A5.624,5.624,0,0,1,5.119,12.66Z" fill="url(#bottom)"/>
+      <path d="M5.352,6.245l.975,1.947a.319.319,0,0,1-.35.454l-.584-.123a3.376,3.376,0,0,0,.691,3.04A3.549,3.549,0,0,0,9.26,12.906a4.661,4.661,0,0,1-3.917-.134c-.077-.036-.151-.073-.224-.112A5.04,5.04,0,0,1,3.864,8.886q.011-.327.051-.669l-.124-.026-.47-.1a.318.318,0,0,1-.138-.556c.454-.376.894-.74,1.339-1.11l.343-.284A.319.319,0,0,1,5.352,6.245Z" fill="url(#left)"/>
+    </symbol>
+    <symbol id="vm" viewBox="0 0 18 18">
+      <defs>
+        <linearGradient id="screen" x1="8.88" y1="12.21" x2="8.88" y2=".21" gradientUnits="userSpaceOnUse"><stop stop-color="#0078d4"/><stop offset=".82" stop-color="#5ea0ef"/></linearGradient>
+        <linearGradient id="stand" x1="8.88" y1="16.84" x2="8.88" y2="12.21" gradientUnits="userSpaceOnUse"><stop offset=".15" stop-color="#ccc"/><stop offset="1" stop-color="#707070"/></linearGradient>
+      </defs>
+      <rect x="-.12" y=".21" width="18" height="12" rx=".6" fill="url(#screen)"/>
+      <polygon points="11.88 4.46 11.88 7.95 8.88 9.71 8.88 6.21 11.88 4.46" fill="#50e6ff"/>
+      <polygon points="11.88 4.46 8.88 6.22 5.88 4.46 8.88 2.71 11.88 4.46" fill="#c3f1ff"/>
+      <polygon points="8.88 6.22 8.88 9.71 5.88 7.95 5.88 4.46 8.88 6.22" fill="#9cebff"/>
+      <polygon points="5.88 7.95 8.88 6.21 8.88 9.71 5.88 7.95" fill="#c3f1ff"/>
+      <polygon points="11.88 7.95 8.88 6.21 8.88 9.71 11.88 7.95" fill="#9cebff"/>
+      <path d="M12.49,15.84c-1.78-.28-1.85-1.56-1.85-3.63H7.11c0,2.07-.06,3.35-1.84,3.63a1,1,0,0,0-.89,1h9A1,1,0,0,0,12.49,15.84Z" fill="url(#stand)"/>
+    </symbol>
+    <marker id="patch-tip" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#286792"/></marker>
+    <marker id="result-tip" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#576e7f"/></marker>
+    <marker id="owner-tip" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#70569a"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1184" height="520" fill="#ffffff"/>
+  <text x="32" y="48" font-size="30" font-weight="600">Contoso's monthly security updates</text>
+
+  <g id="operations">
+    <rect x="32" y="145" width="215" height="122" rx="8" fill="#f3f8fc" stroke="#9bb9cd"/>
+    <use xlink:href="#person" x="48" y="162" width="34" height="34"/>
+    <text x="94" y="187" font-size="20" font-weight="600">1. IT Operations</text>
+    <text x="50" y="222" font-size="17">Select approved VMs</text>
+    <text x="50" y="247" font-size="17">and patch windows.</text>
+  </g>
+  <g id="service">
+    <rect x="337" y="145" width="299" height="122" rx="8" fill="#f3f8fc" stroke="#9bb9cd"/>
+    <use xlink:href="#update-manager" x="353" y="162" width="34" height="34"/>
+    <text x="398" y="187" font-size="18" font-weight="600">2. Azure Update Manager</text>
+    <text x="356" y="222" font-size="17">Patch in waves; report what</text>
+    <text x="356" y="247" font-size="17">each VM installed.</text>
+  </g>
+
+  <g id="fleet">
+    <rect x="720" y="78" width="432" height="260" rx="8" fill="#fff" stroke="#9bb9cd" stroke-width="1.5"/>
+    <use xlink:href="#vm" x="740" y="94" width="42" height="42"/>
+    <text x="798" y="123" font-size="23" font-weight="600">3. Fleet of 16 Azure VMs</text>
+    <text x="742" y="159" font-size="17">Windows Server 2025 and Ubuntu Linux</text>
+    <g id="orders">
+      <rect x="740" y="180" width="190" height="57" rx="5" fill="#edf6fa" stroke="#c3d9e3"/>
+      <text x="752" y="203" font-size="17" font-weight="600">Customer orders</text>
+      <text x="752" y="225" font-size="15">Keep orders available</text>
+    </g>
+    <g id="payroll">
+      <rect x="940" y="180" width="192" height="57" rx="5" fill="#edf6fa" stroke="#c3d9e3"/>
+      <text x="952" y="203" font-size="17" font-weight="600">Payroll</text>
+      <text x="952" y="225" font-size="15">Avoid active pay runs</text>
+    </g>
+    <g id="payments"><rect x="740" y="247" width="190" height="33" rx="5" fill="#f4f7f9"/><text x="752" y="269" font-size="16">Supplier payments</text></g>
+    <g id="hr"><rect x="940" y="247" width="192" height="33" rx="5" fill="#f4f7f9"/><text x="952" y="269" font-size="16">HR system</text></g>
+    <g id="compliance"><rect x="740" y="290" width="190" height="33" rx="5" fill="#f4f7f9"/><text x="752" y="312" font-size="16">Compliance tests</text></g>
+    <g id="analysis"><rect x="940" y="290" width="192" height="33" rx="5" fill="#f4f7f9"/><text x="952" y="312" font-size="16">Analysis</text></g>
+  </g>
+
+  <g id="workload-owners">
+    <rect x="720" y="390" width="432" height="100" rx="8" fill="#f8f5fb" stroke="#baabcd"/>
+    <use xlink:href="#person" x="740" y="405" width="33" height="33"/>
+    <text x="788" y="430" font-size="21" font-weight="600">4. Workload owners</text>
+    <text x="741" y="466" font-size="17">Did the patched application recover?</text>
+  </g>
+  <g id="next-wave">
+    <rect x="32" y="370" width="588" height="120" rx="8" fill="#fff" stroke="#baabcd"/>
+    <text x="51" y="402" font-size="21" font-weight="600">5. Next patch wave</text>
+    <g id="approve"><rect x="51" y="420" width="278" height="48" rx="5" fill="#eff8f4" stroke="#96b9ac"/><text x="65" y="450" font-size="16" font-weight="600">Recovered: owner may approve</text></g>
+    <g id="hold"><rect x="343" y="420" width="256" height="48" rx="5" fill="#fff8ef" stroke="#bc915a"/><text x="357" y="450" font-size="16" font-weight="600">Not recovered: hold</text></g>
+  </g>
+
+  <g id="routes" fill="none" stroke-width="2.25" stroke-linejoin="round" aria-hidden="true">
+    <path d="M248 181H333" stroke="#286792" marker-end="url(#patch-tip)"/>
+    <path d="M637 181H716" stroke="#286792" marker-end="url(#patch-tip)"/>
+    <path d="M719 238H640" stroke="#576e7f" stroke-dasharray="6 4" marker-end="url(#result-tip)"/>
+    <path d="M336 238H251" stroke="#576e7f" stroke-dasharray="6 4" marker-end="url(#result-tip)"/>
+    <path d="M936 339V386" stroke="#70569a" marker-end="url(#owner-tip)"/>
+    <path d="M719 441H624" stroke="#70569a" marker-end="url(#owner-tip)"/>
+    <path d="M140 369V271" stroke="#70569a" marker-end="url(#owner-tip)"/>
+  </g>
+  <g id="route-labels" font-size="15">
+    <text x="292" y="168" text-anchor="middle">Schedule</text>
+    <text x="678" y="168" text-anchor="middle">Patch</text>
+    <text x="678" y="225" text-anchor="middle">Status</text>
+    <text x="292" y="225" text-anchor="middle">Results</text>
+    <text x="952" y="369">Workload health</text>
+    <text x="670" y="429" text-anchor="middle">Decision</text>
+  </g>
+</svg>

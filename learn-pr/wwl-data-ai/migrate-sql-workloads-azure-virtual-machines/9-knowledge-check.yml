@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 07/23/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -17,12 +17,12 @@ quiz:
     - content: When you need direct access to the operating system or file system, such as installing non-Microsoft or custom agents on the same virtual machine alongside SQL Server.
       isCorrect: true
       explanation: Correct. SQL Server on Azure Virtual Machines allows for direct access to the operating system or file system, which may be necessary for certain scenarios such as installing non-Microsoft or custom agents.
-    - content: When you heavily rely on features supported by Azure SQL Managed Instance, such as FileStream/FileTable, PolyBase, and cross-instance transactions.
+    - content: When you only need features supported by Azure SQL Managed Instance, such as SQL Server Agent and cross-database queries within the instance.
       isCorrect: false
       explanation: Incorrect. This answer describes a scenario where Azure SQL Managed Instance would be a better option than SQL Server on Azure Virtual Machines.
-    - content: When your business requires staying at a particular version of Azure SQL Managed Instance.
+    - content: When your business requires a managed service that handles operating system patching.
       isCorrect: false
-      explanation: Incorrect. This answer describes a scenario where Azure SQL Managed Instance wouldn't be a suitable option.
+      explanation: Incorrect. Azure SQL Managed Instance handles operating system patching, while SQL Server on Azure Virtual Machines requires you to manage it.
   - content: What does the 'how' aspect of SQL Server migration planning encompass?
     choices:
     - content: Recognizing the benefits after the migration is completed.
@@ -30,7 +30,7 @@ quiz:
       explanation: Incorrect. This is a part of the 'why' aspect of planning.
     - content: The evaluation of the amount of downtime that the organization is willing to tolerate.
       isCorrect: false
-      explanation: Incorrect. This is a critical element in the migration planning process, but it falls under the 'why' aspect of planning.
+      explanation: Incorrect. Downtime requirements constrain the migration approach, but don't describe the full tool selection and planning process.
     - content: The selection of appropriate migration tools and the development of a comprehensive migration plan.
       isCorrect: true
       explanation: Correct. The 'how' aspect of planning involves selecting the right tools and developing a comprehensive plan for the migration process.
@@ -56,4 +56,3 @@ quiz:
     - content: Block blobs offer better support for smaller database backups compared to page blob.
       isCorrect: false
       explanation: Incorrect. Block blobs offer better support for larger database backups compared to page blob.
-

@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 11/13/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -31,12 +31,12 @@ quiz:
     - content: "To migrate databases from on-premises SQL Servers or virtual machines to Azure SQL Managed Instance with minimal downtime"
       isCorrect: true
       explanation: "Correct. The primary use case for the Log Replay Service for Azure SQL Managed Instance is to migrate databases from on-premises SQL Servers or virtual machines to Azure SQL Managed Instance with minimal downtime. It's useful in cases when more control is needed, when there exists little tolerance for downtime, or when Azure Data Migration Service can't be used. "
-    - content: "To migrate data from other cloud providers to Azure SQL Managed Instance"
+    - content: "To migrate non-SQL Server databases from other cloud providers to Azure SQL Managed Instance"
       isCorrect: false
-      explanation: "Incorrect. The Log Replay Service is designed to enable custom migrations of databases from SQL Servers on-premises, or in a virtual machine, to SQL Managed Instance in Azure. It doesn't support migrations from other cloud providers. "
+      explanation: "Incorrect. Log Replay Service migrates SQL Server databases, including SQL Server hosted by other cloud providers. It doesn't migrate databases from other database engines."
     - content: "To migrate data from Azure SQL Database to Azure SQL Managed Instance"
       isCorrect: false
-      explanation: "Incorrect. The Log Replay Service is designed to enable custom migrations of databases from SQL Servers 2008 through 2019 on-premises, or in a virtual machine, to SQL Managed Instance in the cloud. It doesn't support migrations from Azure SQL Database to Azure SQL Managed Instance. "
+      explanation: "Incorrect. Log Replay Service migrates databases from SQL Server 2008 and later, hosted on-premises or in virtual machines. It doesn't support migrations from Azure SQL Database to Azure SQL Managed Instance."
   - content: "What is the purpose of using SQL Managed Instance link feature during migration?"
     choices:
     - content: To create an availability group listener on the source and target.
@@ -48,4 +48,3 @@ quiz:
     - content: To create a Windows Server Failover Cluster on the source and target.
       isCorrect: false
       explanation: Incorrect. This isn't required when using a distributed AG to migrate a standalone instance.
-

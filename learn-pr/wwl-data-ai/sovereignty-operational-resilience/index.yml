@@ -1,0 +1,50 @@
+### YamlMime:Module
+uid: learn.wwl.sovereignty-operational-resilience
+metadata:
+  title: "Operational resilience, security, and capacity"
+  description: "Build sovereign operational resilience through governed operator access, security and incident response, disconnected operations, business continuity, and capacity risk management."
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: module-standard-concept-based
+  ai-usage: ai-generated
+  ms.service: microsoft-sovereign-cloud
+title: "Operational resilience, security, and capacity"
+summary: Preserve sovereign control integrity and auditable evidence while operating, securing, recovering, and sizing critical cloud workloads.
+abstract: |
+  By the end of this module, you're able to:
+  - Apply an operational sovereignty model with governed access, policy enforcement, continuity, and evidence.
+  - Design time-bound privileged operator access and auditable approval workflows.
+  - Preserve sovereign control integrity throughout security operations and incident response.
+  - Plan trusted updates, offline incident response, and recovery drills for disconnected environments.
+  - Define and test business continuity that preserves residency, key governance, and access controls.
+  - Manage capacity risks across normal, degraded, and disruption operating modes.
+prerequisites: |
+  - Familiarity with cloud computing and Azure security concepts.
+  - Basic knowledge of sovereignty requirements, privileged access, and workload recovery planning.
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+- intermediate
+roles:
+- solution-architect
+- administrator
+- security-engineer
+products:
+- azure
+subjects:
+- security
+- compliance
+- information-protection-governance
+units:
+- learn.wwl.sovereignty-operational-resilience.introduction
+- learn.wwl.sovereignty-operational-resilience.operational-sovereignty-practice
+- learn.wwl.sovereignty-operational-resilience.operator-access-governance-auditability
+- learn.wwl.sovereignty-operational-resilience.security-operations-sovereign-requirements
+- learn.wwl.sovereignty-operational-resilience.incident-response-considerations
+- learn.wwl.sovereignty-operational-resilience.disconnected-operational-resilience
+- learn.wwl.sovereignty-operational-resilience.business-continuity-resilience
+- learn.wwl.sovereignty-operational-resilience.capacity-planning-risk-management
+- learn.wwl.sovereignty-operational-resilience.assessment
+- learn.wwl.sovereignty-operational-resilience.summary
+badge:
+  uid: learn.wwl.sovereignty-operational-resilience.badge

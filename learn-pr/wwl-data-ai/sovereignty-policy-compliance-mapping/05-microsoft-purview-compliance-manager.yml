@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-policy-compliance-mapping.microsoft-purview-compliance-manager
+title: "Microsoft Purview Compliance Manager"
+metadata:
+  zone_pivot_groups: video-or-text
+  title: "Microsoft Purview Compliance Manager"
+  description: "Learn about Microsoft Purview Compliance Manager in a sovereign cloud governance program."
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 10
+content: |
+  [!include[](includes/05-microsoft-purview-compliance-manager.md)]

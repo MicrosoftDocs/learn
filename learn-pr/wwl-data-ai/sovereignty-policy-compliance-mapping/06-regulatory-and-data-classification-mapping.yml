@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-policy-compliance-mapping.regulatory-and-data-classification-mapping
+title: "Regulatory and data classification mapping"
+metadata:
+  zone_pivot_groups: video-or-text
+  title: "Regulatory and data classification mapping"
+  description: "Learn about Regulatory and data classification mapping in a sovereign cloud governance program."
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 10
+content: |
+  [!include[](includes/06-regulatory-and-data-classification-mapping.md)]
