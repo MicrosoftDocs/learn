@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-heirarchy.topology-cryptographic-providers
+title: Topology and signing providers
+metadata:
+  title: Topology and Signing Providers
+  description: Choose the root topology, supported hosts, and ML-DSA cryptographic providers for each tier of a pilot hierarchy.
+  ms.date: 12/07/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+durationInMinutes: 3
+content: |
+  [!include[](includes/2-topology-cryptographic-providers.md)]

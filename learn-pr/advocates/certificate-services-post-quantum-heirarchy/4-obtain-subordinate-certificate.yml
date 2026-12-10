@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-heirarchy.obtain-subordinate-certificate
+title: Obtain the subordinate CA certificate
+metadata:
+  title: Obtain the Subordinate CA Certificate
+  description: Obtain a subordinate CA certificate without moving its private key and distinguish CA issuance from payroll package signatures.
+  ms.date: 12/07/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+durationInMinutes: 4
+content: |
+  [!include[](includes/4-obtain-subordinate-certificate.md)]

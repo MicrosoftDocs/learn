@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-heirarchy.configure-root-certificate-authority
+title: Configure the root CA
+metadata:
+  title: Configure the Root CA
+  description: Configure an offline ML-DSA root, publish its certificate and revocation list, and limit trust to the pilot.
+  ms.date: 12/07/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/3-configure-root-certificate-authority.md)]
