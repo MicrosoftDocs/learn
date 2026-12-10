@@ -1,0 +1,96 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-sovereign-public-cloud.module-assessment
+title: Module assessment
+metadata:
+  title: Module Assessment
+  description: Assess workload guardrails, service evaluation, Sovereign Landing Zone, Data Guardian, and key management
+    decisions.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+  module_assessment: true
+  ai_generated_module_assessment: true
+durationInMinutes: 6
+content: |
+  [!include[](includes/10-module-assessment.md)]
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: A regulated application must remain in approved regions and provide audit-ready proof of privileged
+      operations. What is the best starting approach?
+    choices:
+    - content: Apply workload-specific architecture, policy, operational, and evidence guardrails in Sovereign Public
+        Cloud.
+      isCorrect: true
+      explanation: Codified guardrails enforce the workload's obligations and produce evidence while retaining public
+        cloud benefits.
+    - content: Treat deployment in an approved region as sufficient for every sovereignty requirement.
+      isCorrect: false
+      explanation: Residency alone does not address operator oversight, confidentiality, governance, or continuity.
+    - content: Move immediately to disconnected private cloud before evaluating controls.
+      isCorrect: false
+      explanation: Model escalation should follow a workload requirements assessment, not replace it.
+  - content: A design review must determine the sovereignty controls required for each Azure service in a confidential
+      workload. Which artifact best supports that decision?
+    choices:
+    - content: A list of resource names and tags only.
+      isCorrect: false
+      explanation: Names and tags do not describe service data handling or encryption support.
+    - content: A service capability matrix covering residency, encryption, key support, and confidential computing
+        applicability.
+      isCorrect: true
+      explanation: The matrix maps each service's behavior to the control requirements established by data classification.
+    - content: A single uniform encryption setting chosen before data classification.
+      isCorrect: false
+      explanation: Service capabilities and data sensitivity must be evaluated before selecting control depth.
+  - content: What does Sovereign Landing Zone add to an Azure landing zone approach?
+    choices:
+    - content: A replacement for every workload's data classification process.
+      isCorrect: false
+      explanation: Classification and explicit workload decisions remain necessary.
+    - content: A guarantee that all Azure services support external key management.
+      isCorrect: false
+      explanation: Key compatibility must be evaluated service by service.
+    - content: A reusable architecture and policy baseline with sovereignty-focused guardrails.
+      isCorrect: true
+      explanation: SLZ extends Azure landing zones with residency, encryption, policy, and governance controls.
+  - content: Auditors require stronger proof of oversight for sensitive provider operations. Which addition addresses
+      this requirement?
+    choices:
+    - content: Data Guardian-aligned oversight with defined approvals, monitoring, and tamper-evident evidence.
+      isCorrect: true
+      explanation: Data Guardian supports operator access oversight and auditing as part of a layered control design.
+    - content: More deployment region restrictions without operational records.
+      isCorrect: false
+      explanation: Region restrictions do not evidence provider operational access.
+    - content: Removing identity and policy controls after enabling Data Guardian.
+      isCorrect: false
+      explanation: Data Guardian complements rather than replaces baseline identity, policy, and confidentiality
+        controls.
+  - content: A workload requires customer-controlled key lifecycle but has no external key custody mandate. How
+      should the team choose key management?
+    choices:
+    - content: Use external key management by default for every service.
+      isCorrect: false
+      explanation: EKM adds dependencies and operational complexity and is reserved for unmet external custody requirements.
+    - content: Start with CMK, evaluate Managed HSM for higher assurance, and escalate to EKM only for remaining
+        hard requirements.
+      isCorrect: true
+      explanation: Use the least restrictive compatible key option that meets the workload's obligations.
+    - content: Delay compatibility and continuity planning until after production.
+      isCorrect: false
+      explanation: Service compatibility, key availability, ownership, and evidence must be planned before adoption.
+  - content: When is the case-management exercise ready for review?
+    choices:
+    - content: When the web application responds, even if the policies remain noncompliant.
+      isCorrect: false
+      explanation: Deployment alone does not prove that sovereignty controls operate effectively.
+    - content: When CMK is configured but access and log settings are undocumented.
+      isCorrect: false
+      explanation: The required evidence pack also includes access governance, diagnostic logs, locations, and policy
+        state.
+    - content: When approved locations, SQL and Storage CMK, compliant policies, least-privilege access, and a complete
+        evidence pack are verified.
+      isCorrect: true
+      explanation: The exercise's completion criteria combine deployment, enforced guardrails, and auditable evidence.
