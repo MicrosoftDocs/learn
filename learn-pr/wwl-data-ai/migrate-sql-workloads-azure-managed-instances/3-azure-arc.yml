@@ -5,7 +5,7 @@ metadata:
   zone_pivot_groups: video-or-text
   title: Migrate using Azure Arc
   description: "Learn to migrate SQL Server databases to Azure SQL Managed Instance using Azure Arc"
-  ms.date: 11/13/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit

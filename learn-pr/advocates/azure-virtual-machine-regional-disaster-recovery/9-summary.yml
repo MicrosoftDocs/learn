@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-regional-disaster-recovery.summary
+metadata:
+  title: Summary
+  description: Review what proves that a region can issue the next receipt and that both regional replication and independent backup protect the returned ledger.
+  ms.date: 11/26/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: Summary
+durationInMinutes: 2
+content: |
+  [!include[](includes/9-summary.md)]

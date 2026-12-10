@@ -29,7 +29,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/paths/implement-operational-databases-in-microsoft-fabric/index.yml
   title: Implement operational databases in Microsoft Fabric
   description: Learn how to work with operational databases in Microsoft Fabric.
-  ms.date: 08/11/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: learning-path
@@ -47,7 +47,7 @@ summary: |
   You'll learn how to create and work with SQL Database, work with GraphQL in Microsoft Fabric, and orchestrate processes and data movement with Microsoft Fabric.
   
   > [!NOTE]
-  > [!INCLUDE [](../../includes/azure-subscription-prerequisite.md)]
+  > The exercises require access to a Microsoft Fabric workspace on a paid or [trial capacity](/fabric/fundamentals/fabric-trial).
 iconUrl: /training/achievements/implement-operational-databases-in-microsoft-fabric.svg
 levels:
 - intermediate

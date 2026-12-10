@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="390" viewBox="0 0 1024 390" role="img" aria-labelledby="run-query-title"
+     font-family="Segoe UI, Arial, sans-serif" fill="#172b3b">
+  <title id="run-query-title">Diagram that shows how to verify the pre-event subscription set and run ID, then query Resource Graph for every targeted VM.</title>
+  <defs>
+    <!-- Azure-Icons: management + governance/10318-icon-service-Resource-Graph-Explorer.svg -->
+    <symbol id="resource-graph" viewBox="0 0 18 18">
+      <defs>
+        <linearGradient id="left-node" x1="2.63" y1="5.99" x2="2.63" y2="1.75" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#773adc"/><stop offset="1" stop-color="#b77af4"/>
+        </linearGradient>
+        <linearGradient id="right-node" x1="14.76" y1="6.31" x2="14.76" y2=".85" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#773adc"/><stop offset="1" stop-color="#b77af4"/>
+        </linearGradient>
+        <linearGradient id="lower-node" x1="11.92" y1="17.27" x2="11.92" y2="7.71" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#773adc"/><stop offset="1" stop-color="#b77af4"/>
+        </linearGradient>
+      </defs>
+      <path d="M11.56,14.24,1.79,4.35A.77.77,0,0,1,2.34,3H14.76V4.58H4.19l8.47,8.58Z" fill="#b796f9"/>
+      <ellipse cx="2.63" cy="3.87" rx="2.13" ry="2.12" fill="url(#left-node)"/>
+      <ellipse cx="14.76" cy="3.58" rx="2.74" ry="2.73" fill="url(#right-node)"/>
+      <ellipse cx="11.92" cy="13.69" rx="3.47" ry="3.46" fill="url(#lower-node)"/>
+    </symbol>
+    <marker id="arrow" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#466a81"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1024" height="390" fill="#ffffff"/>
+  <text x="32" y="48" font-size="29" font-weight="600">Find the VMs targeted by one patch run</text>
+
+  <g id="scope">
+    <rect x="32" y="72" width="468" height="117" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="52" y="106" font-size="22" font-weight="600">1. Match the subscriptions</text>
+    <text x="52" y="139" font-size="17">data.ResourceSubscriptionIds must match the</text>
+    <text x="52" y="165" font-size="17">approved set exactly. Stop on any difference.</text>
+  </g>
+  <g id="occurrence">
+    <rect x="524" y="72" width="468" height="117" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="544" y="106" font-size="22" font-weight="600">2. Identify the run</text>
+    <text x="544" y="139" font-size="17">Match the full data.CorrelationId to the approved</text>
+    <text x="544" y="165" font-size="17">maintenance configuration and start time.</text>
+  </g>
+  <g id="routes" fill="none" stroke="#466a81" stroke-width="2.25" stroke-linejoin="round" aria-hidden="true">
+    <path d="M266 190V204H758V190"/>
+    <path d="M512 204V226" marker-end="url(#arrow)"/>
+  </g>
+  <g id="query">
+    <rect x="32" y="230" width="960" height="91" rx="8" fill="#f7f4fb" stroke="#baabcd"/>
+    <use xlink:href="#resource-graph" x="52" y="255" width="40" height="40"/>
+    <text x="112" y="261" font-size="21" font-weight="600">3. Query Resource Graph across the matched subscriptions</text>
+    <text x="112" y="288" font-size="17">Select machine-level applyupdates records for the verified correlation ID.</text>
+    <text x="112" y="311" font-size="17">Return each record ID and full VM resource ID, sorted by record ID.</text>
+  </g>
+  <g id="keep-all-targets">
+    <rect x="32" y="336" width="960" height="39" rx="6" fill="#fff8ef" stroke="#cda474"/>
+    <text x="52" y="361" font-size="17">Don't filter by expected resource group, VM name, or tags. Unexpected targets must stay in the results.</text>
+  </g>
+</svg>

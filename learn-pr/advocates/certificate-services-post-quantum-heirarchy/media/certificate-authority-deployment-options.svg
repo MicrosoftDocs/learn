@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="424" viewBox="0 0 960 424" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif" fill="#172c3c">
+  <title id="title">Diagram that shows an offline standalone production root or a connected enterprise test root above a domain-joined issuing CA.</title>
+  <rect width="960" height="424" fill="#ffffff"/>
+  <defs>
+    <marker id="head" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#486174"/>
+    </marker>
+    <symbol id="standalone" data-source="CnE_Enterprise/Server (generic).svg" viewBox="29 16 31 48" fill="#2a3282">
+      <path d="M52.6,19.1h-16c-1.1,0-2,0.9-2,2v39h20v-39C54.6,20,53.7,19.1,52.6,19.1z M51.6,56.1h-14v-2h14V56.1z M51.6,52.1h-14v-2h14V52.1z M51.6,27.1h-14v-2h14V27.1z"/>
+    </symbol>
+    <symbol id="enterprise" data-source="CnE_Enterprise/Windows server.svg" viewBox="249 130 279 352" fill="#00188f">
+      <path d="M333.5,387.9v-79.6l86.6-13.4V159.5c0-8.7-7.1-15.8-15.8-15.8h-126c-8.7,0-15.8,7.1-15.8,15.8v307.2 h130.7l-59.9-8.7v-22.8h-47.3v-15.8h47.3v-15.8h-47.3v-15.8L333.5,387.9L333.5,387.9z M286.2,191h110.3v15.8H286.2V191z"/>
+      <polygon points="420.1,379.3 514.7,379.3 514.7,298.9 420.1,311.5 420.1,379.3"/>
+      <polygon points="412.3,379.3 412.3,312.3 349.3,321 349.3,379.3 412.3,379.3"/>
+      <polygon points="412.3,387.9 349.3,387.9 349.3,444.6 412.3,454.1 412.3,387.9"/>
+      <polygon points="420.1,387.9 420.1,454.9 514.7,468.3 514.7,387.9 420.1,387.9"/>
+    </symbol>
+  </defs>
+  <text x="32" y="46" font-size="29" font-weight="600">Root CA options for a two-tier hierarchy</text>
+
+  <g id="production-lane">
+    <text x="32" y="87" font-size="21" font-weight="600">Production</text>
+    <polyline points="415,260 462,260 462,399 32,399 32,260 393,260" fill="none" stroke="#829da9" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="54" y="289" font-size="16" font-weight="600" fill="#385a69">Production AD domain</text>
+  </g>
+  <g id="production-root">
+    <rect x="52" y="143" width="390" height="84" rx="8" fill="#f3f8fc" stroke="#8daec9"/>
+    <use x="65" y="162" width="44" height="44" xlink:href="#standalone" aria-hidden="true"/>
+    <text x="119" y="169" font-size="20" font-weight="600">Standalone root CA</text>
+    <text x="119" y="192" font-size="15">Not domain-joined</text>
+    <text x="119" y="214" font-size="15">Offline between signing and CRL updates</text>
+  </g>
+  <g id="offline-transfer">
+    <text x="200" y="250" font-size="15">Offline certificate transfer</text>
+    <line x1="404" y1="232" x2="404" y2="306" stroke="#486174" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#head)"/>
+  </g>
+  <g id="production-issuer">
+    <rect x="52" y="312" width="390" height="68" rx="8" fill="#eff9f7" stroke="#83b5af"/>
+    <use x="65" y="325" width="42" height="42" xlink:href="#enterprise" aria-hidden="true"/>
+    <text x="119" y="340" font-size="20" font-weight="600">Enterprise subordinate CA</text>
+    <text x="119" y="364" font-size="16">Template-based enrollment</text>
+  </g>
+
+  <g id="test-lane">
+    <text x="498" y="87" font-size="21" font-weight="600">Connected test alternative</text>
+    <rect x="498" y="105" width="430" height="294" fill="none" stroke="#829da9" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="520" y="132" font-size="16" font-weight="600" fill="#385a69">Isolated test forest</text>
+  </g>
+  <g id="test-root">
+    <rect x="518" y="143" width="390" height="84" rx="8" fill="#f3f8fc" stroke="#8daec9"/>
+    <use x="531" y="162" width="44" height="44" xlink:href="#enterprise" aria-hidden="true"/>
+    <text x="585" y="177" font-size="20" font-weight="600">Enterprise root CA</text>
+    <text x="585" y="204" font-size="16">Online, domain-joined</text>
+  </g>
+  <g id="online-issuance">
+    <text x="666" y="250" font-size="15">Online certificate issuance</text>
+    <line x1="870" y1="232" x2="870" y2="306" stroke="#486174" stroke-width="2" marker-end="url(#head)"/>
+  </g>
+  <g id="test-issuer">
+    <rect x="518" y="312" width="390" height="68" rx="8" fill="#eff9f7" stroke="#83b5af"/>
+    <use x="531" y="325" width="42" height="42" xlink:href="#enterprise" aria-hidden="true"/>
+    <text x="585" y="340" font-size="20" font-weight="600">Enterprise subordinate CA</text>
+    <text x="585" y="364" font-size="16">Template-based enrollment</text>
+  </g>
+</svg>

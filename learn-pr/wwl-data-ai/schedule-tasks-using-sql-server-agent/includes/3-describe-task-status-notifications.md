@@ -18,9 +18,12 @@ Notifications are part of each SQL Server Agent job. You can choose to send a no
 
 ## Alerts
 
-SQL Server Agent alerts enable **Proactive Monitoring** of your SQL Server. The agent reads the Windows application log and notifies an operator when it finds an error number for which an alert is defined. Besides monitoring the Windows application log, you can set up alerts for SQL Server performance conditions and Windows Management Instrumentation (WMI) events. You can specify alerts for one or more events. A common practice is to raise alerts for all SQL Server errors of level 16 and higher and add alerts for specific critical storage errors or Availability Group failovers. Another example is to alert on performance conditions like high CPU utilization or low Page Life Expectancy.
+> [!NOTE]
+> SQL Server Agent alerts aren't supported in Azure SQL Managed Instance. Job email notifications are supported, but alert objects and proxy accounts aren't. See [SQL Server Agent differences in Azure SQL Managed Instance](/azure/azure-sql/managed-instance/transact-sql-tsql-differences-sql-server#sql-server-agent).
 
-DBAs may also want to be notified of certain server conditions, such as CPU utilization over 90% for five minutes or low Page Life Expectancy. This is done by creating performance condition alerts based on Windows Performance Monitor (perfmon) metrics tracked within the SQL Server database engine. You can access the alert configuration screen by right-clicking **SQL Server Agent** (if it is running) and choosing **New | Alert**.
+SQL Server Agent alerts enable **Proactive Monitoring** of your SQL Server. The agent reads the Windows application log and notifies an operator when it finds an error number for which an alert is defined. Besides monitoring the Windows application log, you can set up alerts for SQL Server performance conditions and Windows Management Instrumentation (WMI) events. You can specify alerts for one or more events. Severity-based alerts respond only to errors written to the Windows application log. Lower-severity errors might require explicit logging. Add alerts for specific critical storage errors or Availability Group failovers as needed. Another example is to alert on a SQL Server performance condition such as low Page Life Expectancy.
+
+DBAs may also want to be notified when a SQL Server performance counter crosses a threshold, such as Page Life Expectancy falling below a specified value. Create a performance condition alert using a SQL Server performance object and counter. In Object Explorer, expand **SQL Server Agent**, right-click **Alerts**, and select **New Alert**.
 
 :::image type="content" source="../media/module-66-automation-final-10.png" alt-text="Screenshot showing how to create an alert.":::
 

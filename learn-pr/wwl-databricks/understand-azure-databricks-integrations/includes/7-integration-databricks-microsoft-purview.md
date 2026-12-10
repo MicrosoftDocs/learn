@@ -1,62 +1,46 @@
-As organizations build data lakehouses in Azure Databricks, they face data governance challenges. Without integration between Databricks and governance tools, data engineers, business users, and compliance teams work in isolation, creating data silos and governance gaps.
+::: zone pivot="video"
 
-Microsoft Purview provides unified data governance across multiple sources, including Azure Databricks. This integration enables a single catalog of data assets, lineage tracking, and consistent governance policies.
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=06b44c7a-ecde-4d52-8ca8-c388d77d7f03]
 
-## How the integration works
+> [!TIP]
+> See the **Text and images** tab for more details!
 
-The integration uses **metadata synchronization**. Purview reads metadata about databases, tables, columns, and relationships from Azure Databricks without accessing actual data. This metadata is cataloged alongside other sources.
+::: zone-end
 
-The process involves **registration** (establishing the connection and authentication) and **scanning** (extracting metadata at scheduled intervals or on demand).
+::: zone pivot="text"
 
-:::image type="content" source="../media/databricks-purview-integration.svg" alt-text="Diagram explaining the Azure Databricks integration with Microsoft Purview." border="false" lightbox="../media/databricks-purview-integration.svg":::
+The retailer's governance team needs to discover sales data and understand its relationships. In an existing Microsoft Purview data-governance environment, the Databricks integration provides a view of those assets and their supported lineage.
 
-## Scanning metadata sources
+## What does metadata integration provide?
 
-Purview can scan metadata from both Hive Metastore and Unity Catalog, each offering different capabilities based on the architectural differences between these metadata storage systems.
+**Metadata** describes data rather than representing the business records themselves. It includes table and column names, descriptions, and relationships. Purview brings supported Databricks metadata into a catalog alongside information about other sources.
 
-## Scanning Hive Metastore metadata
+For the retailer, this helps answer questions such as "Where is the sales table?" and "Who owns this dataset?" It doesn't create another reporting copy of the sales rows. Its purpose differs from a Power BI connection, which supports analysis of the business data.
 
-Purview scans workspace-scoped Hive metastores to discover databases, tables, views, and column definitions. For external tables, it captures **storage relationships** between logical tables and physical storage locations.
+> [!IMPORTANT]
+> Microsoft documents retirement guidance for Microsoft Purview Unified Catalog and classic data-governance capabilities. This doesn't mean that Microsoft Purview data security and compliance capabilities are retired. The [Databricks Unity Catalog connector documentation](/purview/register-scan-azure-databricks-unity-catalog) includes the notice and transition guidance.
 
-Hive metastore scanning captures **static lineage** from view definitions, showing dependencies between views and underlying tables. This requires a self-hosted integration runtime to connect to Azure Databricks clusters.
+## What does lineage explain?
 
-> [!NOTE]
-> Hive Metastore scanning does not support incremental scanning. Each scan performs a full extraction, unlike Unity Catalog which supports incremental synchronization.
+**Data lineage** describes where data comes from and how it relates to downstream assets. Table lineage shows relationships between tables; column lineage adds detail about particular fields where supported.
 
-## Scanning Unity Catalog metadata
+:::image type="content" source="../media/databricks-purview-integration-example.svg" alt-text="Screenshot showing Databricks asset lineage in Microsoft Purview for impact analysis." border="false" lightbox="../media/databricks-purview-integration-example.svg":::
 
-Unity Catalog scanning extracts the complete hierarchy—metastores, catalogs, schemas, tables, and views. It supports **incremental synchronization**, processing only changes after the initial full scan, which improves efficiency for large environments.
+Suppose the retailer changes the meaning of its sales amount column. Lineage helps explain which derived datasets might be affected. It supports impact analysis: understanding the possible consequences of a change before treating that change as isolated.
 
-Unlike Hive metastore, Unity Catalog scanning uses cloud-native Azure integration runtime to connect through SQL Warehouses, simplifying deployment.
+Lineage reflects the relationships the source and connector capture. It isn't a guarantee that every dependency across every service appears in one complete map.
 
-### Understanding runtime lineage
+## How does discovery differ from access control?
 
-Unity Catalog scanning captures **runtime lineage**—actual data transformations from notebook execution. When notebooks read, transform, and write data, Unity Catalog records these operations in system tables that Purview scans.
+Finding a table and reading its rows are different capabilities. A governance analyst might see a table's description and owner without having permission to query its business data.
 
-Runtime lineage provides:
-- **Table lineage**: shows which tables feed into other tables
-- **Column lineage**: traces specific columns from source to destination
+Unity Catalog governs access to Databricks data. Purview's discovery and lineage capabilities help people understand the wider data estate. Bringing metadata together doesn't automatically replace source permissions or apply the same row restrictions to every downstream platform.
 
-Limitations: Only transformations logged by Unity Catalog appear in lineage. External orchestration tools like Azure Data Factory don't appear, and column-level lineage may not capture all complex transformations.
+## Which governance concept explains each need?
 
-## Benefits of integration
+- The team wants to understand which datasets depend on sales totals. Is that a discovery, lineage, or query-access question?
+- An analyst finds a table in the catalog. Does that establish permission to read its rows?
 
-### Unified data discovery
+**Reasoning:** Lineage explains dependencies and supports impact analysis. Catalog discovery describes an asset, while source query permissions determine whether the analyst can read its data.
 
-Integration eliminates catalog fragmentation. Azure Databricks tables appear in Purview alongside other data sources, enabling users to find all relevant data regardless of origin. This reduces duplication and improves collaboration.
-
-### Consistent governance
-
-Governance teams apply classifications, ownership, and policies consistently across all data sources. Data classification and compliance reporting span the entire data estate using unified tools and processes.
-
-### Lineage for impact analysis and compliance
-
-Lineage enables **impact analysis** by showing which downstream assets depend on source data before making changes. For **compliance**, lineage automatically documents data flows required by certain regulations, transforming manual documentation into an automated process.
-
-:::image type="content" source="../media/databricks-purview-integration-example.svg" alt-text="Screenshot of Microsoft Purview integration with Azure Databricks, showing lineage." border="false" lightbox="../media/databricks-purview-integration-example.svg":::
-
-## Scanning approaches
-
-Organizations choose between Hive Metastore and Unity Catalog scanning based on their architecture and governance maturity. During **migration** periods, Purview can scan both simultaneously without duplicating assets.
-
-The approaches differ in infrastructure: Hive Metastore requires self-hosted infrastructure, while Unity Catalog uses cloud-native Azure services through SQL Warehouses. Choose based on network requirements and cloud-native preferences.
+::: zone-end

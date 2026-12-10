@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 08/05/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -28,33 +28,33 @@ quiz:
     - content: "SQL Server in an Azure VM"
       isCorrect: false
       explanation: "Incorrect. SQL Server in a VM doesn't currently support automatic index management."
-  - content: "Which statistics option allows statistics to be updated while a query executes against the object the statistics are based on?"
+  - content: "Which statistics option lets a query compile with existing statistics while an automatic statistics update runs in the background?"
     choices:
     - content: "Auto Create Incremental Statistics"
       isCorrect: false
-      explanation: "Incorrect. With this option, update of statistics will be blocked by query execution."
+      explanation: "Incorrect. Incremental statistics maintain statistics at the partition level; they don't enable background statistics updates."
     - content: "Auto Create Statistics"
       isCorrect: false
-      explanation: "Incorrect. With this option, update of statistics will be blocked by query execution."
+      explanation: "Incorrect. Auto Create Statistics controls creation of missing single-column statistics, not background updates."
     - content: "Auto Update Statistics Asynchronously"
       isCorrect: true
-      explanation: "Correct. The 'Auto Update Statistics Asynchronously' option allows for statistics to be updated during query execution."
+      explanation: "Correct. With asynchronous updates, the query compiles using existing statistics while a background request updates them."
   - content: "Which DMV shows the status of a plan updated by automatic tuning?"
     choices:
     - content: "sys.dm_db_tuning_recommendations"
       isCorrect: true
       explanation: "Correct. This DMV shows the recommendations and the status."
-    - content: "sys.dm_db_automatic_tuning_options"
+    - content: "sys.database_automatic_tuning_options"
       isCorrect: false
       explanation: "Incorrect. This catalog view shows the configuration of the feature."
     - content: "sys.query_store_query"
       isCorrect: false
-      explanation: "Incorrect. This DMV will just show the history of query executions."
-  - content: "Which component of resource governor allows you to configure limits on system resources?"
+      explanation: "Incorrect. This catalog view contains query metadata, not automatic tuning recommendation status."
+  - content: "Which Resource Governor component represents a pool of CPU, memory, and physical I/O resources?"
     choices:
     - content: "Workload groups"
       isCorrect: false
-      explanation: "Incorrect. Workload groups or just an organization role, and don't get assigned resources."
+      explanation: "Incorrect. Workload groups group session requests and associate them with a resource pool; they can also define request-level policies."
     - content: "Classifier functions"
       isCorrect: false
       explanation: "Incorrect. Classifier functions assign connections to workload groups."

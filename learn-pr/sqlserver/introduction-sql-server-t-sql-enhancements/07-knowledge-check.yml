@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 08/11/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -33,7 +33,7 @@ quiz:
       explanation: Creates delimited text, not structured JSON.
     - content: JSON_ARRAYAGG
       isCorrect: true
-      explanation: Aggregates values into a JSON array while preserving order.
+      explanation: Aggregates values into a JSON array; specify ORDER BY within JSON_ARRAYAGG to define the element order.
   - content: Similarity scores fluctuate across rows because vector magnitudes vary. The pipeline must make scores comparable across rows. What helps?
     choices:
     - content: VECTOR_NORMALIZE

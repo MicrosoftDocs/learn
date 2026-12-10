@@ -4,7 +4,7 @@ title: Explore actions flow
 metadata:
   title: Explore actions flow
   description: "Understand how GitHub Actions workflow execution flows from trigger to completion, including event handling and job orchestration."
-  ms.date: 09/29/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

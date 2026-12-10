@@ -21,9 +21,9 @@ Server level firewall rules can be configured using the Azure portal or using th
 
 ### Database-level firewall rules
 
-Database-level firewall rules are configured through T-SQL only using the `sp_set_database_firewall_rule` stored procedure from within the user database.
+You create and manage database-level firewall rules only through T-SQL, using `sp_set_database_firewall_rule` in the database you want to configure. This applies to both the `master` database and user databases. Before you create database-level rules, you must configure the first server-level firewall rule. For details, see [Azure SQL Database IP firewall rules](/azure/azure-sql/database/firewall-configure).
 
-Upon connection, Azure SQL Database first checks for a database-level firewall rule corresponding to the database name specified in the connection string. If no such rule exists, the firewall then checks the server-level IP firewall rules. Server-level IP firewall rules apply to all databases on the server. If a matching rule is found at either level, the connection is established.
+Upon connection, Azure SQL Database first checks for a database-level firewall rule corresponding to the database name specified in the connection string. If no matching rule allows the client IP address, the firewall then checks the server-level IP firewall rules. Server-level IP firewall rules apply to all databases on the server. If a matching rule is found at either level, the connection proceeds to authentication.
 
 If neither exist and the user is connecting through SQL Server Management Studio, they'll be prompted to create a firewall rule.
 

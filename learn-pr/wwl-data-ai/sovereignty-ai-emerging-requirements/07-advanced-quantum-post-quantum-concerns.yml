@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-ai-emerging-requirements.advanced-quantum-post-quantum-concerns
+title: "Advanced topics including quantum/post-quantum concerns"
+metadata:
+  zone_pivot_groups: video-or-text
+  title: "Advanced topics including quantum/post-quantum concerns"
+  description: "Learn Advanced topics including quantum/post-quantum concerns for workload-based AI sovereignty."
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 10
+content: |
+  [!include[](includes/07-advanced-quantum-post-quantum-concerns.md)]

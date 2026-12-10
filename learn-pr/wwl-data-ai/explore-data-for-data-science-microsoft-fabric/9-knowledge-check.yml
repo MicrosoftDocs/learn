@@ -3,10 +3,10 @@ uid: learn-wwl.explore-data-for-data-science-microsoft-fabric.knowledge-check
 title: Module assessment
 metadata:
   title: Module assessment
-  description: Knowledge check
+  description: Assess notebook data loading, distributions, missing-data strategies, PCA, and visualization interpretation.
   author: JulianePadrao
   ms.author: jupadrao
-  ms.date: 5/15/2025
+  ms.date: 12/01/2026
   ms.topic: unit
   ms.collection:
     - wwl-ai-copilot
@@ -15,47 +15,58 @@ metadata:
 durationInMinutes: 8
 quiz:
   questions:
-  - content: What are the four Apache Spark languages supported by Microsoft Fabric notebooks?
+  - content: "An analyst loads a lakehouse dataset into a Spark DataFrame. The full dataset exceeds driver memory, but the analyst needs pandas for a small exploratory plot. Which approach is appropriate?"
     choices:
-    - content: PySpark (Python), Spark (Scala), Spark SQL, and SparkR.
+    - content: "Filter or aggregate in Spark, then convert a bounded result to pandas."
       isCorrect: true
-      explanation: Correct. Microsoft Fabric notebooks currently support four Apache Spark languages, which are PySpark (Python), Spark (Scala), Spark SQL, and SparkR.
-    - content: Python, Java, Scala, and R.
+      explanation: "Spark reduces the data before toPandas collects it into driver memory. The analyst must still check that the resulting data fits in memory."
+    - content: "Convert the full dataset to pandas, then filter the local DataFrame."
       isCorrect: false
-      explanation: Incorrect. While these are all programming languages, they aren't the specific Apache Spark languages supported by Microsoft Fabric notebooks.
-    - content: PySpark (Python), Spark (Scala), Java, and C#.
+      explanation: "toPandas collects the full result before filtering, so the operation can exhaust driver memory."
+    - content: "Increase the display row limit, then convert the full dataset to pandas."
       isCorrect: false
-      explanation: Incorrect. Java and C# aren't among the Apache Spark languages supported by Microsoft Fabric notebooks.
-  - content: What is the range of a uniform distribution?
+      explanation: "The display row limit controls the preview, not the amount of data collected by toPandas."
+  - content: "A quality analyst simulates failed inspections in groups of 200 independent checks, each with the same failure probability. What does each value drawn from the corresponding binomial distribution represent?"
     choices:
-    - content: The range is from 0 to 1.
+    - content: "The failure indicator for one individual inspection."
       isCorrect: false
-      explanation: Incorrect. While a uniform distribution can have a range from 0 to 1, it's not always the case. The range can be any interval [a, b].
-    - content: The range is the interval [a, b].
+      explanation: "A single 0/1 outcome is a Bernoulli variable. The simulation instead counts failures across 200 trials."
+    - content: "The count of failed inspections in one group of 200."
       isCorrect: true
-      explanation: Correct. The range of a uniform distribution is the interval [a, b], where 'a' is the minimum value and 'b' is the maximum value.
-    - content: The range is all real numbers.
+      explanation: "A binomial variable counts successes, here defined as failures, across a fixed number of independent trials with a constant probability."
+    - content: "The elapsed time between two failed inspections."
       isCorrect: false
-      explanation: Incorrect. The range of a uniform distribution isn't all real numbers, but rather a specific interval [a, b].
-  - content: What does it mean when data is Missing at Random (MAR)?
+      explanation: "A binomial variable represents a count of outcomes, not elapsed time between events."
+  - content: "A sensor omits readings when measurements exceed its upper limit. Which response best addresses this missing-data pattern?"
     choices:
-    - content: MAR means the missingness of data is related to some other variables' values but not the missing data itself.
+    - content: "Investigate the missing high readings and account for the collection limit."
       isCorrect: true
-      explanation: Correct. When data is Missing at Random (MAR), the missingness of data is related to some other variables' values but not the missing data itself. For example, if women are more likely to disclose their number of daily steps than men, then the daily steps data is MAR.
-    - content: MAR means the missingness of data isn't related to any other variable's values and is random.
+      explanation: "Missingness depends on the unobserved measurement. Treating the observed readings as a representative sample can hide high values and bias the analysis."
+    - content: "Discard the missing readings and assume the remaining values are representative."
       isCorrect: false
-      explanation: Incorrect. This description applies to Missing Completely at Random (MCAR), not Missing at Random (MAR).
-    - content: MAR means the missingness of data is related to the values of the missing data itself.
+      explanation: "Deletion removes the highest measurements systematically, so the remaining sample can misrepresent the measurement distribution."
+    - content: "Replace missing readings with the mean and assume the upper tail is recovered."
       isCorrect: false
-      explanation: Incorrect. This description applies to Missing Not at Random (MNAR), not Missing at Random (MAR).
-  - content: What does the correlation coefficient indicate in a correlation analysis?
+      explanation: "Mean imputation doesn't reconstruct measurements above the sensor limit or resolve the underlying collection problem."
+  - content: "A scientist uses PCA to visualize four penguin measurements in different units. Species is stored as a numeric category code. How should the scientist prepare the PCA inputs?"
     choices:
-    - content: The correlation coefficient indicates the strength and direction of the linear relationship between two quantitative variables.
+    - content: "Use the raw measurements and include Species as another measurement."
+      isCorrect: false
+      explanation: "Different scales can dominate the components, and a numeric category code isn't a continuous measurement feature."
+    - content: "Scale only Species and leave the four measurements in their original units."
+      isCorrect: false
+      explanation: "Scaling a category code doesn't make it a measurement, and the original scale differences remain among the actual features."
+    - content: "Standardize the four measurements and reserve Species for coloring the plot."
       isCorrect: true
-      explanation: Correct. The correlation coefficient ranges from -1 to 1. A coefficient of 1 indicates a perfect positive linear correlation, -1 indicates a perfect negative linear correlation, and 0 indicates no linear correlation.
-    - content: The correlation coefficient indicates the nonlinear relationship between two quantitative variables.
+      explanation: "Standardization addresses differences in measurement scale. Excluding Species keeps the components based on measurements rather than the label."
+  - content: "An analyst uses a 1.5-IQR box plot for heights with a lower quartile of 65 inches and an upper quartile of 71.5 inches. Which of the observed values 55 and 75 inches is flagged as a potential outlier?"
+    choices:
+    - content: "55 inches only."
+      isCorrect: true
+      explanation: "The IQR is 6.5, giving fences of 55.25 and 81.25 inches. Only 55 lies outside those fences."
+    - content: "55 and 75 inches."
       isCorrect: false
-      explanation: Incorrect. The correlation coefficient specifically measures the strength and direction of the linear relationship between two quantitative variables, not nonlinear relationships.
-    - content: The correlation coefficient indicates the causal relationship between two quantitative variables.
+      explanation: "Being near an end of the observed range doesn't automatically make a value an outlier. The value 75 is inside the upper fence."
+    - content: "75 inches only."
       isCorrect: false
-      explanation: Incorrect. Correlation doesn't imply causation. Just because two variables are correlated doesn't mean that changes in one variable cause changes in the other.    
+      explanation: "The value 75 is below the upper fence of 81.25 inches, while 55 is below the lower fence."

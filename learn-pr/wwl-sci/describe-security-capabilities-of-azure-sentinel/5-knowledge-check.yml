@@ -43,9 +43,9 @@ quiz:
 
   - content: A security analyst is tasked with investigating a specific incident using Microsoft Sentinel. They want to obtain a summary of the incident, related alerts, reputation scores, users, and devices. What functionality should they use?
     choices:
-    - content: Microsoft Sentinel KQL (Preview) plugin
+    - content: Natural language to KQL for Microsoft Sentinel (preview) plugin
       isCorrect: false
-      explanation: Incorrect. The Microsoft Sentinel KQL (Preview) plugin is used to convert natural-language questions into ready-to-run KQL queries, not for accessing incident-specific information.
+      explanation: Incorrect. The Natural language to KQL for Microsoft Sentinel plugin converts natural-language questions into KQL queries. The incident investigation promptbook provides the requested sequence of incident-specific prompts.
     - content: Microsoft Sentinel incident investigation promptbook
       isCorrect: true
       explanation: Correct. The Microsoft Sentinel incident investigation promptbook includes prompts for getting a report about a specific incident, along with related alerts, reputation scores, users, and devices.

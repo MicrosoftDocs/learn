@@ -6,7 +6,7 @@ The new AI features in SQL Server 2025 fall into three main categories: AI gener
 
 ### AI Generation Functions
 
-- **AI_GENERATE_CHUNKS** – Splits large text or documents into semantically coherent chunks that can later be embedded or stored for retrieval-augmented generation (RAG) scenarios.  
+- **AI_GENERATE_CHUNKS** – Splits text into fixed-size character chunks that can later be embedded or stored for retrieval-augmented generation (RAG) scenarios. It requires database compatibility level 170.
 - **AI_GENERATE_EMBEDDINGS** – Generates embeddings from text input using an external model registered in SQL Server. These embeddings can be stored in tables for use in vector search, similarity analysis, or semantic ranking.
 
 ### Vector Operations
@@ -32,7 +32,7 @@ You can also **bulk-load vectors** in binary format using `BULK INSERT` or `OPEN
 
 ## Example Scenario: Building a Product Recommendation Query
 
-Imagine you work for a retail company that stores product descriptions in a SQL Server 2025 database. The marketing team wants to build a recommendation feature that suggests products semantically similar to a selected item. Using the new AI and vector features, you can generate embeddings for product descriptions, store them in a table, and perform similarity searches without external processing.
+Imagine you work for a retail company that stores product descriptions in a SQL Server 2025 database. The marketing team wants to build a recommendation feature that suggests products semantically similar to a selected item. You can generate embeddings through an external model, store them in a table, and perform similarity searches in SQL Server.
 
 ### Create and Register the Model
 
@@ -84,7 +84,7 @@ FROM Products;
 
 ### Create a Vector Index and Run a Search
 
-`CREATE VECTOR INDEX` and `VECTOR_SEARCH` are preview features in SQL Server 2025 RTM. Enable preview features on the database before using them.
+`CREATE VECTOR INDEX` and `VECTOR_SEARCH` are preview features in SQL Server 2025 RTM. Enable preview features on the database before using them. Populate `ProductEmbeddings` with at least 100 non-NULL embeddings before creating the index.
 
 ```sql
 -- Enable preview features (required for CREATE VECTOR INDEX and VECTOR_SEARCH)
@@ -93,10 +93,10 @@ GO
 
 CREATE VECTOR INDEX idx_ProductEmbedding
 ON ProductEmbeddings (Embedding)
-WITH (DISTANCE_METRIC = 'cosine');
+WITH (METRIC = 'cosine');
 ```
 
-Now you can perform a semantic search for related products:
+The following query performs an exact semantic search using `VECTOR_DISTANCE`; it doesn't use the approximate vector index. Use `VECTOR_SEARCH` when you need approximate search.
 
 ```sql
 DECLARE @query NVARCHAR(MAX) = 'waterproof hiking backpack';
@@ -118,7 +118,7 @@ ORDER BY SimilarityScore ASC;
 | 101 | "Trail-ready backpack with external straps" | 0.15 |
 | 119 | "Travel and camping waterproof duffel" | 0.18 |
 
-This example demonstrates how to integrate an external AI model, generate embeddings directly within T-SQL, and perform a similarity search using built-in vector functions. Everything runs inside SQL Server, which simplifies development and allows intelligent workloads to remain secure and governed under existing database policies.
+This example integrates an external AI model, generates embeddings from T-SQL, and performs a similarity search using built-in vector functions. Embedding generation sends the input text to the configured OpenAI endpoint. Vector storage and distance calculations run in SQL Server.
 
 ## Summary
 

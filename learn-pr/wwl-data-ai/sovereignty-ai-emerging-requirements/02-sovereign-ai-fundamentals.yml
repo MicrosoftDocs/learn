@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-ai-emerging-requirements.sovereign-ai-fundamentals
+title: "Sovereign AI fundamentals"
+metadata:
+  zone_pivot_groups: video-or-text
+  title: "Sovereign AI fundamentals"
+  description: "Learn Sovereign AI fundamentals for workload-based AI sovereignty."
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 10
+content: |
+  [!include[](includes/02-sovereign-ai-fundamentals.md)]

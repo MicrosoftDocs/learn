@@ -4,7 +4,7 @@ title: Describe standard workflow syntax elements
 metadata:
   title: Describe standard workflow syntax elements
   description: "Learn the essential YAML syntax elements and structure for creating effective GitHub Actions workflows."
-  ms.date: 09/29/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

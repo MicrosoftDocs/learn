@@ -13,11 +13,11 @@ SQL Database in Microsoft Fabric is a versatile and developer-friendly transacti
 
 Differently than Azure SQL Database, which is a Platform as a Service (PaaS), SQL Database in Microsoft Fabric is a Software as a Service (SaaS). This means that users can enjoy a low-maintenance solution, allowing them to focus even more on their core business activities.
 
-One of its capabilities is the automatic replication of data into OneLake and conversion to Parquet in near real-time, which facilitates analytics without the need for complex ETL processes. This integration ensures that data is always up-to-date and accessible for various services within Fabric, such as Spark for analytics, notebooks for data engineering, and Power BI for visualization.
+One of its capabilities is the automatic replication of data into OneLake and conversion to Parquet in near real-time, which facilitates analytics without the need for complex ETL processes. This integration makes a replicated copy available to various services within Fabric, such as Spark for analytics, notebooks for data engineering, and Power BI for visualization.
 
 ## Create a SQL Database
 
-To create a new SQL database in Fabric, you need a new or existing workspace. Start by navigating to the Fabric portal and selecting **Databases**. Under the **New** section, select the SQL database tile. Enter a name for your new database and select **Create**. 
+To [create a new SQL database in Fabric](/fabric/database/sql/create), you need a workspace backed by Fabric capacity and the **Admin** or **Member** workspace role. Start by navigating to the Fabric portal and selecting **Databases**. Under the **New** section, select the SQL database tile. Enter a name for your new database and select **Create**.
 
 Once the database is provisioned, you see the **Explorer** pane on the **Home** page displaying the database objects.
 

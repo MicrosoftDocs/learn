@@ -1,10 +1,10 @@
-Privileged Identity Management (PIM) is a service in Microsoft Entra ID that enables you to manage, control, and monitor access to important resources in your organization. These include resources in Microsoft Entra ID, Azure, and other Microsoft online services such as Microsoft 365 or Microsoft Intune. PIM provides time-based and approval-based role activation to mitigate the risks of excessive, unnecessary, or misused access permissions. It requires justification to understand why users want permissions, and enforces multifactor authentication to activate any role.
+Privileged Identity Management (PIM) is a service in Microsoft Entra ID that enables you to manage, control, and monitor access to important resources in your organization. These include resources in Microsoft Entra ID, Azure, and other Microsoft online services such as Microsoft 365 or Microsoft Intune. PIM supports time-based role activation to mitigate the risks of excessive, unnecessary, or misused access permissions. Administrators can configure activation requirements such as approval, justification, and multifactor authentication for each role. For details, see [Configure PIM role settings](/entra/id-governance/privileged-identity-management/pim-how-to-change-default-settings).
 
 PIM is:
 
 - **Just in time**, providing privileged access only when needed, and not before.
 - **Time-bound**, by assigning start and end dates that indicate when a user can access resources.
-- **Approval-based**, requiring specific approval to activate privileges.
+- **Approval-based**, when administrators configure approval as an activation requirement.
 - **Visible**, sending notifications when privileged roles are activated.
 - **Auditable**, allowing a full access history to be downloaded.
 
@@ -32,11 +32,11 @@ There are a few steps that are generally part of a basic workflow when deploying
 
   :::image type="content" source="../media/role-assignment-inline.png" alt-text="Screen capture showing the assignment step." lightbox="../media/role-assignment-expanded.png":::
 
-- **Activate**—If users have been made eligible for a role, then they must activate the role assignment before using the role. To activate the role, users select specific activation duration within the maximum (configured by administrators), and the reason for the activation request.
+- **Activate**—If users have been made eligible for a role, then they must activate the role assignment before using the role. Users select an activation duration within the maximum configured by administrators and satisfy the role's configured requirements, such as providing a justification or completing MFA.
 
   :::image type="content" source="../media/role-activation-inline.png" alt-text="Screen capture showing the activation step." lightbox="../media/role-assignment-expanded.png":::
 
-- **Approve or deny**—Delegated approvers receive email notifications when a role request is pending their approval. Approvers can view, approve, or deny these pending requests in PIM. After the request has been approved, the member can start using the role.
+- **Approve or deny**—When approval is required, delegated approvers receive email notifications when a role request is pending their approval. Approvers can view, approve, or deny these pending requests in PIM. After the request has been approved, the member can start using the role.
 
     :::image type="content" source="../media/resources-approve-pane-inline.png" alt-text="Screen capture showing the approve or deny step." lightbox="../media/resources-approve-pane-expanded.png":::
 

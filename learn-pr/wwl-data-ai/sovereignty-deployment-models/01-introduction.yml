@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-deployment-models.introduction
+title: Introduction
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Introduction
+  description: Connect workload sovereignty requirements to deployment models, operational responsibilities, and support evidence.
+  ms.date: 11/18/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 2
+content: |
+  [!include[](includes/01-introduction.md)]

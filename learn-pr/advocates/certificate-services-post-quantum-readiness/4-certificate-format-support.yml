@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-readiness.certificate-format-support
+metadata:
+  title: "Certificate Formats and AD CS Support"
+  description: "Identify supported certificate formats, enrollment routes, and template settings for an ML-DSA pilot."
+  ms.date: 12/05/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Certificate formats and AD CS support"
+durationInMinutes: 7
+content: |
+  [!include[](includes/4-certificate-format-support.md)]

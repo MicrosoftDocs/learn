@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="928" height="332" viewBox="0 0 928 332" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">Diagram that shows ML-DSA key and signature sizes by security level. ML-DSA-65 has the smallest signature that meets level 3 or higher.</title>
+<rect width="928" height="332" fill="#ffffff"/>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#36586e"/></marker></defs>
+<!-- Azure Icons: CnE_Enterprise/Key, permissions.svg -->
+<svg x="18" y="7" viewBox="300 137 192 337" width="46" height="46" aria-hidden="true"><g>
+	
+</g>
+
+
+
+<g>
+	<g transform="translate(1.50075,-1.50075)">
+		
+		<path fill="#2A3282" d="M455.7,152.9H334.5c-11.1,0-20.5,9.4-20.5,20.5v84.5c0,11.1,9.4,19.6,21.3,19.6h23.9v151.1
+			c0,19.6,12,33.3,29,33.3c15.4,0,27.3-12,29-28.2c4.3-0.9,7.7-0.9,7.7-0.9s0.9-15.4,0-20.5c-0.9-5.1,9.4-11.1,9.4-11.1
+			s0.9-8.5,0-9.4c-9.4-4.3-14.5-8.5-17.1-12v-10.2c2.6-3.4,6-6,7.7-7.7c3.4-4.3,11.1-16.2,11.1-16.2s-8.5-12-11.1-14.5
+			c-4.3-5.1-6.8-10.2-7.7-14.5v-7.7c2.6-17.1,22.2-31.6,22.2-31.6h-22.2l0,0h39.3c10.2,0,19.6-8.5,19.6-19.6v-84.5
+			C475.3,162.2,466.8,152.9,455.7,152.9z M385.7,432.9c0,5.1-0.9,11.1-6.8,11.1c-6,0-6.8-6-6.8-11.1v-140c0-5.1,1.7-11.1,6.8-11.1
+			s6.8,6,6.8,11.1V432.9z M395.1,204.1c-10.2,0-18.8-8.5-18.8-18.8c0-10.2,8.5-18.8,18.8-18.8c10.2,0,18.8,8.5,18.8,18.8
+			C413.9,195.5,405.3,204.1,395.1,204.1z"/>
+	</g>
+</g></svg>
+<text x="77" y="41" font-size="26" font-weight="650" fill="#142d3c" text-anchor="start">ML-DSA sizes in bytes</text>
+<text x="34" y="87" font-size="20" font-weight="650" fill="#142d3c" text-anchor="start">Parameter set</text>
+<text x="242" y="87" font-size="20" font-weight="650" fill="#142d3c" text-anchor="start">Public key</text>
+<text x="470" y="87" font-size="20" font-weight="650" fill="#142d3c" text-anchor="start">Private key</text>
+<text x="698" y="87" font-size="20" font-weight="650" fill="#142d3c" text-anchor="start">Signature</text>
+<text x="34" y="131" font-size="21" font-weight="650" fill="#142d3c" text-anchor="start">ML-DSA-44</text>
+<text x="34" y="159" font-size="16" font-weight="400" fill="#142d3c" text-anchor="start">NIST level 2</text>
+<text x="242" y="131" font-size="21" font-weight="400" fill="#142d3c" text-anchor="start">1,312</text>
+<rect class="bar" x="242" y="146" width="47.232" height="11" fill="#47779c"/>
+<text x="470" y="131" font-size="21" font-weight="400" fill="#142d3c" text-anchor="start">2,560</text>
+<rect class="bar" x="470" y="146" width="92.16" height="11" fill="#47779c"/>
+<text x="698" y="131" font-size="21" font-weight="400" fill="#142d3c" text-anchor="start">2,420</text>
+<rect class="bar" x="698" y="146" width="87.12" height="11" fill="#286b61"/>
+<rect class="card" x="16" y="178" width="896" height="71" rx="12" fill="#eff8f5" stroke="#47736c" stroke-width="1.6"/>
+<text x="34" y="207" font-size="21" font-weight="650" fill="#142d3c" text-anchor="start">ML-DSA-65</text>
+<text x="34" y="235" font-size="16" font-weight="400" fill="#142d3c" text-anchor="start">NIST level 3 (pilot choice)</text>
+<text x="242" y="207" font-size="21" font-weight="400" fill="#142d3c" text-anchor="start">1,952</text>
+<rect class="bar" x="242" y="222" width="70.272" height="11" fill="#47779c"/>
+<text x="470" y="207" font-size="21" font-weight="400" fill="#142d3c" text-anchor="start">4,032</text>
+<rect class="bar" x="470" y="222" width="145.152" height="11" fill="#47779c"/>
+<text x="698" y="207" font-size="21" font-weight="700" fill="#142d3c" text-anchor="start">3,309</text>
+<rect class="bar" x="698" y="222" width="119.124" height="11" fill="#286b61"/>
+<text x="34" y="283" font-size="21" font-weight="650" fill="#142d3c" text-anchor="start">ML-DSA-87</text>
+<text x="34" y="311" font-size="16" font-weight="400" fill="#142d3c" text-anchor="start">NIST level 5</text>
+<text x="242" y="283" font-size="21" font-weight="400" fill="#142d3c" text-anchor="start">2,592</text>
+<rect class="bar" x="242" y="298" width="93.312" height="11" fill="#47779c"/>
+<text x="470" y="283" font-size="21" font-weight="400" fill="#142d3c" text-anchor="start">4,896</text>
+<rect class="bar" x="470" y="298" width="176.256" height="11" fill="#47779c"/>
+<text x="698" y="283" font-size="21" font-weight="400" fill="#142d3c" text-anchor="start">4,627</text>
+<rect class="bar" x="698" y="298" width="166.572" height="11" fill="#286b61"/>
+</svg>

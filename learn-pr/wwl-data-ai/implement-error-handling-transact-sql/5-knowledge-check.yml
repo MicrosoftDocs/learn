@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 08/11/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -18,7 +18,7 @@ quiz:
     choices:
     - content: "THROW"
       isCorrect: false
-      explanation: "Incorrect. THROW always sets the severity of an error to 16, which prevents you raising a severity level of 20."
+      explanation: "Incorrect. THROW sets the severity to 16 when raising a new error. Rethrowing an existing error preserves its original severity."
     - content: "RAISERROR"
       isCorrect: true
       explanation: "Correct. RAISERROR lets you set the severity level, and will allow you to raise an error with a severity of 20."

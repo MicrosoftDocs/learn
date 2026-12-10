@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-operational-resilience.incident-response-considerations
+title: "Incident response considerations"
+metadata:
+  zone_pivot_groups: video-or-text
+  title: "Incident response considerations"
+  description: "Maintain control integrity during sovereign incident response and capture the minimum post-incident evidence set."
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 12
+content: |
+  [!include[](includes/05-incident-response-considerations.md)]

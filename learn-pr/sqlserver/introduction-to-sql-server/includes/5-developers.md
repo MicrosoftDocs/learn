@@ -17,7 +17,7 @@ SQL Server 2025 offers improved native JSON support, letting you store, query, a
 - Validate JSON at the database level
 - Use the JSON data type for strict type enforcement
 
-The following example shows how SQL Server 2025 uses the new JSON data type with automatic validation and dot notation, allowing you to store JSON in a column and query properties like name and price directly in T-SQL without extra functions.
+The following example stores validated JSON in a native `json` column and uses `JSON_VALUE` to read properties.
 
 ```sql
 -- Create a table with a JSON column
@@ -30,11 +30,11 @@ CREATE TABLE Products (
 INSERT INTO Products (ProductId, ProductData)
 VALUES (1, '{"name": "Widget", "price": 19.99, "features": ["durable", "lightweight"]}');
 
--- Query JSON properties using dot notation
+-- Query JSON properties
 SELECT 
     ProductId,
-    ProductData.name,
-    ProductData.price
+    JSON_VALUE(ProductData, '$.name') AS ProductName,
+    JSON_VALUE(ProductData, '$.price') AS Price
 FROM Products;
 ```
 
@@ -46,6 +46,9 @@ FROM Products;
 SQL Server 2025 introduces `sp_invoke_external_rest_endpoint`, a system stored procedure that enables T-SQL to call external REST and GraphQL endpoints directly from the database engine. You can call Azure services, process data through Azure Functions, update Power BI dashboards, or talk to Azure OpenAI—all without extra middleware. The feature supports secure authentication via managed identities and database scoped credentials, JSON and XML payloads for input and output, and configurable retry logic.
 
 The [REST API](/sql/relational-databases/system-stored-procedures/sp-invoke-external-rest-endpoint-transact-sql) operations are executed in-database, improving security and reducing external dependencies.
+
+> [!NOTE]
+> External REST endpoint invocation is disabled by default in SQL Server 2025. An administrator must enable `external rest endpoint enabled` with `sp_configure` and run `RECONFIGURE` before these examples can execute.
 
 | Feature | Description | Example Use Case |
 |---------|-------------|----------------|
@@ -100,14 +103,14 @@ SELECT
     REGEXP_REPLACE(
         PhoneNumber,
         '^\+?1?[-. ]?(\d{3})[-. ]?(\d{3})[-. ]?(\d{4})$',
-        '($1) $2-$3'
+        '(\1) \2-\3'
     ) AS FormattedPhone
 FROM Contacts;
 ```
 
 ## Configure event streaming
 
-SQL Server 2025 introduces native event streaming capabilities, allowing real-time data to flow directly from the database to external consumers without complex ETL pipelines. Using built-in support for streaming protocols, you can publish changes from tables, views, or queries as continuous streams to platforms like Azure Event Hubs.
+SQL Server 2025 introduces change event streaming, a preview feature that publishes row-level inserts, updates, and deletes from tracked tables to Azure Event Hubs or Fabric Eventstream. It doesn't publish arbitrary view or query results. Enable the database-scoped `PREVIEW_FEATURES` configuration before evaluating it.
 
 ### Set up change event streaming
 
@@ -129,7 +132,7 @@ Some of the key benefits of change event streaming include:
 
 ## Use developer tools and languages
 
-SQL Server 2025 expands developer productivity with broad language and tool support. Developers can work with T-SQL alongside modern languages like Python, R, and JavaScript through integrated runtime environments, enabling advanced analytics and AI workflows directly in the database. 
+SQL Server 2025 supports T-SQL and application development in multiple languages. SQL Server Machine Learning Services supports in-database Python and R execution with separately installed runtimes; JavaScript applications connect through a client driver.
 
 Enhanced Visual Studio extensions provide richer debugging, IntelliSense, and deployment features, while new CLI tools simplify automation and Azure Pipelines. Combined with REST API endpoints and native JSON, RegEx, and event streaming capabilities, SQL Server 2025 offers a unified platform for building modern, data-driven applications efficiently.
 
@@ -138,20 +141,21 @@ Enhanced Visual Studio extensions provide richer debugging, IntelliSense, and de
 The new Python driver for SQL Server 2025 offers:
 
 - Simple installation via pip: `pip install mssql-python`
-- Async/await support for better performance
+- A synchronous Python DB-API interface
 - Built-in connection pooling
 - Type hints for better IDE integration
 - Comprehensive error handling
 
-The following Python snippet shows how to perform an asynchronous query against a SQL Server database using Python. It uses the `mssql.async` library to establish a nonblocking connection with `connect('connection_string')`, ensuring efficient resource management with async. Inside the connection, it creates a cursor, executes a SQL query using `SELECT TOP 10 * FROM Customers` asynchronously with `await cursor.execute()`, and retrieves all results using `await cursor.fetchall()`.
+The following snippet uses the [Microsoft Python driver](/sql/connect/python/mssql-python/python-sql-driver-mssql-python) to execute a synchronous query. Set the `SQL_CONNECTION_STRING` environment variable to a connection string for your database.
 
 ```python
-from mssql.async import connect
+import os
+from mssql_python import connect
 
-async with connect('connection_string') as conn:
-    async with conn.cursor() as cursor:
-        await cursor.execute('SELECT TOP 10 * FROM Customers')
-        results = await cursor.fetchall()
+with connect(os.environ["SQL_CONNECTION_STRING"]) as conn:
+    with conn.cursor() as cursor:
+        cursor.execute('SELECT TOP 10 * FROM Customers')
+        results = cursor.fetchall()
 ```
 
 ### Enhance VS Code experience with GitHub Copilot

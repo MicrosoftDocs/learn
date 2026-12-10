@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-ai-emerging-requirements.sovereign-controls-ai-systems
+title: "Sovereign controls for AI systems"
+metadata:
+  zone_pivot_groups: video-or-text
+  title: "Sovereign controls for AI systems"
+  description: "Learn Sovereign controls for AI systems for workload-based AI sovereignty."
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 10
+content: |
+  [!include[](includes/04-sovereign-controls-ai-systems.md)]

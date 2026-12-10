@@ -1,4 +1,4 @@
-All Relational Database Management platforms have four basic permissions, which control data manipulation language (DML) operations. These permissions are `SELECT`, `INSERT`, `UPDATE`, and `DELETE`, and they apply to all SQL Server platforms. All of these permissions can be granted, revoked, or denied on tables and views. If a permission is granted using the `GRANT` statement, then the permission is given to the user or role referenced in the `GRANT` statement. Users can also be denied permissions using the `DENY` command. If a user is granted a permission and denied the same permission, the `DENY` always supersedes the grant, and the user will be denied access to the specific object.
+All Relational Database Management platforms have four basic permissions, which control data manipulation language (DML) operations. These permissions are `SELECT`, `INSERT`, `UPDATE`, and `DELETE`, and they apply to all SQL Server platforms. All of these permissions can be granted, revoked, or denied on tables and views. If a permission is granted using the `GRANT` statement, then the permission is given to the user or role referenced in the `GRANT` statement. Users can also be denied permissions using the `DENY` command. If a user is granted a permission and denied the same permission, `DENY` generally takes precedence. Exceptions include object owners, members of the `sysadmin` role, and a column-level `GRANT` overriding a table-level `DENY`.
 
 :::image type="content" source="../media/module-33-security-final-03.png" alt-text="A T-SQL Example of a DENY overriding a GRANT":::
 
@@ -20,9 +20,9 @@ Azure SQL Database and Microsoft SQL Server have other permissions, which can be
 | Permission | Definition |
 |------------|-------------|
 |`CONTROL` | Grants all rights to the objects. It allows the user who has this permission to perform any action they wish against the object, including deleting the object. |
-|`REFERENCES` | Grants the user the ability to view the foreign keys on the object. |
+|`REFERENCES` | Allows the user to create a foreign key that references the table, or a schema-bound object that references the object. |
 |`TAKE OWNERSHIP` | Allows the user the ability to take ownership of the object. |
-|`VIEW CHANGE TRACKING` | Allows the user to view the change tracking setting for the object. |
+|`VIEW CHANGE TRACKING` | Allows the user to access change tracking information for the table, with the required `SELECT` permissions. |
 |`VIEW DEFINITION` | Allows the user to view the definition of the object. |
 
 ## Function and stored procedure permissions
@@ -34,7 +34,6 @@ Like tables and views, functions and stored procedures have several permissions,
 |`ALTER` | Grants the user the ability to change the definition of the object. |
 |`CONTROL` | Grants the user all rights to the object. |
 |`EXECUTE` | Grants the user the ability to execute the object. |
-|`VIEW CHANGE TRACKING` | Allows the user to view the change tracking setting for the object. |
 |`VIEW DEFINITION` | Allows the user to view the definition of the object. |
 
 ## EXECUTE AS
@@ -43,9 +42,9 @@ The `EXECUTE AS [user name]`, or `EXECUTE AS [login name]` (only available in SQ
 
 If a user has a permission and the user no longer needs to have that permission, permissions can be removed (either grants or denies) using the REVOKE command. The revoke command removes any `GRANT` or `DENY` permissions for the right specified to the user specified.
 
-### Ownership Chains
+### Ownership chains
 
-A concept called chaining applies to permissions, which allow users to inherit permissions from other objects. The most common example of chaining is a function or stored procedure that accesses a table during its execution. If the procedure has the same owner as the table, the stored procedure is able to be executed and access the table, even though the user doesn't have rights to access the table directly. This access is available because the user inherits the rights to access the table from the stored procedure, but only during the execution of the stored procedure, and only within the context of the stored procedures execution.
+Ownership chaining allows SQL Server to skip permission checks on referenced objects when they have the same owner as the calling object. The most common example is a function or stored procedure that accesses a table during its execution. A user with permission to execute the procedure can access the table through the procedure when both objects have the same owner, even without permission to access the table directly. This doesn't grant the user direct permissions on the table.
 
 In the example, run as a database owner or server administrator, a new user is created and added as a member of a new *SalesReader* role, which is then granted permission to select from any object and execute any procedure in the Sales schema. A stored procedure is then created in the Sales schema that accesses a table in the Production schema.
 
@@ -92,6 +91,8 @@ FROM Production.Product P
 GROUP BY P.Name, 
     SOH.OrderDate
 ORDER BY TotalSales DESC;
+
+REVERT;
 ```
 
 The query results in an error that the user *DP300User1* doesn't have `SELECT` permission, because the role that the user belongs to doesn't have any privileges in the Production schema. Now we can try to execute the stored procedure:
@@ -100,6 +101,8 @@ The query results in an error that the user *DP300User1* doesn't have `SELECT` p
 EXECUTE AS USER = 'DP300User1';
 
 EXECUTE Sales.DemoProc;
+
+REVERT;
 ```
 
 The *DP300User1* user has `EXECUTE` permission on the stored procedure in the *Sales* schema, because the user's role has `EXECUTE` permission on the *Sales* schema. Because the table has the same owner as the procedure, we have an unbroken ownership chain, and the execution will succeed and results are returned.
@@ -128,6 +131,8 @@ GO
 EXECUTE AS USER = 'DP300User1'
 
 EXECUTE Sales.DemoProc
+
+REVERT;
 ```
 
 The *DP300User1* user receives an error that the user doesn't have `SELECT` permission on the *Production.Product* table, just like the user tried to execute the query directly. Permission chains don't apply and the user account that is executing the dynamic SQL must have rights to the tables and views that are being used by the code within the dynamic SQL.

@@ -2,14 +2,14 @@ Locking is a key feature of relational databases, essential for maintaining the 
 
 In SQL Server, blocking occurs when one process holds a lock on a specific resource (row, page, table, database), and a second process attempts to acquire a lock with an incompatible lock type on the same resource. Typically, locks are held for a short period, and once the process holding the lock releases it, the blocked process can acquire the lock and complete its transaction.
 
-SQL Server locks the smallest amount of data needed to complete a transaction, allowing for maximum concurrency. For example, if SQL Server locks a single row, all other rows in the table remain available for other processes, enabling concurrent work. However, each lock requires memory resources, so it's not cost-effective for one process to hold thousands of individual locks on a single table. To balance concurrency with cost, SQL Server uses a technique called lock escalation. If more than 5,000 rows on a single object need to be locked in a single statement, SQL Server escalates the multiple row locks to a single table lock.
+SQL Server can lock rows, pages, or tables, depending on the operation and locking configuration. Finer-grained locks generally allow more concurrency, but each lock requires memory. To balance concurrency with memory use, SQL Server uses a technique called lock escalation. A statement acquiring at least 5,000 locks on a single table reference can trigger an escalation attempt, as can lock-memory pressure. The threshold counts locks, not rows, and escalation can be prevented by an incompatible lock held by another session. Partitioned tables can also support partition-level escalation when configured appropriately.
 
 Locking is a normal behavior and occurs frequently throughout the day. It only becomes problematic when it causes blocking that isn't quickly resolved. There are two types of performance issues caused by blocking:
 
 - A process holds locks on a set of resources for an extended period before releasing them, causing other processes to block and degrading query performance and concurrency.
 - A process acquires locks on a set of resources and never releases them, requiring administrator intervention to resolve.
 
-Deadlocking is another blocking scenario that occurs when one transaction holds a lock on a resource, and another transaction holds a lock on a different resource. Each transaction then attempts to acquire a lock on the resource currently locked by the other transaction, leading to an infinite wait as neither transaction can complete. The SQL Server engine detects these scenarios and resolves the deadlock by killing one of the transactions, based on which transaction has performed the least amount of work that needs to be rolled back. The transaction that is killed is known as the deadlock victim. Deadlocks are recorded in the *system_health* extended event session, which is enabled by default.
+Deadlocking is another blocking scenario that occurs when one transaction holds a lock on a resource, and another transaction holds a lock on a different resource. Each transaction then attempts to acquire a lock on the resource currently locked by the other transaction, creating a cycle of dependencies. The SQL Server engine detects these scenarios and resolves the deadlock by rolling back a transaction. It selects the session with the lower deadlock priority or, when priorities are equal, the transaction that is least expensive to roll back. The selected transaction is known as the deadlock victim. In SQL Server, deadlocks are recorded in the *system_health* extended event session, which is enabled by default.
 
 It's important to understand the concept of a transaction. Autocommit is the default mode of SQL Server and Azure SQL Database, which means the changes made by the following statement would automatically be recorded in the database's transaction log.
 
@@ -17,7 +17,7 @@ It's important to understand the concept of a transaction. Autocommit is the def
 INSERT INTO DemoTable (A) VALUES (1);
 ```
 
-In order to allow developers to have more granular control over their application code, SQL Server also allows you to explicitly control your transactions. The following query would take a lock on a row in the *DemoTable* table that wouldn't be released until a subsequent command to commit the transaction was added.
+In order to allow developers to have more granular control over their application code, SQL Server also allows you to explicitly control your transactions. With traditional locking, without optimized locking, the following query holds locks on the inserted data until the transaction is committed or rolled back.
 
 ```SQL
 BEGIN TRANSACTION
@@ -37,7 +37,7 @@ COMMIT TRANSACTION
 
 The `COMMIT TRANSACTION` command explicitly commits a record of the changes to the transaction log. The changed data will eventually make its way into the data file asynchronously. These transactions represent a unit of work to the database engine. If the developer forgets to issue the `COMMIT TRANSACTION` command, the transaction stays open and the locks won't be released. This is one of the main reasons for long running transactions.
 
-The other mechanism the database engine uses to help the concurrency of the database is row versioning. When a row versioning isolation level is enabled to the database, the engine maintains versions of each modified row in TempDB. This is typically used in mixed use workloads, in order to prevent reading queries from blocking queries that are writing to the database.
+The other mechanism the database engine uses to help the concurrency of the database is row versioning. When row versioning is used, the engine maintains versions of modified rows in tempdb, or in the user database's persistent version store when accelerated database recovery is enabled. This is typically used in mixed use workloads, in order to prevent reading queries from blocking queries that are writing to the database.
 
 To monitor open transactions awaiting commit or rollback run the following query:
 
@@ -74,11 +74,11 @@ ORDER BY tat.transaction_begin_time DESC;
 
 ## Isolation levels
 
-SQL Server offers several isolation levels to allow you to define the level of consistency and correctness you need guaranteed for your data. Isolation levels let you find a balance between concurrency and consistency. The isolation level doesn't affect the locks taken to prevent data modification. A transaction will always get an exclusive lock on the data that is modifying. However, your isolation level can affect the length of time that your locks are held. Lower isolation levels increase the ability of multiple user process to access data at the same time, but increase the data consistency risks that can occur. The isolation levels in SQL Server are as follows:
+SQL Server offers several isolation levels to allow you to define the level of consistency and correctness you need guaranteed for your data. Isolation levels let you find a balance between concurrency and consistency. With traditional locking, exclusive locks on modified data are held until the transaction ends, regardless of isolation level. Isolation levels affect how reads use locks or row versions. Lower isolation levels can increase concurrency, but allow more read consistency anomalies. The isolation levels in SQL Server are as follows:
 
 - **Read uncommitted** – Lowest isolation level available. Dirty reads are allowed, which means one transaction may see changes made by another transaction that haven't yet been committed.
 
-- **Read committed** – allows a transaction to read data previously read, but not modified by another transaction with without waiting for the first transaction to finish. This level also releases read locks as soon as the select operation is performed. This is the default SQL Server level.
+- **Read committed** – prevents dirty reads. When `READ_COMMITTED_SNAPSHOT` is OFF, reads use shared locks and wait for incompatible write locks to be released. Row and page read locks are released as the read progresses, rather than held until the transaction ends. This is the default isolation level in SQL Server.
 
 - **Repeatable Read** – This level keeps read and write locks that are acquired on selected data until the end of the transaction.
 
@@ -86,9 +86,9 @@ SQL Server offers several isolation levels to allow you to define the level of c
 
 SQL Server also includes two isolation levels that include row-versioning.
 
-- **Read Committed Snapshot** – In this level read operations take no row or page locks, and the engine presents each operation with a consistent snapshot of the data as it existed at the start of the query. This level is typically used when users are running frequent reporting queries against an OLTP database, in order to prevent the read operations from blocking the write operations.
+- **Read Committed Snapshot** – This is an implementation of read committed enabled by the database option `READ_COMMITTED_SNAPSHOT`, not a separate level selected with `SET TRANSACTION ISOLATION LEVEL`. Read operations use row versions instead of row or page shared locks, and the engine presents each statement with a consistent snapshot of the data as it existed at the start of that statement. This option is ON by default in Azure SQL Database.
 
-- **Snapshot** – This level provides transaction level read consistency through row versioning. This level is vulnerable to update conflicts. If a transaction running under this level reads data modified by another transaction, an update by the snapshot transaction will be terminated and roll back. This isn't an issue with read committed snapshot isolation.
+- **Snapshot** – This level provides transaction-level read consistency through row versioning. An update conflict occurs if a snapshot transaction attempts to modify a row changed by another transaction that committed after the snapshot transaction began. The snapshot transaction is then terminated and rolled back. Reading a versioned row alone doesn't cause an update conflict.
 
 Isolation levels are set for each session with the T-SQL `SET` command, as shown:
 

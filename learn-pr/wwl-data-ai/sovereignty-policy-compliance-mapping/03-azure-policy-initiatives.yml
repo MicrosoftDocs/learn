@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-policy-compliance-mapping.azure-policy-initiatives
+title: "Azure Policy initiatives"
+metadata:
+  zone_pivot_groups: video-or-text
+  title: "Azure Policy initiatives"
+  description: "Learn about Azure Policy initiatives in a sovereign cloud governance program."
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 10
+content: |
+  [!include[](includes/03-azure-policy-initiatives.md)]

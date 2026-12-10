@@ -26,6 +26,9 @@ These use cases represent just a few of the capabilities that Copilot delivers a
 
 You can experience Copilot through the dedicated site, also referred to as the standalone experience. Users interact with Copilot through the prompt bar. In the prompt bar, users make requests in natural language and receive response outputs as text, images, or documents.
 
+> [!NOTE]
+> The standalone landing page varies by rollout. In the agents-first experience, you open chat through session history and start a new session. The following image shows the prompt-based experience. For current navigation, see [Get started with Microsoft Security Copilot](/copilot/security/get-started-security-copilot).
+
 :::image type="content" source="../media/copilot-new-landing-page.png" lightbox="../media/copilot-new-landing-page.png" alt-text="Screenshot that shows the landing page for the Security Copilot standalone experience. The prompt bar is at the bottom center of the page.":::
 
 Additionally, some Microsoft security products embed Copilot capabilities directly within the products’ user interface. This experience is referred to as the embedded experience. Microsoft Defender XDR, for example, enables Copilot capabilities including summarizing incidents, analyzing scripts, generating KQL queries, and more.
@@ -48,7 +51,7 @@ With access to the powerful LLMs for NLP, Copilot is able to read, decipher, and
 
 Copilot combines powerful LLMs with security-specific sources from Microsoft. These security-specific sources are informed by Microsoft’s unique global threat intelligence, more than 65 trillion daily signals, and incorporates information from a growing set of security solutions using plug-ins and connections to knowledge bases. Through plug-ins, Copilot integrates with Microsoft's own security products, non-Microsoft products, and open-source intelligence feeds. Connections to an organization's knowledge bases gives Copilot more context, resulting in responses that are more relevant, specific, and customized to the user. Through the powerful combination of advanced general models and security specific sources, Copilot is able to learn at machine speed to help analysts identify and respond to emerging threats.
 
-The information you give Copilot is only accessible to your organization. Your data is your data, and it's protected by comprehensive enterprise compliance and security controls. Your data isn't used to train the foundation AI models.
+Your organization's data is isolated from other customers and protected by enterprise compliance and security controls. Microsoft processes data to provide the service, and authorized Microsoft personnel can review data according to your organization's data-sharing settings. Your data isn't used to train the foundation AI models. For details, see [Privacy and data security in Microsoft Security Copilot](/copilot/security/privacy-data-security).
 
 :::image type="content" source="../media/security-copilot-stack.png" lightbox="../media/security-copilot-stack.png" alt-text="Diagram showing key attributes of Security Copilot, including hyperscale AI infrastructure, security specific orchestrator,evergreen threat intelligence, and cyber skills and promptbooks.":::
 

@@ -17,7 +17,7 @@ Open the **Copilot** pane on the Azure SQL Database page in the Azure portal and
 
 For example, you type: *"Why is CPU high on this database right now?"*
 
-Copilot cross-references active requests, top resource-consuming queries from Query Store, and wait statistics. It produces a narrative explanation that names the top contributor queries, summarizes their execution plans, and explains why they're expensive, all without you writing a single line of T-SQL to get the first look.
+Copilot can use available diagnostic context to propose queries, explain symptoms, and suggest areas to investigate. The response depends on the available context and diagnostics; it isn't a guaranteed live ranking or a complete execution-plan analysis. Verify candidate queries, time ranges, and plan details in Query Store or SSMS.
 
 Other questions you'd ask during a typical investigation:
 
@@ -26,11 +26,14 @@ Other questions you'd ask during a typical investigation:
 - *"Are there any missing index recommendations for this database?"*
 - *"Why did query 1234 regress yesterday at 14:00 UTC?"*
 
-Each question returns a focused, readable answer with the relevant query text, wait types, or plan details inline. Copy any query or recommendation into SSMS for deeper analysis.
+Use the response as a starting hypothesis. Copy suggested diagnostic queries into SSMS, review them, and confirm their scope and permissions before execution.
 
 ## Combine database watcher with Copilot
 
-[Database watcher](/azure/azure-sql/database-watcher-overview?azure-portal=true) collects time-series diagnostic data from your Azure SQL databases (CPU, memory, active sessions, blocking chains, wait statistics, and more) and stores it in Azure Data Explorer or a Fabric Real-Time Analytics database. Copilot in Azure SQL Database doesn't read from that store. The two tools complement each other: the watcher dashboard tells you *when and where* a problem occurred, and Copilot helps you investigate *why* on the live database.
+[Database watcher (preview)](/azure/azure-sql/database-watcher-overview?azure-portal=true) collects time-series diagnostic data from Azure SQL databases and managed instances and stores it in Azure Data Explorer or a KQL database in Microsoft Fabric Real-Time Intelligence. Copilot in Azure SQL Database doesn't read from that store. Use the watcher dashboard to identify *when and where* a problem occurs, then investigate the affected database.
+
+> [!NOTE]
+> Database watcher remains a preview feature and has a documented retirement date of April 30, 2027. Review the [transition guidance](/azure/azure-sql/database-watcher-overview) when you plan monitoring investments. This workflow doesn't require removing an existing watcher before that date.
 
 :::image type="content" source="../media/copilot-details.png" alt-text="Two-step workflow diagram. On the left, a database watcher dashboard shows a CPU line chart with a spike marked at 14:00 UTC. An arrow points right to a Copilot chat pane on an Azure SQL Database page, where a time-scoped question about top CPU queries returns a list of candidate queries sourced from Query Store." lightbox="../media/copilot-details.png":::
 
@@ -38,7 +41,7 @@ A typical workflow looks like this:
 
 1. You notice a CPU spike in the watcher dashboard at 14:00 UTC yesterday.
 2. You open the affected database in the Azure portal and ask Copilot a time-scoped question, for example: *"What were the top CPU-consuming queries on this database between 13:55 and 14:15 UTC yesterday, and did any of them have a plan change in that window?"*
-3. Copilot answers from Query Store on the live database, naming the candidate queries and any recent plan changes. Use that as your starting hypothesis, then confirm it in Query Store before forcing a plan or making any other change.
+3. Use Copilot's response to guide your investigation. Confirm the time range, query statistics, and any plan change in Query Store before forcing a plan or making another change.
 
 > [!NOTE]
 > Copilot in Azure SQL Database grounds its answers in your database context, public documentation, DMVs, catalog views, Query Store, and Azure supportability diagnostics. It doesn't access your application data or business logic, and it doesn't query the database watcher data store.
@@ -51,7 +54,7 @@ Every Copilot recommendation should pass your standard validation gate before yo
 
 - **Does the suggested index already exist?** SQL Server may have an equivalent index under a different name. Query `sys.indexes` and `sys.index_columns` to confirm.
 - **Is the missing index estimate realistic?** The missing index DMVs report estimated improvement, not guaranteed improvement. Verify the recommendation against your actual workload mix, not just the single query Copilot identified.
-- **Does the T-SQL follow your naming and schema conventions?** Copilot generates syntactically correct T-SQL, but it doesn't know your team's naming standards or schema ownership model.
+- **Does the T-SQL follow your naming and schema conventions?** Generated T-SQL can contain syntax or object-reference errors. Verify it against the actual schema as well as your team's naming and ownership conventions.
 - **Does applying this require a maintenance window?** Online index operations have lower risk, but large index builds still consume I/O and temporary space. Check your capacity before you start.
 - **Is the plan regression cause confirmed?** For plan regression scenarios, confirm the forced plan in a nonproduction environment before forcing it in production.
 

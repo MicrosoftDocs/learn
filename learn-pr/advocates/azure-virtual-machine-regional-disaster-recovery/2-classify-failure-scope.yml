@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-regional-disaster-recovery.classify-failure-scope
+metadata:
+  title: Classify the Failure and Define Authority
+  description: Choose between repair, backup restoration, and regional failover, and identify who can accept loss and release a writer.
+  ms.date: 11/26/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: Classify the failure and define authority
+durationInMinutes: 7
+content: |
+  [!include[](includes/2-classify-failure-scope.md)]

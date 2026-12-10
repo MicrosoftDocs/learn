@@ -4,7 +4,7 @@ title: Promote packages
 metadata:
   title: Promote Packages
   description: "Learn to promote packages between Azure Artifacts views to indicate quality levels, automate promotion in CI/CD pipelines, and manage package visibility for different audiences."
-  ms.date: 10/13/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

@@ -1,4 +1,4 @@
-Configuring an Availability Group (AG) in Azure is quite similar to doing so on-premises, with most considerations remaining the same, such as initializing secondary replicas. Azure-specific considerations, like the need for an Internal Load Balancer (ILB), were discussed earlier. Just like with the Windows Server Failover Cluster (WSFC), you can't reserve the listener's IP address in Azure. Therefore, you must ensure that no other resource claims it, as this could lead to network conflicts and availability issues.
+Configuring an Availability Group (AG) in Azure is quite similar to doing so on-premises, with most considerations remaining the same, such as initializing secondary replicas. Azure-specific considerations depend on your network configuration. A single-subnet deployment using a virtual network name listener requires an Internal Load Balancer (ILB). A multi-subnet deployment within the same virtual network doesn't require a load balancer, and a supported distributed network name (DNN) listener is another option for single-subnet deployments. Just like with the Windows Server Failover Cluster (WSFC), you must ensure that no other resource claims a listener's virtual IP address, as this could lead to network conflicts and availability issues.
 
 Avoid placing any permanent databases on temporary storage. All virtual machines (VMs) participating in an AG should have identical storage configurations. It's crucial to size disks appropriately based on the application's workload to ensure optimal performance.
 
@@ -10,13 +10,13 @@ Before an AG can be configured, the AG feature must be enabled. This can be done
 
 Creating an AG in Azure is the same as it is on premises. SQL Server Management Studio (SSMS), T-SQL, or PowerShell can be used.
 
-The only difference is that whether or not you create the listener as part of the initial AG configuration, as the listener requires the creation of an Azure load balancer and has some extra configuration in the WSFC related to the load balancer.
+For a single-subnet deployment using a virtual network name listener, configure an Azure load balancer and the associated WSFC settings whether you create the listener during or after the initial AG configuration.
 
 ## Create an Internal Azure load balancer
 
-Once the listener is created, an internal load balancer (ILB) must be used. Without configuring an ILB, applications, end users, administrators, and others can't use the listener unless they were connected to the VM that hosts an AG’s primary replica.
+The following load balancer configuration applies to a single-subnet deployment using a virtual network name listener. Without an ILB, clients outside the VM that hosts the primary replica can't use that listener.
 
-You can use a basic or a standard load balancer depending on your preference or configuration. Deployments using Availability Zones require the use of a standard load balancer. The listener IP address and the port used for the listener are what is configured as part of the load balancer. A single load balancer supports more than one IP address, so depending on your standards, you may not need a different load balancer for each AG configured on those nodes.
+Use a [Standard Load Balancer](/azure/load-balancer/load-balancer-overview). The listener IP address and the port used for the listener are what is configured as part of the load balancer. A single load balancer supports more than one IP address, so depending on your standards, you may not need a different load balancer for each AG configured on those nodes.
 
 Another consideration for the load balancer is the probe port. Without the probe port, the listener won't work properly as it isn't enough just to create the load balancer. Each IP address that will use the load balancer requires a unique probe port. If there are going to be two listeners, there must be two probe ports. Probe ports are high numbers such as 59999.
 
@@ -28,7 +28,7 @@ Get-ClusterResource IPAddressResourceNameForListener | Set-ClusterParameter Prob
 
 Adding the probe port will require a stop and start of the IP address of the listener, which will also temporarily cause the AG to be brought offline, so it's best to get this configured before deploying in production.
 
-If you have a multi-subnet configuration, a load balancer will need to be configured in each subnet (whether or not the other subnet is deployed to different region) and the probe port for that region associated with the IP resource for that subnet in the WSFC.
+If you deploy the replicas to multiple subnets within the same virtual network, the listener doesn't need an Azure load balancer or its probe configuration. See the [multi-subnet availability group tutorial](/azure/azure-sql/virtual-machines/windows/availability-group-manually-configure-tutorial-multi-subnet).
 
 If you can't directly connect to the listener, then you need to use the PowerShell cmdlet Test-NetConnection to verify that it's configured correctly. The syntax is as follows:
 
@@ -44,7 +44,7 @@ Once the load balancer is confirmed to be working, you can begin to test AG fail
 
 ## Distributed availability groups
 
-Planning for and configuring a distributed AG is the same on premises as it is in Azure, with any Azure-specific considerations for the individual AGs. The main difference between an on-premises configuration and an Azure configuration for a distributed AG is that as part of the load balancer configuration in each region, the endpoint port for the AG needs to be added. The default port is 5022.
+Planning for and configuring a distributed AG is the same on premises as it is in Azure, with any Azure-specific considerations for the individual AGs. Ensure that the database mirroring endpoints are reachable between the participating AGs. If a load balancer routes endpoint traffic, configure it for the endpoint port, which is commonly 5022.
 
 A traditional availability group has resources configured in a Windows Server Failover Cluster (WSFC) or if on Linux, Pacemaker. A distributed availability group does not need WSFC or Pacemaker, everything about it is maintained within SQL Server.
 
@@ -54,7 +54,7 @@ Azure Site Recovery is an option that work with the Virtual Machine, whether or 
 
 :::image type="content" source="../media/module-77-high-availability-final-11.png" alt-text="Replication of disks configured to use Azure Site Recovery":::
 
-This means that all changes to a disk are replicated as soon as they occur, but this process knows nothing of database transactions. This is why recovering to a specific data point may not be possible with Azure Site Recovery in the same way it is for a SQL Server-centric solution such as when using an AG.
+Disk changes are replicated asynchronously. Azure Site Recovery can use application-consistent recovery points that coordinate with SQL Server through Volume Shadow Copy Service (VSS). However, these recovery points don't provide the transaction-log-based point-in-time recovery available through SQL Server backups. Recovery point frequency and replication lag affect the achievable RPO.
 
 If it isn't possible to deploy one of the in-guest options for IaaS solutions, Azure Site Recovery is a viable option to manage disaster recovery.
 

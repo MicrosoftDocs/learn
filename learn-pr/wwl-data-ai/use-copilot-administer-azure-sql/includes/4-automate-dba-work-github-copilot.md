@@ -1,16 +1,15 @@
-The new environment specification calls for a General Purpose Azure SQL Database with auditing to a storage account, [Microsoft Defender for SQL](/azure/azure-sql/database/azure-defender-for-sql?azure-portal=true) enabled, and a geo-secondary. If you write that Bicep from scratch and get the audit property names right, the work takes an hour. If you describe the requirements to Copilot and review the output, it takes 15 minutes.
+The new environment specification calls for a General Purpose Azure SQL Database with auditing to an existing storage account. Copilot can draft the Bicep, but you still verify resource types, authentication, and deployment permissions before using it.
 
 A common DBA's daily work spans four different areas: Bicep for infrastructure provisioning, PowerShell for operational scripts that run across many databases, Azure CLI for pipeline automation, and T-SQL against `msdb` for SQL Server Agent jobs. The same Copilot workflow  applies to all four. This unit walks them one at a time, starting with the area you already opened: Bicep.
 
 ## Generate Bicep templates for Azure SQL infrastructure
 
-Infrastructure-as-code is a DBA responsibility in most organizations. Copilot understands Bicep syntax and Azure resource provider schemas, which makes it practical for producing deployable templates from a plain-English description.
+Copilot can draft Bicep resource declarations from a plain-English description. A plausible template can still omit required configuration or use unsupported properties, so validate the result against the resource reference.
 
 Describe your requirements in a comment block at the top of a `.bicep` file. Copilot generates the parameter declarations and resource blocks.
 
 ```bicep
-// Deploy an Azure SQL Database, General Purpose tier, with SQL Audit to a storage account
-// and Microsoft Defender for SQL enabled
+// Deploy an Azure SQL Database, General Purpose tier, with auditing to an existing storage account
 // Parameters: serverName, databaseName, storageAccountName, location
 
 // GitHub Copilot generates:
@@ -22,16 +21,22 @@ param administratorLogin string
 @secure()
 param administratorLoginPassword string
 
-resource sqlServer 'Microsoft.Sql/servers@2023-05-01-preview' = {
+resource auditStorage 'Microsoft.Storage/storageAccounts@2023-05-01' existing = {
+  name: storageAccountName
+}
+
+resource sqlServer 'Microsoft.Sql/servers@2023-08-01' = {
   name: serverName
   location: location
   properties: {
     administratorLogin: administratorLogin
     administratorLoginPassword: administratorLoginPassword
+    version: '12.0'
+    minimalTlsVersion: '1.2'
   }
 }
 
-resource sqlDatabase 'Microsoft.Sql/servers/databases@2023-05-01-preview' = {
+resource sqlDatabase 'Microsoft.Sql/servers/databases@2023-08-01' = {
   parent: sqlServer
   name: databaseName
   location: location
@@ -41,29 +46,28 @@ resource sqlDatabase 'Microsoft.Sql/servers/databases@2023-05-01-preview' = {
   }
 }
 
-resource auditingSettings 'Microsoft.Sql/servers/auditingSettings@2023-05-01-preview' = {
+resource auditingSettings 'Microsoft.Sql/servers/auditingSettings@2023-08-01' = {
   parent: sqlServer
   name: 'default'
   properties: {
     state: 'Enabled'
-    storageEndpoint: 'https://${storageAccountName}.blob.core.windows.net/'
+    storageEndpoint: auditStorage.properties.primaryEndpoints.blob
+    storageAccountAccessKey: auditStorage.listKeys().keys[0].value
+    isStorageSecondaryKeyInUse: false
     retentionDays: 90
   }
 }
 
-resource defenderSettings 'Microsoft.Sql/servers/securityAlertPolicies@2023-05-01-preview' = {
-  parent: sqlServer
-  name: 'default'
-  properties: {
-    state: 'Enabled'
-  }
-}
 ```
 
-From the description comment, Copilot generated a complete template covering the logical server, the database, the audit policy with a 90-day retention default, and the Defender security alert policy. Notice that the `administratorLoginPassword` parameter is decorated with [`@secure()`](/azure/azure-resource-manager/bicep/parameters#secure-parameters). Copilot applies that pattern automatically for credential parameters. The `@secure()` decorator instructs Bicep to omit the parameter value from deployment logs, the Azure portal's deployment history, and any `outputs` section. Without it, the password would appear in cleartext anywhere a deployment record is rendered.
+This example declares the logical server, database, and [auditing policy](/azure/templates/microsoft.sql/2023-08-01/servers/auditingsettings). The existing storage account is in the deployment resource group and must allow the selected authentication and network access. The deployment identity needs permission to retrieve its keys. Use the documented managed-identity auditing configuration instead if your organization disables shared-key access.
+
+The password uses [`@secure()`](/azure/azure-resource-manager/bicep/parameters#secure-parameters), which protects the parameter value in deployment history and logs. It doesn't make it safe to return the password in outputs or write it to application logs. Don't assume that Copilot always adds the decorator.
+
+The template doesn't configure a geo-secondary or enable the [Microsoft Defender for SQL plan](/azure/azure-sql/database/azure-defender-for-sql). Configure those requirements separately using their documented workflows. A SQL security alert policy isn't a substitute for confirming the Defender plan's coverage and billing configuration.
 
 > [!IMPORTANT]
-> Validate the API versions and property names against the Azure Resource Manager REST API documentation before you deploy. Copilot's training data may reference a preview API version that has changed since the model was trained. Use the `az provider show` command or the Azure portal JSON view to confirm current property names.
+> Validate API versions and property names against the Azure resource reference, compile the Bicep, and review a deployment what-if before use. `az provider show` lists provider metadata and supported API versions; it doesn't validate a template's property schema.
 
 ## Generate PowerShell for DBA operational tasks
 
@@ -71,26 +75,21 @@ You used Copilot to generate Bicep for provisioning. Operational tasks (backup v
 
 PowerShell is the standard for multi-resource operational scripts in Azure SQL environments. Copilot generates `Az.Sql` module commands from descriptive comments with the same accuracy it applies to T-SQL.
 
-### Enumerate databases and last backup times
+### List available geo-redundant backups
 
-At the start of each week, you want to verify backup coverage across every Azure SQL database in your subscription.
+Use [Get-AzSqlDatabaseGeoBackup](/powershell/module/az.sql/get-azsqldatabasegeobackup) to list available geo-restorable backups. This isn't an inventory of every database's latest local backup or proof of complete backup coverage.
 
 ```powershell
-# List all Azure SQL databases in the current subscription with their last backup time
+# List available geo-redundant database backups in the current subscription
 # GitHub Copilot generates:
-$databases = Get-AzSqlServer | ForEach-Object {
-    $server = $_
-    Get-AzSqlDatabase -ServerName $server.ServerName -ResourceGroupName $server.ResourceGroupName |
-    Where-Object { $_.DatabaseName -ne 'master' } |
-    Select-Object ServerName, DatabaseName,
-        @{N='LastBackupTime'; E={ (Get-AzSqlDatabaseGeoBackup -ServerName $server.ServerName `
-            -ResourceGroupName $server.ResourceGroupName `
-            -DatabaseName $_.DatabaseName).LastAvailableBackupDate }}
+$geoBackups = Get-AzSqlServer -ErrorAction Stop | ForEach-Object {
+    Get-AzSqlDatabaseGeoBackup -ServerName $_.ServerName `
+        -ResourceGroupName $_.ResourceGroupName -ErrorAction Stop
 }
-$databases | Sort-Object LastBackupTime | Format-Table -AutoSize
+$geoBackups | Format-Table -AutoSize
 ```
 
-The `master` database filter, the geo-backup cmdlet call, and the calculated property for `LastBackupTime` are all details Copilot includes automatically when the comment describes the intent clearly.
+Confirm the Azure account and subscription before you run the read-only script. Databases configured with local or zone-redundant backup storage don't provide geo-restorable backups. Review backup redundancy and restore requirements separately; don't interpret an absent geo-backup row as a failed local backup.
 
 ### Enable TDE on databases that are missing it
 
@@ -99,22 +98,22 @@ A compliance audit finds that some databases in a resource group have Transparen
 ```powershell
 # Enable TDE on all Azure SQL databases in a resource group that have TDE disabled
 # GitHub Copilot generates:
-$resourceGroup = "rg-production"
-Get-AzSqlServer -ResourceGroupName $resourceGroup | ForEach-Object {
+$resourceGroup = "rg-nonproduction"
+Get-AzSqlServer -ResourceGroupName $resourceGroup -ErrorAction Stop | ForEach-Object {
     $server = $_
-    Get-AzSqlDatabase -ServerName $server.ServerName -ResourceGroupName $resourceGroup |
+    Get-AzSqlDatabase -ServerName $server.ServerName -ResourceGroupName $resourceGroup -ErrorAction Stop |
     Where-Object { $_.DatabaseName -ne 'master' } |
     ForEach-Object {
         $tde = Get-AzSqlDatabaseTransparentDataEncryption `
                    -ServerName $server.ServerName `
                    -ResourceGroupName $resourceGroup `
-                   -DatabaseName $_.DatabaseName
+                   -DatabaseName $_.DatabaseName -ErrorAction Stop
         if ($tde.State -ne 'Enabled') {
             Set-AzSqlDatabaseTransparentDataEncryption `
                 -ServerName $server.ServerName `
                 -ResourceGroupName $resourceGroup `
                 -DatabaseName $_.DatabaseName `
-                -State 'Enabled'
+                -State 'Enabled' -ErrorAction Stop
             Write-Output "Enabled TDE on $($_.DatabaseName)"
         }
     }
@@ -129,19 +128,19 @@ PowerShell handles ad-hoc operations across many databases from a workstation. F
 
 For teams that prefer the Azure CLI in pipelines or in the terminal, Copilot generates `az sql` commands from comments in `.sh` or `.azcli` files, and in VS Code's terminal when the shell is active.
 
-### Create an elastic job agent
+### Create a database on an existing logical server
 
 ```bash
-# Create an elastic job agent for scheduling maintenance jobs across many databases
+# Create a Standard S0 database on an existing nonproduction logical server
 # GitHub Copilot suggests:
-az sql elastic-job agent create \
-  --resource-group rg-production \
-  --server sql-server-prod \
-  --name elastic-job-agent \
-  --database ai-job-db
+az sql db create \
+  --resource-group rg-nonproduction \
+  --server sql-server-nonproduction \
+  --name app-db \
+  --service-objective S0
 ```
 
-The elastic job agent requires a dedicated control database. Copilot includes the `--database` parameter and uses the parameter name the CLI currently expects.
+The [az sql db create](/cli/azure/sql/db#az-sql-db-create) command requires an existing logical server. Confirm its resource group, subscription, and the desired service objective. For elastic job agents, use the [documented portal or PowerShell workflow](/azure/azure-sql/database/elastic-jobs-tutorial) rather than assuming an `az sql elastic-job agent create` command exists.
 
 ### Configure long-term retention
 
@@ -149,8 +148,8 @@ The elastic job agent requires a dedicated control database. Copilot includes th
 # Set 5-year long-term retention for monthly backups on a compliance database
 # GitHub Copilot suggests:
 az sql db ltr-policy set \
-  --resource-group rg-production \
-  --server sql-server-prod \
+  --resource-group rg-nonproduction \
+  --server sql-server-nonproduction \
   --name compliance-db \
   --monthly-retention P5Y
 ```
@@ -164,6 +163,8 @@ The `P5Y` ISO 8601 duration format is easy to forget. Copilot applies it correct
 
 The last area in the rotation is the one closest to home: T-SQL. SQL Server Agent jobs live in `msdb` and are created through a sequence of system stored procedure calls. Same Copilot workflow, but this time the generated output uses the language you already write every day.
 
+SQL Server Agent applies to SQL Server and Azure SQL Managed Instance, not Azure SQL Database. For Azure SQL Database, use elastic jobs or another supported scheduler. Before using the following sample, create the procedure in the target database and configure Database Mail and the `DBATeam` operator. Replace `YourDatabase` with that database's name.
+
 SQL Server Agent job creation involves a sequence of `msdb` system stored procedure calls with nonobvious parameters, particularly the `@freq_interval` bitmask for weekly schedules. Copilot generates the full sequence from a natural-language description.
 
 The `@freq_interval` parameter encodes a weekly schedule as a bitmask: each day is a power of 2 (Sunday = 1, Monday = 2, Tuesday = 4, Wednesday = 8, Thursday = 16, Friday = 32, Saturday = 64), and you add the values together to select multiple days. The encoding works in reverse too: if you inherited a job with `@freq_interval = 42`, which days does it run on? Work out your answer before you read on.
@@ -176,7 +177,10 @@ The `@freq_interval` parameter encodes a weekly schedule as a bitmask: each day 
 -- GitHub Copilot generates:
 USE msdb;
 GO
-EXEC sp_add_job @job_name = N'Weekly Index Maintenance';
+EXEC sp_add_job
+    @job_name = N'Weekly Index Maintenance',
+    @notify_level_email = 2,
+    @notify_email_operator_name = N'DBATeam';
 
 EXEC sp_add_jobstep
     @job_name       = N'Weekly Index Maintenance',

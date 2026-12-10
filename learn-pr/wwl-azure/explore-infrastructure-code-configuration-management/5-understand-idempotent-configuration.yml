@@ -4,7 +4,7 @@ title: Understand idempotent configuration
 metadata:
   title: Understand idempotent configuration
   description: "Explore idempotency principles in Infrastructure as Code, consistent outcome guarantees, achievement methodologies, and importance for cloud service elasticity and scaling operations."
-  ms.date: 10/24/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

@@ -9,7 +9,10 @@
 
 ::: zone pivot="text"
 
-In a database, users have access to several capabilities aimed at safeguarding sensitive information. These security measures are capable of securing or masking data from users or roles without proper authorization, ensuring data protection across both the database and the SQL analytics endpoints. This ensures a smooth and secure user experience, with no need for changes to the existing applications.
+In a database, users have access to several capabilities aimed at safeguarding sensitive information. These security measures control access to or mask data for users and roles in the SQL database.
+
+> [!IMPORTANT]
+> Row-level security, object-level permissions, and dynamic data masking settings in the SQL database don't propagate to the mirrored data in OneLake. [Configure access separately](/fabric/database/sql/sql-analytics-endpoint#access-control-using-sql-security) for the SQL analytics endpoint and protect other access paths to the mirrored data. For details, see [Mirroring security limitations](/fabric/database/sql/mirroring-limitations#security-features).
 
 ## Understand security capabilities
 

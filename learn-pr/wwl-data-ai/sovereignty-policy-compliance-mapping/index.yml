@@ -1,0 +1,49 @@
+### YamlMime:Module
+uid: learn.wwl.sovereignty-policy-compliance-mapping
+metadata:
+  title: Discuss Azure Policy, Sovereign CAF, and compliance mapping
+  description: Use Sovereign Cloud Adoption Framework guidance, Azure Policy initiatives, and Microsoft Purview Compliance Manager to map sovereignty obligations to enforceable controls and auditable evidence.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: module-standard-concept-based
+  ms.service: microsoft-sovereign-cloud
+  ai-usage: ai-assisted
+title: Discuss Azure Policy, Sovereign CAF, and compliance mapping
+summary: |
+  Learn how to translate sovereignty requirements into workload decisions, enforce controls with Azure Policy, and maintain traceable compliance evidence with Microsoft Purview Compliance Manager.
+abstract: |
+  By the end of this module, you're able to:
+  - Apply Sovereign Cloud Adoption Framework guidance to workload deployment and governance decisions.
+  - Design Azure Policy initiatives and scoped enforcement with governed exceptions.
+  - Use Microsoft Purview Compliance Manager to track implementation and organize evidence.
+  - Map regulatory obligations and data classifications to controls, policies, and evidence.
+  - Prioritize compliance remediation and apply US compliance overlays to workload decisions.
+prerequisites: |
+  - Knowledge of Azure fundamentals and Azure resource governance.
+  - Familiarity with Microsoft Sovereign Cloud deployment models and Sovereign Landing Zone concepts.
+  - Basic understanding of data classification, regulatory obligations, and shared responsibility.
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+- advanced
+roles:
+- solution-architect
+- administrator
+products:
+- azure
+subjects:
+- information-protection-governance
+- compliance
+units:
+- learn.wwl.sovereignty-policy-compliance-mapping.introduction
+- learn.wwl.sovereignty-policy-compliance-mapping.sovereign-cloud-adoption-framework-guidance
+- learn.wwl.sovereignty-policy-compliance-mapping.azure-policy-initiatives
+- learn.wwl.sovereignty-policy-compliance-mapping.enforcing-sovereign-controls-with-policy
+- learn.wwl.sovereignty-policy-compliance-mapping.microsoft-purview-compliance-manager
+- learn.wwl.sovereignty-policy-compliance-mapping.regulatory-and-data-classification-mapping
+- learn.wwl.sovereignty-policy-compliance-mapping.compliance-dashboards-and-remediation-planning
+- learn.wwl.sovereignty-policy-compliance-mapping.us-compliance-overlays-in-workload-decisions
+- learn.wwl.sovereignty-policy-compliance-mapping.knowledge-check
+- learn.wwl.sovereignty-policy-compliance-mapping.summary
+badge:
+  uid: learn.wwl.sovereignty-policy-compliance-mapping.badge

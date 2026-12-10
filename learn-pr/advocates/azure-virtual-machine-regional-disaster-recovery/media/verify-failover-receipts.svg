@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="328" viewBox="0 0 1120 328" role="img" aria-labelledby="accessible-title" font-family="Segoe UI, Arial, sans-serif" fill="#000000">
+<title id="accessible-title">Diagram that shows finance checking receipt R204 and the application owner approving the result before commit.</title>
+<metadata>{&quot;sourceRoot&quot;:&quot;C:\\Azure-Icons&quot;,&quot;icons&quot;:[&quot;general\\10800-icon-service-File.svg&quot;,&quot;identity\\10230-icon-service-Users.svg&quot;,&quot;CnE_Cloud\\SVG\\Azure Site Recovery _COLOR.svg&quot;,&quot;management + governance\\00017-icon-service-Recovery-Services-Vaults.svg&quot;]}</metadata>
+<defs>
+<marker id="forward" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 1L9 5L0 9Z" fill="#496a7d"/></marker>
+<marker id="retry" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 1L9 5L0 9Z" fill="#875e31"/></marker>
+<symbol id="az-file" viewBox="0 0 18 18"><defs><linearGradient id="az-file-e5371565-cc9b-4729-9e54-9bac135a92bd" x1="9" y1="18" x2="9" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.817" stop-color="#5ea0ef" /></linearGradient></defs><g id="az-file-abc3e3f9-d4db-41ad-8b60-378d1c3348f7"><g><g><path d="M10.023.134H2.362A.605.605,0,0,0,1.757.74V17.26a.605.605,0,0,0,.605.606H15.638a.605.605,0,0,0,.6-.606V6.327a.605.605,0,0,0-.6-.606H11.232a.605.605,0,0,1-.6-.605V.74A.6.6,0,0,0,10.023.134Z" fill="#fff" /><path d="M9.743.908V5.057a1.524,1.524,0,0,0,1.52,1.523h4.18V17.092H2.557V.908H9.743M10.036,0H2.264A.614.614,0,0,0,1.65.615v16.77A.614.614,0,0,0,2.264,18H15.736a.614.614,0,0,0,.614-.615V6.286a.614.614,0,0,0-.614-.614H11.263a.614.614,0,0,1-.613-.615V.615A.614.614,0,0,0,10.036,0Z" fill="url(#az-file-e5371565-cc9b-4729-9e54-9bac135a92bd)" /><path d="M16.116,5.794,10.438.134V4.746a1.041,1.041,0,0,0,1.035,1.048Z" fill="#0078d4" /></g><rect x="4" y="8.196" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef" /><rect x="4" y="10.599" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef" /><rect x="4" y="13.002" width="6.302" height="1.341" rx="0.603" fill="#5ea0ef" /></g></g></symbol>
+<symbol id="az-owner" viewBox="0 0 18 18"><defs><linearGradient id="az-owner-be92901b-ec33-4c65-adf1-9b0eed06d677" x1="9" y1="6.88" x2="9" y2="20.45" gradientUnits="userSpaceOnUse"><stop offset="0.22" stop-color="#32d4f5" /><stop offset="1" stop-color="#198ab3" /></linearGradient><linearGradient id="az-owner-b46fc246-25d8-4398-8779-1042e8cacae7" x1="8.61" y1="-0.4" x2="9.6" y2="11.92" gradientUnits="userSpaceOnUse"><stop offset="0.22" stop-color="#32d4f5" /><stop offset="1" stop-color="#198ab3" /></linearGradient></defs><path d="M15.72,18a1.45,1.45,0,0,0,1.45-1.45.47.47,0,0,0,0-.17C16.59,11.81,14,8.09,9,8.09S1.34,11.24.83,16.39A1.46,1.46,0,0,0,2.14,18H15.72Z" fill="url(#az-owner-be92901b-ec33-4c65-adf1-9b0eed06d677)" /><path d="M9,9.17a4.59,4.59,0,0,1-2.48-.73L9,14.86l2.44-6.38A4.53,4.53,0,0,1,9,9.17Z" fill="#fff" opacity="0.8" /><circle cx="9.01" cy="4.58" r="4.58" fill="url(#az-owner-b46fc246-25d8-4398-8779-1042e8cacae7)" /></symbol>
+<symbol id="az-recovery" viewBox="0 0 50 50">
+<path fill="#59B4D9" d="M28.4,16.8c6,0,10.9,4.5,11.6,10.2c1.4,1.1,2.5,2.4,3.3,3.8c3.9-1,6.6-4.4,6.6-8.5c0-3.3-1.8-5.9-4.9-7.4
+	c0-0.4,0-0.7,0-1.1c0-5.8-4.8-10.6-10.6-10.6c-3.5,0-6.7,1.7-8.7,4.4c-1.3-0.8-2.7-1.2-4.3-1.2c-4.2,0-7.6,3.2-8,7.2
+	c0.6-0.1,1.3-0.1,2-0.1c3.1,0,6.6,0.5,9.5,3.6L28.4,16.8z"/>
+<path fill="#0072C6" d="M36.5,29l0-0.6c0-4.4-3.6-8-8-8c-1.4,0-2.7,0.4-3.9,1l0,0.1l0-0.1c-0.1,0.1-0.3,0.1-0.4,0.2c0,0,0,0-0.1-0.1
+	c-2.3,1.7-3.3,4.3-3.4,7.1h3.5l-5.3,6.3l-5.4-6.3h3.6c0.1-3.8,1.6-7.4,4.2-9.7c-1.7-1.1-3.7-1.7-5.8-1.7c-5.9,0-10.7,4.7-10.7,10.5
+	c0,0.4,0,0.7,0,1.1C1.8,30.3,0,32.9,0,36.2c0,5,4,8.8,9.2,8.8h22.7c5.2,0,9.2-3.9,9.2-8.8C41.1,33,39.5,30.5,36.5,29z"/>
+</symbol>
+<symbol id="az-vault" viewBox="0 0 18 18"><defs><linearGradient id="az-vault-f1a30f9e-7f48-44e2-9483-6a6db8928977" x1="11.13" y1="10.95" x2="11.13" y2="1.21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.16" stop-color="#1380da" /><stop offset="0.53" stop-color="#3c91e5" /><stop offset="0.82" stop-color="#559cec" /><stop offset="1" stop-color="#5ea0ef" /></linearGradient><linearGradient id="az-vault-b4a5ed8d-a28d-4d26-9aad-a57e6ad0c0b9" x1="7.06" y1="16.79" x2="7.06" y2="6.78" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#198ab3" /><stop offset="0.13" stop-color="#21a0c7" /><stop offset="0.31" stop-color="#28b7db" /><stop offset="0.5" stop-color="#2ec7ea" /><stop offset="0.72" stop-color="#31d1f2" /><stop offset="1" stop-color="#32d4f5" /></linearGradient></defs><path d="M18,7.9a3.09,3.09,0,0,0-2.68-3,3.89,3.89,0,0,0-4-3.72A4,4,0,0,0,7.5,3.81,3.68,3.68,0,0,0,4.26,7.36,3.74,3.74,0,0,0,8.13,11l.34,0h6.26l.17,0A3.13,3.13,0,0,0,18,7.9Z" fill="url(#az-vault-f1a30f9e-7f48-44e2-9483-6a6db8928977)" /><path d="M14.39,5.22,12.56,3.44c-.2-.2-.37-.13-.37.18v.8a.22.22,0,0,1-.23.22c-1.18,0-4.47.31-4.59,4.81a.23.23,0,0,0,.23.23H8.77A.23.23,0,0,0,9,9.43,2.76,2.76,0,0,1,12,6.1a.23.23,0,0,1,.23.23v.74c0,.37.12.43.37.18L14.39,5.6A.23.23,0,0,0,14.39,5.22Z" fill="#fff" /><path d="M14.12,13.66a3.17,3.17,0,0,0-2.75-3.05A4,4,0,0,0,7.25,6.78,4.1,4.1,0,0,0,3.33,9.46,3.78,3.78,0,0,0,0,13.1a3.84,3.84,0,0,0,4,3.69h6.78a.47.47,0,0,0,.17,0A3.21,3.21,0,0,0,14.12,13.66Z" fill="url(#az-vault-b4a5ed8d-a28d-4d26-9aad-a57e6ad0c0b9)" /></symbol>
+</defs>
+<rect id="paper" x="0" y="0" width="1120" height="328" fill="#ffffff"/>
+<text id="heading" x="28" y="43" font-size="27" font-weight="600">Validate the receipts before making the recovery point final</text>
+<rect id="check" x="28" y="76" width="326" height="138" rx="7" fill="#f0f7fc" stroke="#8daec5" stroke-width="1.5"/>
+<use id="check-icon" href="#az-file" xlink:href="#az-file" x="43" y="89" width="29" height="29" aria-hidden="true"/>
+<text id="check-title" x="83" y="110" font-size="18" font-weight="600" data-card="check">1   Finance validates</text>
+<text id="check-line-0" x="44" y="143" font-size="16" font-weight="400" data-card="check">Run the Central US report. Compare</text>
+<text id="check-line-1" x="44" y="167" font-size="16" font-weight="400" data-card="check">R204 (the $4,000 deposit) and all other</text>
+<text id="check-line-2" x="44" y="191" font-size="16" font-weight="400" data-card="check">receipts with the independent record.</text>
+<rect id="decide" x="397" y="76" width="326" height="138" rx="7" fill="#fff6e9" stroke="#c6a378" stroke-width="1.5"/>
+<use id="decide-icon" href="#az-owner" xlink:href="#az-owner" x="412" y="89" width="29" height="29" aria-hidden="true"/>
+<text id="decide-title" x="452" y="110" font-size="18" font-weight="600" data-card="decide">2   Application owner decides</text>
+<text id="decide-line-0" x="413" y="143" font-size="16" font-weight="400" data-card="decide">Accept a match. If R204 is missing,</text>
+<text id="decide-line-1" x="413" y="167" font-size="16" font-weight="400" data-card="decide">explicitly approve that loss only if</text>
+<text id="decide-line-2" x="413" y="191" font-size="16" font-weight="400" data-card="decide">it is within the agreed limits.</text>
+<rect id="commit" x="766" y="76" width="326" height="138" rx="7" fill="#eef7f3" stroke="#89b6a7" stroke-width="1.5"/>
+<use id="commit-icon" href="#az-recovery" xlink:href="#az-recovery" x="781" y="89" width="29" height="29" aria-hidden="true"/>
+<text id="commit-title" x="821" y="110" font-size="18" font-weight="600" data-card="commit">3   Disaster recovery operator</text>
+<text id="commit-line-0" x="782" y="143" font-size="16" font-weight="400" data-card="commit">Select Commit. Site Recovery deletes</text>
+<text id="commit-line-1" x="782" y="167" font-size="16" font-weight="400" data-card="commit">the available points for this failover.</text>
+<text id="commit-line-2" x="782" y="191" font-size="16" font-weight="400" data-card="commit">The chosen point is now final.</text>
+<path id="to-owner" data-kind="connector" d="M358 144 L392 144" fill="none" stroke="#496a7d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#forward)"/>
+<path id="to-commit" data-kind="connector" d="M727 144 L761 144" fill="none" stroke="#496a7d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#forward)"/>
+<path id="revalidate" data-kind="connector" d="M559 218 L559 266 L191 266 L191 219" fill="none" stroke="#875e31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#retry)"/>
+<text id="retry-label" x="129" y="301" font-size="16" font-weight="400">Not accepted: try another available point and validate again.</text>
+<rect id="independent" x="766" y="239" width="326" height="65" rx="7" fill="#f8fafb" stroke="#b4c3cd" stroke-width="1.5"/>
+<use id="backup-icon" href="#az-vault" xlink:href="#az-vault" x="782" y="256" width="28" height="28" aria-hidden="true"/>
+<text id="backup-line-1" x="822" y="266" font-size="16" font-weight="400" data-card="independent">Independent Azure Backup points</text>
+<text id="backup-line-2" x="822" y="288" font-size="16" font-weight="400" data-card="independent">are unchanged.</text>
+</svg>

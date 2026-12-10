@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-policy-compliance-mapping.compliance-dashboards-and-remediation-planning
+title: "Compliance dashboards and remediation planning"
+metadata:
+  zone_pivot_groups: video-or-text
+  title: "Compliance dashboards and remediation planning"
+  description: "Learn about Compliance dashboards and remediation planning in a sovereign cloud governance program."
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 10
+content: |
+  [!include[](includes/07-compliance-dashboards-and-remediation-planning.md)]

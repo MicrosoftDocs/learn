@@ -4,7 +4,7 @@ title: Exercise - Deploy a Bicep file from Azure Pipelines
 metadata:
   title: Exercise - Deploy a Bicep File from Azure Pipelines
   description: "Hands-on exercise to deploy Bicep templates using Azure Pipelines for continuous deployment and infrastructure automation."
-  ms.date: 10/08/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-sovereign-public-cloud.external-key-management
+title: Understand external key management in Sovereign Cloud
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Understand external key management in Sovereign Cloud
+  description: Choose customer-managed keys, Managed HSM, or external key management based on requirements, compatibility,
+    and operational resilience.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 7
+content: |
+  [!include[](includes/09-external-key-management.md)]

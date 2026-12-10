@@ -14,7 +14,7 @@ Relational databases perform best when executing set-based operations, which man
 
 Detecting suboptimal use of row-based operations with cursors or WHILE loops is important, but there are other SQL Server anti-patterns to recognize. Table-valued functions (TVFs), particularly multi-statement TVFs, caused problematic execution plan patterns before SQL Server 2017. Developers often use multi-statement TVFs to execute multiple queries within a single function and aggregate results into a single table. However, using TVFs can lead to performance penalties.
 
-SQL Server has two types of TVFs: inline and multi-statement. Inline TVFs are treated like views, while multi-statement TVFs are treated like tables during query processing. Because TVFs are dynamic and lack statistics, SQL Server uses a fixed row count for estimating query plan cost. This can be fine for small row counts, but inefficient for thousands or millions of rows.
+SQL Server has two types of TVFs: inline and multi-statement. Inline TVFs are expanded into the calling query, while multi-statement TVFs return a table variable without column distribution statistics. Without interleaved execution, SQL Server uses a fixed row-count estimate for multi-statement TVFs. This can be fine for small row counts, but inefficient for thousands or millions of rows. For eligible queries, interleaved execution uses the function's actual row count to improve downstream estimates.
 
 Another anti-pattern is the use of scalar functions, which have similar estimation and execution problems. Microsoft has made significant performance improvements with Intelligent Query Processing, under compatibility levels 140 and 150.
 
@@ -53,7 +53,7 @@ Dropping an unused index can be sensible. Missing index DMVs and plan warnings s
 
 Understanding the importance of column and index statistics to the query optimizer is crucial. It's also essential to recognize conditions that can lead to out-of-date statistics and how this issue can manifest in SQL Server. Azure SQL offerings default to having autoupdate statistics set to ON. Before SQL Server 2016, the default behavior of autoupdate statistics was to not update statistics until the number of modifications to columns in the index equaled about 20% of the number of rows in a table. This behavior could result in significant data modifications that change query performance without updating the statistics, leading to suboptimal plans based on outdated statistics.
 
-Before SQL Server 2016, trace flag 2371 could be used to change the required number of modifications to a dynamic value, so as your table grew, the percentage of row modifications needed to trigger a statistics update decreased. Newer versions of SQL Server, Azure SQL Database, and Azure SQL Managed Instance support this behavior by default. The dynamic management function `sys.dm_db_stats_properties` shows the last time statistics were updated and the number of modifications since the last update, allowing you to quickly identify statistics that might need manual updates.
+Before SQL Server 2016, trace flag 2371 could be used to change the required number of modifications to a dynamic value, so as your table grew, the percentage of row modifications needed to trigger a statistics update decreased. Starting with SQL Server 2016, this dynamic threshold applies by default at database compatibility level 130 or higher, including in Azure SQL Database and Azure SQL Managed Instance. At lower compatibility levels, trace flag 2371 is still needed for this behavior where supported. The dynamic management function `sys.dm_db_stats_properties` shows the last time statistics were updated and the number of modifications since the last update, allowing you to quickly identify statistics that might need manual updates.
 
 ## Poor optimizer choices
 
@@ -69,14 +69,14 @@ SELECT *
 FROM Person.Address
 WHERE City = @city_name 
       AND PostalCode = @postal_code
-OPTION (OPTIMIZE FOR (@city_name = 'Seattle');
+OPTION (OPTIMIZE FOR (@city_name = 'Seattle'));
 ```
 
 As seen in the example, the query uses a hint (the `OPTION` clause) to tell the optimizer to use a specific variable value to build its execution plan.
 
 ## Parameter sniffing
 
-SQL Server caches query execution plans for future use. Since the execution plan retrieval process is based on the hash value of a query, the query text has to be identical for every execution of the query for the cached plan to be used. In order to support multiple values in the same query, many developers use parameters, passed in through stored procedures, as seen in the following example:
+SQL Server caches query execution plans for future use. Reuse depends on matching the batch text or object and relevant execution context, not just a query hash. Parameterization allows executions with different parameter values to reuse a plan. Many developers pass parameters through stored procedures, as seen in the following example:
 
 ```sql
 CREATE PROC GetAccountID (@Param INT)
@@ -100,7 +100,7 @@ Queries can also be explicitly parameterized using the procedure `sp_executesql`
 For example, a table that had 10 million records, and 99% of those records have an ID of 1, and the other 1% are unique numbers, performance is based on which ID was initially used to optimize the query. This wildly fluctuating performance is indicative of data skew and isn't an inherent problem with parameter sniffing. This behavior is a fairly common performance problem that you should be aware of. You should understand the options for alleviating the issue. There a few ways to address this problem, but they each come with tradeoffs:
 
 - Use the `RECOMPILE` hint in your query, or the `WITH RECOMPILE` execution option in your stored procedures. This hint causes the query or procedure to be recompiled every time it's executed, which will increase CPU utilization on the server but will always use the current parameter value.
-- You can use the `OPTIMIZE FOR UNKNOWN` query hint. This hint causes the optimizer to choose to not sniff parameters and compare the value with column data histogram. This option won't get you the best possible plan but will allow for a consistent execution plan.
+- You can use the `OPTIMIZE FOR UNKNOWN` query hint. This hint uses average selectivity across column values rather than the runtime parameter value during optimization. It can provide a more consistent plan, but that plan might not be optimal for every parameter value.
 - Rewrite your procedure or queries by adding logic around parameter values to only RECOMPILE for known troublesome parameters. In the example below, if the SalesPersonID parameter is NULL, the query is executed with the `OPTION (RECOMPILE)`.
 
 ```sql

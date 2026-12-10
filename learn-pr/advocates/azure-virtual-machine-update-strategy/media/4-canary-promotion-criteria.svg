@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="398" viewBox="0 0 1024 398" role="img" aria-labelledby="criteria-title"
+     font-family="Segoe UI, Arial, sans-serif" fill="#172b3b">
+  <title id="criteria-title">Diagram that shows canary release criteria, an example of five healthy observations, and who can stop the next patch wave.</title>
+  <defs>
+    <!-- Azure-Icons: compute/10021-icon-service-Virtual-Machine.svg -->
+    <linearGradient id="screen" x1="8.88" y1="12.21" x2="8.88" y2=".21" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0078d4"/><stop offset=".82" stop-color="#5ea0ef"/>
+    </linearGradient>
+    <linearGradient id="stand" x1="8.88" y1="16.84" x2="8.88" y2="12.21" gradientUnits="userSpaceOnUse">
+      <stop offset=".15" stop-color="#ccc"/><stop offset="1" stop-color="#707070"/>
+    </linearGradient>
+    <symbol id="vm" viewBox="0 0 18 18">
+      <rect x="-.12" y=".21" width="18" height="12" rx=".6" fill="url(#screen)"/>
+      <polygon points="11.88 4.46 11.88 7.95 8.88 9.71 8.88 6.21 11.88 4.46" fill="#50e6ff"/>
+      <polygon points="11.88 4.46 8.88 6.22 5.88 4.46 8.88 2.71 11.88 4.46" fill="#c3f1ff"/>
+      <polygon points="8.88 6.22 8.88 9.71 5.88 7.95 5.88 4.46 8.88 6.22" fill="#9cebff"/>
+      <polygon points="5.88 7.95 8.88 6.21 8.88 9.71 5.88 7.95" fill="#c3f1ff"/>
+      <polygon points="11.88 7.95 8.88 6.21 8.88 9.71 11.88 7.95" fill="#9cebff"/>
+      <path d="M12.49,15.84c-1.78-.28-1.85-1.56-1.85-3.63H7.11c0,2.07-.06,3.35-1.84,3.63a1,1,0,0,0-.89,1h9A1,1,0,0,0,12.49,15.84Z" fill="url(#stand)"/>
+    </symbol>
+    <symbol id="pass" viewBox="0 0 26 26">
+      <circle cx="13" cy="13" r="12" fill="#eff8f4" stroke="#347668" stroke-width="1.5"/>
+      <path d="m7 13 4 4 8-9" fill="none" stroke="#286653" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <marker id="tip" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#466a81"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1024" height="398" fill="#ffffff"/>
+  <text x="32" y="45" font-size="29" font-weight="600">When can orders-02 be patched?</text>
+  <text x="32" y="73" font-size="17">Agree on release criteria before patching orders-01.</text>
+
+  <g id="evidence">
+    <rect x="32" y="95" width="464" height="174" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <use xlink:href="#vm" x="52" y="108" width="34" height="34"/>
+    <text x="99" y="134" font-size="22" font-weight="600">1. Review the evidence</text>
+    <text x="53" y="171" font-size="17">Every selected update has a recorded outcome.</text>
+    <text x="53" y="196" font-size="17">All required restarts are complete.</text>
+    <text x="53" y="221" font-size="17">orders-01 serves requests after patching.</text>
+    <text x="53" y="246" font-size="17">The other replicas can carry the load.</text>
+  </g>
+  <g id="sample-threshold">
+    <rect x="520" y="95" width="472" height="174" rx="8" fill="#f3f9f7" stroke="#99bcae"/>
+    <text x="541" y="134" font-size="22" font-weight="600">2. Example: five healthy observations</text>
+    <g aria-hidden="true">
+      <path d="M561 170H945" fill="none" stroke="#8eb8ab" stroke-width="2"/>
+      <use xlink:href="#pass" x="548" y="157" width="26" height="26"/>
+      <use xlink:href="#pass" x="644" y="157" width="26" height="26"/>
+      <use xlink:href="#pass" x="740" y="157" width="26" height="26"/>
+      <use xlink:href="#pass" x="836" y="157" width="26" height="26"/>
+      <use xlink:href="#pass" x="932" y="157" width="26" height="26"/>
+    </g>
+    <text x="541" y="214" font-size="17">One minute apart; no failed samples.</text>
+    <text x="541" y="243" font-size="17">No unknown targets or unexplained errors.</text>
+  </g>
+  <g id="routes" fill="none" stroke="#466a81" stroke-width="2.25" stroke-linejoin="round" aria-hidden="true">
+    <path d="M264 270V285H756V270"/>
+    <path d="M510 285V303" marker-end="url(#tip)"/>
+  </g>
+  <g id="decision">
+    <rect x="72" y="307" width="880" height="69" rx="8" fill="#f7f4fb" stroke="#baabcd"/>
+    <text x="94" y="337" font-size="20" font-weight="600">3. The application owner can approve wave 2 if the criteria are met.</text>
+    <text x="94" y="361" font-size="17">Either the patch operator or the application owner can stop promotion.</text>
+  </g>
+</svg>

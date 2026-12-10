@@ -8,7 +8,7 @@ In this exercise, you use CREATE EXTERNAL TABLE AS SELECT (CETAS) to:
 
 ## Prerequisites
 
-- A SQL Server 2025 instance with internet connectivity and the **PolyBase Query Service for External Data** feature installed and enabled as for previous exercises.
+- A SQL Server 2025 instance with connectivity to Azure Blob Storage. The **PolyBase Query Service for External Data** feature isn't required for this file-based exercise.
 - The [AdventureWorks2025](/sql/samples/adventureworks-install-configure) sample database restored to your server to use for sample data.
 - An Azure Storage account with a Blob Storage container named `data` created. To create the storage, see [Quickstart: Upload, download, and list blobs with the Azure portal](/azure/storage/blobs/storage-quickstart-blobs-portal).
 - The Azure role-based access control (RBAC) **Storage Blob Data Contributor** role assigned in Azure. For more information, see [Assign an Azure role for access to blob data](/azure/storage/blobs/assign-azure-role-data-access).
@@ -22,6 +22,7 @@ Imagine that you work with a business analytics team that wants to export data o
 
     ```sql
     EXEC SP_CONFIGURE @CONFIGNAME = 'ALLOW POLYBASE EXPORT', @CONFIGVALUE = 1;
+    RECONFIGURE;
     ```
 
     :::image type="content" source="../media/allow-polybase-export.png" alt-text="Screenshot of configuring the option to allow PolyBase export.":::
@@ -30,6 +31,7 @@ Imagine that you work with a business analytics team that wants to export data o
 
     ```sql
     -- RECORDS BY YEARS
+    USE AdventureWorks2025;
     SELECT COUNT(*) AS QTY, DATEPART(YYYY, [DUEDATE]) AS [YEAR]
     FROM  [PURCHASING].[PURCHASEORDERDETAIL] 
     GROUP BY DATEPART(YYYY, [DUEDATE])
@@ -130,7 +132,7 @@ First, clone the original table, because you want to simulate exporting and remo
 SELECT * INTO [PURCHASING].[PURCHASEORDERDETAIL_2] FROM [PURCHASING].[PURCHASEORDERDETAIL]
 ```
 
-From the first data exploration query, you know there are 5551 records from 2014. Everything before 2014 should be exported to a folder identified by year. Data from 2011 goes into a folder called `2011`, and so on. 
+Use the first data exploration query to confirm the years present in your restored sample database. Adjust the year filters throughout this exercise if your sample uses different dates. Everything before 2014 in this example is exported to a folder identified by year. Data from 2011 goes into a folder called `2011`, and so on.
 
 1. To create the external tables, run the following commands:
 
@@ -255,14 +257,16 @@ The following T-SQL example uses OPENROWSET to search across the `ABS_Data` data
 
 ```sql
 SELECT COUNT(*) AS QTY, DATEPART(YYYY, [DUEDATE]) AS [YEAR]
-FROM OPENROWSET 
-    (BULK '**'
+FROM OPENROWSET
+    (BULK '201*/*.parquet'
     , FORMAT = 'PARQUET'
     , DATA_SOURCE = 'ABS_Data')
     AS [cc]
 GROUP BY DATEPART(YYYY, [DUEDATE])
 ORDER BY [YEAR]
 ```
+
+This wildcard includes the year folders but excludes the separate `data_2011_20122` export, which would otherwise count some records twice. Unlike the preceding view, it reads only archived files, not the current rows still stored in SQL Server.
 
 ## Folder elimination and metadata information
 
@@ -316,7 +320,7 @@ FORMAT = 'parquet'
  ) AS r
 WHERE
  r.filepath(1) IN ('<year>')
- r.filepath(2) IN ('<month>')
+ AND r.filepath(2) IN ('<month>')
 ```
 
 For purposes of this query, it doesn't matter how large the data source grows. SQL Server loads, reads, and queries only the data from the selected folder, skipping all others.

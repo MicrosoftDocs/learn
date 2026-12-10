@@ -1,5 +1,8 @@
 Now it's your chance to try the Transact-SQL techniques you've learned about for yourself.
 
+> [!NOTE]
+> For SQL Server, use [Visual Studio Code with the MSSQL extension](/sql/tools/visual-studio-code-extensions/mssql/mssql-extension-visual-studio-code). For Azure SQL Database and Fabric, use the browser-based query editors described in the setup instructions.
+
 ::: zone pivot="azure-sql-database"
 
 ### Set up Azure SQL Database
@@ -35,6 +38,4 @@ To complete the exercise using Microsoft Fabric SQL Database, you'll need to fol
 Launch the exercise and follow the instructions.
 
 [![Button to launch exercise.](../media/launch-exercise.png)](https://go.microsoft.com/fwlink/?linkid=2293912&azure-portal=true)
-
-
 

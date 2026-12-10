@@ -24,8 +24,8 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/analyze-content-ai-api/index.yml
   title: Create an Azure Content Understanding client application 
   description: Use the Azure Content Understanding API for multimodal content analysis and information extraction.
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.date: 10/16/2026
   ms.service: microsoft-foundry
   ms.topic: module-standard-task-based

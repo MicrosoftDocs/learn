@@ -30,20 +30,20 @@ Typically, production SQL Server workloads use Ultra disk, Premium SSD v2, or Pr
 
 ## Striping disks for maximum throughput
 
-One of the ways to get more performance and volume out of Azure disks is to stripe your data across multiple disks. This technique doesn't apply to Ultra disk, as you can scale IOPs, throughput, and maximum size independently on a single disk. However, with Premium SSDs it can be beneficial to scale both IOPs and storage volume. In order to stripe disks in Windows, you add the number of disks you would like to the VM, and then create a pool using Storage Spaces in Windows. Don't configure any redundancy for your pool (which would limit your performance) as the redundancy is provided by the Azure framework, which keeps three copies of all disks in synchronous replication to protect against a disk failure. When you create a pool, your pool has the sum of the IOPs and the sum of the volume of all the disks in your pool. For example, if you used 10 P30 disks that are each 1 TB and have 5000 IOPs per disk, you would have a 10-TB volume with 50,000 IOPs available.
+One of the ways to get more performance and volume out of Azure disks is to stripe your data across multiple disks. Ultra disks and Premium SSD v2 also let you scale IOPS, throughput, and capacity independently on a single disk, which can reduce the need for striping. With Premium SSDs, striping can increase both IOPS and storage volume. In Windows, attach the disks to the VM and create a pool using Storage Spaces with a simple layout, because Azure provides disk redundancy. The pool combines the capacity and performance of its disks, subject to the VM's IOPS and throughput limits. For example, 10 P30 disks that are each 1 TB and support 5,000 IOPS provide a 10-TB volume with up to 50,000 IOPS, if the VM supports that rate.
 
 ## SQL Server storage configuration best practices
 
 There are few recommendations for best practices for SQL Server on Azure VMs and their storage configuration:
 
 - Create a separate volume for data and transaction log files
-- Enable read caching on the data file volume
+- Enable read-only host caching on data file disks that support it. Ultra disks and Premium SSD v2 don't support host caching.
 - Don't enable any caching on the log file volume
 - Plan for an extra 20% of IOPs and throughput when building your storage for your VM to handle workload peaks
-- Use the D: drive (the locally attached SSD) for TempDB files because TempDB is recreated upon server restart, so there's no risk of data loss
+- Use the local temporary SSD, typically D:, for tempdb when the VM provides one with sufficient capacity. For VMs without a temporary disk, use a separate data disk for tempdb.
 - Enable instant file initialization to reduce the impact of file-growth activities.
 - Move trace file and error log directories to data disks
-- For workloads requiring storage latency under 1 millisecond, consider using Ultra disk over Premium SSD.
+- For workloads requiring storage latency under 1 millisecond, consider Ultra disks or Premium SSD v2.
 
 ## Azure Virtual Machine resource provider
 

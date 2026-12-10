@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 08/12/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -15,18 +15,18 @@ durationInMinutes: 5
 quiz:
   title: ""
   questions:
-  - content: "When combining the output of two sets, how does UNION and UNION all treat NULL values?"
+  - content: "When combining the output of two sets, how does UNION treat NULL values when removing duplicate rows?"
     choices:
     - content: "Rows that contain NULL values aren't returned because NULL values can't be compared."
       isCorrect: false
-      explanation: "That's incorrect. UNION and UNION ALL will return rows that contain NULL values."
-    - content: "NULLs represent unknown values and can't be compared. UNION and UNION ALL will return an error if sets contain NULLs."
+      explanation: "That's incorrect. UNION returns rows that contain NULL values."
+    - content: "NULLs represent unknown values and can't be compared. UNION returns an error if sets contain NULLs."
       isCorrect: false
-      explanation: "That's incorrect. UNION and UNION ALL won't return an error if the result sets being compared include NULLs."
+      explanation: "That's incorrect. UNION doesn't return an error because the input sets contain NULLs."
     - content: "A NULL in one set is treated as being equal to a NULL in another set."
       isCorrect: true
-      explanation: "That's correct. NULLs are compared and treated as duplicates if they appear in both sets."
-  - content: "There are employee and customer query result sets, both of which containID(int) and country/region(nvarchar(20)) columns. Someone wants to return a list of countries/regions that appear in both result sets. Which set operator should they use?"
+      explanation: "That's correct. UNION treats NULLs in corresponding columns as equal when removing rows whose column values all match. UNION ALL retains duplicates instead."
+  - content: "Queries select only the country/region column from employee and customer tables. Which set operator returns countries/regions that appear in both result sets?"
     choices:
     - content: "EXCEPT"
       isCorrect: false

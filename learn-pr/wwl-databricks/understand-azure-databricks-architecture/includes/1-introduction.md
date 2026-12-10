@@ -1,7 +1,34 @@
-When you deploy Azure Databricks for data engineering workloads, understanding its architecture becomes essential for making informed decisions about data organization, security configurations, and resource management. The architecture determines where your data resides, how compute resources are allocated, and how different components interact to provide the unified analytics platform you rely on.
+::: zone pivot="video"
 
-Azure Databricks organizes resources through a hierarchical structure that spans from account-level governance down to individual data objects. At the foundation, the **control plane** manages orchestration and configuration while the **compute plane** processes your data—either in **serverless** environments fully managed by Azure Databricks or in **classic compute** running within your Azure subscription. This separation enables you to maintain security and governance while scaling workloads efficiently.
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=e33e1654-4aa8-4555-89e8-15e9325c289f]
 
-Storage options in Azure Databricks have evolved to meet different organizational needs. **Default storage** simplifies getting started by providing fully managed storage in serverless workspaces without configuration overhead. **External storage** connects Unity Catalog to your existing cloud storage accounts, enabling you to work with data managed outside Azure Databricks while maintaining governance. **Unity Catalog managed storage** lets you define where Unity Catalog stores data at the catalog or schema level, providing fine-grained control over data placement while Unity Catalog handles the lifecycle.
+::: zone-end
 
-Throughout this module, you explore how these architectural components work together. You learn how the **account hierarchy** organizes resources across workspaces and metastores, how control and compute planes separate responsibilities, and how different storage patterns serve specific use cases. By understanding these fundamentals, you can configure Azure Databricks environments that align with your organization's security, governance, and operational requirements.
+::: zone pivot="text"
+
+Your team is adopting Azure Databricks to process sales data that already resides in Azure Data Lake Storage. You need to separate development from production, keep the existing files available to another system, and choose storage for new reporting tables.
+
+## Which architecture decisions do you need to make?
+
+The team has three requirements:
+
+- Keep development workloads separate from production while governing data access centrally.
+- Analyze existing lake data without taking over its file lifecycle from the team that maintains it.
+- Store new reporting tables in a designated production storage container, while giving developers a serverless environment that needs no separate storage setup.
+
+To meet these requirements, you need to decide where workloads run, where data resides, and who manages the data files. These are separate decisions: storage in your own Azure account can still hold tables whose lifecycle Unity Catalog manages.
+
+## What do you learn in this module?
+
+In this module, you explore how the account hierarchy organizes workspaces and data governance, and how the control and compute planes divide responsibilities. You then compare storage patterns to determine how to:
+
+- Choose managed storage at the catalog or schema level for new reporting tables.
+- Use external locations to connect Unity Catalog to existing cloud storage.
+- Use default storage for suitable serverless workloads and recognize its access requirements.
+
+The focus is on explaining and choosing architectural components. You don't need to deploy a workspace or configure storage to complete this module.
+
+::: zone-end
+
+> [!NOTE]
+> We recognize that different people like to learn in different ways. You can choose to complete this module in video-based format or you can read the content as text and images. The text contains greater detail than the videos, so in some cases you might want to refer to it as supplemental material to the video presentation.

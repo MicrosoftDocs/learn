@@ -5,6 +5,6 @@ You learned different tools and features to support and migrate SQL Server datab
 For further reading, you can refer to the following URLs:
 
 - [Migration guide: SQL Server to SQL Server on Azure VMs](/azure/azure-sql/migration-guides/virtual-machines/sql-server-to-sql-on-azure-vm-migration-overview)
-- [Extend on-premises Always On Availability Groups to Azure](/azure/virtual-machines/windows/sqlclassic/virtual-machines-windows-classic-sql-onprem-availability)
+- [Migrate databases using a distributed availability group](/azure/azure-sql/migration-guides/virtual-machines/sql-server-distributed-availability-group-migrate-standalone-instance)
 - [Transactional Replication](/sql/relational-databases/replication/transactional/transactional-replication)
  

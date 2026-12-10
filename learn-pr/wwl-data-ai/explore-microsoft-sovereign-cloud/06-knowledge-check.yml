@@ -1,0 +1,73 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-microsoft-sovereign-cloud.check
+title: Module assessment
+metadata:
+  title: Module assessment
+  description: Assess Microsoft Sovereign Cloud capability mapping and workload-level operational, AI, and residency decisions.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+  module_assessment: true
+  ai_generated_module_assessment: true
+  ai-usage: ai-generated
+durationInMinutes: 6
+quiz:
+  title: Check what you learned
+  questions:
+  - content: A workload can stay in public cloud but requires stronger protection for data in use and key custody. Which capability approach best matches these requirements?
+    choices:
+    - content: Add appropriate confidential computing and Managed HSM controls to the Azure foundation and sovereign guardrails.
+      isCorrect: true
+      explanation: Correct. Advanced sovereign controls are additive and can address data-in-use and key custody requirements without automatically changing the deployment model.
+    - content: Move every regulated workload to a National Partner Cloud.
+      isCorrect: false
+      explanation: Incorrect. National Partner Cloud patterns address local operator and national governance requirements. The stated requirements call for advanced controls, not an automatic change of operating model.
+    - content: Rely only on choosing an approved region.
+      isCorrect: false
+      explanation: Incorrect. Region selection addresses residency but doesn't by itself provide protection for data in use or stronger key custody.
+    - content: Remove public cloud guardrails once advanced controls are added.
+      isCorrect: false
+      explanation: Incorrect. The capability layers are additive. Advanced controls complement the Azure foundation, compliance and transparency capabilities, and guardrails.
+  - content: Which is the best first step in determining operational sovereignty controls for an application?
+    choices:
+    - content: Move directly to private cloud.
+      isCorrect: false
+      explanation: Incorrect. Deployment model escalation follows requirement classification and control mapping, rather than preceding them.
+    - content: Apply all available controls by default.
+      isCorrect: false
+      explanation: Incorrect. The workflow seeks the minimum sufficient controls for each workload, avoiding unnecessary restrictions and complexity.
+    - content: Classify the workload's sovereignty obligations, then map to testable operational controls.
+      isCorrect: true
+      explanation: Correct. Start with data sensitivity, regulatory exposure, criticality, continuity, jurisdiction, and tolerance for provider-operated access, then translate requirements into testable controls.
+    - content: Start with encryption key tooling.
+      isCorrect: false
+      explanation: Incorrect. Key controls may be needed, but tooling selection must follow an understanding of the workload's obligations.
+  - content: An agency wants to deploy an AI assistant for regulated casework. It needs strict access governance and auditable operations, but no requirement for disconnected infrastructure. What is the best starting approach?
+    choices:
+    - content: Move directly to disconnected private cloud.
+      isCorrect: false
+      explanation: Incorrect. The stated workload doesn't require disconnection. Evaluate the baseline controls before escalating the model.
+    - content: Start with Sovereign Public Cloud controls, then add advanced controls as required by risk and evidence needs.
+      isCorrect: true
+      explanation: Correct. Begin with policy and access controls, add advanced controls where required, and define the evidence needed to prove compliance.
+    - content: Use National Partner Cloud by default.
+      isCorrect: false
+      explanation: Incorrect. A national operator mandate could justify that model, but it isn't part of the stated requirements.
+    - content: Delay control design until after pilot launch.
+      isCorrect: false
+      explanation: Incorrect. Required controls and evidence should be defined before production, not deferred until after deployment.
+  - content: A workload is deployed in an approved region, but one supporting service is non-regional and replicates metadata globally. What is the best action?
+    choices:
+    - content: Assume residency is satisfied because the main app is regional.
+      isCorrect: false
+      explanation: Incorrect. Residency decisions must include supporting services, metadata, backups, telemetry, and other in-scope data paths.
+    - content: Ignore it if metadata seems low risk.
+      isCorrect: false
+      explanation: Incorrect. Data scope and exceptions need explicit decisions rather than an undocumented assumption about risk.
+    - content: "Record an explicit decision: redesign to a residency-compatible service or approve a documented exception with compensating controls and evidence."
+      isCorrect: true
+      explanation: Correct. Evaluate the non-regional dependency against the workload's requirements and document the architecture decision, any approved exception, and evidence.
+    - content: Move all workloads to private cloud.
+      isCorrect: false
+      explanation: Incorrect. Controls and model escalation are workload-specific. A dependency in one application doesn't justify changing every workload's model.

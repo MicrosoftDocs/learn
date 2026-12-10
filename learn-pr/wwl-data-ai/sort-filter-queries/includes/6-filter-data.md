@@ -40,7 +40,7 @@ WHERE ProductName IS NOT NULL;
 
 ## Multiple conditions
 
-Multiple predicates can be combined with the AND and OR operators and with parentheses. However SQL Server will only process two conditions at a time. All conditions must be TRUE when connecting multiple conditions with AND operator. When using OR operator to connect two conditions, one or both may be TRUE for the result set. 
+Multiple predicates can be combined with the AND and OR operators and with parentheses. All conditions must be TRUE when connecting multiple conditions with AND operator. When using OR operator to connect two conditions, one or both may be TRUE for the result set.
 
 For example, the following query returns product in category 2 that cost less than 10.00:
 
@@ -150,15 +150,7 @@ WHERE ModifiedDate BETWEEN '2012-01-01' AND '2012-12-31';
 :::row-end:::
 
 
-However because we don't specify a time range, no results are returned after *2012-12-31 00:00:00.000*. To accurately include date **and** time, we need to include the time in the predicate:
-
-```sql
-SELECT ProductName, ListPrice, ModifiedDate
-FROM Production.Product
-WHERE ModifiedDate BETWEEN '2012-01-01 00:00:00.000' AND '2012-12-31 23:59:59.999';
-```
-
-Basic comparison operators such as Greater Than (>) and Equals (=) are also accurate when only filtering by date:
+However, because we don't specify a time range, no results are returned after *2012-12-31 00:00:00.000*. To include every time on December 31, use an inclusive start and an exclusive upper bound at the start of the next year. This avoids relying on the fractional-second precision of the column's data type:
 
 ```sql
 SELECT ProductName, ListPrice, ModifiedDate
@@ -170,7 +162,7 @@ WHERE ModifiedDate >= '2012-01-01'
 
 ### LIKE
 
-The final comparison operator can only be used for character data and allows us to use wildcard characters and regular expression patterns. Wildcards allow us to specify partial strings. For example, you could use the following query to return all products with names that contain the word "mountain":
+The LIKE operator compares character strings using patterns containing wildcard characters, not regular expressions. Wildcards allow us to specify partial strings. For example, you could use the following query to return all products with names that contain the word "mountain":
 
 ```sql
 SELECT Name, ListPrice
@@ -242,9 +234,9 @@ The **%** wildcard represents any string of 0 or more characters, so the results
 You can use the **_** (underscore) wildcard to represent a single character, like this:
 
 ```sql
-SELECT ProductName, ListPrice
+SELECT Name AS ProductName, ListPrice
 FROM SalesLT.Product
-WHERE ProductName LIKE 'Mountain Bike Socks, _';
+WHERE Name LIKE 'Mountain Bike Socks, _';
 ```
 
 The following results only include products that begin with "Mountain Bike Socks, " and a single character after:
@@ -286,9 +278,9 @@ You can also define complex patterns for strings that you want to find. For exam
 
 
 ```sql
-SELECT ProductName, ListPrice
+SELECT Name AS ProductName, ListPrice
 FROM SalesLT.Product
-WHERE ProductName LIKE 'Mountain-[0-9][0-9][0-9] %, [0-9][0-9]';
+WHERE Name LIKE 'Mountain-[0-9][0-9][0-9] %, [0-9][0-9]';
 ```
 
 The results from this query might look something like this:

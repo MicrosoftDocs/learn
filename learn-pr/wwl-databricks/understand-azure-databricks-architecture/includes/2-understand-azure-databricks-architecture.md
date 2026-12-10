@@ -1,54 +1,80 @@
-When you work with Azure Databricks as a data engineer, understanding its architecture helps you make informed decisions about how to organize your data, configure compute resources, and manage security. The architecture determines how your workloads run, where your data resides, and how different components interact.
+::: zone pivot="video"
 
-Azure Databricks uses a hierarchical structure that organizes resources from the account level down to individual data objects. This structure, combined with the separation between control and compute planes, provides flexibility and security for your data engineering workloads.
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=67e0f3ab-5edd-47fc-8dd3-7c502a7ef434]
 
-## Azure Databricks account hierarchy
+> [!TIP]
+> See the **Text and images** tab for more details!
 
-Azure Databricks organizes resources in a hierarchical structure that starts at the account level. The **account** is the top-level construct you use to manage Azure Databricks across your organization. At this level, you manage identity and access, create and configure workspaces, attach Unity Catalog metastores, and oversee billing and policies.
+::: zone-end
 
-The **metastore** is the top-level container for metadata in Unity Catalog, registering information about your data and AI assets such as tables, views, volumes, models, and functions, along with the permissions that govern access to them. Each metastore is region-specific, and workspaces attached to the same metastore share a unified view of data, enabling centralized governance across your organization. 
+::: zone pivot="text"
+
+For the sales-data scenario, you need to separate development and production workloads while governing their data centrally. The Azure Databricks hierarchy and its control and compute planes help you make these decisions.
+
+## How are workspaces and data organized?
+
+The **account** is the top-level construct for managing Azure Databricks across your organization. At this level, you manage identities, workspaces, governance, and billing.
+
+The **metastore** is Unity Catalog's top-level metadata container. It records data objects, such as tables and volumes, and the permissions that govern access to them.
+
+Each metastore is region-specific. Workspaces attached to the same metastore share a view of governed data, subject to permissions and workspace bindings.
 
 **Unity Catalog** organizes data using a three-level namespace structure: `<catalog-name>.<schema-name>.<object-name>`. Unlike the legacy Hive metastore that operates per workspace, Unity Catalog metastores operate at the account level, allowing you to define data access policies once and apply them consistently across all attached workspaces.
 
-Before Unity Catalog, Azure Databricks used the **Hive metastore (legacy)** as a workspace-level metadata store. When a workspace is enabled for Unity Catalog, the legacy Hive metastore becomes accessible as a catalog named `hive_metastore`, allowing you to query existing data using the format `hive_metastore.<schema-name>.<table-name>`. Databricks recommends migrating to Unity Catalog for enhanced security, centralized governance, and built-in auditing.
+The workspace-level **Hive metastore** is a legacy metadata store. For new workloads, use Unity Catalog to govern data across workspaces.
 
-You create multiple **workspaces** within an account. Workspaces are the collaboration environments where you and your team run compute workloads such as data ingestion, interactive exploration, scheduled jobs, and machine learning training. Each workspace provides an isolated environment for your projects while sharing the same account-level governance.
+You create multiple **workspaces** within an account. Each workspace is a collaboration environment where your team runs workloads, such as data ingestion and scheduled jobs.
+
+How do workspaces relate to the account and the data hierarchy? Use the following diagram to distinguish the collaboration environments from the containers that organize data.
 
 :::image type="content" source="../media/databricks-account-hierarchy.png" alt-text="Diagram showing the relationship between account, workspace and catalog." border="false" lightbox="../media/databricks-account-hierarchy.png":::
 
-This hierarchical approach allows you to separate concerns: manage organization-wide policies at the account level, isolate projects in workspaces, and govern data centrally through Unity Catalog.
+The key distinction is that workspaces organize workloads, while Unity Catalog organizes and governs data across attached workspaces.
 
-## Control plane and compute plane
+For the sales-data scenario, separate development and production workspaces organize the team's workloads. Attaching both to the same regional metastore provides shared governance.
+
+Workspace separation alone doesn't restrict access to shared data. Unity Catalog permissions and workspace bindings determine which data each team can access.
+
+## Where are jobs coordinated and data processed?
 
 Azure Databricks separates its architecture into two distinct planes: the control plane and the compute plane.
 
-The **control plane** includes the backend services that Azure Databricks manages in your Azure Databricks account. This plane hosts the web application you use to interact with Azure Databricks, manage configurations, and monitor your workloads. The control plane handles orchestration, job scheduling, and cluster management, but it doesn't process your data.
+The **control plane** hosts the web application and backend services that Azure Databricks manages. It handles orchestration, job scheduling, and cluster management rather than data processing.
 
 The **compute plane** is where your data processing happens. Azure Databricks offers two types of compute planes, each designed for different use cases.
 
+Which resources run in your Azure subscription, and which does Azure Databricks manage? Compare the control plane and the two compute planes in the following diagram.
+
 :::image type="content" source="../media/databricks-architecture.png" alt-text="Diagram showing part of the Azure Databricks architecture." border="false" lightbox="../media/databricks-architecture.png":::
 
-With **serverless compute**, your compute resources run in a serverless compute plane within your Azure Databricks account, not in your Azure subscription. Azure Databricks fully manages the infrastructure, automatically scaling resources based on your workload demands. The serverless compute plane includes network boundaries to isolate workspaces and additional security controls between clusters. This option simplifies operations because you don't need to manage virtual networks or compute resources yourself.
+The key distinction is where processing resources run: classic compute runs in your Azure subscription, while serverless compute runs outside it.
 
-With **classic compute**, your compute resources run in your own Azure subscription in what's called the classic compute plane. Azure Databricks creates new compute resources within each workspace's virtual network in your subscription. This approach provides natural isolation because resources run in your subscription, giving you more control over networking and security configurations.
+With **serverless compute**, processing resources run outside your Azure subscription in Databricks-managed infrastructure. Azure Databricks manages and scales that infrastructure. You don't manage its virtual networks or compute resources yourself.
+
+The serverless compute plane includes network boundaries that isolate workspaces. Additional security controls separate clusters.
+
+With **classic compute**, Azure Databricks creates processing resources within the workspace's virtual network in your Azure subscription. This gives you more control over networking and security configurations.
 
 > [!NOTE]
 > Classic workspaces are referred to as **Hybrid workspaces** in the Azure portal.
 
 The separation between control and compute planes allows Azure Databricks to manage orchestration centrally while processing your data in isolated, secure environments.
 
-## Workspace storage
+## What does workspace storage contain?
 
-Workspace storage is handled differently depending on your workspace type. **Classic workspaces** have an associated **workspace storage account** that resides in your Azure subscription. **Serverless workspaces** use **default storage**—a fully managed storage location within your Azure Databricks account, not in your own Azure subscription. A later unit covers default storage in detail.
+**Classic workspaces** have a **workspace storage account** in your Azure subscription. **Serverless workspaces** use **default storage**, which Azure Databricks manages outside your Azure subscription.
 
-Regardless of workspace type, workspace storage contains two categories of data.
+A later unit covers default storage in detail. Regardless of workspace type, distinguish the artifacts you create from the data the service generates:
 
-**Workspace file system data** includes the assets that you and your team create and manage through the Azure Databricks UI—notebooks, SQL queries and dashboards, alerts, repos, libraries, and other small files such as Python or YAML configuration files.
+- **Workspace file system data** includes artifacts you create, such as notebooks, SQL queries, and configuration files.
+- **Workspace system data** includes service-generated data, such as job run results, notebook revisions, and cluster logs.
 
-**Workspace system data** is generated internally by Azure Databricks features and includes SQL query results, job run results, notebook revisions, SQL query plans used for observability, and cluster logs.
+In classic workspaces, both categories reside in the workspace storage account. If Unity Catalog was enabled automatically, that account also contains storage for the default **workspace catalog**.
 
-In classic workspaces, both categories reside in the workspace storage account in your Azure subscription. If your classic workspace was enabled for Unity Catalog automatically, the workspace storage account also contains the default **workspace catalog**. All users in your workspace can create data assets in the default schema within this catalog. Users access this data through Unity Catalog's governance layer and don't have direct access to the underlying storage, ensuring security and proper access control.
+Workspace users can create data assets in the catalog's default schema. They access those assets through Unity Catalog rather than directly accessing the underlying storage.
 
-The classic workspace storage account may also contain **DBFS (Databricks File System)**, which is a distributed file system accessible under the `dbfs:/` namespace. DBFS root and DBFS mounts are legacy features. Storing and accessing data using DBFS root or DBFS mounts is a deprecated pattern. Instead, you should use Unity Catalog-managed tables and volumes for better governance and security.
+The classic workspace storage account may also contain legacy **Databricks File System (DBFS)** root data. DBFS root and mounts are deprecated storage patterns. For new data assets, use Unity Catalog tables and volumes.
 
-Understanding where your data resides helps you implement appropriate security controls, such as enabling firewall support for your workspace storage account to limit access to authorized resources and networks only.
+Where your data resides determines which security controls you configure. For example, firewall support on a classic workspace storage account limits access to authorized resources and networks.
+
+::: zone-end

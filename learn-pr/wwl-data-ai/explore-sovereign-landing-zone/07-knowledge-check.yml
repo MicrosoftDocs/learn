@@ -1,0 +1,70 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-sovereign-landing-zone.check
+title: Module assessment
+metadata:
+  title: Module assessment
+  description: Check your understanding of Sovereign Landing Zone architecture, controls, and implementation.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+  ai-usage: ai-generated
+durationInMinutes: 5
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: How does Sovereign Landing Zone relate to Azure Landing Zone?
+    choices:
+    - content: It replaces Azure Landing Zone with an unrelated architecture.
+      isCorrect: false
+      explanation: SLZ retains the ALZ foundation rather than replacing its core architecture.
+    - content: It extends Azure Landing Zone with sovereignty-focused segmentation and policy controls.
+      isCorrect: true
+      explanation: SLZ reuses ALZ design principles and adds sovereign workload management groups and controls.
+    - content: It provides only network diagrams without governance controls.
+      isCorrect: false
+      explanation: SLZ includes management-group governance and policy-driven controls as well as topology choices.
+  - content: A highly confidential workload needs approved-region residency, encryption at rest and in transit, and protection during in-memory processing. Which control combination fits these requirements?
+    choices:
+    - content: L1 only.
+      isCorrect: false
+      explanation: L1 addresses residency but doesn't provide the encryption and confidential-computing control depth required here.
+    - content: L1 and L2 only.
+      isCorrect: false
+      explanation: L1 and L2 address residency and encryption at rest and in transit, but the workload also requires L3 protection for data in use.
+    - content: L1, L2, and L3.
+      isCorrect: true
+      explanation: L1 addresses residency, L2 addresses encryption at rest and in transit, and L3 adds confidential-computing controls for data in use.
+  - content: Which operating model uses Sovereign Landing Zone and Sovereign Control Panel together?
+    choices:
+    - content: Use SLZ for policy enforcement and SCP for posture visibility that informs remediation.
+      isCorrect: true
+      explanation: SLZ implements guardrails while SCP provides centralized sovereignty posture visibility. Teams use the signals to guide policy and governance remediation.
+    - content: Replace SLZ policy assignments with SCP dashboards.
+      isCorrect: false
+      explanation: Posture visibility isn't a substitute for structural policy enforcement.
+    - content: Deploy SLZ once and stop monitoring workloads.
+      isCorrect: false
+      explanation: Ongoing monitoring, remediation, and evidence collection are needed to detect drift and sustain assurance.
+  - content: An organization wants sovereignty policy scopes and workload classification established before broad workload onboarding. Which implementation approach should it prioritize?
+    choices:
+    - content: Deploy workloads directly without a management-group hierarchy.
+      isCorrect: false
+      explanation: This omits the policy scopes and workload segmentation that the organization needs before onboarding.
+    - content: A management-group-first rollout with policy assignments and control-depth mapping.
+      isCorrect: true
+      explanation: A governance-first rollout establishes the hierarchy and guardrails before workload subscriptions are onboarded.
+    - content: Select Virtual WAN and omit policy design.
+      isCorrect: false
+      explanation: A connectivity topology doesn't replace sovereignty classification and policy governance.
+  - content: Why use the Azure landing zone library in an SLZ implementation?
+    choices:
+    - content: It removes the need for sovereignty-specific policies.
+      isCorrect: false
+      explanation: Sovereignty-specific policy and management-group extensions are still required.
+    - content: It provides reusable architecture and governance patterns that SLZ extends.
+      isCorrect: true
+      explanation: The ALZ library supplies the enterprise foundation, and SLZ adds sovereign segmentation, control layering, and implementation guidance.
+    - content: It limits governance to individual resources instead of inherited policy scopes.
+      isCorrect: false
+      explanation: The ALZ and SLZ model uses management-group structure and policy inheritance to apply controls consistently.

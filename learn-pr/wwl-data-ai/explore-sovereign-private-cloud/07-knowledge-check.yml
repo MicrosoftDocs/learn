@@ -1,0 +1,70 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-sovereign-private-cloud.check
+title: Module assessment
+metadata:
+  title: Module assessment
+  description: Check your understanding of Sovereign Private Cloud capabilities, deployment models, disconnected operations, and transfer guardrails.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+  ai-usage: ai-generated
+durationInMinutes: 5
+quiz:
+  title: Check what you learned
+  questions:
+  - content: Which statement correctly describes Microsoft Sovereign Private Cloud?
+    choices:
+    - content: It is independent of Azure Local and bills only by the number of virtual machines.
+      isCorrect: false
+      explanation: Incorrect. Azure Local is the foundation, and its billing is primarily per physical core, with additional charges for extra Azure services.
+    - content: It is built on Azure Local, with connected and disconnected options based on sovereignty and operational requirements.
+      isCorrect: true
+      explanation: Correct. Operating mode, infrastructure footprint, and billing alignment are initial decisions before layering workload controls.
+    - content: It requires every workload to operate disconnected, regardless of requirements.
+      isCorrect: false
+      explanation: Incorrect. Connected operations are an option when cloud-connected management and integration are acceptable.
+  - content: A customer needs local productivity services and local AI inference. How do the portfolio capabilities fit together?
+    choices:
+    - content: Foundry Local replaces Azure Local and supplies all productivity services.
+      isCorrect: false
+      explanation: Incorrect. Foundry Local supplies AI inference capabilities on Azure Local, not the infrastructure foundation or productivity services.
+    - content: Microsoft 365 Local is the infrastructure foundation and Azure Arc supplies AI models.
+      isCorrect: false
+      explanation: Incorrect. Azure Local is the infrastructure foundation, while Azure Arc supplies a consistent management and governance layer.
+    - content: Azure Local supplies the foundation, Microsoft 365 Local supplies productivity capabilities, and Foundry Local supplies AI capabilities.
+      isCorrect: true
+      explanation: Correct. Workload-specific capabilities are layered on Azure Local, with Azure Arc providing a unifying management approach.
+  - content: A mission-critical workload must operate locally without ongoing public-cloud connectivity. Which scenario should the team evaluate?
+    choices:
+    - content: Disconnected Sovereign Private Cloud on Azure Local, with capacity and operational ownership planned.
+      isCorrect: true
+      explanation: Correct. Disconnected operations use a local control plane and selected capabilities within organizational boundaries, with additional operational planning.
+    - content: Connected-only operations, because local infrastructure removes all external dependencies automatically.
+      isCorrect: false
+      explanation: Incorrect. Local execution does not automatically remove dependencies on external management or identity services.
+    - content: A public-cloud-only deployment with no changes to its operating model.
+      isCorrect: false
+      explanation: Incorrect. A public-cloud-only deployment does not meet the stated requirement to operate locally without ongoing public-cloud connectivity.
+  - content: Which design best supports sustainable disconnected operations?
+    choices:
+    - content: Keep authentication external and defer logging until reconnection.
+      isCorrect: false
+      explanation: Incorrect. Identity must remain usable during disconnection, and local logs are needed for audit and incident reconstruction.
+    - content: Import patches directly whenever available and document provenance afterward.
+      isCorrect: false
+      explanation: Incorrect. Updates need staged validation, integrity and provenance checks, maintenance planning, and rollback procedures.
+    - content: Combine local identity survivability, validated update ingress, local tamper-aware logging, and tested isolation and reconnection runbooks.
+      isCorrect: true
+      explanation: Correct. Identity, updates, evidence, and operating responsibilities must be engineered as a coherent model and validated through drills.
+  - content: A disconnected environment must export operational evidence to an approved recipient. Which approach best applies transfer guardrails?
+    choices:
+    - content: Export all raw logs through a shared unrestricted pathway to simplify review.
+      isCorrect: false
+      explanation: Incorrect. Transfers must follow approved pathways, data classification, and minimum-necessary disclosure rather than defaulting to full datasets.
+    - content: Apply classification, minimization and inspection, obtain release approval, and retain transfer and reconciliation evidence.
+      isCorrect: true
+      explanation: Correct. Export purpose, recipient, allowed content, approval authority, and post-export reconciliation form an auditable workflow.
+    - content: Skip export controls because only inbound artifacts can introduce risk.
+      isCorrect: false
+      explanation: Incorrect. Outbound transfers can expose sensitive data and require authorization, policy checks, and complete evidence.

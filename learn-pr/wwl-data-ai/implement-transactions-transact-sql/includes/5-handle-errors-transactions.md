@@ -34,7 +34,7 @@ END CATCH;
 ```
 
 ## XACT_STATE
-To avoid rolling back an active transaction, use the `XACT_STATE` function. `XACT_STATE` returns the following values:
+To avoid attempting a rollback when no transaction is active, use the `XACT_STATE` function. `XACT_STATE` returns the following values:
 
 Return value | Meaning
 ---------|----------

@@ -1,0 +1,44 @@
+### YamlMime:Module
+uid: learn.wwl.sovereignty-encryption-confidential-computing
+metadata:
+  title: Understand key management, encryption, and confidential computing
+  description: Choose workload-appropriate key controls, govern certificates and secrets, and protect sensitive data in use with confidential computing in sovereign cloud architectures.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: module-standard-concept-based
+  ms.service: azure-key-vault
+title: Understand key management, encryption, and confidential computing
+summary: Learn how customer-managed keys, Managed HSM, External Key Management, certificate lifecycle governance, confidential computing, and secrets management support sovereign workloads and auditable evidence.
+abstract: |
+  By the end of this module, you'll be able to:
+  - Select Azure key management controls according to workload classification and mandatory custody requirements.
+  - Explain when customer-managed keys are sufficient and when External Key Management is required.
+  - Design governed certificate issuance, rotation, renewal, revocation, and evidence retention.
+  - Explain how confidential computing protects data in use alongside residency and encryption controls.
+  - Combine confidential analytics and secrets governance into an operationally ready control pattern.
+prerequisites: |
+  - Knowledge of Azure fundamentals and Azure infrastructure solutions.
+  - Familiarity with sovereign cloud concepts, workload classification, policy guardrails, and compliance mapping.
+iconUrl: /learn/achievements/sovereignty-key-management.svg
+levels:
+- advanced
+roles:
+- solution-architect
+- administrator
+products:
+- azure
+- azure-key-vault
+subjects:
+- security
+units:
+- learn.wwl.sovereignty-encryption-confidential-computing.introduction
+- learn.wwl.sovereignty-encryption-confidential-computing.azure-key-management-solutions
+- learn.wwl.sovereignty-encryption-confidential-computing.customer-managed-keys-external-key-management
+- learn.wwl.sovereignty-encryption-confidential-computing.certificate-management
+- learn.wwl.sovereignty-encryption-confidential-computing.confidential-computing-overview
+- learn.wwl.sovereignty-encryption-confidential-computing.confidential-analytics-secrets-management
+- learn.wwl.sovereignty-encryption-confidential-computing.module-assessment
+- learn.wwl.sovereignty-encryption-confidential-computing.summary
+badge:
+  uid: learn.wwl.sovereignty-encryption-confidential-computing.badge

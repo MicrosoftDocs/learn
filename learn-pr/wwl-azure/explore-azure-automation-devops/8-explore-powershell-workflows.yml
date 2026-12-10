@@ -4,7 +4,7 @@ title: Explore PowerShell workflows
 metadata:
   title: Explore PowerShell Workflows
   description: "Understand PowerShell Workflow fundamentals for Azure Automation including workflow syntax, parallel processing, checkpoints, and persistence. Learn the differences between PowerShell and PowerShell Workflow runbooks."
-  ms.date: 10/08/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

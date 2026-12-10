@@ -78,16 +78,13 @@ The graph below shows the amount of effort that each term requires compared to t
     
     - **Azure SQL Database Elastic Pools** - Elastic pools allow you to allocate storage and compute resources to a group of databases, rather than having to manage resources for each database individually. Additionally, elastic pools are easier to scale than single databases, where scaling individual databases is no longer needed due to changes made to the elastic pool.
 
-    - **Azure SQL Database serverless** - It is effective for lowering the costs in development and testing environments. The auto-pause delay feature lets you set the inactive period before the database automatically pauses. You can choose between 1 hour and 7 days or disable it. When accessing the database again, it resumes and only incurs storage charges during the pause.
+    - **Azure SQL Database serverless** - It is effective for lowering the costs in development and testing environments. The auto-pause delay feature lets you set the inactive period before the database automatically pauses. The minimum delay is 15 minutes for General Purpose and 1 hour for Hyperscale, with a maximum of 7 days, or you can disable auto-pause. When accessing the database again, it resumes and only incurs storage charges during the pause.
 
     - **Azure SQL Managed Instance** - Would be appropriate for use if the application surface area is instance scoped and requires features not available in Azure SQL Database such as:
 
         - SQL Agent
         - MSDTC
-        - DQS
-        - MDS
         - Database Mail
-        - Polybase
         - Support for Linked Servers
         - Supports new Azure cloud services such as Threat Detection
 
@@ -103,7 +100,7 @@ To view the list of features supported on each PaaS offering for SQL, see [Featu
 
     - **Azure SQL Database Elastic Pools** - Azure SQL Database Elastic Pools provide significant savings for multiple databases with unpredictable usage demands. Compute resources are shared, avoiding over-provisioning and reducing costs for server maintenance and administration.
 
-    - **Azure SQL Managed Instance** - SQL Managed Instance is offered to those customers who want a fully managed service, where they can easily lift and shift their on-premises environment with minimal configuration changes. The environment offers a minimum of 8 cores and up to 8 TB of storage and sits in an isolated virtual network. This offering is great for customers that want to quickly get to the cloud and want to avoid the overhead of maintaining virtual machines.
+    - **Azure SQL Managed Instance** - SQL Managed Instance is offered to those customers who want a fully managed service, where they can easily lift and shift their on-premises environment with minimal configuration changes. Compute and storage limits depend on the service tier and hardware configuration; see [SQL Managed Instance resource limits](/azure/azure-sql/managed-instance/resource-limits). The instance sits in an isolated virtual network. This offering is great for customers that want to quickly get to the cloud and want to avoid the overhead of maintaining virtual machines.
 
     - **SQL Server on Azure Virtual Machine** - Compared to PaaS offerings, SQL Server running on Azure virtual machines come with higher compute, storage, and management costs but provide greater control over the SQL Server and infrastructure.
 

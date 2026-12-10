@@ -2,13 +2,14 @@
 uid: learn.wwl.understand-azure-databricks-architecture.summary
 title: Summary
 metadata:
+  zone_pivot_groups: video-or-text
   title: Summary
   description: "Summary"
-  ms.date: 10/12/2026
+  ms.date: 11/30/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit
   ai-usage: ai-generated
-durationInMinutes: 3
+durationInMinutes: 1
 content: |
   [!include[](includes/7-summary.md)]

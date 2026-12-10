@@ -35,7 +35,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/perform-post-migration-tasks-azure-sql/index.yml
   title: Perform post-migration tasks on Azure SQL
   description: "Learn post-migration tasks and the tools available to configure automation, high availability and disaster recovery, and monitoring."
-  ms.date: 07/23/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: module-standard-task-based

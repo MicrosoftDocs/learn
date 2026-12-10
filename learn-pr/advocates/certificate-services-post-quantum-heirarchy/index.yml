@@ -1,0 +1,50 @@
+### YamlMime:Module
+uid: learn.devrel.certificate-services-post-quantum-heirarchy
+metadata:
+  title: Configure and Verify a Two-Tier Post-Quantum Hierarchy with Active Directory Certificate Services
+  description: Configure a two-tier ML-DSA certificate hierarchy, obtain a subordinate CA certificate, and verify certificate and CRL signatures.
+  ms.date: 12/07/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: module
+  ms.service: windows-server
+title: Configure and verify a two-tier post-quantum hierarchy with Active Directory Certificate Services
+summary: |
+  Contoso Bakeries wants to test post-quantum signatures for payroll updates on a few managed laptops. Older updaters still rely on RSA signatures to verify who published each update and whether it's changed. How can the pilot laptops trust a new certificate chain without interrupting updates for other shops?
+
+  You'll set up two certification authorities (CAs) for the pilot: an offline root and an enterprise issuing CA. Each uses a different parameter set for the Module-Lattice-Based Digital Signature Algorithm (ML-DSA). Inspect their certificates and a certificate revocation list (CRL) to identify which CA signed each one. The production RSA CA stays in service.
+abstract: |
+  By the end of this module, you can:
+
+  - Choose a root setup type and an ML-DSA provider for each tier.
+  - Obtain a subordinate CA certificate from a reachable or offline parent without moving the subordinate private key.
+  - Verify both CA certificates and distinguish the issuer of a CA certificate from the issuer of a CRL.
+prerequisites: |
+  Before you start, you should have:
+
+  - Experience administering Windows Server and two-tier Active Directory Certificate Services hierarchies.
+  - Familiarity with certificate templates, enrollment, certificate chains, and revocation.
+  - Two prepared Windows Server 2025 CA hosts with KB5087539 or later and the Certification Authority role service installed, plus rights to configure each CA.
+  - Prepared Windows 11 24H2 or 25H2 verification clients in an edition that's currently in servicing, with KB5067036 or a later cumulative update applicable to that release and ML-DSA certificate-chain and CRL verification support.
+iconUrl: /training/achievements/generic-badge.svg
+ratingEnabled: false
+levels:
+  - advanced
+roles:
+  - administrator
+  - security-engineer
+products:
+  - windows-server
+subjects:
+  - security
+  - infrastructure
+units:
+  - learn.devrel.certificate-services-post-quantum-heirarchy.introduction
+  - learn.devrel.certificate-services-post-quantum-heirarchy.topology-cryptographic-providers
+  - learn.devrel.certificate-services-post-quantum-heirarchy.configure-root-certificate-authority
+  - learn.devrel.certificate-services-post-quantum-heirarchy.obtain-subordinate-certificate
+  - learn.devrel.certificate-services-post-quantum-heirarchy.verify-certificates-revocation-lists
+  - learn.devrel.certificate-services-post-quantum-heirarchy.knowledge-check
+  - learn.devrel.certificate-services-post-quantum-heirarchy.summary
+badge:
+  uid: learn.devrel.certificate-services-post-quantum-heirarchy.badge

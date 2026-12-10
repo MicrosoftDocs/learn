@@ -1,0 +1,81 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-ai-emerging-requirements.check
+title: Module assessment
+metadata:
+  title: Module assessment
+  description: Assess your understanding of sovereign AI boundaries, lifecycle controls, regulated operating patterns, and post-quantum transition planning.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+  ai_generated_module_assessment: true
+durationInMinutes: 6
+quiz:
+  title: Check what you learned
+  questions:
+  - content: A team hosts its AI model in an approved region. What additional work is necessary to establish a sovereign AI posture?
+    choices:
+    - content: No additional work is necessary because model location establishes sovereignty.
+      isCorrect: false
+      explanation: Incorrect. Location alone doesn't govern prompts, outputs, model lifecycle, runtime operations, or operator actions.
+    - content: Govern data paths, model lifecycle, runtime operations, and operator actions as an integrated workload with assurance evidence.
+      isCorrect: true
+      explanation: Correct. Sovereign AI requires controllability and provability across the entire workload, not only its hosting location.
+    - content: Move every workload to disconnected infrastructure regardless of risk.
+      isCorrect: false
+      explanation: Incorrect. Isolation should follow mandatory obligations and workload risk, rather than being a universal default.
+  - content: Production prompts contain regulated information. An evaluation team wants to copy them into a separate environment. What should the workload owner do first?
+    choices:
+    - content: Permit the copy because evaluation isn't a production operation.
+      isCorrect: false
+      explanation: Incorrect. Evaluation data is part of the AI lifecycle and must obey classification and boundary rules.
+    - content: Remove the model identifier and assume the remaining prompts are safe to transfer.
+      isCorrect: false
+      explanation: Incorrect. Removing a model identifier doesn't change the sensitivity or allowed movement of the prompt data.
+    - content: Classify the data, verify permitted processing zones and transfer controls, and require evidence for the approved boundary crossing.
+      isCorrect: true
+      explanation: Correct. Boundary governance applies to evaluation environments as well as inference, storage, retrieval, and telemetry.
+  - content: A regulated AI workload has strong platform policies but no model release approvals or rollback history. Which gap should the team address?
+    choices:
+    - content: AI lifecycle and model governance.
+      isCorrect: true
+      explanation: Correct. Model provenance, validation, release approvals, rollback, and retirement evidence are a distinct control domain that platform policy alone doesn't replace.
+    - content: Regional placement only.
+      isCorrect: false
+      explanation: Incorrect. Regional placement doesn't establish approval or integrity of model lifecycle changes.
+    - content: Productivity measurement only.
+      isCorrect: false
+      explanation: Incorrect. Measuring time saved doesn't close the missing model governance and assurance controls.
+  - content: A compliance evidence assistant creates summaries for a regulated program. Which design best balances productivity with sovereign controls?
+    choices:
+    - content: Allow unreviewed summaries to become final compliance decisions.
+      isCorrect: false
+      explanation: Incorrect. Legal interpretations, policy exceptions, and other consequential decisions require defined human approval boundaries.
+    - content: Define approved data scope, enhanced controls, reviewer checkpoints, and metrics for both value and control quality.
+      isCorrect: true
+      explanation: Correct. Scenario-specific boundaries, right-sized controls, human review, and evidence enable safe scale-out.
+    - content: Measure time saved and defer access and evidence requirements until the assistant scales.
+      isCorrect: false
+      explanation: Incorrect. Control effectiveness and audit evidence must be designed into the scenario from the start.
+  - content: A mission-critical AI workload must sustain operations without an internet connection. Which operating pattern should the team evaluate against its obligations?
+    choices:
+    - content: A connected pattern selected solely because its platform has compliance certifications.
+      isCorrect: false
+      explanation: Incorrect. Platform compliance doesn't satisfy a workload requirement for sustained disconnected operation.
+    - content: A constrained-connectivity pattern without testing its dependencies.
+      isCorrect: false
+      explanation: Incorrect. Governed synchronization windows alone don't prove sustained operation without external dependencies.
+    - content: An isolated or disconnected local-first pattern with tested continuity, boundary controls, and accountable residual-risk approval.
+      isCorrect: true
+      explanation: Correct. Sustained internet-independent operation calls for evaluating disconnected capabilities and validating the workload's actual dependencies and controls.
+  - content: An AI system retains sensitive data and signed evidence for many years. What is the most defensible first step toward post-quantum readiness?
+    choices:
+    - content: Inventory cryptographic dependencies and prioritize long-confidentiality, high-impact workloads for crypto-agile transition planning.
+      isCorrect: true
+      explanation: Correct. Inventory and risk classification establish migration priorities across data protection, identity, artifact integrity, and evidence verification.
+    - content: Wait until 2030 before reviewing cryptographic dependencies.
+      isCorrect: false
+      explanation: Incorrect. Long-lived confidentiality and harvest-now-decrypt-later risk make inventory and planning a present-day concern.
+    - content: Change encryption at rest and leave certificates, signatures, and model supply-chain controls outside the plan.
+      isCorrect: false
+      explanation: Incorrect. Post-quantum planning also covers identity, trust chains, model artifact integrity, and long-term evidence verifiability.

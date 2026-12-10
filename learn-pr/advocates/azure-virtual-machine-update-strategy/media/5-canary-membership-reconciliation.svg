@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="578" viewBox="0 0 1024 578" role="img" aria-labelledby="membership-title"
+     font-family="Segoe UI, Arial, sans-serif" fill="#172b3b">
+  <title id="membership-title">Diagram that shows how to compare approved and actual VM IDs and when to cancel a run with mismatched or unknown targets.</title>
+  <defs>
+    <!-- Azure-Icons: management + governance/10318-icon-service-Resource-Graph-Explorer.svg -->
+    <symbol id="resource-graph" viewBox="0 0 18 18">
+      <defs>
+        <linearGradient id="node-left" x1="2.63" y1="5.99" x2="2.63" y2="1.75" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#773adc"/><stop offset="1" stop-color="#b77af4"/>
+        </linearGradient>
+        <linearGradient id="node-right" x1="14.76" y1="6.31" x2="14.76" y2=".85" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#773adc"/><stop offset="1" stop-color="#b77af4"/>
+        </linearGradient>
+        <linearGradient id="node-bottom" x1="11.92" y1="17.27" x2="11.92" y2="7.71" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#773adc"/><stop offset="1" stop-color="#b77af4"/>
+        </linearGradient>
+      </defs>
+      <path d="M11.56,14.24,1.79,4.35A.77.77,0,0,1,2.34,3H14.76V4.58H4.19l8.47,8.58Z" fill="#b796f9"/>
+      <ellipse cx="2.63" cy="3.87" rx="2.13" ry="2.12" fill="url(#node-left)"/>
+      <ellipse cx="14.76" cy="3.58" rx="2.74" ry="2.73" fill="url(#node-right)"/>
+      <ellipse cx="11.92" cy="13.69" rx="3.47" ry="3.46" fill="url(#node-bottom)"/>
+    </symbol>
+    <marker id="tip" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#466a81"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1024" height="578" fill="#ffffff"/>
+  <text x="32" y="47" font-size="29" font-weight="600">Does this run target the approved canary?</text>
+  <g id="inputs-to-comparison" fill="none" stroke="#466a81" stroke-width="2.25" stroke-linejoin="round" aria-hidden="true">
+    <path d="M262 193V208H754V193"/>
+    <path d="M508 208V222" marker-end="url(#tip)"/>
+  </g>
+  <g id="approved-input">
+    <rect x="32" y="68" width="460" height="124" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="52" y="100" font-size="21" font-weight="600">1. Signed approval</text>
+    <text x="52" y="128" font-size="17" font-weight="600">approved-membership.csv</text>
+    <text x="52" y="154" font-size="17">Select the canary wave from the signed manifest.</text>
+    <text x="52" y="178" font-size="17">Do not use live tags as approval.</text>
+  </g>
+  <g id="actual-input">
+    <rect x="516" y="68" width="476" height="124" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <use xlink:href="#resource-graph" x="536" y="79" width="30" height="30"/>
+    <text x="578" y="100" font-size="21" font-weight="600">2. Actual run targets</text>
+    <text x="536" y="128" font-size="17" font-weight="600">resolved-run.csv</text>
+    <text x="536" y="154" font-size="17">Collect every page across all approved subscriptions.</text>
+    <text x="536" y="178" font-size="17">Keep the scope, verified run ID, and capture time.</text>
+  </g>
+  <g id="comparison">
+    <rect x="32" y="226" width="960" height="81" rx="8" fill="#f7f4fb" stroke="#baabcd"/>
+    <text x="52" y="258" font-size="21" font-weight="600">3. Compare full VM resource IDs, not counts</text>
+    <text x="52" y="287" font-size="17">Ignore case. Reject invalid IDs, unknown waves, and duplicate or overlapping approvals.</text>
+  </g>
+  <g id="comparison-to-outcomes" fill="none" stroke="#466a81" stroke-width="2.25" stroke-linejoin="round" aria-hidden="true">
+    <path d="M508 308V322M167 322H839"/>
+    <path d="M167 322V337" marker-end="url(#tip)"/>
+    <path d="M508 322V337" marker-end="url(#tip)"/>
+    <path d="M839 322V337" marker-end="url(#tip)"/>
+  </g>
+  <g id="match">
+    <rect x="32" y="341" width="270" height="101" rx="8" fill="#eff8f4" stroke="#96b9ac"/>
+    <text x="52" y="373" font-size="20" font-weight="600">Exact match</text>
+    <text x="52" y="403" font-size="17">Membership passes.</text>
+    <text x="52" y="427" font-size="17">Continue workload checks.</text>
+  </g>
+  <g id="mismatch">
+    <rect x="322" y="341" width="344" height="101" rx="8" fill="#fff8ef" stroke="#cda474"/>
+    <text x="342" y="373" font-size="20" font-weight="600">Mismatch: one VM, wrong ID</text>
+    <text x="342" y="403" font-size="17">&lt;= orders-01: missing</text>
+    <text x="342" y="427" font-size="17">=&gt; payments-01: unexpected</text>
+  </g>
+  <g id="unknown">
+    <rect x="686" y="341" width="306" height="101" rx="8" fill="#fff8ef" stroke="#cda474"/>
+    <text x="706" y="373" font-size="20" font-weight="600">Unknown membership</text>
+    <text x="706" y="403" font-size="17">Empty, stale, or incomplete data;</text>
+    <text x="706" y="427" font-size="17">some targets may be invisible.</text>
+  </g>
+  <g id="exceptions-to-cancel" fill="none" stroke="#466a81" stroke-width="2.25" stroke-linejoin="round" aria-hidden="true">
+    <path d="M494 443V458H839V443"/>
+    <path d="M666 458V472" marker-end="url(#tip)"/>
+  </g>
+  <g id="cancel-known-run">
+    <rect x="32" y="476" width="960" height="82" rx="8" fill="#fff8ef" stroke="#cda474"/>
+    <text x="52" y="508" font-size="20" font-weight="600">Explicitly cancel the known run. A script error does not stop patching.</text>
+    <text x="52" y="538" font-size="17">Request before the earlier of the event cutoff and start minus 10 minutes. Confirm the run status is Cancelled.</text>
+  </g>
+</svg>

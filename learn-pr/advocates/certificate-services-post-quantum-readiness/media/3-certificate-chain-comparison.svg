@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="407" viewBox="0 0 1000 407" role="img" aria-labelledby="trust-title" font-family="Segoe UI, Arial, sans-serif" fill="#101820">
+  <title id="trust-title">Diagram that shows an RSA root signing an ML-DSA subordinate certificate compared with the pilot's separate all-ML-DSA chain.</title>
+  <rect width="1000" height="407" fill="#ffffff"/>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#31556c"/></marker>
+    <symbol id="asset-server" viewBox="32 17 25 45" data-source="Server (generic).svg"><g>
+	<g>
+		<path fill="#2A3282" d="M52.6,19.1h-16c-1.1,0-2,0.9-2,2v39h20v-39C54.6,20,53.7,19.1,52.6,19.1z M51.6,56.1h-14v-2h14V56.1z
+			 M51.6,52.1h-14v-2h14V52.1z M51.6,27.1h-14v-2h14V27.1z"/>
+	</g>
+</g></symbol>
+    <symbol id="asset-certificate" viewBox="184 125 485 420" data-source="Certificate.svg"><g>
+	<g>
+		<g>
+			<path fill="#2A3282" d="M382.9,379.5H234.6c-7.7,0-13.7-6-13.7-13.7V212.4h42.8v-42h275.1c7.7,0,13.7,6,13.7,13.7v1.7
+				c6.9,1.7,14.6,5.1,21.4,7.7v-10.3c0-18.9-15.4-35.1-35.1-35.1H251.8l-51.4,52.3v165.4c0,18.9,15.4,35.1,35.1,35.1h161.1
+				C390.6,394.1,386.3,387.3,382.9,379.5z"/>
+		</g>
+		<g transform="translate(59.286,-2749.37)">
+			
+			<g transform="translate(1.9875,4.54747E-013)">
+				
+				<path fill="#2A3282" d="M507.4,3166.4l51.4,77.1l-48-12.9l-13.7,38.6l-51.4-68.6l-38.6,68.6l-18-41.1l-48,12.9l47.1-81.4
+					c0,0,12.9,22.3,59.1,22.3C494.5,3181.8,507.4,3166.4,507.4,3166.4z"/>
+			</g>
+			<g transform="translate(5.3475,-13.3447)">
+				
+				<path fill="#2A3282" d="M447.9,3165.5c-45.4,0-82.3-36.8-82.3-81.4c0-44.6,36.8-81.4,82.3-81.4s82.3,36.8,82.3,81.4
+					C529.4,3128.7,493.4,3165.5,447.9,3165.5z M447.9,3020.7c-35.1,0-64.3,28.3-64.3,63.4s29.1,63.4,64.3,63.4s64.3-28.3,64.3-63.4
+					S483.1,3020.7,447.9,3020.7z"/>
+			</g>
+			<g transform="translate(-5.79536E-014,-8.08875)">
+				
+				<path fill="#2A3282" d="M452.9,3203.5c-69.4,0-126-55.7-126-124.3s56.6-124.3,126-124.3s126,55.7,126,124.3
+					C578.9,3146.9,522.3,3203.5,452.9,3203.5z M452.9,2973c-59.1,0-108,48-108,106.3c0,58.3,48,106.3,108,106.3s108-48,108-106.3
+					C560.9,3020.1,512.9,2973,452.9,2973z"/>
+			</g>
+		</g>
+	</g>
+	
+	
+</g></symbol>
+  </defs>
+    <text id="heading" x="24" y="34" font-size="23" font-weight="600">Two trust paths for an ML-DSA issuing CA</text>
+    <text id="installation" x="24" y="62" font-size="17">No in-place RSA or ECDSA conversion: install a new CA with its own ML-DSA key pair and certificate.</text>
+    <text id="mixed-title" x="24" y="104" font-size="21" font-weight="600">Mixed X.509 chain</text>
+    <text id="mixed-scope" x="24" y="129" font-size="16">AD CS support for this combination is not confirmed.</text>
+  <g id="mixed-root">
+    <rect x="109" y="147" width="294" height="47" rx="9" fill="#fff8ec" stroke="#966525" stroke-width="1.6"/>
+    <use aria-hidden="true" href="#asset-server" xlink:href="#asset-server" x="123" y="154" width="34" height="34"/>
+    <text id="mixed-root-name" x="170" y="178" font-size="19" font-weight="600">RSA root CA</text>
+  </g>
+  <path id="mixed-certifies" aria-hidden="true" d="M256 199V221" fill="none" stroke="#31556c" stroke-width="2.5" marker-end="url(#head)"/>
+  <g id="mixed-subordinate">
+    <rect x="24" y="229" width="464" height="98" rx="9" fill="#fff8ec" stroke="#966525" stroke-width="1.6"/>
+    <use aria-hidden="true" href="#asset-certificate" xlink:href="#asset-certificate" x="40" y="242" width="34" height="34"/>
+    <text id="mixed-subordinate-name" x="88" y="258" font-size="19" font-weight="600">Subordinate CA certificate</text>
+    <text id="mixed-subordinate-issuer" x="88" y="285" font-size="16">Signature algorithm: RSA</text>
+    <text id="mixed-subordinate-subject" x="88" y="310" font-size="16">Public key: ML-DSA</text>
+  </g>
+    <text id="mixed-note-0" x="24" y="355" font-size="16">If RSA is broken, a forged subordinate certificate</text>
+    <text id="mixed-note-1" x="24" y="379" font-size="16">could be trusted without breaking ML-DSA.</text>
+    <text id="pilot-title" x="512" y="104" font-size="21" font-weight="600">Documented AD CS pilot</text>
+    <text id="pilot-scope" x="512" y="129" font-size="16">Pilot clients explicitly trust the new ML-DSA root.</text>
+  <g id="pilot-root">
+    <rect x="597" y="147" width="294" height="47" rx="9" fill="#f1faf8" stroke="#31766f" stroke-width="1.6"/>
+    <use aria-hidden="true" href="#asset-server" xlink:href="#asset-server" x="611" y="154" width="34" height="34"/>
+    <text id="pilot-root-name" x="658" y="178" font-size="19" font-weight="600">New ML-DSA root CA</text>
+  </g>
+  <path id="pilot-certifies" aria-hidden="true" d="M744 199V221" fill="none" stroke="#31556c" stroke-width="2.5" marker-end="url(#head)"/>
+  <g id="pilot-subordinate">
+    <rect x="512" y="229" width="464" height="98" rx="9" fill="#f1faf8" stroke="#31766f" stroke-width="1.6"/>
+    <use aria-hidden="true" href="#asset-certificate" xlink:href="#asset-certificate" x="528" y="242" width="34" height="34"/>
+    <text id="pilot-subordinate-name" x="576" y="258" font-size="19" font-weight="600">Subordinate CA certificate</text>
+    <text id="pilot-subordinate-issuer" x="576" y="285" font-size="16">Signature algorithm: ML-DSA</text>
+    <text id="pilot-subordinate-subject" x="576" y="310" font-size="16">Public key: ML-DSA</text>
+  </g>
+    <text id="pilot-note-0" x="512" y="355" font-size="16">All certificate signatures on this path use ML-DSA.</text>
+    <text id="pilot-note-1" x="512" y="379" font-size="16">Any RSA releases still accepted use a separate trust path.</text>
+</svg>

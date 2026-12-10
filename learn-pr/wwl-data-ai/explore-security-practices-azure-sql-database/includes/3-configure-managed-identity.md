@@ -2,7 +2,7 @@
 
 Authentication with managed identities for Azure resources is the recommended authentication method for programmatic access to SQL.
 
-When using Microsoft Entra authentication with Azure SQL Database, you must assign a system-assigned managed identity when Azure service principals are used to create Microsoft Entra users in SQL Database. Previously, only a system-assigned managed identity could be assigned to the Azure SQL Database server identity, but now a user-assigned managed identity can also be assigned as the server identity.
+When an Azure service principal creates Microsoft Entra users in Azure SQL Database, the logical server needs a managed identity with the required Microsoft Graph permissions to resolve those users. The server identity can be system-assigned or user-assigned. This server identity is separate from the application's managed identity used to connect to the database. See [Managed identities in Microsoft Entra for Azure SQL](/azure/azure-sql/database/authentication-azure-ad-user-assigned-managed-identity).
 
 ## System-assigned managed identity
 
@@ -44,7 +44,7 @@ You can start by navigating to the Azure portal. Select **Managed Identities**, 
 
 :::image type="content" source="../media/3-new-managed-identity.png" alt-text="Screenshot showing the Create User Assigned Managed Identity page in Azure portal.":::
 
-Next, similar to a system-managed identity, you need to assign the user-managed identity to the Azure resource. In this example, you would assign it to the Azure Web App, under the **User managed** tab.
+Next, similar to a system-managed identity, assign the user-assigned identity to the Azure resource. In this example, assign it to the Azure Web App under **Identity** > **User assigned**.
 
 :::image type="content" source="../media/3-web-managed-identity.png" alt-text="Screenshot showing the user-assigned managed identity option for a Web App in Azure portal.":::
 
@@ -56,10 +56,10 @@ ALTER ROLE db_datareader ADD MEMBER [my-identity];
 ALTER ROLE db_datawriter ADD MEMBER [my-identity];
 ```
 
-The following connection string shows how to connect to Azure SQL Database using a user-assigned managed identity.
+The following connection string shows how to connect to Azure SQL Database using a user-assigned managed identity with current Microsoft.Data.SqlClient versions. Replace `<managed-identity-client-id>` with the identity's client ID, not its display name.
 
 ```
-Server=myserver.database.windows.net;Authentication=Active Directory Managed Identity; Encrypt=True;User Id=my-identity; Database=my-db
+Server=myserver.database.windows.net;Authentication=Active Directory Managed Identity;Encrypt=True;TrustServerCertificate=False;User Id=<managed-identity-client-id>;Database=my-db
 ```
 
 This flexibility makes user-assigned managed identities a versatile and secure option for managing access across different services within your Azure environment.
