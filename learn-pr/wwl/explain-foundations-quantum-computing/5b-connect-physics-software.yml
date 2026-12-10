@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.quantum.explain-foundations-quantum-computing.connect-physics-software
+title: Connect physics, hardware, and software
+metadata:
+  title: Connect physics, hardware, and software
+  description: Explain how resonant pulses control qubits, compare physical qubit technologies, and trace a Q# program through compilation, hardware control, and measurement results.
+  author: GraemeMalcolm
+  ms.author: gmalc
+  ms.date: 11/01/2026
+  ms.topic: unit
+  ai-usage: ai-assisted
+  zone_pivot_groups: video-or-text
+durationInMinutes: 5
+content: |
+  [!include[](includes/5b-connect-physics-software.md)]
