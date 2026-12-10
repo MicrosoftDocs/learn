@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-sovereign-public-cloud.implement-workloads
+title: Implement workloads in the Sovereign Public Cloud
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Implement workloads in the Sovereign Public Cloud
+  description: Classify data, evaluate service capabilities, and enforce workload-specific sovereignty controls
+    through policy guardrails.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/05-implement-workloads.md)]

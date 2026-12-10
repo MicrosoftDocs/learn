@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-sovereign-public-cloud.sovereign-public-cloud-capabilities
+title: Understand the Sovereign Public Cloud capabilities
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Understand the Sovereign Public Cloud capabilities
+  description: Select layered sovereignty capabilities, key management options, Data Guardian oversight, and Sovereign
+    Control Panel posture visibility.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 7
+content: |
+  [!include[](includes/04-sovereign-public-cloud-capabilities.md)]

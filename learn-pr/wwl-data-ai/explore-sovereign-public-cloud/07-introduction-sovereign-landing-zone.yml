@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-sovereign-public-cloud.introduction-sovereign-landing-zone
+title: Introduction to Sovereign Landing Zone
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Introduction to Sovereign Landing Zone
+  description: Describe how Sovereign Landing Zone extends Azure landing zones with sovereignty-focused architecture
+    and policy guardrails.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 4
+content: |
+  [!include[](includes/07-introduction-sovereign-landing-zone.md)]
