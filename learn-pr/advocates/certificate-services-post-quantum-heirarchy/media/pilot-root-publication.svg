@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1100" height="370" viewBox="0 0 1100 370" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif" fill="#172c3c">
+  <title id="title">Diagram that shows publication of the root certificate and CRL and trust limited to the issuing server and pilot laptops.</title>
+  <rect width="1100" height="370" fill="#ffffff" />
+  <defs>
+    <marker id="head" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#486174" />
+    </marker>
+    <symbol id="root-host" data-source="CnE_Enterprise/Server (generic).svg" viewBox="29 16 31 48"><path fill="#2A3282" d="M52.6,19.1h-16c-1.1,0-2,0.9-2,2v39h20v-39C54.6,20,53.7,19.1,52.6,19.1z M51.6,56.1h-14v-2h14V56.1z     M51.6,52.1h-14v-2h14V52.1z M51.6,27.1h-14v-2h14V27.1z" /></symbol>
+    <symbol id="certificate" data-source="CnE_Enterprise/Certificate.svg" viewBox="187 130 446 408"><path fill="#2A3282" d="M382.9,379.5H234.6c-7.7,0-13.7-6-13.7-13.7V212.4h42.8v-42h275.1c7.7,0,13.7,6,13.7,13.7v1.7     c6.9,1.7,14.6,5.1,21.4,7.7v-10.3c0-18.9-15.4-35.1-35.1-35.1H251.8l-51.4,52.3v165.4c0,18.9,15.4,35.1,35.1,35.1h161.1     C390.6,394.1,386.3,387.3,382.9,379.5z" /><path fill="#2A3282" d="M507.4,3166.4l51.4,77.1l-48-12.9l-13.7,38.6l-51.4-68.6l-38.6,68.6l-18-41.1l-48,12.9l47.1-81.4      c0,0,12.9,22.3,59.1,22.3C494.5,3181.8,507.4,3166.4,507.4,3166.4z" transform="translate(59.286,-2749.37) translate(1.9875,4.54747E-013)" /><path fill="#2A3282" d="M447.9,3165.5c-45.4,0-82.3-36.8-82.3-81.4c0-44.6,36.8-81.4,82.3-81.4s82.3,36.8,82.3,81.4      C529.4,3128.7,493.4,3165.5,447.9,3165.5z M447.9,3020.7c-35.1,0-64.3,28.3-64.3,63.4s29.1,63.4,64.3,63.4s64.3-28.3,64.3-63.4      S483.1,3020.7,447.9,3020.7z" transform="translate(59.286,-2749.37) translate(5.3475,-13.3447)" /><path fill="#2A3282" d="M452.9,3203.5c-69.4,0-126-55.7-126-124.3s56.6-124.3,126-124.3s126,55.7,126,124.3      C578.9,3146.9,522.3,3203.5,452.9,3203.5z M452.9,2973c-59.1,0-108,48-108,106.3c0,58.3,48,106.3,108,106.3s108-48,108-106.3      C560.9,3020.1,512.9,2973,452.9,2973z" transform="translate(59.286,-2749.37) translate(-5.79536E-014,-8.08875)" /></symbol>
+    <symbol id="laptop" data-source="CnE_Enterprise/Laptop computer.svg" viewBox="164 155 465 302"><path fill="#2A3282" d="M579.7,383.7c0-189.7,0-189.7,0-189.7c0-9.4-8.6-24.9-18.9-24.9c-23.2,0-328.7,0-328.7,0   c-10.3,0-20.6,15.5-20.6,24.9c0,189.7,0,189.7,0,189.7c-36.9,39.5-35.2,39.5-35.2,39.5c0,11.2,10.3,19.7,23.2,19.7   c394,0,394,0,394,0c12.9,0,23.2-9.4,23.2-19.7L579.7,383.7L579.7,383.7L579.7,383.7z M426.9,426.6c-68.7,0-68.7,0-68.7,0   c-3.4,0-6.9-1.7-6.9-3.4c7.7-12.9,7.7-12.9,7.7-12.9c0-1.7,2.6-2.6,6-2.6c54.9,0,54.9,0,54.9,0c2.6,0,5.2,0.9,5.2,2.6   c8.6,12.9,8.6,12.9,8.6,12.9C433.8,425.7,430.3,426.6,426.9,426.6L426.9,426.6z M563.4,382.8c-338.2,0-335.6,0-335.6,0   c0-187.1,0-187.1,0-187.1c0-4.3,4.3-10.3,9.4-10.3c319.3,0,317.6,0,317.6,0c5.2,0,8.6,6,8.6,10.3V382.8L563.4,382.8L563.4,382.8   L563.4,382.8z" /></symbol>
+  </defs>
+  <text x="32" y="47" font-size="29" font-weight="600">Publish the root files and establish pilot trust</text>
+
+  <g id="offline-root">
+    <rect x="32" y="78" width="302" height="172" rx="8" fill="#f3f8fc" stroke="#8daec9" />
+    <use x="47" y="92" width="42" height="42" xlink:href="#root-host" aria-hidden="true" />
+    <text x="99" y="121" font-size="20" font-weight="600">1. Offline root</text>
+    <text x="50" y="160" font-size="16">Set CRL overlap.</text>
+    <text x="50" y="183" font-size="16">Set certificate lifetimes. Restart AD CS.</text>
+    <text x="50" y="206" font-size="16">Generate the first base CRL.</text>
+    <text x="50" y="229" font-size="16">Keep the private key offline.</text>
+  </g>
+  <line x1="341" y1="164" x2="368" y2="164" stroke="#486174" stroke-width="2" marker-end="url(#head)" />
+  <g id="publish">
+    <rect x="376" y="78" width="338" height="172" rx="8" fill="#f3f8fc" stroke="#8daec9" />
+    <use x="392" y="92" width="42" height="42" xlink:href="#certificate" aria-hidden="true" />
+    <text x="446" y="121" font-size="20" font-weight="600">2. Transfer and publish</text>
+    <text x="394" y="160" font-size="16">Copy only .crt and .crl to approved media.</text>
+    <text x="394" y="183" font-size="16">Match the certificate's SHA-256 hash</text>
+    <text x="394" y="206" font-size="16">through a separate trusted channel.</text>
+    <text x="394" y="229" font-size="16">Publish the .crt at AIA and the .crl at CDP.</text>
+  </g>
+  <line x1="721" y1="164" x2="748" y2="164" stroke="#486174" stroke-width="2" marker-end="url(#head)" />
+  <g id="trust">
+    <rect x="756" y="78" width="312" height="172" rx="8" fill="#eff9f7" stroke="#83b5af" />
+    <use x="772" y="92" width="42" height="42" xlink:href="#laptop" aria-hidden="true" />
+    <text x="826" y="121" font-size="20" font-weight="600">3. Pilot trust</text>
+    <text x="774" y="160" font-size="16">Use a pilot GPO to trust the verified root</text>
+    <text x="774" y="183" font-size="16">on the issuing server and pilot laptops.</text>
+    <text x="774" y="206" font-size="16">Check trust before starting the CA.</text>
+    <text x="774" y="229" font-size="16">Keep the production RSA root.</text>
+  </g>
+
+  <g id="optional-directory">
+    <rect x="32" y="274" width="1036" height="76" rx="8" fill="#ffffff" stroke="#9eafb8" stroke-dasharray="6 4" />
+    <text x="50" y="306" font-size="19" font-weight="600">4. AD DS (optional)</text>
+    <text x="265" y="304" font-size="16">Publish only to advertised LDAP locations: CRL at CDP, certificate at AIA. Confirm replication.</text>
+    <text x="265" y="329" font-size="16">The pilot needs neither forest-wide root trust nor an NTAuth entry.</text>
+  </g>
+</svg>

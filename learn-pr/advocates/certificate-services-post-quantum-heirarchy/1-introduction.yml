@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-heirarchy.introduction
+title: Introduction
+metadata:
+  title: Introduction
+  description: Explore a separate post-quantum certificate hierarchy for a payroll pilot while the production RSA hierarchy stays in service.
+  ms.date: 12/07/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+durationInMinutes: 2
+content: |
+  [!include[](includes/1-introduction.md)]
