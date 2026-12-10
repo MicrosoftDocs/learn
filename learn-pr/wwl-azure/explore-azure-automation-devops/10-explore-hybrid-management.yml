@@ -4,7 +4,7 @@ title: Explore hybrid management
 metadata:
   title: Explore Hybrid Management
   description: "Plan and implement hybrid management using Azure Automation Hybrid Runbook Workers. Learn how to execute runbooks on on-premises servers and manage resources across Azure and local data centers."
-  ms.date: 10/08/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

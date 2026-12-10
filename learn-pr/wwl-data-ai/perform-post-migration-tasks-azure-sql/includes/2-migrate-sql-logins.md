@@ -33,7 +33,7 @@ The following example shows how to migrate logins using PowerShell:
 New-AzDataMigrationLoginsMigration `
     -SourceSqlConnectionString "<YourSourceConnectionString>" `
     -TargetSqlConnectionString "<YourTargetConnectionString>" `
-    -ListOfLogin "login1" "login2" `
+    -ListOfLogin "login1", "login2" `
     -AADDomainName "<YourAADDomainName>"    # Required for Windows logins
 ```
 
@@ -47,7 +47,7 @@ az datamigration login-migration \
     --aad-domain-name "<YourAADDomainName>"
 ```
 
-For large numbers of logins, you can use the `--csv-file-path` parameter to pass a CSV file containing the list of logins to migrate.
+For large numbers of logins, use the `--csv-file-path` parameter instead of `--list-of-login` to pass a CSV file containing the list of logins to migrate.
 
 ### MoveLogins script
 
@@ -57,7 +57,7 @@ The *MoveLogins* script enables an Active Directory lookup for users, allowing y
 
 The script, written in PowerShell, generates a T-SQL script that can be applied to the target SQL environment to transfer logins, database users, roles and permissions. It doesn't execute the commands on the target environment. You need to carefully review the generated script output before applying it to the target environment.
 
-The script generates different results depending on whether you're using Azure SQL Database, or Azure SQL Managed Instance. In Azure SQL Database, you can't create Microsoft Entra logins and related database users; instead, Microsoft Entra users are created at the database level. For Azure SQL Managed Instance, it's similar to on-premises SQL Server with server-level logins and database users.
+The script generates different results depending on whether you're using Azure SQL Database or Azure SQL Managed Instance. In Azure SQL Database, Microsoft Entra users can be created as contained users at the database level. For Azure SQL Managed Instance, it's similar to on-premises SQL Server with server-level logins and database users.
 
 >[!NOTE]
 > We suggest starting with PowerShell or Azure CLI to transfer logins. If you encounter any issues with these recommended tools, you can consider alternative methods like using the MoveLogins script.

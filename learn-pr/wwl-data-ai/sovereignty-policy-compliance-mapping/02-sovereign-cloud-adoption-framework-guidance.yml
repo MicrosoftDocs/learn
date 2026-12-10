@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-policy-compliance-mapping.sovereign-cloud-adoption-framework-guidance
+title: "Sovereign Cloud Adoption Framework guidance"
+metadata:
+  zone_pivot_groups: video-or-text
+  title: "Sovereign Cloud Adoption Framework guidance"
+  description: "Learn about Sovereign Cloud Adoption Framework guidance in a sovereign cloud governance program."
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 10
+content: |
+  [!include[](includes/02-sovereign-cloud-adoption-framework-guidance.md)]

@@ -26,21 +26,30 @@ metadata:
   description: Learn how to train machine learning models in notebooks and track your work with MLflow experiments in Microsoft Fabric.
   author: JulianePadrao
   ms.author: jupadrao
-  ms.date: 1/24/2025
+  ms.date: 12/01/2026
   ms.service: fabric
   ms.topic: module-standard-task-based
   ms.collection:
     - wwl-ai-copilot
 
 title: Train and track machine learning models with MLflow in Microsoft Fabric
-summary: In Microsoft Fabric, data scientists can train models in notebooks, track their work in experiments, and manage their models with MLflow.
+summary: Train models in Microsoft Fabric notebooks, compare held-out evaluation metrics in MLflow experiments, and register versioned models for reuse.
 abstract: |
-  In this module, you'll learn how to:
-  - Train machine learning models with open-source frameworks
-  - Train models with notebooks in Microsoft Fabric
-  - Track model training metrics with MLflow and experiments in Microsoft Fabric
+  In this module, you learn how to:
+  - Train and evaluate machine learning models in Microsoft Fabric notebooks.
+  - Track parameters, metrics, and models with MLflow experiments and runs.
+  - Register models and distinguish logged models from registered model versions.
 prerequisites: |
-  Before starting this module, you should be familiar with the data science process.
+  You should be familiar with:
+
+  - Python.
+  - pandas DataFrames.
+  - The data science process, including training and test datasets.
+
+  To complete the exercise, you need:
+
+  - Access to a Microsoft Fabric workspace on a paid or trial Fabric capacity.
+  - Permission to create notebooks, experiments, and models.
 iconUrl: /training/achievements/generic-badge.svg
 levels:
 - beginner

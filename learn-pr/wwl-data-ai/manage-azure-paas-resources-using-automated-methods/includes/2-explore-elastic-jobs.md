@@ -13,13 +13,13 @@ Let's review the components of Elastic Jobs:
 - **Target group**: A collection of servers, elastic pools, and single databases where a job will be run.
 - **Job**: One or more T-SQL scripts that make up a job step.
 
-If a server or elastic pool is the target, you need to create a credential within the `master` database of the server or pool so the job agent can enumerate the databases. For a single database, only a database credential is needed. Credentials should have the least privileges necessary to perform the job step.
+When using database-scoped credentials, create them in the **job database**, not in a target server's `master` database. For a server or elastic pool target, configure a refresh credential in the job database and a matching login and user in the target server's `master` database so the agent can enumerate databases. Create a matching job user with the required permissions in each target database. Credentials should have the least privileges necessary to perform the job step.
 
 :::image type="content" source="../media/module-66-automation-final-29.png" alt-text="Screenshot of the elastic job agent creation page.":::
 
 You can create an elastic job agent through the Azure portal, PowerShell, or REST API. To create an Elastic Job agent from the Azure portal, navigate to the **Elastic Job Agent** page. Here, provide a name for your agent and specify an SQL database for your job database.
 
-You can create a target group using PowerShell, T-SQL, or Azure CLI. The following snippet creates a *MyServerGroup* target group, including all databases on the server at the time of execution. This snippet assumes the variables `$jobAgent` and `$targetServerName` were previously provided.
+You can create a target group using PowerShell, T-SQL, or Azure CLI. The following snippet creates a *MyServerGroup* target group, including all databases on the server at the time of execution. This example uses database-scoped credentials and assumes you already configured `$jobAgent`, `$targetServerName`, and the `$masterCred` and `$jobCred` credentials in the job database.
 
 ```powershell
 # create MyServerGroup target group

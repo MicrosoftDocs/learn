@@ -1,4 +1,4 @@
-Firewalls are essential for blocking unauthorized access to protected resources. Each Azure SQL Database is assigned a public IP address managed by Microsoft. In each Azure region, there are one or more public IP addresses that serve as entry points to your database gateway, which then directs you to your database.
+Firewalls are essential for blocking unauthorized access to protected resources. Public connections to Azure SQL Database use gateway IP addresses managed by Microsoft. In each Azure region, there are one or more public IP addresses that serve as entry points to the gateway, which then directs you to your database.
 
 ## How firewall works
 
@@ -23,7 +23,7 @@ You can configure server-level firewall rules using the Azure portal or by execu
 
 Database-level IP firewall rules allow clients to access specific databases by creating rules for each database, including the master database. These rules are managed using Transact-SQL statements after configuring the first server-level firewall. You need to use the [`sp_set_database_firewall_rule`](/sql/relational-databases/system-stored-procedures/sp-set-database-firewall-rule-azure-sql-database?azure-portal=true) stored procedure from within the database.
 
-When connecting to a database with database-level firewall rules enabled, Azure SQL Database first checks for a database-level firewall rule matching the database name in the connection string. If no such rule exists, it then checks the server-level IP firewall rules, which apply to all databases on the server. If either rule is found, the connection is completed.
+When connecting to a database, Azure SQL Database first checks whether the client's IP address is allowed by a database-level firewall rule in the database named in the connection string. If it isn't, the service checks the server-level IP firewall rules. A matching rule permits network access; successful authentication and database permissions are still required.
 
 If neither exist and the user is connecting through SQL Server Management Studio, they'll be prompted to create a firewall rule as shown below.
 

@@ -23,7 +23,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/explore-security-practices-azure-sql-database/index.yml
   title: Explore security practices for Azure SQL Database
   description: "Learn how security works in Azure SQL Database, the key concepts, and practical examples to help developers effectively utilize Azure SQL Database in their cloud-based applications."
-  ms.date: 08/11/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: module-standard-task-based

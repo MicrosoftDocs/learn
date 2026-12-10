@@ -4,7 +4,7 @@ title: Share artifacts between jobs
 metadata:
   title: Share Artifacts Between Jobs
   description: "Learn how to share build artifacts and data between jobs in GitHub Actions workflows."
-  ms.date: 09/26/2025
+  ms.date: 12/02/2026
   author: petender
   ms.author: petender
   ms.topic: unit

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1168" height="442" viewBox="0 0 1168 442" role="img" aria-labelledby="accessible-title" font-family="Segoe UI, Arial, sans-serif" fill="#000000">
+  <title id="accessible-title">Diagram that shows how Contoso compares its scale-set model with the configuration and application release on each VM.</title>
+  <defs>
+    <!-- Azure icon: general\10009-icon-service-Templates.svg -->
+    <symbol id="asset-template" viewBox="0 0 18 18"><defs><linearGradient id="bd2f9494-d3ff-43bd-b599-4ec170f090bd" x1="8.63" y1="17.59" x2="8.63" y2="0.59" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.82" stop-color="#5ea0ef" /></linearGradient></defs><path d="M9.59.72H2.36a.56.56,0,0,0-.57.57v15.6a.56.56,0,0,0,.57.57H14.89a.57.57,0,0,0,.58-.57V6.56A.58.58,0,0,0,14.89,6H10.73a.57.57,0,0,1-.57-.57V1.29A.56.56,0,0,0,9.59.72Z" fill="#fff" /><path d="M9.33,1.45V5.37A1.43,1.43,0,0,0,10.76,6.8h4v9.93H2.54V1.45H9.33M9.6.59H2.26a.58.58,0,0,0-.58.58V17a.58.58,0,0,0,.58.58H15a.58.58,0,0,0,.58-.58V6.53A.58.58,0,0,0,15,6H10.76a.58.58,0,0,1-.58-.58V1.17A.58.58,0,0,0,9.6.59Z" fill="url(#bd2f9494-d3ff-43bd-b599-4ec170f090bd)" /><path d="M15.35,6.06,10,.72V5.07a1,1,0,0,0,1,1Z" fill="#0078d4" /><path d="M5.27,10.56a1.21,1.21,0,0,1-.26.83.89.89,0,0,1-.72.29,1,1,0,0,1-.39-.08V11a.55.55,0,0,0,.35.12c.27,0,.41-.21.41-.62V8.93h.61Zm.46,1v-.6a1.31,1.31,0,0,0,.36.21,1.22,1.22,0,0,0,.38.07l.2,0,.15-.06A.34.34,0,0,0,6.9,11a.2.2,0,0,0,0-.11.23.23,0,0,0,0-.14.47.47,0,0,0-.13-.11.77.77,0,0,0-.18-.1l-.23-.1a1.25,1.25,0,0,1-.47-.32.68.68,0,0,1-.16-.46.87.87,0,0,1,.08-.37A.92.92,0,0,1,6,9.07a1.16,1.16,0,0,1,.34-.14,1.84,1.84,0,0,1,.41,0,2.05,2.05,0,0,1,.37,0,1.32,1.32,0,0,1,.3.08v.56a.53.53,0,0,0-.15-.08.44.44,0,0,0-.16-.06L7,9.37H6.81l-.19,0a.59.59,0,0,0-.14.06.21.21,0,0,0-.12.2.27.27,0,0,0,0,.12.55.55,0,0,0,.11.1l.16.09.21.1a2,2,0,0,1,.29.14,1.28,1.28,0,0,1,.22.17.74.74,0,0,1,.14.22.88.88,0,0,1,.05.29.74.74,0,0,1-.09.38.68.68,0,0,1-.23.25.93.93,0,0,1-.34.13,1.84,1.84,0,0,1-.41,0,2.72,2.72,0,0,1-.42,0A1.11,1.11,0,0,1,5.73,11.52Zm3.42.16a1.26,1.26,0,0,1-.94-.38,1.38,1.38,0,0,1-.37-1,1.48,1.48,0,0,1,.37-1,1.31,1.31,0,0,1,1-.4,1.24,1.24,0,0,1,.94.38,1.4,1.4,0,0,1,.35,1,1.43,1.43,0,0,1-.37,1A1.24,1.24,0,0,1,9.15,11.68Zm0-2.27a.61.61,0,0,0-.51.24,1.16,1.16,0,0,0,0,1.27.62.62,0,0,0,.49.23.61.61,0,0,0,.5-.23,1,1,0,0,0,.18-.63,1,1,0,0,0-.17-.65A.61.61,0,0,0,9.18,9.41Zm4.18,2.22h-.62l-1.11-1.7a2.34,2.34,0,0,1-.13-.22h0c0,.09,0,.24,0,.44v1.48h-.57V8.93h.66l1.06,1.64.14.22h0a2.51,2.51,0,0,1,0-.37V8.93h.58Z" fill="#5ea0ef" /></symbol>
+    <!-- Azure icon: compute\10021-icon-service-Virtual-Machine.svg -->
+    <symbol id="asset-vm" viewBox="0 0 18 18"><defs><linearGradient id="f34d9569-2bd0-4002-8f16-3d01d8106cb5" x1="8.88" y1="12.21" x2="8.88" y2="0.21" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.82" stop-color="#5ea0ef" /></linearGradient><linearGradient id="bdb45a0b-eb58-4970-a60a-fb2ce314f866" x1="8.88" y1="16.84" x2="8.88" y2="12.21" gradientUnits="userSpaceOnUse"><stop offset="0.15" stop-color="#ccc" /><stop offset="1" stop-color="#707070" /></linearGradient></defs><rect x="-0.12" y="0.21" width="18" height="12" rx="0.6" fill="url(#f34d9569-2bd0-4002-8f16-3d01d8106cb5)" /><polygon points="11.88 4.46 11.88 7.95 8.88 9.71 8.88 6.21 11.88 4.46" fill="#50e6ff" /><polygon points="11.88 4.46 8.88 6.22 5.88 4.46 8.88 2.71 11.88 4.46" fill="#c3f1ff" /><polygon points="8.88 6.22 8.88 9.71 5.88 7.95 5.88 4.46 8.88 6.22" fill="#9cebff" /><polygon points="5.88 7.95 8.88 6.21 8.88 9.71 5.88 7.95" fill="#c3f1ff" /><polygon points="11.88 7.95 8.88 6.21 8.88 9.71 11.88 7.95" fill="#9cebff" /><path d="M12.49,15.84c-1.78-.28-1.85-1.56-1.85-3.63H7.11c0,2.07-.06,3.35-1.84,3.63a1,1,0,0,0-.89,1h9A1,1,0,0,0,12.49,15.84Z" fill="url(#bdb45a0b-eb58-4970-a60a-fb2ce314f866)" /></symbol>
+    <marker id="flow-head" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 8 4 L 0 8 Z" fill="#344F68"/></marker>
+    <marker id="net-head" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 8 4 L 0 8 Z" fill="#348477"/></marker>
+  </defs>
+  <rect id="background" x="0" y="0" width="1168" height="442" fill="#ffffff"/>
+  <text id="title-text" x="28" y="46" font-size="28" font-weight="600" text-anchor="start">What the model specifies vs. what each VM runs</text>
+  <g id="model-header">
+  <rect id="model-card" x="28" y="74" width="443" height="77" rx="9" stroke="#2674A8" stroke-width="1.5" fill="#EEF6FB"/>
+  <use id="model-icon" href="#asset-template" x="43" y="92" width="39" height="39" aria-hidden="true"/>
+  <text id="model-title" x="96" y="104" font-size="21" font-weight="600" text-anchor="start">Scale-set model and release record</text>
+  <text id="next-release" x="96" y="134" font-size="17" font-weight="400" text-anchor="start">Next VM would install v2-bad</text>
+  </g>
+  <g id="instance-header">
+  <rect id="instance-card" x="697" y="74" width="443" height="77" rx="9" stroke="#348477" stroke-width="1.5" fill="#EEF7F5"/>
+  <text id="instance-title" x="716" y="104" font-size="21" font-weight="600" text-anchor="start">Running instances after the first batch</text>
+  <use id="changed-vm" href="#asset-vm" x="717" y="116" width="22" height="22" aria-hidden="true"/>
+  <text id="changed-release" x="747" y="134" font-size="17" font-weight="600" text-anchor="start">v2-bad</text>
+  <use id="unchanged-vm-0" href="#asset-vm" x="856" y="116" width="22" height="22" aria-hidden="true"/>
+  <use id="unchanged-vm-1" href="#asset-vm" x="884" y="116" width="22" height="22" aria-hidden="true"/>
+  <use id="unchanged-vm-2" href="#asset-vm" x="912" y="116" width="22" height="22" aria-hidden="true"/>
+  <text id="previous-release" x="947" y="134" font-size="17" font-weight="600" text-anchor="start">v1</text>
+  </g>
+  <g id="compare-image">
+  <path id="row-0-left-link" class="connector" d="M 471 193 L 502 193" fill="none" stroke="#8395A2" stroke-width="1.5"/>
+  <path id="row-0-right-link" class="connector" d="M 666 193 L 697 193" fill="none" stroke="#8395A2" stroke-width="1.5"/>
+  <rect id="row-0-model-card" x="28" y="173" width="443" height="40" rx="6" stroke="#B3CAD9" stroke-width="1" fill="#F6FAFD"/>
+  <text id="row-0-model" x="47" y="199" font-size="17" font-weight="400" text-anchor="start">Publisher, offer, SKU and pinned version</text>
+  <rect id="row-0-category-card" x="502" y="173" width="164" height="40" rx="6" stroke="#AEBAC3" stroke-width="1" fill="#F5F7F9"/>
+  <text id="row-0-category" x="584" y="199" font-size="17" font-weight="600" text-anchor="middle">Image</text>
+  <rect id="row-0-instance-card" x="697" y="173" width="443" height="40" rx="6" stroke="#AFCBC2" stroke-width="1" fill="#F5FAF8"/>
+  <text id="row-0-instance" x="716" y="199" font-size="17" font-weight="400" text-anchor="start">Image reference and resolved version</text>
+  </g>
+  <g id="compare-application">
+  <path id="row-1-left-link" class="connector" d="M 471 244 L 502 244" fill="none" stroke="#8395A2" stroke-width="1.5"/>
+  <path id="row-1-right-link" class="connector" d="M 666 244 L 697 244" fill="none" stroke="#8395A2" stroke-width="1.5"/>
+  <rect id="row-1-model-card" x="28" y="224" width="443" height="40" rx="6" stroke="#B3CAD9" stroke-width="1" fill="#F6FAFD"/>
+  <text id="row-1-model" x="47" y="250" font-size="17" font-weight="400" text-anchor="start">Installer, release parameter and update tag</text>
+  <rect id="row-1-category-card" x="502" y="224" width="164" height="40" rx="6" stroke="#AEBAC3" stroke-width="1" fill="#F5F7F9"/>
+  <text id="row-1-category" x="584" y="250" font-size="17" font-weight="600" text-anchor="middle">Application</text>
+  <rect id="row-1-instance-card" x="697" y="224" width="443" height="40" rx="6" stroke="#AFCBC2" stroke-width="1" fill="#F5FAF8"/>
+  <text id="row-1-instance" x="716" y="250" font-size="17" font-weight="400" text-anchor="start">Release and result returned by /work</text>
+  </g>
+  <g id="compare-configuration">
+  <path id="row-2-left-link" class="connector" d="M 471 295 L 502 295" fill="none" stroke="#8395A2" stroke-width="1.5"/>
+  <path id="row-2-right-link" class="connector" d="M 666 295 L 697 295" fill="none" stroke="#8395A2" stroke-width="1.5"/>
+  <rect id="row-2-model-card" x="28" y="275" width="443" height="40" rx="6" stroke="#B3CAD9" stroke-width="1" fill="#F6FAFD"/>
+  <text id="row-2-model" x="47" y="301" font-size="17" font-weight="400" text-anchor="start">Extension settings and upgrade policy</text>
+  <rect id="row-2-category-card" x="502" y="275" width="164" height="40" rx="6" stroke="#AEBAC3" stroke-width="1" fill="#F5F7F9"/>
+  <text id="row-2-category" x="584" y="301" font-size="17" font-weight="600" text-anchor="middle">Configuration</text>
+  <rect id="row-2-instance-card" x="697" y="275" width="443" height="40" rx="6" stroke="#AFCBC2" stroke-width="1" fill="#F5FAF8"/>
+  <text id="row-2-instance" x="716" y="301" font-size="17" font-weight="400" text-anchor="start">Model applied, handler versions and guest edits</text>
+  </g>
+  <g id="compare-health">
+  <path id="row-3-left-link" class="connector" d="M 471 346 L 502 346" fill="none" stroke="#8395A2" stroke-width="1.5"/>
+  <path id="row-3-right-link" class="connector" d="M 666 346 L 697 346" fill="none" stroke="#8395A2" stroke-width="1.5"/>
+  <rect id="row-3-model-card" x="28" y="326" width="443" height="40" rx="6" stroke="#B3CAD9" stroke-width="1" fill="#F6FAFD"/>
+  <text id="row-3-model" x="47" y="352" font-size="17" font-weight="400" text-anchor="start">Probe source, endpoint and thresholds</text>
+  <rect id="row-3-category-card" x="502" y="326" width="164" height="40" rx="6" stroke="#AEBAC3" stroke-width="1" fill="#F5F7F9"/>
+  <text id="row-3-category" x="584" y="352" font-size="17" font-weight="600" text-anchor="middle">Health</text>
+  <rect id="row-3-instance-card" x="697" y="326" width="443" height="40" rx="6" stroke="#AFCBC2" stroke-width="1" fill="#F5FAF8"/>
+  <text id="row-3-instance" x="716" y="352" font-size="17" font-weight="400" text-anchor="start">Current state, transitions and request results</text>
+  </g>
+  <g id="compare-protection">
+  <path id="row-4-left-link" class="connector" d="M 471 397 L 502 397" fill="none" stroke="#8395A2" stroke-width="1.5"/>
+  <path id="row-4-right-link" class="connector" d="M 666 397 L 697 397" fill="none" stroke="#8395A2" stroke-width="1.5"/>
+  <rect id="row-4-model-card" x="28" y="377" width="443" height="40" rx="6" stroke="#B3CAD9" stroke-width="1" fill="#F6FAFD"/>
+  <text id="row-4-model" x="47" y="403" font-size="17" font-weight="400" text-anchor="start">Fleet policy and operating procedure</text>
+  <rect id="row-4-category-card" x="502" y="377" width="164" height="40" rx="6" stroke="#AEBAC3" stroke-width="1" fill="#F5F7F9"/>
+  <text id="row-4-category" x="584" y="403" font-size="17" font-weight="600" text-anchor="middle">Protection</text>
+  <rect id="row-4-instance-card" x="697" y="377" width="443" height="40" rx="6" stroke="#AFCBC2" stroke-width="1" fill="#F5FAF8"/>
+  <text id="row-4-instance" x="716" y="403" font-size="17" font-weight="400" text-anchor="start">Scale-in and scale-set-action protection flags</text>
+  </g>
+</svg>

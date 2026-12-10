@@ -1,0 +1,50 @@
+### YamlMime:Module
+uid: learn.wwl.sovereignty-ai-emerging-requirements
+metadata:
+  title: AI sovereignty and emerging requirements
+  description: Design workload-based sovereign AI controls for data boundaries, model governance, productivity scenarios, regulated operating patterns, and post-quantum readiness.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: module-standard-concept-based
+  ms.service: microsoft-sovereign-cloud
+title: AI sovereignty and emerging requirements
+summary: Learn how to govern AI data, models, runtime operations, and operator actions with risk-proportionate controls and audit-ready evidence, including emerging quantum-readiness requirements.
+abstract: |
+  By the end of this module, you're able to:
+  - Explain sovereign AI as a workload-level control and assurance model.
+  - Define AI data classes, permitted processing zones, and boundary-governance evidence.
+  - Map sovereign controls to AI lifecycle stages and workload risk.
+  - Design bounded productivity scenarios with human decision boundaries and measurable controls.
+  - Select connected, constrained-connectivity, or disconnected patterns for US Federal and regulated AI workloads.
+  - Plan risk-tiered post-quantum readiness with cryptographic inventory, agility, and transition evidence.
+prerequisites: |
+  - Familiarity with public, private, and hybrid cloud computing concepts.
+  - Basic knowledge of Azure identity, networking, encryption, and governance.
+  - Familiarity with AI inference, model deployment, and retrieval-augmented generation.
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+- intermediate
+roles:
+- solution-architect
+- ai-engineer
+- administrator
+products:
+- azure
+subjects:
+- artificial-intelligence
+- security
+- compliance
+- information-protection-governance
+units:
+- learn.wwl.sovereignty-ai-emerging-requirements.introduction
+- learn.wwl.sovereignty-ai-emerging-requirements.sovereign-ai-fundamentals
+- learn.wwl.sovereignty-ai-emerging-requirements.ai-data-boundaries-governance
+- learn.wwl.sovereignty-ai-emerging-requirements.sovereign-controls-ai-systems
+- learn.wwl.sovereignty-ai-emerging-requirements.ai-productivity-scenarios
+- learn.wwl.sovereignty-ai-emerging-requirements.us-federal-regulated-ai-sovereignty-patterns
+- learn.wwl.sovereignty-ai-emerging-requirements.advanced-quantum-post-quantum-concerns
+- learn.wwl.sovereignty-ai-emerging-requirements.check
+- learn.wwl.sovereignty-ai-emerging-requirements.summary
+badge:
+  uid: learn.wwl.sovereignty-ai-emerging-requirements.badge

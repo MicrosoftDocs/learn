@@ -15,7 +15,7 @@ Variables must be declared in the same batch in which they're referenced. In oth
 
 ## Working with variables
 
-Once you've declared a variable, you must initialize it, or assign it a value. You can do that in three ways:
+A newly declared variable has a value of `NULL` unless you initialize it. You can assign a value in three ways:
 
 - You can initialize a variable at declaration time using the `DECLARE` statement.
 - You can assign a single (scalar) value using the `SET` statement. `SET` is the preferred approach for assigning scalar variable values.

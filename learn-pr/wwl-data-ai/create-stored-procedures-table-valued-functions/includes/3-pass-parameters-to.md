@@ -24,7 +24,7 @@ It is best practice to pass parameter values as name-value pairs. Multiple param
 EXEC customers.customerid @customerid=5
 ```
 
-You can also pass parameters by position, omitting the parameter name. However, parameters must be passed either by name or by position - you cannot mix the way parameters are passed to the procedure. If parameters are passed by order, they must be in the identical order as they are listed in the `CREATE PROCEDURE` statement.
+You can also pass parameters by position, omitting the parameter name. Positional parameters must appear in the same order as in the `CREATE PROCEDURE` statement. You can follow positional parameters with named parameters, but once you use `@parameter = value`, all subsequent parameters must also be named.
 
 You can pass values as a constant, or as a variable, such as:
 

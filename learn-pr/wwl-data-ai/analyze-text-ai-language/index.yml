@@ -27,8 +27,8 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/analyze-text-ai-language/index.yml
   title: Analyze text with Azure Language in Foundry Tools
   description: Use Azure Language in Foundry Tools to built text analysis solutions.
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.date: 10/16/2026
   ms.topic: module-standard-task-based
   ms.service: foundry-tools

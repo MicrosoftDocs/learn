@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="282" viewBox="0 0 1000 282" role="img" aria-labelledby="template-title" font-family="Segoe UI, Arial, sans-serif" fill="#101820">
+  <title id="template-title">Diagram that shows an ML-DSA signing template copied from production, published on the new issuing CA, and restricted to the pilot group.</title>
+  <rect width="1000" height="282" fill="#ffffff"/>
+  <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#31556c"/></marker></defs>
+    <text id="step-one" x="24" y="37" font-size="21" font-weight="600">1. Duplicate</text>
+  <g id="existing">
+    <rect x="24" y="102" width="216" height="111" fill="#f6f7f8" stroke="#647687" rx="10" stroke-width="1.6"/>
+    <svg aria-hidden="true" x="38" y="112" width="32" height="32" viewBox="184 125 485 420" data-source="CnE_Enterprise\Certificate.svg"><g>
+	<g>
+		<g>
+			<path fill="#2A3282" d="M382.9,379.5H234.6c-7.7,0-13.7-6-13.7-13.7V212.4h42.8v-42h275.1c7.7,0,13.7,6,13.7,13.7v1.7
+				c6.9,1.7,14.6,5.1,21.4,7.7v-10.3c0-18.9-15.4-35.1-35.1-35.1H251.8l-51.4,52.3v165.4c0,18.9,15.4,35.1,35.1,35.1h161.1
+				C390.6,394.1,386.3,387.3,382.9,379.5z"/>
+		</g>
+		<g transform="translate(59.286,-2749.37)">
+			
+			<g transform="translate(1.9875,4.54747E-013)">
+				
+				<path fill="#2A3282" d="M507.4,3166.4l51.4,77.1l-48-12.9l-13.7,38.6l-51.4-68.6l-38.6,68.6l-18-41.1l-48,12.9l47.1-81.4
+					c0,0,12.9,22.3,59.1,22.3C494.5,3181.8,507.4,3166.4,507.4,3166.4z"/>
+			</g>
+			<g transform="translate(5.3475,-13.3447)">
+				
+				<path fill="#2A3282" d="M447.9,3165.5c-45.4,0-82.3-36.8-82.3-81.4c0-44.6,36.8-81.4,82.3-81.4s82.3,36.8,82.3,81.4
+					C529.4,3128.7,493.4,3165.5,447.9,3165.5z M447.9,3020.7c-35.1,0-64.3,28.3-64.3,63.4s29.1,63.4,64.3,63.4s64.3-28.3,64.3-63.4
+					S483.1,3020.7,447.9,3020.7z"/>
+			</g>
+			<g transform="translate(-5.79536E-014,-8.08875)">
+				
+				<path fill="#2A3282" d="M452.9,3203.5c-69.4,0-126-55.7-126-124.3s56.6-124.3,126-124.3s126,55.7,126,124.3
+					C578.9,3146.9,522.3,3203.5,452.9,3203.5z M452.9,2973c-59.1,0-108,48-108,106.3c0,58.3,48,106.3,108,106.3s108-48,108-106.3
+					C560.9,3020.1,512.9,2973,452.9,2973z"/>
+			</g>
+		</g>
+	</g>
+	
+	
+</g></svg>
+    <text id="existing-title" x="78" y="135" font-size="18" font-weight="600">Source template</text>
+    <text id="existing-line-0" x="40" y="165" font-size="16">Leave unchanged for</text>
+    <text id="existing-line-1" x="40" y="191" font-size="16">production renewals.</text>
+  </g>
+  <path id="duplicate" aria-hidden="true" d="M246 157 L270 157" fill="none" stroke="#31556c" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#head)"/>
+    <text id="step-two" x="278" y="37" font-size="21" font-weight="600">2. Configure the copy</text>
+  <g id="pilot-copy">
+    <rect x="278" y="57" width="378" height="204" fill="#f2f8fd" stroke="#30618b" rx="10" stroke-width="1.6"/>
+    <svg aria-hidden="true" x="292" y="67" width="32" height="32" viewBox="302 143 187 330" data-source="CnE_Enterprise\Key, permissions.svg"><g>
+	<g transform="translate(1.50075,-1.50075)">
+		
+		<path fill="#2A3282" d="M455.7,152.9H334.5c-11.1,0-20.5,9.4-20.5,20.5v84.5c0,11.1,9.4,19.6,21.3,19.6h23.9v151.1
+			c0,19.6,12,33.3,29,33.3c15.4,0,27.3-12,29-28.2c4.3-0.9,7.7-0.9,7.7-0.9s0.9-15.4,0-20.5c-0.9-5.1,9.4-11.1,9.4-11.1
+			s0.9-8.5,0-9.4c-9.4-4.3-14.5-8.5-17.1-12v-10.2c2.6-3.4,6-6,7.7-7.7c3.4-4.3,11.1-16.2,11.1-16.2s-8.5-12-11.1-14.5
+			c-4.3-5.1-6.8-10.2-7.7-14.5v-7.7c2.6-17.1,22.2-31.6,22.2-31.6h-22.2l0,0h39.3c10.2,0,19.6-8.5,19.6-19.6v-84.5
+			C475.3,162.2,466.8,152.9,455.7,152.9z M385.7,432.9c0,5.1-0.9,11.1-6.8,11.1c-6,0-6.8-6-6.8-11.1v-140c0-5.1,1.7-11.1,6.8-11.1
+			s6.8,6,6.8,11.1V432.9z M395.1,204.1c-10.2,0-18.8-8.5-18.8-18.8c0-10.2,8.5-18.8,18.8-18.8c10.2,0,18.8,8.5,18.8,18.8
+			C413.9,195.5,405.3,204.1,395.1,204.1z"/>
+	</g>
+</g></svg>
+    <text id="pilot-copy-title" x="332" y="90" font-size="18" font-weight="600">ML-DSA pilot template</text>
+    <text id="pilot-copy-line-0" x="294" y="120" font-size="16">Purpose: Signature</text>
+    <text id="pilot-copy-line-1" x="294" y="146" font-size="16">CNG key storage provider</text>
+    <text id="pilot-copy-line-2" x="294" y="172" font-size="16">Choose an ML-DSA parameter set</text>
+    <text id="pilot-copy-line-3" x="294" y="198" font-size="16">Payroll EKU: Code Signing only</text>
+    <text id="pilot-copy-line-4" x="294" y="224" font-size="16">No Key Encipherment or Key Agreement</text>
+  </g>
+  <path id="scope" aria-hidden="true" d="M662 157 L682 157" fill="none" stroke="#31556c" stroke-linejoin="round" stroke-width="2.5"/>
+  <path id="scope-ca" aria-hidden="true" d="M682 157 L682 108 L702 108" fill="none" stroke="#31556c" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#head)"/>
+  <path id="scope-group" aria-hidden="true" d="M682 157 L682 217 L702 217" fill="none" stroke="#31556c" stroke-linejoin="round" stroke-width="2.5" marker-end="url(#head)"/>
+    <text id="step-three" x="710" y="37" font-size="21" font-weight="600">3. Limit pilot use</text>
+  <g id="ca">
+    <rect x="710" y="65" width="266" height="84" fill="#f1faf8" stroke="#31766f" rx="10" stroke-width="1.6"/>
+    <svg aria-hidden="true" x="724" y="75" width="32" height="32" viewBox="32 17 25 45" data-source="CnE_Enterprise\Server (generic).svg"><g>
+	<g>
+		<path fill="#2A3282" d="M52.6,19.1h-16c-1.1,0-2,0.9-2,2v39h20v-39C54.6,20,53.7,19.1,52.6,19.1z M51.6,56.1h-14v-2h14V56.1z
+			 M51.6,52.1h-14v-2h14V52.1z M51.6,27.1h-14v-2h14V27.1z"/>
+	</g>
+</g></svg>
+    <text id="ca-title" x="764" y="98" font-size="18" font-weight="600">Publish on</text>
+    <text id="ca-line-0" x="726" y="128" font-size="16">New issuing CA only</text>
+  </g>
+  <g id="enroll">
+    <rect x="710" y="174" width="266" height="84" fill="#f1faf8" stroke="#31766f" rx="10" stroke-width="1.6"/>
+    <svg aria-hidden="true" x="724" y="184" width="32" height="32" viewBox="292 299 66 53" data-source="CnE_Intune\User group.svg"><g>
+	<path fill="#FFFFFF" d="M315.4,348.1h39.3l-0.1-2.1c-0.2-3-0.9-9.2-1.5-12c-0.6-3-1.4-5.6-4.7-7.2c-2.6-1.3-3.9-1.8-5.1-1.8
+		c-0.7,0-1.3,0.2-1.8,0.4v-0.5c2.6-2.2,4.3-5.6,4.3-9.5c0-6.5-4.8-11.9-10.8-11.9c-5.9,0-10.8,5.3-10.8,11.9c0,2.3,0.6,4.5,1.7,6.4
+		c-1.9-0.9-3.1-1.3-4-1.3c-0.5,0-0.9,0.1-1.3,0.2v-0.4c2-1.9,3.2-4.6,3.2-7.6c0-5.6-4.3-10.2-9.7-10.2c-5.3,0-9.7,4.6-9.7,10.2
+		c0,3.1,1.3,5.9,3.4,7.8v0.3c-0.4-0.2-0.9-0.3-1.4-0.3c-1.1,0-2.4,0.4-4.9,1.7c-3.1,1.6-3.9,4.2-4.5,6.9c-0.6,2.7-1.2,8.6-1.4,11.4
+		l-0.1,2.1h20.2c-0.1,1.3-0.2,2.5-0.3,3.4L315.4,348.1z"/>
+	<g>
+		<path fill="#515150" d="M317.6,346.1c0.2-2.9,0.9-9,1.4-11.7c0.7-3.1,1.4-4.7,3.6-5.9c2.2-1.1,3.4-1.5,4.2-1.5
+			c0.7,0,1.1,0.3,1.6,0.8c0.1,0.1,0.1,0.1,0.2,0.2c2.2,1.9,4.3,2.3,6.4,2.3c2.2,0,4.3-0.4,6.4-2.3c0.1-0.1,0.1-0.1,0.2-0.2
+			c0.5-0.4,0.9-0.8,1.6-0.8c0.8,0,2,0.4,4.2,1.5c2.3,1.1,3,2.8,3.6,5.9c0.6,2.7,1.3,8.8,1.4,11.7H317.6L317.6,346.1z M335.1,325.2
+			c-4.8,0-8.8-4.4-8.8-9.9c0-5.4,3.9-9.9,8.8-9.9c4.8,0,8.8,4.4,8.8,9.9C343.9,320.8,339.9,325.2,335.1,325.2L335.1,325.2z"/>
+		<g>
+			<path fill="#515150" d="M321.7,326.5c2.6-1.3,4-1.8,5.2-1.8c0.1,0,0.2,0,0.3,0c-0.4-0.3-0.8-0.6-1.3-0.8c-2.1-1.1-3.2-1.5-4-1.5
+				c-0.7,0-1,0.3-1.5,0.7c-0.1,0.1-0.1,0.1-0.2,0.2c-2,1.8-4,2.1-6,2.1c-2,0-4-0.3-6-2.1c-0.1-0.1-0.1-0.1-0.2-0.2
+				c-0.5-0.4-0.8-0.7-1.5-0.7c-0.7,0-1.9,0.4-4,1.5c-2.1,1.1-2.8,2.6-3.4,5.5c-0.6,2.6-1.2,8.3-1.4,11.1h18c0.3-2.5,0.6-5.1,1-6.7
+				C317.5,331,318.3,328.2,321.7,326.5z"/>
+			<path fill="#515150" d="M314.3,320.9c4.2,0,7.7-3.7,7.7-8.2c0-4.5-3.4-8.2-7.7-8.2c-4.2,0-7.7,3.7-7.7,8.2
+				C306.6,317.2,310,320.9,314.3,320.9z"/>
+		</g>
+	</g>
+</g></svg>
+    <text id="enroll-title" x="764" y="207" font-size="18" font-weight="600">Grant Enroll to</text>
+    <text id="enroll-line-0" x="726" y="237" font-size="16">Pilot group only</text>
+  </g>
+</svg>

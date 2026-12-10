@@ -1,0 +1,50 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-deployment-models.sovereign-public-cloud
+title: Design and operate workloads in sovereign public cloud
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Design and operate workloads in sovereign public cloud
+  description: Map public cloud requirements to policy, access, key, regional boundary, and operational evidence.
+  ms.date: 11/18/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 7
+content: |
+  [!include[](includes/03-sovereign-public-cloud.md)]
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: A European insurer proposes an eligible Azure service for its claims application. Which review best supports an EU Data Boundary claim?
+    choices:
+    - content: Check the primary region and assume every data category shares its commitments.
+      isCorrect: false
+      explanation: Covered categories, supporting services, configuration, and limited transfers need separate review.
+    - content: Check service configuration, covered categories, and documented limited transfer circumstances.
+      isCorrect: true
+      explanation: The commitment depends on service scope and configuration, with different treatment for Professional Services Data.
+    - content: Check user sign-in locations and apply them as the application's processing boundary.
+      isCorrect: false
+      explanation: Sign-in location doesn't establish where a service stores or processes data.
+  - content: An agency wants public cloud innovation with residency, access, key, and assurance controls. Which description best fits Sovereign Public Cloud?
+    choices:
+    - content: A public cloud model with sovereignty controls mapped to workload requirements.
+      isCorrect: true
+      explanation: Sovereign Public Cloud combines hyperscale services with applicable technical, operational, and contractual controls.
+    - content: A separate disconnected cloud with no dependency on public cloud services.
+      isCorrect: false
+      explanation: Sovereign Public Cloud builds on Microsoft-operated public cloud infrastructure; it isn't a disconnected environment.
+    - content: A temporary stage that every regulated workload must leave for private infrastructure.
+      isCorrect: false
+      explanation: Public cloud can remain the appropriate model when its controls demonstrably meet mandatory requirements.
+  - content: An agency's public cloud baseline passes its residency tests but can't meet a mandatory operational-independence requirement. What should trigger evaluating another model?
+    choices:
+    - content: Evidence that the mandatory control can't be satisfied by the public cloud design.
+      isCorrect: true
+      explanation: A demonstrated control or assurance gap justifies assessing another operating model.
+    - content: A general preference for owning hardware even if it doesn't address the unmet requirement.
+      isCorrect: false
+      explanation: Hardware ownership isn't a substitute for proving the required operational behavior.
+    - content: A rule that every workload with regulated data must use the most isolated environment.
+      isCorrect: false
+      explanation: Regulation requires specific controls and evidence, not automatically maximum isolation.

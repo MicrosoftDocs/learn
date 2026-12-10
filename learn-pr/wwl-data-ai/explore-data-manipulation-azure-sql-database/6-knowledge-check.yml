@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 08/11/2026
+  ms.date: 12/02/2026
   author: jupadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -14,9 +14,9 @@ quiz:
   questions:
   - content: What is the purpose of using the `sp_invoke_external_rest_endpoint` stored procedure in Azure SQL Database?
     choices:
-    - content: To call any HTTP REST endpoints directly from SQL queries
+    - content: To call HTTPS REST endpoints on supported service domains directly from SQL queries
       isCorrect: true
-      explanation: Correct. The `sp_invoke_external_rest_endpoint` stored procedure allows you to call any HTTP REST endpoints directly from your SQL queries, enabling integration with a wide range of services.
+      explanation: Correct. Azure SQL Database permits HTTPS calls to supported service domains. Azure API Management can expose services outside the allowed endpoint list.
     - content: To create a new REST endpoint in the database
       isCorrect: false
       explanation: Incorrect. The `sp_invoke_external_rest_endpoint` doesn't create new REST endpoints, it's used to call existing HTTP REST endpoints directly from SQL queries.
@@ -45,4 +45,3 @@ quiz:
     - content: It enables the function to run without any dependencies
       isCorrect: false
       explanation: Incorrect. The isolated worker model doesn't eliminate dependencies. It allows a compiled function to run in a process isolated from the runtime.
-

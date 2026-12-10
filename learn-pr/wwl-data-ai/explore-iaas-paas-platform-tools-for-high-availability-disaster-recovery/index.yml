@@ -28,13 +28,13 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/explore-iaas-paas-platform-tools-for-high-availability-disaster-recovery/index.yml
   title: Explore IaaS and PaaS solutions for high availability and disaster recovery
   description: Explore IaaS and PaaS solutions for high availability and disaster recovery
-  ms.date: 08/10/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: module
   ms.service: azure
 title: Explore IaaS and PaaS solutions for high availability and disaster recovery
-summary: Deploy Windows Server Failover Cluster and availability groups in Azure and hybrid environments. Configure temporal tables, geo-replication, and auto-failover groups.
+summary: Deploy Windows Server Failover Cluster and availability groups in Azure and hybrid environments. Configure geo-replication and auto-failover groups.
 abstract: |
   After completing this module, you will be able to:
   - Explore options for deploying a WSFC in Azure
@@ -67,4 +67,3 @@ units:
 - learn.wwl.explore-iaas-paas-platform-tools-for-ha-dr.summary
 badge:
   uid: learn.wwl.explore-iaas-paas-platform-tools-for-ha-dr.badge
-

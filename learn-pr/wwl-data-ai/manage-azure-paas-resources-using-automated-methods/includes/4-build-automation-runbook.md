@@ -8,9 +8,9 @@ To create an automation runbook, you first need to create an automation account.
 
 In this example, you connect to an Azure SQL Database using PowerShell. This requires importing modules to support the necessary cmdlets. Before creating your runbook, import the required modules into your Azure Automation account. Navigate to the Shared Resources section of the main blade for your automation account and select **Modules**. Import the **Az.Accounts** module, as the **Az.SQL** module depends on it.
 
-Search for the module in the gallery as shown above. After selecting the module, select **Import**, as shown below. This imports the module into your account. Repeat this process for the **Az.SQL** module.
+Search for the module in the gallery as shown above. After selecting the module, select **Import**, as shown below. This imports the module into your account. Repeat this process for the **Az.SQL** module. Also import the **SqlServer** module, which provides the `Invoke-Sqlcmd` cmdlet used in this example.
 
-Next, you can optionally create a credential for your runbook to use. Create a credential by selecting on **Credentials** in the **Shared Resources** section of the main blade of your automation account. Creating a credential isn't mandatory for using Azure Automation, but this example includes one.
+Next, create a credential named **SQLUser** for the SQL database login used by this example. Select **Credentials** in the **Shared Resources** section of your automation account. Credentials aren't required by all runbooks, but this example requires one to authenticate the SQL query. The managed identity authenticates to Azure Resource Manager, not to the database in this example.
 
 :::image type="content" source="../media/module-66-automation-final-21.png" alt-text="Screenshot of how to create a credential for Azure Automation.":::
 
@@ -24,7 +24,7 @@ On the **Process Automation** section of your Automation Account, select **Runbo
 
 To create a runbook, you need to provide a name, the type of runbook, the runtime version, and optionally a description. Since this example specifies PowerShell as the type, a PowerShell editor opens.
 
-On the editor, provide the following PowerShell code. We use system-managed identity to log in to Azure. You need to enable appropriate RBAC permissions for the system identity of this Automation account. Otherwise, the runbook might fail.
+On the editor, provide the following PowerShell code. We use system-managed identity to log in to Azure. You need to enable appropriate RBAC permissions for the system identity of this Automation account. Otherwise, the runbook might fail. Replace the resource group, logical server, and database names with your own values, and allow network access from the runbook's execution environment to the SQL server.
 
 ```powershell
 # Uses the system-managed identity to log in to Azure
@@ -37,10 +37,11 @@ try {
 }
 
 # Get SQL Database name
-$dbname = (Get-AzSQLDatabase -ResourceGroupName 'SQLDB' -ServerName 'GSData' -DatabaseName 'GSData').DatabaseName
+$serverName = 'GSData'
+$dbname = (Get-AzSQLDatabase -ResourceGroupName 'SQLDB' -ServerName $serverName -DatabaseName 'GSData').DatabaseName
 
 # Set SQL Server name
-$AzureSQLServerName = $dbname + ".database.windows.net"
+$AzureSQLServerName = $serverName + ".database.windows.net"
 
 # Get SQL credentials
 $Cred = Get-AutomationPSCredential -Name "SQLUser"

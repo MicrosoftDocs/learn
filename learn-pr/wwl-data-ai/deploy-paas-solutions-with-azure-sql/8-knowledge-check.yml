@@ -6,7 +6,7 @@ metadata:
   prefetch-feature-rollout: true
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 11/11/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -35,7 +35,7 @@ quiz:
     - content: "Azure SQL Managed Instance"
       isCorrect: false
       explanation: "Incorrect. Azure SQL Database Hyperscale is the only option that supports 50 TB of data."
-    - content: "Serverless"
+    - content: "General Purpose serverless"
       isCorrect: false
       explanation: "Incorrect. Azure SQL Database Hyperscale is the only option that supports 50 TB of data."
     - content: "Azure SQL Database Hyperscale"
@@ -52,14 +52,14 @@ quiz:
     - content: "Azure SQL Managed Instance"
       isCorrect: false
       explanation: "Incorrect. Serverless will reduce the cost significantly for a database that is only used during business hours."
-  - content: "How often do differential backups occur with Azure SQL managed instance?"
+  - content: "How often do differential backups occur with Azure SQL Managed Instance?"
     choices:
     - content: "Every 1 hour"
       isCorrect: false
-      explanation: "Incorrect. With Azure SQL managed instance, differential backups occur every 12 hours."
-    - content: "Every 12 hours"
+      explanation: "Incorrect. With Azure SQL Managed Instance, differential backups occur every 12 or 24 hours."
+    - content: "Every 12 or 24 hours"
       isCorrect: true
-      explanation: "Correct. With Azure SQL managed instance, differential backups occur every 12 hours."
-    - content: "Every 24 hours"
+      explanation: "Correct. With Azure SQL Managed Instance, differential backups occur every 12 or 24 hours."
+    - content: "Every 48 hours"
       isCorrect: false
-      explanation: "Incorrect. With Azure SQL managed instance, differential backups occur every 12 hours."
+      explanation: "Incorrect. With Azure SQL Managed Instance, differential backups occur every 12 or 24 hours."

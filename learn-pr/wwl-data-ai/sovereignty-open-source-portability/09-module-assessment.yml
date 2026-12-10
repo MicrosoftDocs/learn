@@ -1,0 +1,150 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-open-source-portability.check
+title: Module assessment
+metadata:
+  title: Module assessment
+  description: Assess portability-by-design, open source approval gates, data and AI readiness, operational drills,
+    and regulated workload transition planning.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+  ai-usage: ai-assisted
+durationInMinutes: 7
+quiz:
+  title: Check what you learned
+  questions:
+  - content: Which statement best captures the sovereignty value of portability?
+    choices:
+    - content: Portability removes the need for governance controls
+      isCorrect: false
+      explanation: Incorrect. Portability provides tested options for changing deployment models while preserving
+        required controls; it does not eliminate governance or migration effort.
+    - content: Portability guarantees zero migration effort
+      isCorrect: false
+      explanation: Incorrect. Portability provides tested options for changing deployment models while preserving
+        required controls; it does not eliminate governance or migration effort.
+    - content: Portability matters only for cost optimization
+      isCorrect: false
+      explanation: Incorrect. Portability provides tested options for changing deployment models while preserving
+        required controls; it does not eliminate governance or migration effort.
+    - content: Portability provides controlled architectural optionality that reduces lock-in and improves resilience
+        under sovereign constraints
+      isCorrect: true
+      explanation: Correct. Portability provides tested options for changing deployment models while preserving
+        required controls; it does not eliminate governance or migration effort.
+  - content: Which design decision most directly improves sovereign portability outcomes?
+    choices:
+    - content: Maximizing use of proprietary platform features in core domain logic
+      isCorrect: false
+      explanation: Incorrect. Contract-first interfaces and portable schemas reduce hidden coupling. Tested migration
+        paths provide evidence that reversibility works.
+    - content: Defining contract-first APIs and portable data schemas with tested migration paths
+      isCorrect: true
+      explanation: Correct. Contract-first interfaces and portable schemas reduce hidden coupling. Tested migration
+        paths provide evidence that reversibility works.
+    - content: Delaying dependency mapping until production scale
+      isCorrect: false
+      explanation: Incorrect. Contract-first interfaces and portable schemas reduce hidden coupling. Tested migration
+        paths provide evidence that reversibility works.
+    - content: Prioritizing speed over interface governance for all Tier 1 workloads
+      isCorrect: false
+      explanation: Incorrect. Contract-first interfaces and portable schemas reduce hidden coupling. Tested migration
+        paths provide evidence that reversibility works.
+  - content: A team proposes an OSS component for a Tier 1 sovereign workload. It has excellent functionality but
+      weak release discipline and unclear artifact provenance. What is the best decision?
+    choices:
+    - content: Approve immediately because functionality is strong
+      isCorrect: false
+      explanation: Incorrect. Tier 1 approval requires governance and supply-chain integrity as well as functionality.
+        Weak release discipline and unclear provenance must be remediated before approval.
+    - content: Approve with no conditions to avoid delivery delay
+      isCorrect: false
+      explanation: Incorrect. Tier 1 approval requires governance and supply-chain integrity as well as functionality.
+        Weak release discipline and unclear provenance must be remediated before approval.
+    - content: Reject or defer until governance and supply-chain controls meet Tier 1 gate requirements
+      isCorrect: true
+      explanation: Correct. Tier 1 approval requires governance and supply-chain integrity as well as functionality.
+        Weak release discipline and unclear provenance must be remediated before approval.
+    - content: Use it only in production and skip non-production rollout
+      isCorrect: false
+      explanation: Incorrect. Tier 1 approval requires governance and supply-chain integrity as well as functionality.
+        Weak release discipline and unclear provenance must be remediated before approval.
+  - content: A team can redeploy app containers to a private sovereign environment, but identity approvals, key-governance
+      workflows, and evidence processes are still tied to the previous model. What is the best conclusion?
+    choices:
+    - content: Portability is complete because runtime redeployment succeeded
+      isCorrect: false
+      explanation: Incorrect. Runtime redeployment alone is insufficient. Identity, key governance, operations,
+        and evidence must remain effective in the target model.
+    - content: Portability is incomplete because control and governance layers were not made portable with the workload
+      isCorrect: true
+      explanation: Correct. Runtime redeployment alone is insufficient. Identity, key governance, operations, and
+        evidence must remain effective in the target model.
+    - content: The issue is only documentation formatting
+      isCorrect: false
+      explanation: Incorrect. Runtime redeployment alone is insufficient. Identity, key governance, operations,
+        and evidence must remain effective in the target model.
+    - content: This is acceptable if migration was performed quickly
+      isCorrect: false
+      explanation: Incorrect. Runtime redeployment alone is insufficient. Identity, key governance, operations,
+        and evidence must remain effective in the target model.
+  - content: A team successfully migrates AI model files to a new sovereign environment, but key access workflows
+      and evaluation baselines are not transferred. What is the best assessment?
+    choices:
+    - content: Portability is complete because model files moved
+      isCorrect: false
+      explanation: Incorrect. AI portability includes evaluation comparability, governance, runtime compatibility,
+        and cryptographic dependencies, not just model files.
+    - content: Only performance tuning remains
+      isCorrect: false
+      explanation: Incorrect. AI portability includes evaluation comparability, governance, runtime compatibility,
+        and cryptographic dependencies, not just model files.
+    - content: Portability is incomplete because governance, cryptographic dependencies, and evaluation comparability
+        were not preserved
+      isCorrect: true
+      explanation: Correct. AI portability includes evaluation comparability, governance, runtime compatibility,
+        and cryptographic dependencies, not just model files.
+    - content: This is acceptable if inference starts successfully
+      isCorrect: false
+      explanation: Incorrect. AI portability includes evaluation comparability, governance, runtime compatibility,
+        and cryptographic dependencies, not just model files.
+  - content: A team has a documented portability design but has never tested emergency relocation under degraded
+      conditions. What is the best assessment?
+    choices:
+    - content: The capability is unproven; operational portability requires regular pathway drills with control-verification
+        evidence
+      isCorrect: true
+      explanation: Correct. Operational portability must be demonstrated through recurring drills, including degraded
+        conditions and sovereign control verification.
+    - content: Documentation is sufficient for Tier 1 workloads
+      isCorrect: false
+      explanation: Incorrect. Operational portability must be demonstrated through recurring drills, including degraded
+        conditions and sovereign control verification.
+    - content: Testing can wait until a real incident occurs
+      isCorrect: false
+      explanation: Incorrect. Operational portability must be demonstrated through recurring drills, including degraded
+        conditions and sovereign control verification.
+    - content: Only application failover tests are needed
+      isCorrect: false
+      explanation: Incorrect. Operational portability must be demonstrated through recurring drills, including degraded
+        conditions and sovereign control verification.
+  - content: Which output most clearly shows a portability plan is decision-ready for a regulated workload?
+    choices:
+    - content: A high-level architecture slide only
+      isCorrect: false
+      explanation: Incorrect. A decision-ready plan combines target states, constraints, triggers, scored risks,
+        rollback authority, and auditable evidence criteria.
+    - content: A migration timeline without risk thresholds
+      isCorrect: false
+      explanation: Incorrect. A decision-ready plan combines target states, constraints, triggers, scored risks,
+        rollback authority, and auditable evidence criteria.
+    - content: A full plan with target states, constraints, migration triggers, scored risks, rollback criteria,
+        and evidence requirements
+      isCorrect: true
+      explanation: Correct. A decision-ready plan combines target states, constraints, triggers, scored risks, rollback
+        authority, and auditable evidence criteria.
+    - content: A list of preferred cloud services
+      isCorrect: false
+      explanation: Incorrect. A decision-ready plan combines target states, constraints, triggers, scored risks,
+        rollback authority, and auditable evidence criteria.

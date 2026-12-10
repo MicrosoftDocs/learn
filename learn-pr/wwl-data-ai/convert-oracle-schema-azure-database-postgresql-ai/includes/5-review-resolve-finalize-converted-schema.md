@@ -26,19 +26,19 @@ Compare the source and target names and types. Select an object to view its Orac
 1. Select an object in Conversion Object Explorer and review its definitions and notes.
 2. Select **Ask** if you need an explanation of the conversion or its dependencies.
 3. Select **Fix** to open a Copilot prompt with the object's details.
-4. Review the proposed edits and apply the corrections to the generated PostgreSQL file.
+4. Review the proposed edits and save the corrections to the tool-generated PostgreSQL file.
 5. Connect the SQL editor to the nonproduction database where the converted schema is deployed.
-6. Confirm the active database and schema references, select complete statements, and execute them to compile the updated definition. Review the execution output and correct any errors.
+6. Confirm the active database and schema references, then execute the corrected definition to compile it. The diff-view play button executes all SQL on the PostgreSQL side, even if you select text. Review the execution output and correct any errors.
 
 ### Correct manually
 
 1. Open the generated `.sql` file for the object. Files are organized under `postgres_ddl/<schema>/<object_type>/` in the session folder.
-2. Edit the file in VS Code.
+2. Edit and save the file in VS Code.
 3. Connect the SQL editor to the nonproduction database where the converted schema is deployed. Confirm the active database and schema references, then execute the complete statements you intend to change.
 4. Review the execution output and correct any errors.
 
 > [!IMPORTANT]
-> Editing a file, applying the definition to a database, and updating `deploy.sql` are separate actions. Don't assume that editing a per-object file updates deployment SQL. Confirm that deployment SQL includes your tested corrections. If no text is selected, **Execute PostgreSQL Query** runs the entire editor contents.
+> Editing a file, applying its definition to a database, and deploying it with Setup are separate actions. Save corrected tool-generated files in `postgres_ddl` before you run Setup. Setup reads their latest saved contents and ignores manually added files. The diff-view play button executes all SQL on the PostgreSQL side, regardless of selected text. Verify the active connection and database before you execute it.
 
 Validation matters as much when you let AI help correct an object, because the review step introduces its own risk.
 
@@ -53,7 +53,7 @@ The conversion session folder contains the primary output. Under the migration p
 |---|---|---|
 | `reports/report.html` | Discovery, extraction, conversion results, and object-level notes | Start here; share with the migration team |
 | `postgres_ddl/<schema>/<object_type>/` | One `.sql` file per converted object | Edit and revalidate individual objects |
-| `deploy.sql` | Generated deployment SQL | Review deployment scope and corrections before use |
+| `setup_instructions.md` and generated setup scripts | Deployment instructions and runners | Review deployment scope and commands before use |
 
 Open the HTML report first. To deploy to a separate nonproduction database, select **Setup instruction** on **Conversion summary** and follow the generated `setup_instructions.md`. The [Setup Experience](/azure/postgresql/migrate/oracle-conversions-schema/schema-conversions-setup) provides PowerShell and Bash scripts for readiness checks, deployment, and verification. Generating or opening these files doesn't deploy the schema. Review deployment and verification results before functional testing.
 
@@ -80,14 +80,14 @@ For each unsupported object you identify, decide in advance whether to recreate 
 
 ## Apply best practices before deployment
 
-**Align scratch and production:** Validate against the same PostgreSQL major version you plan to deploy to, and install the same extensions and `search_path` on the production target. Otherwise, `deploy.sql` fails wherever converted code calls extension functions such as those from `orafce`.
+**Align scratch and production:** Validate against the same PostgreSQL major version you plan to deploy to, and install the same extensions and `search_path` on the production target. Otherwise, deployment fails wherever converted code calls extension functions such as those from `orafce`.
 
-**Correct completed conversions manually:** Rerunning a completed conversion isn't supported. Review and edit the generated definitions, compile corrections manually, and confirm that deployment SQL includes them. Refreshing Discovery before conversion isn't a conversion rerun.
+**Correct completed conversions manually:** Rerunning a completed conversion isn't supported. Review, edit, and save the tool-generated definitions, compile corrections manually, and confirm that the deployment package includes the tested files. Refreshing Discovery before conversion isn't a conversion rerun.
 
 **Size Foundry capacity correctly:** Run one conversion project at a time so concurrent runs don't compete for the same Microsoft Foundry quota, and provision enough TPM for your schema's size and PL/SQL complexity.
 
 **Independently validate all output:** Deploy to a separate nonproduction database, execute converted procedures and functions with representative test data, and verify that business logic and result sets match the Oracle source. Don't use the conversion scratch database for functional or data validation. Compilation and available static checks don't establish semantic equivalence.
 
-**Preserve conversion artifacts:** Keep the complete migration project, including generated SQL, reports, and setup files, as the audit artifact and baseline for tracking manual corrections. The setup scripts reference the conversion session's `deploy.sql`, so preserve the directory structure. Store artifacts in your team's source control or document-management system without credentials or secrets.
+**Preserve conversion artifacts:** Keep the complete migration project, including generated SQL, reports, and setup files, as the audit artifact and baseline for tracking manual corrections. The setup scripts use the tool-generated object files in `postgres_ddl`, so preserve the directory structure. Store artifacts in your team's source control or document-management system without credentials or secrets.
 
 **Review your limitations inventory:** Before starting the Contoso Retail conversion, identify which unsupported object categories apply to the inventory management schema. For each one, document your remediation path, whether to recreate, replatform, or drop, before opening the Migration Wizard. A documented plan up front prevents late-stage surprises.

@@ -1,0 +1,46 @@
+### YamlMime:Module
+uid: learn.wwl.explore-sovereign-private-cloud
+metadata:
+  title: Explore Microsoft Sovereign Private Cloud
+  description: Explore Azure Local, Microsoft 365 Local, and Foundry Local capabilities, deployment scenarios, disconnected architectures, and cross-boundary transfer guardrails.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: module-standard-concept-based
+  ms.service: azure
+  ai-usage: ai-assisted
+title: Explore Microsoft Sovereign Private Cloud
+summary: Learn how Microsoft Sovereign Private Cloud combines local infrastructure, productivity, and AI capabilities with connected or disconnected operating models and governed data boundaries.
+abstract: |
+  By the end of this module, you're able to:
+  - Explain Azure Local as the foundation of Microsoft Sovereign Private Cloud.
+  - Describe Azure Local, Microsoft 365 Local, Foundry Local, and Azure Arc capabilities.
+  - Choose operating models and deployment footprints based on workload requirements.
+  - Plan identity, updates, logging, and operational boundaries for disconnected environments.
+  - Define governed import and export pathways with approval controls and auditable evidence.
+prerequisites: |
+  - Knowledge of Azure fundamentals and infrastructure concepts.
+  - Familiarity with Microsoft Sovereign Cloud and workload sovereignty requirements.
+iconUrl: /learn/achievements/generic-badge.svg
+levels:
+- intermediate
+roles:
+- solution-architect
+- administrator
+products:
+- azure
+- azure-arc
+subjects:
+- infrastructure
+- security
+units:
+- learn.wwl.explore-sovereign-private-cloud.introduction
+- learn.wwl.explore-sovereign-private-cloud.introduction-sovereign-private-cloud
+- learn.wwl.explore-sovereign-private-cloud.understand-sovereign-private-cloud-capabilities
+- learn.wwl.explore-sovereign-private-cloud.deployment-scenarios-sovereign-private-cloud
+- learn.wwl.explore-sovereign-private-cloud.air-gapped-disconnected-architecture-patterns
+- learn.wwl.explore-sovereign-private-cloud.cross-boundary-data-transfer-guardrails
+- learn.wwl.explore-sovereign-private-cloud.check
+- learn.wwl.explore-sovereign-private-cloud.summary
+badge:
+  uid: learn.wwl.explore-sovereign-private-cloud.badge

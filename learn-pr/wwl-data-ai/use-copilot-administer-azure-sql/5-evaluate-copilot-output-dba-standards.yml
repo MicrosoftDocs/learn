@@ -4,7 +4,7 @@ title: Evaluate Copilot output against DBA standards
 metadata:
   title: Evaluate Copilot Output Against DBA Standards
   description: Apply a structured validation process to Copilot-generated T-SQL and IaC output—checking for least-privilege, performance baselines, security risks, and naming standards—before deploying to production.
-  ms.date: 06/12/2026
+  ms.date: 12/04/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit

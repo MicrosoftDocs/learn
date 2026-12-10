@@ -8,7 +8,7 @@ Another common use of Azure Automation is for periodic maintenance operations, s
 
 ## Azure Automation components
 
-[Azure Automation](/azure/automation/overview?azure-portal=true) supports both automation and configuration management activities. While we'll focus on the automation components, Azure Automation can also manage server updates and Desired State Configuration. Here are the key components you need to execute automated tasks.
+[Azure Automation](/azure/automation/overview?azure-portal=true) supports both automation and configuration management activities, including Desired State Configuration. Use [Azure Update Manager](/azure/update-manager/overview) to assess and install server updates. Here are the key components you need to execute automated tasks.
 
 - **Runbooks**: Runbooks are the units of execution in Azure Automation. They can be defined as graphical runbooks based on PowerShell, PowerShell scripts, or Python scripts. PowerShell runbooks are most commonly used to manage Azure SQL resources.
 
@@ -57,9 +57,7 @@ New-AzTag -ResourceId $resource.id -Tag $tags
 The following example shows how to add tags using Azure CLI.
 
 ```azurecli
-az resource tag --tags 'Dept=IT' 'Environment=Test' -g examplegroup -n examplevnet `
-
- --resource-type "Microsoft.Network/virtualNetworks"
+az resource tag --tags 'Dept=IT' 'Environment=Test' -g examplegroup -n examplevnet --resource-type "Microsoft.Network/virtualNetworks"
 ```
 
 Tags enable customers to organize Azure resources and management hierarchy into a taxonomy.

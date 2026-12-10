@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-risk-resilience-framework.risk-resilience-domains
+title: Risk and resilience domains
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Risk and resilience domains
+  description: 'Learn to apply the Sovereignty Risk & Resilience Framework: Risk and resilience domains.'
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+  ms.service: microsoft-sovereign-cloud
+durationInMinutes: 6
+content: |
+  [!include[](includes/09-risk-resilience-domains.md)]

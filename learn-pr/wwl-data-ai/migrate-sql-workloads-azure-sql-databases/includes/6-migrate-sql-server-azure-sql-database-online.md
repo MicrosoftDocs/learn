@@ -42,7 +42,7 @@ Transactional replication requires the following components:
 
 ## Set up a transactional replication
 
-Follow the steps below to migrate the table `[Person].[Person]` from *AdventureWorks* database to Azure SQL Database with no downtime. Transactional replication can only use SQL Server authentication logins to connect to Azure SQL Database.
+Follow the steps below to migrate the table `[Person].[Person]` from *AdventureWorks* database to Azure SQL Database with minimal downtime. Plan a brief cutover to stop source writes and allow replication to catch up. This example uses SQL Server authentication logins to connect to Azure SQL Database.
 
 | Parameter | Definition |
 | --- | --- |
@@ -269,7 +269,7 @@ To view the synchronization status, right-click on the subscription, select **Vi
 
 :::image type="content" source="../media/6-replication-sync-status.png" alt-text="Diagram showing the synchronization status in a transactional replication.":::
 
-After the data is fully replicated to Azure SQL Database, you can direct the connections to the subscriber database, and then stop and remove the replication.
+At cutover, stop application writes to the source and wait for replication to deliver all remaining changes. Validate the target data, then direct all application connections to the subscriber database. Remove replication only after the remaining source changes are drained and all applications use Azure SQL Database.
 
 To learn more about supported configurations, see [Replication to Azure SQL Database](/azure/azure-sql/database/replication-to-sql-database).
 

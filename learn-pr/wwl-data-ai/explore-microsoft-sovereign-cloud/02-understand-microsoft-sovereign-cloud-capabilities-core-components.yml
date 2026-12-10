@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-microsoft-sovereign-cloud.understand-microsoft-sovereign-cloud-capabilities-core-components
+title: "Understand Microsoft Sovereign Cloud capabilities and core components"
+metadata:
+  zone_pivot_groups: video-or-text
+  title: "Understand Microsoft Sovereign Cloud capabilities and core components"
+  description: Describe Microsoft Sovereign Cloud capability layers and map workload requirements to core deployment components.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 10
+content: |
+  [!include[](includes/02-understand-microsoft-sovereign-cloud-capabilities-core-components.md)]

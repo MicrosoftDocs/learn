@@ -1,0 +1,51 @@
+### YamlMime:Module
+uid: learn.dpu.microsoft-agent-365
+title: Get started with Microsoft Agent 365
+metadata:
+  title: Get Started With Microsoft Agent 365
+  description: 'Discover how Microsoft Agent 365, the observability platform for AI, helps organizations manage, govern, and secure AI agents and understand their business value. Explore how Agent 365 extends familiar Microsoft management and security tools to agents, and apply these capabilities to practical business decisions.'
+  ms.date: 12/07/2026
+  author: ozahran7
+  ms.author: v-zahranomar
+  ms.topic: module
+  ms.service: windows-11
+summary: >
+  Discover how Microsoft Agent 365 helps organizations manage, govern, and secure AI agents while understanding their business value.
+
+abstract: |
+  By the end of this module, you'll be able to:
+  - Describe how Microsoft Agent 365 helps organizations manage, govern, and secure AI agents while understanding their business value.
+  - Explain how the agent registry and usage analytics provide visibility into agent activity and effectiveness.
+  - Identify how Agent 365 governance capabilities support agent onboarding, ownership, least-privilege access, and lifecycle decisions.
+  - Describe how Microsoft Entra, Microsoft Purview, and Microsoft Defender help protect agent idenities, data, and security.
+  - Evaluate AI usage, cost, and business value to decide whether an agent is worth operating and scaling.
+  - Apply Agent 365 capabilities to a business scenario by deciding whether to approve, expand, change, block, or retire an AI agent.
+
+prerequisites: |
+  - None
+iconUrl: /training/achievements/microsoft-agent-365-badge.svg
+ratingEnabled: false
+levels:
+  - beginner
+roles:
+  - administrator
+  - business-leader
+  - business-owner
+  - business-user
+  - technology-manager
+products:
+  - windows-11
+units:
+  - learn.dpu.microsoft-agent-365.introduction
+  - learn.dpu.microsoft-agent-365.introduction-to-microsoft-agent-365
+  - learn.dpu.microsoft-agent-365.manage-and-understand-agent-activity
+  - learn.dpu.microsoft-agent-365.govern-ai-agents-across-the-organization
+  - learn.dpu.microsoft-agent-365.secure-agents-and-organizational-data
+  - learn.dpu.microsoft-agent-365.use-microsoft-agent-365-with-familiar-management-tools
+  - learn.dpu.microsoft-agent-365.manage-ai-costs-and-measure-business-value
+  - learn.dpu.microsoft-agent-365.apply-microsoft-agent-365-to-a-business-scenario
+  - learn.dpu.microsoft-agent-365.assess-readiness-for-ai-agents
+  - learn.dpu.microsoft-agent-365.knowledge-check
+  - learn.dpu.microsoft-agent-365.summary
+badge:
+  uid: learn.dpu.microsoft-agent-365.badge

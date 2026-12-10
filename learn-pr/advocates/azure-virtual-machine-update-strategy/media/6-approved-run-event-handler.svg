@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="586" viewBox="0 0 1024 586" role="img" aria-labelledby="handler-title"
+     font-family="Segoe UI, Arial, sans-serif" fill="#172b3b">
+  <title id="handler-title">Diagram that shows how a handler verifies maintenance events, rejects untrusted input, and handles approved pre- and post-events.</title>
+  <defs>
+    <!-- Azure-Icons: management + governance/00022-icon-service-Automation-Accounts.svg -->
+    <symbol id="automation" viewBox="0 0 18 18">
+      <defs>
+        <linearGradient id="gear" x1="9" y1="177.9" x2="9" y2="160.1" gradientTransform="translate(0 -160)" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#0078d4"/><stop offset=".064" stop-color="#0a7cd7"/><stop offset=".338" stop-color="#2e8ce1"/><stop offset=".594" stop-color="#4897e9"/><stop offset=".822" stop-color="#589eed"/><stop offset="1" stop-color="#5ea0ef"/>
+        </linearGradient>
+        <linearGradient id="bolt" x1="-26.189" y1="-295.6" x2="-26.189" y2="-311.105" gradientTransform="translate(39.425 321.61) scale(1.156 1.029)" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#fea11b"/><stop offset=".284" stop-color="#fea51a"/><stop offset=".547" stop-color="#feb018"/><stop offset=".8" stop-color="#ffc314"/><stop offset="1" stop-color="#ffd70f"/>
+        </linearGradient>
+      </defs>
+      <path d="M17.9,10V8l-.3-.1-2.2-.7-.6-1.4L16,3.4,14.5,2l-.3.1-2,1-1.4-.6L10,.1H8L7.8.4,7.1,2.6l-1.4.5L3.4,2,2,3.5l.1.3,1,2L2.6,7.2.1,8v2l.3.1,2.2.7.6,1.4L2,14.6,3.5,16l.3-.1,2-1,1.4.6L8,17.9h2l.1-.3.7-2.2,1.4-.6,2.3,1.1,1.4-1.4-.1-.3-1-2,.6-1.4ZM9,12.9A3.842,3.842,0,0,1,5.1,9,3.842,3.842,0,0,1,9,5.1,3.842,3.842,0,0,1,12.9,9h0A3.842,3.842,0,0,1,9,12.9Z" fill="url(#gear)"/>
+      <path d="M8.5,10.5H4.9a.215.215,0,0,1-.2-.2v-.1L9,1.7c0-.1.1-.1.2-.1h4.2a.215.215,0,0,1,.2.2v.1L8.5,8.6h4.9a.215.215,0,0,1,.2.2.1.1,0,0,1-.1.1L5.3,17.4c-.1,0-.6.5-.4-.2h0Z" fill="url(#bolt)"/>
+    </symbol>
+    <marker id="arrow" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#466a81"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1024" height="586" fill="#ffffff"/>
+  <text x="32" y="47" font-size="29" font-weight="600">Act only on the approved maintenance run</text>
+
+  <g id="approval">
+    <rect x="32" y="70" width="468" height="128" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="52" y="103" font-size="21" font-weight="600">1. Store approval outside the event</text>
+    <text x="52" y="133" font-size="17">Scope, configuration, VM and principal IDs, expiry.</text>
+    <text x="52" y="157" font-size="17">Read-only to the handler; valid through post-checks.</text>
+    <text x="52" y="181" font-size="17">Separate approval per wave and run.</text>
+  </g>
+  <g id="delivery">
+    <rect x="524" y="70" width="468" height="128" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="544" y="103" font-size="21" font-weight="600">2. Receive only pre- and post-events</text>
+    <text x="544" y="133" font-size="17">Use the Event Grid schema and validate delivery.</text>
+    <text x="544" y="157" font-size="17">Keep short-lived webhook URLs secret.</text>
+    <text x="544" y="181" font-size="17">Alert on delivery or job failures.</text>
+  </g>
+  <g id="routes" fill="none" stroke="#466a81" stroke-width="2.25" stroke-linejoin="round" aria-hidden="true">
+    <path d="M266 199V214H758V199"/>
+    <path d="M332 214V229" marker-end="url(#arrow)"/>
+    <path d="M630 279H673" marker-end="url(#arrow)"/>
+    <path d="M332 325V342M266 342H758"/>
+    <path d="M266 342V357" marker-end="url(#arrow)"/>
+    <path d="M758 342V357" marker-end="url(#arrow)"/>
+  </g>
+  <g id="validate">
+    <rect x="32" y="233" width="597" height="91" rx="8" fill="#f7f4fb" stroke="#baabcd"/>
+    <use xlink:href="#automation" x="52" y="254" width="43" height="43"/>
+    <text x="111" y="267" font-size="21" font-weight="600">3. Match the event to the approved occurrence</text>
+    <text x="111" y="298" font-size="17">Check type, topic, configuration ID, and full run correlation ID.</text>
+  </g>
+  <g id="reject">
+    <rect x="677" y="233" width="315" height="91" rx="8" fill="#fff8ef" stroke="#bc915a"/>
+    <text x="695" y="262" font-size="19" font-weight="600">Unexpected source or batch?</text>
+    <text x="695" y="287" font-size="16">Reject and alert the operator.</text>
+    <text x="695" y="311" font-size="16">No VM command or cancellation.</text>
+  </g>
+  <g id="pre-event">
+    <rect x="32" y="361" width="468" height="201" rx="8" fill="#f3f9f7" stroke="#99bcae"/>
+    <text x="52" y="394" font-size="21" font-weight="600">4a. Verified pre-event</text>
+    <text x="52" y="425" font-size="17">Check expiry, visibility, frozen assignments and tags,</text>
+    <text x="52" y="450" font-size="17">exact VM IDs, and workload health.</text>
+    <text x="52" y="477" font-size="17">Time-limit read-only guest checks.</text>
+    <text x="52" y="506" font-size="17" font-weight="600">All pass: record PRE_PASS with run and event IDs.</text>
+    <text x="52" y="532" font-size="16">Failed or unknown: request cancellation before the earlier</text>
+    <text x="52" y="552" font-size="16">of the event cutoff and ten minutes before the start.</text>
+  </g>
+  <g id="post-event">
+    <rect x="524" y="361" width="468" height="201" rx="8" fill="#f3f9f7" stroke="#99bcae"/>
+    <text x="544" y="394" font-size="21" font-weight="600">4b. Verified post-event</text>
+    <text x="544" y="425" font-size="17">Recheck the run and its targets; collect observations.</text>
+    <text x="544" y="450" font-size="17">Report the post-handler result separately.</text>
+    <text x="544" y="477" font-size="17">Track retries by configuration, run, event type and ID.</text>
+    <text x="544" y="506" font-size="17" font-weight="600">Claim a traffic drain once before acting.</text>
+    <text x="544" y="532" font-size="16">Only the handler that creates the claim drains traffic.</text>
+  </g>
+</svg>

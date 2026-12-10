@@ -30,7 +30,7 @@ The Migration Wizard stores all project files, including artifacts, reports, and
 3. Select one or more schemas to include in the conversion.
 4. Select **Next: Discovery**.
 
-The tool selects thin or thick client mode automatically based on your `sqlnet.ora` settings. If your environment requires thick mode and Oracle Instant Client isn't on the `PATH`, the connection fails at this step, a good reason to verify connectivity before opening the wizard.
+The tool uses thick mode when it detects Oracle Client libraries that it can load, and thin mode when no client is detected. A detected client that can't load causes a configuration error. If your source requires native network encryption or checksumming, install and configure Oracle Instant Client before you open the wizard.
 
 :::image type="content" source="../media/oracle-connection.png" alt-text="Screenshot of the Oracle connection step with redacted connection details, the HR schema selected, and the Next: Discovery button.":::
 

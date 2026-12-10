@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-sovereign-public-cloud.explore-data-guardian
+title: Explore Data Guardian
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Explore Data Guardian
+  description: Plan Data Guardian-aligned operator oversight, onboarding prerequisites, operational governance,
+    and tamper-evident audit evidence.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 7
+content: |
+  [!include[](includes/08-explore-data-guardian.md)]

@@ -10,116 +10,58 @@ Developing a data API using Azure Web App for Containers offers a robust and sca
 
 ## Build a data API using Azure Web App for Containers
 
-To build a data API using Azure Web App for Containers, you need to create a container app with the DAB image, assign necessary permissions, set up a Dockerfile, and update the app with the new image and credentials. Finally, retrieve the domain name and test the API.
+To build a data API using Azure Web App for Containers, package the DAB configuration in a container image, deploy that image to Azure App Service, and grant the web app access to Azure SQL Database. Azure App Service and Azure Container Apps are separate hosting services; this unit uses App Service.
 
-Before you begin, ensure you have an Azure subscription, a resource group, and access to Azure Cloud Shell.
-
-### Create a container app
-
-You can create an Azure Container Apps with the following steps. 
-
-1. Use `az containerapp env create` to create a new Azure container apps environment.
-
-    ```azurecli
-    az containerapp env create \ 
-      --resource-group $RESOURCE_GROUP_NAME \
-      --name $CONTAINER_ENV_NAME \
-      --logs-destination none \
-      --location $LOCATION
-    ```
-
-1. Use the `az containerapp create` command to create a new container app using the **mcr.microsoft.com/azure-databases/data-api-builder** DAB container image.
-
-    ```azurecli
-    az containerapp create \ 
-      --resource-group $RESOURCE_GROUP_NAME \
-      --environment $CONTAINER_ENV_NAME \
-      --name $API_CONTAINER_NAME \
-      --image "mcr.microsoft.com/azure-databases/data-api-builder" \
-      --ingress "external" \
-      --target-port "5000" \
-      --system-assigned
-    ```
-You can then get the principal identifier of the managed identity using `az identity show`.
-
-### Assign permissions
-
-Assign the system-assigned managed identity permissions to read data from Azure SQL and read and write to Azure Container Registry.
-
-```azurecli
-az role assignment create \
-  --assignee $CURRENT_USER_PRINCIPAL_ID \
-  --role $ROLE_ID \
-  --scope $RESOURCE_GROUP_ID
-```
-
-### Create an Azure Container Registry instance
-
-To create a new Azure Container Registry instance, run the following command.
-
-```dotnetcli
-az acr create \
-  --resource-group $RESOURCE_GROUP_NAME \
-  --name <CONTAINER_REGISTRY_NAME> \
-  --sku "Standard" \
-  --location <LOCATION> \
-  --admin-enabled false
-```
+Before you begin, ensure you have an Azure subscription, a resource group, access to Azure Cloud Shell, and the `dab-config.json` file from the earlier unit. The configuration references the connection string through `@env('SQL_CONNECTION_STRING')` and exposes the `Address` entity with anonymous read access for this example.
 
 ### Build and deploy a container image
 
-1. For the build stage, use the **mcr.microsoft.com/dotnet/sdk** container image.
-1. Install [**DAB CLI**](/azure/data-api-builder/how-to-install-cli?azure-portal=true).
+1. In the folder containing `dab-config.json`, create a `Dockerfile` that adds the configuration to the DAB image.
+
+    ```dockerfile
+    FROM mcr.microsoft.com/azure-databases/data-api-builder:latest
+    COPY dab-config.json /App/dab-config.json
+    ```
+
+1. Create an Azure Container Registry instance with administrator credentials disabled. Replace the placeholders with your resource group, a unique registry name, and location.
 
     ```azurecli
-    RUN dotnet new tool-manifest
-    RUN dotnet tool install Microsoft.DataApiBuilder
+    az acr create \
+      --resource-group <resource-group-name> \
+      --name <container-registry-name> \
+      --sku Standard \
+      --location <location> \
+      --admin-enabled false
     ```
 
-1. Create a configuration file for your Azure SQL Database connection to the source database by running `RUN dotnet tool run dab -- init`.
-1. Create entities to map to the tables in the source database.
+1. Build the image from that folder and push it to the registry.
+
     ```azurecli
-    RUN dotnet tool run dab -- add Address --source "SalesLT.Address" --permissions "anonymous:read"
-    ```
-1. Copy the configuration file to the final **mcr.microsoft.com/azure-databases/data-api-builder** container image.
-1. Build the image as an Azure container registry task by running the `az acr build` to build your image.
-1. Configure the container app to use the container registry. Because the registry was created with `--admin-enabled false`, use the container app's system-assigned managed identity (which has the `AcrPull` role assigned in the previous step) instead of admin credentials.
-    ```bash
-    az containerapp registry set \
-      --name <container-app-name> \
-      --resource-group <resource-group-name> \
-      --server <container-registry-login-server> \
-      --identity system-environment
-    ```
-1. Create a secret with the Azure SQL connection string.
-    ```bash
-    az containerapp secret set \
-      --name <container-app-name> \
-      --resource-group <resource-group-name> \
-      --secrets "SQLConnectionString=<your-sql-connection-string>"
+    az acr build --registry <container-registry-name> --image dab-api:v1 .
     ```
 
-1. Update the container app with the new custom container image and connection string.
-    ```bash
-    az containerapp update \
-      --name <container-app-name> \
+1. Create a Linux App Service plan and a web app configured to use the custom image from your registry. Follow [Run a custom container in Azure App Service](/azure/app-service/quickstart-custom-container).
+1. Enable the web app's system-assigned managed identity. Grant that identity the `AcrPull` role on the registry and configure App Service to use managed identity for image pulls. Azure role assignments don't grant access to data inside the SQL database. See [Use managed identity to pull an image from Azure Container Registry](/azure/app-service/configure-custom-container#use-managed-identity-to-pull-an-image-from-azure-container-registry).
+1. Configure the container port and the database connection as App Service application settings.
+
+    ```azurecli
+    az webapp config appsettings set \
+      --name <web-app-name> \
       --resource-group <resource-group-name> \
-      --image <container-registry-login-server>/<image-name>:<tag> \
-      --secrets "SQLConnectionString=<your-sql-connection-string>"
+      --settings WEBSITES_PORT=5000 \
+      "SQL_CONNECTION_STRING=Server=tcp:<sql-server-name>.database.windows.net,1433;Database=<database-name>;Authentication=Active Directory Managed Identity;Encrypt=True;TrustServerCertificate=False;"
     ```
 
-1. Retrieve the fully qualified domain name of the container app.
-    ```bash
-    az containerapp show \
-      --name <container-app-name> \
-      --resource-group <resource-group-name> \
-      --query "properties.configuration.ingress.fqdn" \
-      --output "tsv"
-    ```
+### Grant database access and test the API
 
-These steps update the Azure container app with the new custom container image and credentials, and retrieve the fully qualified domain name of the container app.
+Connect to the target database as a Microsoft Entra administrator and create a database user for the web app's managed identity. Grant only the permissions the API needs. For the read-only example:
 
-Finally, navigate to the URL and test the API to ensure everything is working correctly.
+```sql
+CREATE USER [<web-app-name>] FROM EXTERNAL PROVIDER;
+ALTER ROLE db_datareader ADD MEMBER [<web-app-name>];
+```
+
+Ensure that the web app can reach the database through the configured firewall rules or private network. Restart the web app after configuration, then open its HTTPS default domain followed by `/api/Address`. A successful request returns the entity data as JSON. For nonpublic data, configure authentication and entity permissions before exposing the API to users.
 
 > [!NOTE]
-> For detailed steps on how to deploy Data API builder to Azure Container Apps with Azure CLI, see [Tutorial: Deploy Data API builder to Azure Container Apps with Azure CLI](/azure/data-api-builder/tutorial-deploy-container-app-cli).
+> For the container configuration pattern, see [Run Data API builder in a Docker container](/azure/data-api-builder/deployment/local-container). For a code-based App Service deployment without containers, see [Deploy Data API builder to Azure App Service](/azure/data-api-builder/deployment/azure-app-service).

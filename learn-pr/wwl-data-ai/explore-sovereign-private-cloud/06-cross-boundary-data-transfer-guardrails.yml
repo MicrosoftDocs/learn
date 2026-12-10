@@ -1,0 +1,16 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-sovereign-private-cloud.cross-boundary-data-transfer-guardrails
+title: Cross-boundary data transfer and guardrails
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Cross-boundary data transfer and guardrails
+  description: Define auditable import and export guardrails with classification, provenance validation, minimization,
+    and approvals.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+  ai-usage: ai-assisted
+durationInMinutes: 5
+content: |
+  [!include[](includes/06-cross-boundary-data-transfer-guardrails.md)]

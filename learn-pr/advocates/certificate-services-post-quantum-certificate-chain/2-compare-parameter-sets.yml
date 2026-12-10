@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-certificate-chain.compare-parameter-sets
+title: Compare fixed parameter sets
+metadata:
+  title: Compare Fixed Parameter Sets
+  description: Compare fixed ML-DSA parameter sets, security levels, public-key sizes, and signature sizes.
+  ms.date: 12/06/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+durationInMinutes: 3
+content: |
+  [!include[](includes/2-compare-parameter-sets.md)]

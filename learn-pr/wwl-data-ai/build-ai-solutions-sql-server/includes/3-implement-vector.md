@@ -41,6 +41,8 @@ CREATE TABLE products (
     product_id INT PRIMARY KEY,
     product_name NVARCHAR(100),
     description NVARCHAR(MAX),
+    category NVARCHAR(50),
+    price DECIMAL(10,2),
     embedding VECTOR(1536)  -- Common dimension for OpenAI embeddings
 );
 ```
@@ -113,11 +115,14 @@ Recall measures the proportion of true nearest neighbors that an ANN algorithm i
 > [!NOTE]
 > `CREATE VECTOR INDEX` and `VECTOR_SEARCH` are preview features in SQL Server 2025. Before using them, enable the preview features database-scoped configuration option: `ALTER DATABASE SCOPED CONFIGURATION SET PREVIEW_FEATURES = ON;`
 
+Populate `products` with at least 100 rows that have non-NULL embeddings before creating the index. The following ANN examples use the latest vector index format and `SELECT TOP (...) WITH APPROXIMATE`. Earlier index formats use the `TOP_N` argument instead; don't mix the two forms.
+
 To enable ANN search, create a [vector index](/sql/t-sql/statements/create-vector-index-transact-sql?azure-portal=true) on your vector column:
 
 ```sql
 CREATE VECTOR INDEX idx_product_embedding 
-ON products(embedding);
+ON products(embedding)
+WITH (METRIC = 'cosine');
 ```
 
 This code creates a vector index on the embedding column using the DiskANN algorithm. The index improves the performance of approximate nearest neighbor searches on large datasets by creating a graph structure for efficient vector navigation.
@@ -126,7 +131,7 @@ Vector indexes in SQL Server 2025:
 - Use the DiskANN algorithm for efficient graph-based search
 - Support limited memory and CPU resources
 - Balance disk I/O, memory usage, and query performance
-- Automatically update as data changes
+- Support automatic updates with the latest index format; earlier index formats have read-only or stale-index limitations
 
 ### Use the `VECTOR_SEARCH` function
 
@@ -138,7 +143,7 @@ DECLARE @query_vector VECTOR(1536) = AI_GENERATE_EMBEDDINGS(
     USE MODEL Ada2Embeddings
 );
 
-SELECT 
+SELECT TOP (10) WITH APPROXIMATE
     t.product_id,
     t.product_name,
     s.distance
@@ -147,8 +152,7 @@ FROM
         TABLE = products AS t, 
         COLUMN = embedding, 
         SIMILAR_TO = @query_vector, 
-        METRIC = 'cosine', 
-        TOP_N = 10
+        METRIC = 'cosine'
     ) AS s
 ORDER BY s.distance;
 ```
@@ -177,7 +181,7 @@ DECLARE @query_vector VECTOR(1536) = AI_GENERATE_EMBEDDINGS(
     USE MODEL Ada2Embeddings
 );
 
-SELECT 
+SELECT TOP (20) WITH APPROXIMATE
     t.product_id,
     t.product_name,
     t.category,
@@ -188,8 +192,7 @@ FROM
         TABLE = products AS t, 
         COLUMN = embedding, 
         SIMILAR_TO = @query_vector, 
-        METRIC = 'cosine', 
-        TOP_N = 20
+        METRIC = 'cosine'
     ) AS s
 WHERE 
     t.category = 'Footwear'
@@ -197,11 +200,11 @@ WHERE
 ORDER BY s.distance;
 ```
 
-This hybrid search combines semantic similarity search with traditional SQL filtering. First, it finds the 20 most semantically similar products to "comfortable running shoes," then filters those results to only include footwear items priced between 50 USD and 150 USD. This approach enables precise targeting while using semantic understanding.
+This hybrid search combines semantic similarity with SQL filtering. The latest index format applies predicates during retrieval to find up to 20 qualifying products. Earlier index formats apply filters after retrieval and can return fewer rows.
 
 ### Integrate full-text and vector search
 
-Combine [full-text search](/sql/relational-databases/search/full-text-search?azure-portal=true) with vector search for comprehensive results:
+Combine [full-text search](/sql/relational-databases/search/full-text-search?azure-portal=true) with vector search for comprehensive results. First configure a full-text index on `products.description`, using the product primary key as its unique key.
 
 ```sql
 DECLARE @query_vector VECTOR(1536) = AI_GENERATE_EMBEDDINGS(
@@ -209,22 +212,25 @@ DECLARE @query_vector VECTOR(1536) = AI_GENERATE_EMBEDDINGS(
     USE MODEL Ada2Embeddings
 );
 
-SELECT 
-    t.product_id,
-    t.product_name,
-    s.distance,
-    fts.RANK AS text_rank
-FROM
-    VECTOR_SEARCH(
-        TABLE = products AS t, 
-        COLUMN = embedding, 
-        SIMILAR_TO = @query_vector, 
-        METRIC = 'cosine', 
-        TOP_N = 50
+;WITH candidates AS
+(
+    SELECT TOP (50) WITH APPROXIMATE
+        t.product_id,
+        t.product_name,
+        s.distance
+    FROM VECTOR_SEARCH(
+        TABLE = products AS t,
+        COLUMN = embedding,
+        SIMILAR_TO = @query_vector,
+        METRIC = 'cosine'
     ) AS s
+    ORDER BY s.distance
+)
+SELECT c.product_id, c.product_name, c.distance, fts.RANK AS text_rank
+FROM candidates AS c
 INNER JOIN CONTAINSTABLE(products, description, 'sustainable OR eco-friendly') AS fts
-    ON t.product_id = fts.[KEY]
-ORDER BY (s.distance * 0.6) + ((1.0 - fts.RANK/1000.0) * 0.4);
+    ON c.product_id = fts.[KEY]
+ORDER BY (c.distance * 0.6) + ((1.0 - fts.RANK/1000.0) * 0.4);
 ```
 
 This query combines vector search with full-text search. It finds products semantically similar to "sustainable materials" using vector embeddings, then joins with full-text search results for keywords "sustainable" or "eco-friendly" in the description. The final ranking combines both scores with a weighted formula (60% semantic similarity, 40% keyword match).

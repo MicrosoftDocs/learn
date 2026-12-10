@@ -15,7 +15,7 @@ There are several ways to use the link feature and use Azure services and resour
 
 - **Migrate workloads**. Azure SQL Managed Instance link feature offers an online migration option. Organizations can adopt a phased approach to cloud migration by partially running workloads on Azure.
 
-- **Automated backups**. Secondary replicas running on Azure SQL Managed Instance are automatically backed up to your [Azure Blob Storage](/azure/storage/blobs/storage-blobs-overview?azure-portal=true) account, which reduces administrative efforts and improves reliability. SQL Server 2025 introduces enhanced backup capabilities for [Always On availability groups](/sql/database-engine/availability-groups/windows/overview-of-always-on-availability-groups-sql-server?azure-portal=true), allowing full and differential backups to be performed on secondary replicas in addition to the existing copy-only and transaction log backups. This enhancement, enabled through trace flags (TF 3261 for differential and TF 3262 for full backups), provides flexibility in offloading backup workloads from the primary replica, reducing I/O strain on production systems while maintaining backup consistency across your hybrid environment.
+- **Automated backups**. Linked databases on Azure SQL Managed Instance receive service-managed full and transaction log backups to Azure storage, whether the managed instance is primary or secondary. These aren't backups to your own storage account. Separately, SQL Server 2025 supports full and differential backups on [Always On secondary replicas](/sql/database-engine/availability-groups/windows/active-secondaries-backup-on-secondary-replicas-always-on-availability-groups), in addition to copy-only full and transaction log backups. The SQL Server 2025 release doesn't require the preview trace flags 3261 and 3262 for this capability.
 
 - **Business continuity**. As a disaster recovery solution, the link feature in SQL Server 2025 allows you to fail over to Azure SQL Managed Instance and fail back after the disaster is mitigated. SQL Server 2025 enhances this capability with improved monitoring dashboards and health checks.
 
@@ -30,7 +30,7 @@ One of the advantages of using Azure SQL Managed Instance is that it's a platfor
 
 :::image type="content" source="../media/module-2-sql-managed-instance-link-feature.png" alt-text="Diagram showing the replication of databases from the primary replica to the secondary replica through the distributed availability group (AG).":::
 
-The link feature uses [distributed availability group](/sql/database-engine/availability-groups/windows/distributed-availability-groups?azure-portal=true) (DAG) and is scoped per database (one link per database). This allows you to consolidate multiple parallel SQL Server databases into an Azure SQL Managed Instance or scale them out across multiple instances and regions worldwide.
+The link feature uses a [distributed availability group](/sql/database-engine/availability-groups/windows/distributed-availability-groups?azure-portal=true) (DAG). In single-database link mode, each link replicates one database, so you create separate links for additional databases. Multiple-database link mode can replicate an existing availability group's databases through one link on supported SQL Server 2022 and later builds. Check the [link mode and service update requirements](/azure/azure-sql/managed-instance/managed-instance-link-feature-overview#link-modes) before choosing a mode.
 
 The link feature provides two types of replication:
 
@@ -54,4 +54,3 @@ You can use either a wizard in [SQL Server Management Studio](/sql/ssms/sql-serv
 There are a few SQL Server features that aren't supported by Azure SQL Managed Instance link. For example, you can't enable the link feature if the functionality that's used on the primary SQL Server database isn't supported on Azure SQL Managed Instance, such as file tables and file streams.
 
 For the full list of supported features and any SQL Server 2025-specific considerations, see [Limitations of Azure SQL Managed Instance link](/azure/azure-sql/managed-instance/managed-instance-link-feature-overview?azure-portal=true).
-

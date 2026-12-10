@@ -55,9 +55,9 @@ $serverName = "server-$(Get-Random)"
 # The sample database name
 $databaseName = "mySampleDatabase"
 
-# The ip address range that you want to allow to access your server
-$startIp = "0.0.0.0"
-$endIp = "0.0.0.0"
+# Allow your client's public IPv4 address to access the server
+$startIp = Read-Host -Prompt "Enter your client's public IPv4 address"
+$endIp = $startIp
 
 # Set subscription
 Set-AzContext -SubscriptionId $subscriptionId
@@ -92,7 +92,7 @@ The Azure CLI can also be used to deploy an Azure SQL Database as shown below:
 #!/bin/bash
 
 # set execution context (if necessary)
-az account set --subscription <replace with your subscription name or id>
+az account set --subscription "<YourSubscriptionNameOrId>"
 
 # Set the resource group name and location for your server
 resourceGroupName=myResourceGroup-$RANDOM
@@ -107,9 +107,9 @@ password=`openssl rand -base64 16`
 # The logical server name has to be unique in all of Azure 
 servername=server-$RANDOM
 
-# The ip address range that you want to allow to access your DB
-startip=0.0.0.0
-endip=0.0.0.0
+# Allow your client's public IPv4 address to access the database
+read -r -p "Enter your client's public IPv4 address: " startip
+endip=$startip
 
 # Create a resource group
 az group create \
@@ -141,7 +141,7 @@ az sql db create \
  --sample-name AdventureWorksLT \
  --edition GeneralPurpose \
  --family Gen5 \
- --capacity 1
+ --capacity 2
 
 # Echo random password
 echo $password

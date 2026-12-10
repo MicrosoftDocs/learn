@@ -52,11 +52,11 @@ With ADF, you can design your own data orchestration and integration process.
 
 ## Use BACPAC to import and export data
 
-A [BACPAC file](/sql/relational-databases/data-tier-applications/import-a-bacpac-file-to-create-a-new-user-database) is essentially a ZIP file with an extension of *.bacpac*, containing the database schema and data. It's used for database migration, backup, and archiving purposes. You can export a database to a BACPAC file and store it in Azure Blob Storage or on-premises, and later import it back into Azure SQL Database, Azure SQL Managed Instance, or SQL Server. Also, you can use BACPAC files to import just a subset of the data. This flexibility allows for a more tailored approach to data movement.
+A [BACPAC file](/sql/relational-databases/data-tier-applications/import-a-bacpac-file-to-create-a-new-user-database) is essentially a ZIP file with an extension of *.bacpac*, containing the database schema and data. It's used for database migration and archiving, not as a substitute for database backups. For a transactionally consistent export, stop write activity or export a transactionally consistent database copy. You can export a database to a BACPAC file and store it in Azure Blob Storage or on-premises, and later import it back into Azure SQL Database, Azure SQL Managed Instance, or SQL Server. SqlPackage Export can include data for a selected subset of tables.
 
 You can import and export data with BACPAC files using the Azure portal and SQL Server Management Studio (SSMS), but you can also use the [SQLPackage utility](/sql/tools/sqlpackage/sqlpackage?azure-portal=true). 
 
-Run the following example command to import data to a BACPAC file using SQLPackage. Replace `<ServerName>`, `<DatabaseName>`, `<UserName>`, `<Password>`, and `<PathToBacpacFile>` in the following scripts with your actual server name, database name, user credentials, and the path for the BACPAC file.
+Run the following example command to import data from a BACPAC file into a database using SQLPackage. Replace `<ServerName>`, `<DatabaseName>`, `<UserName>`, `<Password>`, and `<PathToBacpacFile>` in the following scripts with your actual server name, database name, user credentials, and the path for the BACPAC file.
 
 ```dos
 sqlpackage /Action:Import /tsn:<ServerName> /tdn:<DatabaseName> /tu:<UserName> /tp:<Password> /sf:<PathToBacpacFile>

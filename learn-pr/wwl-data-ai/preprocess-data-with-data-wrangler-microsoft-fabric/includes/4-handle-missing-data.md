@@ -4,69 +4,96 @@ Handling missing data is a crucial aspect of the preprocessing phase in a machin
 
 ## Check for missing data
 
-Back to the scenario of house prices from the previous unit, let’s suppose we encounter missing values in our `df` dataframe that require attention.
+Continue with the 500-row `df` from the previous unit. Create a separate DataFrame with known missing values so you can check the effect of each operation:
 
-To check for missing data in Data Wrangler, you need to first launch Data Wrangler from a Microsoft Fabric notebook. Once there, you have a few options.
+```python
+import numpy as np
 
-:::image type="content" border="false" source="../media/2-data-wrangler-dashboard.png" alt-text="Screenshot of how to check missing data information in Data Wrangler.":::
+housing_missing = df.copy()
+housing_missing.loc[[5, 25], "Price"] = np.nan
+housing_missing.loc[[12, 40, 120], "YearBuilt"] = np.nan
+print(housing_missing[["Price", "YearBuilt"]].isna().sum())
+```
+
+The output is:
+
+```text
+Price        2
+YearBuilt    3
+dtype: int64
+```
+
+Open `housing_missing` from **Home** > **Data Wrangler** after the cell finishes. Inspect these areas:
 
 1. **Column header:** Shows the count and proportion of missing values for each variable at the top of the grid.
 2. **Summary panel:** Highlights the summary statistics for the selected column or dataframe, including missing values.
 3. **Filter operator:** Filters rows based on one or more conditions. This option is also available in the column header when you select **More options** for the column.
 
-## Handling missing data
+For this example, the default sample includes all 500 rows. For larger inputs, the displayed missing counts describe the selected sample, so also check the full dataset.
 
-There are a few options on how to handle missing data.
+## Choose a missing-data strategy
 
-- **Ignore:** Minimal missing data might not significantly impact your model.
+Choose a strategy based on why values are missing, the role of the column, and the requirements of the model:
 
-- **Remove:** Rows or columns with many missing values might be better off removed.
+- **Retain missing values:** Use this approach only if the downstream method supports them and evaluation justifies the decision. A small missing percentage alone isn't enough.
 
-- **Impute:** Fill in the missing values with a specified value or estimate (like mean, median, mode, or using a machine learning algorithm like [K-Nearest Neighbors (KNN)](https://en.wikipedia.org/wiki/K-nearest_neighbors_algorithm?azure-portal=true)).
+- **Remove rows or columns:** Check how much information you lose and whether deletion changes the population represented in the data.
 
-- **Use it as a new feature:** Sometimes, the fact that a value is missing can be used as information itself. For example, in a product survey, unanswered questions about recommending the product could indicate customer dissatisfaction. In this case, the nonresponse can be a new feature indicating a likelihood of customer dissatisfaction.
+- **Impute values:** Replace missing measurements with a justified estimate, such as a median or a frequent category.
+
+- **Add a missingness indicator:** Record whether a value is absent when that absence might be informative. Don't assume missingness proves a particular cause.
 
 ### Remove missing values
 
-The following steps show how to remove rows with missing values in the targeted column(s) in Data Wrangler.
+If `Price` is the prediction target, investigate missing labels instead of inventing target values. For this demonstration, remove the two rows without a price:
 
-1. On the **Operations** panel, select **Find and replace**, and then select **Drop missing values**.
+1. In the **Operations** panel, search for **Drop missing values**.
 1. Select the **Price** column.
 
-    :::image type="content" border="false" source="../media/2-drop-missing-values.png" alt-text="Screenshot of how to drop rows with missing values in the targeted columns in Data Wrangler.":::
+    Inspect the preview and code. Confirm that the operation targets missing values in `Price`, rather than dropping rows with a missing value in any column.
 
-    The rows marked for deletion are highlighted in red within the grid, and added to the **Cleaning steps** panel. This visual cue not only enhances the agility, but also allows for adjustments if needed.
-
-1. Select **Apply**. The changes are in effect and the grid applies the step.
+1. Select **Apply** to commit the operation to **Cleaning steps** and update the preview.
 
 ### Impute missing values
 
-When a dataset has missing data, you can use several imputation methods to fill in those gaps. Each method has its own advantages and is suitable for different types of data and situations. 
-
-Understanding these methods can help you choose the most appropriate strategy for handling missing data in your specific context.
+Common fill strategies have different effects:
 
 | Method | Description |
 | --- | --- |
-| **Mean** | Replaces missing values with the mean (average) value of that variable. It's suitable for continuous data without outliers. |
-| **Median** | Replaces missing values with the median (middle) value of that variable. It's more robust to outliers than the mean. |
-| **Mode** | Replaces missing values with the mode (most frequent) value of that variable. It's suitable for categorical data. |
-| **Propagate forward** | Fills missing values with the previous valid value in the dataset. Also known as *forward fill*. |
-| **Propagate backward** | Fills missing values with the next valid value in the dataset. Also known as *backward fill*. |
-| **Custom value** | Replaces missing values with a user-defined constant value. This can be any value that makes sense in the context of the data. |
+| **Mean** | Uses the average of a numeric column. Outliers can strongly affect this estimate. |
+| **Median** | Uses the middle value of a numeric column. It is less sensitive to outliers than the mean. |
+| **Mode** | Uses a most frequent value, which can be appropriate for a categorical column. |
+| **Custom value** | Uses a constant whose meaning is justified for the column, rather than automatically treating missing values as zero. |
 
 The following steps show how to fill or impute missing values in the targeted columns using the median, for example.
 
-1. On the **Operations** panel, select **Find and replace**, and then select **Fill missing values**.
+1. In the **Operations** panel, search for **Fill missing values**.
 1. Select the **YearBuilt** column, and then select the **Median** fill method.
 
-    :::image type="content" border="false" source="../media/4-fill-with-median.png" alt-text="Screenshot of how to impute missing values in the targeted columns using the median in Data Wrangler.":::
-
-    The rows marked for imputation are highlighted in red within the grid, and added to the **Cleaning steps** panel. This visual cue facilitates real-time modifications when needed.
+    Review the preview to confirm that the three missing construction-year values receive the median.
 
 1. Select **Apply**.
     
-    The changes are immediately visible in the Data Wrangler’s display grid, providing a real-time view of how the operation affects your dataset.
+    The preview updates and the operation appears in **Cleaning steps**. The notebook's `housing_missing` variable remains unchanged.
 
-Alternatively, you can use the **Custom operation** operator to create your own imputation code.
+## Export and verify the cleaning result
 
-To learn more about missing data, see [Explore data for data science with notebooks in Microsoft Fabric](/training/modules/explore-data-for-data-science-microsoft-fabric?azure-portal=true).
+Select **Add code to notebook**, review the generated function, and run the cell. Keep its returned DataFrame in a separate variable.
+
+The following pandas code provides an equivalent check for this exploratory example:
+
+```python
+housing_clean = housing_missing.dropna(subset=["Price"]).copy()
+year_built_median = housing_clean["YearBuilt"].median()
+housing_clean["YearBuilt"] = housing_clean["YearBuilt"].fillna(year_built_median)
+print(housing_clean[["Price", "YearBuilt"]].isna().sum())
+```
+
+The result has 498 rows and no missing values in these two columns. The original `housing_missing` still contains the two missing prices and three missing years.
+
+> [!IMPORTANT]
+> For predictive modeling, calculate imputation statistics from training data only, then reuse those values for validation, test, and scoring data. Inspect generated code for statistics calculated from its input. Calling such a function separately on each dataset can recompute the median instead of reusing the training value.
+
+Custom code operations are available for pandas DataFrames only. For a Spark input, use supported built-in operations or edit the exported PySpark code in the notebook.
+
+For more missing-data concepts, see [Explore data for data science with notebooks](/training/modules/explore-data-for-data-science-microsoft-fabric).

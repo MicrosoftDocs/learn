@@ -1,0 +1,52 @@
+### YamlMime:Module
+uid: learn.wwl.explore-sovereign-public-cloud
+metadata:
+  title: Explore Microsoft Sovereign Public Cloud
+  description: Explore Microsoft Sovereign Public Cloud guardrails, foundational controls, workload implementation,
+    Sovereign Landing Zone, Data Guardian, and key management.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: module-standard-concept-based
+  ms.service: microsoft-sovereign-cloud
+title: Explore Microsoft Sovereign Public Cloud
+summary: Apply workload-specific sovereignty guardrails in Azure public cloud, implement a regulated workload, and
+  select operational and cryptographic controls with auditable evidence.
+abstract: |
+  By the end of this module, you're able to:
+  - Explain how Microsoft Sovereign Public Cloud uses workload-specific guardrails to support sovereignty requirements.
+  - Make explicit control decisions across data residency, data confidentiality, operator access and auditing, policy and governance, and business continuity.
+  - Evaluate Azure service capabilities and implement a classified workload with policy, encryption, access controls, and audit evidence.
+  - Describe how Sovereign Landing Zone provides a reusable architecture-and-policy baseline.
+  - Plan Data Guardian-aligned operator oversight and tamper-evident operational evidence.
+  - Select customer-managed keys, Managed HSM, or external key management based on mandates, assurance, and operational resilience.
+prerequisites: |
+  - Familiarity with Azure public cloud services, resource groups, and subscriptions.
+  - Basic knowledge of cloud security, encryption, identity, and Azure Policy.
+  - For the exercise, an Azure subscription with permission to deploy resources and configure policy, access, encryption, and diagnostics.
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+- intermediate
+roles:
+- solution-architect
+- administrator
+products:
+- azure
+subjects:
+- security
+- compliance
+- information-protection-governance
+units:
+- learn.wwl.explore-sovereign-public-cloud.introduction
+- learn.wwl.explore-sovereign-public-cloud.use-public-sovereign-cloud-guardrails
+- learn.wwl.explore-sovereign-public-cloud.foundational-controls-principles
+- learn.wwl.explore-sovereign-public-cloud.sovereign-public-cloud-capabilities
+- learn.wwl.explore-sovereign-public-cloud.implement-workloads
+- learn.wwl.explore-sovereign-public-cloud.exercise-implement-workload
+- learn.wwl.explore-sovereign-public-cloud.introduction-sovereign-landing-zone
+- learn.wwl.explore-sovereign-public-cloud.explore-data-guardian
+- learn.wwl.explore-sovereign-public-cloud.external-key-management
+- learn.wwl.explore-sovereign-public-cloud.module-assessment
+- learn.wwl.explore-sovereign-public-cloud.summary
+badge:
+  uid: learn.wwl.explore-sovereign-public-cloud.badge

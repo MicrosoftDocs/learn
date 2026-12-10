@@ -27,7 +27,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/write-subqueries/index.yml
   title: Write Subqueries in T-SQL
   description: "Write Subqueries in T-SQL"
-  ms.date: 08/10/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: module-standard-task-based

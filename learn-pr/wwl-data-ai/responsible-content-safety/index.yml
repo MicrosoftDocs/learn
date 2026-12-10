@@ -33,8 +33,8 @@ metadata:
   description: As the amount of user-generated online content increases, so does the need to ensure harmful material is moderated effectively. Microsoft Foundry Content Safety resource includes features to help organizations moderate and manage both user-generated and AI-generated content.
   ms.date: 10/16/2026
   ms.update-cycle: 180-days
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.topic: module-standard-task-based # Please don't edit, used for our analytics
 ###########################################################################
 ### The list of approved ms.service values is here: https://review.learn.microsoft.com/help/platform/metadata-taxonomies?branch=main#msservice

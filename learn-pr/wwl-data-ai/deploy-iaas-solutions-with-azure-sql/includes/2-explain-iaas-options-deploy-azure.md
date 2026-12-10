@@ -15,7 +15,7 @@ Many applications require a VM running SQL Server. Some reasons for this option 
 
 - **Use of other SQL Server services**—While Analysis Services and to an extent Integration Services (by using Azure Data Factory) are available as PaaS offerings, many users maximize their licensing by running SQL Server Analysis Services, Integration Services, or Reporting Services on the same machine as the database engine.
 
-- **General application incompatibility**—This reason is a somewhat of a catch-all. For example, Azure SQL Database doesn't support cross-database querying, while managed instance does. Some applications require other services to coexist with the database instance in a manner that isn't compatible with a PaaS offering.
+- **General application incompatibility**—This reason is a somewhat of a catch-all. For example, Azure SQL Database doesn't support native cross-database queries using three-part names, while managed instance does. Azure SQL Database supports some cross-database queries through elastic query. Some applications require other services to coexist with the database instance in a manner that isn't compatible with a PaaS offering.
 
 Infrastructure as a Service (IaaS) allows the administrator to have more granular access over specific settings of the underlying infrastructure than the other Azure offerings. While the Azure platform manages the underlying server and network hardware, you still have access to the virtual storage, virtual networking configuration, and any other software you might install within the virtual machine, including SQL Server.
 
@@ -50,29 +50,29 @@ In addition to these features, the extension allows you to view information abou
 
 There are several different options related to how SQL Server is licensed when using the Azure IaaS offering.
 
-If you aren’t participating in the Microsoft Software Assurance (SA) program, you can deploy an image from Azure Marketplace containing a preconfigured SQL Server, and pay-per-minute for the use of SQL Server. This option is referred to as the Pay as you Go model and the cost of the SQL Server license is included with the cost of the virtual machine.
+You can deploy an image from Azure Marketplace containing a preconfigured SQL Server and pay per second for SQL Server usage. This option is referred to as the Pay as you Go model and the cost of the SQL Server license is included with the cost of the virtual machine.
 
 If you're participating in the Microsoft Software Assurance (SA) program, you have more flexibility in how you license your SQL Server:
 
-* You can use the previous method and pay-per-minute by deploying a virtual machine image containing a SQL Server from Azure Marketplace
+* You can use the previous method and pay per second by deploying a virtual machine image containing SQL Server from Azure Marketplace.
 
-* You can Bring Your Own License (BYOL) when deploying the virtual machine that doesn’t contain a preconfigured SQL Server instance. This option is possible when you already have purchased a valid SQL Server license for your on-premises infrastructure. This license can be applied to the virtual machine to ensure that you're properly licensed. You must report the usage of licenses to Microsoft by using the License Mobility verification form within 10 days of implementing the virtual machine.
+* You can apply eligible core-based SQL Server licenses with Software Assurance or eligible subscription licenses through [Azure Hybrid Benefit](/azure/azure-sql/virtual-machines/windows/licensing-model-azure-hybrid-benefit-ahb-change). This benefit applies to Marketplace SQL Server images as well as self-installed SQL Server instances registered with the SQL IaaS Agent extension. Server + CAL licenses with Software Assurance use License Mobility instead and aren't eligible for Azure Hybrid Benefit.
 
 When choosing this method, you can manually install SQL Server through media you have obtained, or you can choose to upload a virtual machine image to Azure.
 
-In addition to flexible licensing options for SQL Server, there are also Windows Server licensing options that can be taken advantage of. These Windows Server options are known as the Azure Hybrid Benefit (AHB). Similar to applying a SQL Server license you already have purchased, you're able to take advantage of Windows Server licenses you already own.
+Azure Hybrid Benefit also provides licensing options for eligible Windows Server licenses. Similar to applying an eligible SQL Server license, you can take advantage of eligible Windows Server licenses you already own.
 
 Reserving a virtual machine for one to three years provides another option for cost savings. This commitment doesn't require an upfront payment and can be billed monthly. Using the reservation option can be beneficial if you know the workloads are going to be persisted. The cost savings can be significant, especially for larger VMs.
 
 ## Virtual machine families
 
-There are several series, or 'families,' of virtual machine sizes that you can choose. Each series is a combination of memory, CPU, and storage that meets certain requirements. For example, the series that are compute optimized have a higher CPU-to-memory ratio. Having multiple options allows you to select an appropriate hardware configuration for the expected workload. The following six series each has various sizes available, the details of which are fully described in the Azure portal when you choose the option to select your VM size.
+There are several series, or 'families,' of virtual machine sizes that you can choose. Each series is a combination of memory, CPU, and storage that meets certain requirements. For example, the series that are compute optimized have a higher CPU-to-memory ratio. Having multiple options allows you to select an appropriate hardware configuration for the expected workload. The following categories each have various sizes available, the details of which are fully described in the Azure portal when you choose the option to select your VM size.
 
 [General purpose](/azure/virtual-machines/sizes/overview) - These VMs provide a balanced ratio of CPU to memory. This VM class is ideal for testing and development, small to medium-sized database servers, and web servers with a low to medium amount of traffic.
 
 [Compute optimized](/azure/virtual-machines/sizes/overview) - Compute optimized VMs have a high CPU-to-memory ratio and are good for web servers with a medium amount of traffic, network appliances, batch processes, and application servers. These VMs can also support machine learning workloads that can't benefit from GPU-based VMs.
 
-[Memory optimized](/azure/virtual-machines/sizes/overview) - These VMs provide a high memory-to-CPU ratio. These VMs cover a broad range of CPU and memory options (all the way up to 4 TB of RAM) and are well suited for most database workloads.
+[Memory optimized](/azure/virtual-machines/sizes/overview) - These VMs provide a high memory-to-CPU ratio. These VMs cover a broad range of CPU and memory options and are well suited for most database workloads.
 
 [Storage optimized](/azure/virtual-machines/sizes/overview) - Storage optimized VMs provide fast, local, NVMe storage that is ephemeral. They're good candidates for scale-out data workloads such as Cassandra. It's possible to use them with SQL Server; however, since the storage is ephemeral, you need to ensure you configure data protection using a feature like Always On Availability Groups or Log Shipping.
 
@@ -109,4 +109,3 @@ When you provision an Azure virtual machine running SQL Server, you can also con
 For more information about the SQL Server settings available when creating a virtual machine, see [Provision SQL Server on Azure VM (Azure portal)](/azure/azure-sql/virtual-machines/windows/create-sql-vm-portal).
 
 ::: zone-end
-

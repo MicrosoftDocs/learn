@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="429" viewBox="0 0 1024 429" role="img" aria-labelledby="outcome-title"
+     font-family="Segoe UI, Arial, sans-serif" fill="#172b3b">
+  <title id="outcome-title">Diagram that shows how to verify a patch run after a cancellation request and when to hold later waves.</title>
+  <defs>
+    <!-- Azure-Icons: compute/00195-icon-service-Maintenance-Configuration.svg -->
+    <symbol id="maintenance" viewBox="0 0 18 18">
+      <defs>
+        <radialGradient id="clock" cx="5.614" cy="6.147" r="7.443" gradientTransform="translate(1.878 1.801) scale(.944)" gradientUnits="userSpaceOnUse">
+          <stop offset=".183" stop-color="#5ea0ef"/><stop offset=".555" stop-color="#5c9fee"/><stop offset=".689" stop-color="#559ced"/><stop offset=".785" stop-color="#4a97e9"/><stop offset=".862" stop-color="#3990e4"/><stop offset=".928" stop-color="#2387de"/><stop offset=".985" stop-color="#087bd6"/><stop offset="1" stop-color="#0078d4"/>
+        </radialGradient>
+        <radialGradient id="pin" cx="6.45" cy="6.92" r="1.041" gradientTransform="translate(1.124 1.09) scale(.943)" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#7f7f7f"/><stop offset="1" stop-color="#5e5e5e"/>
+        </radialGradient>
+      </defs>
+      <circle cx="7.18" cy="7.607" r="7.03" fill="url(#clock)"/>
+      <circle cx="7.208" cy="7.607" r="6.121" fill="#fff"/>
+      <path d="M7.038 11.73h.338v1.05h-.338zm-3.7-7.75l.24-.24.742.742-.24.24zm.052 7.2l.742-.742.24.24-.742.742zM1.945 7.43h1.05v.338h-1.05zm7.8 2.054L7.957 7.706a.43.43 0 0 0-.291-.123.411.411 0 0 0 .054-.2V2.858a.431.431 0 0 0-.43-.43h-.082a.431.431 0 0 0-.431.43v4.53a.431.431 0 0 0 .431.43h.048a.427.427 0 0 0 .035.555l1.78 1.777a.432.432 0 0 0 .608 0l.058-.058a.432.432 0 0 0 0-.608z" fill="#7a7a7a"/>
+      <circle cx="7.212" cy="7.596" r=".996" fill="url(#pin)"/>
+      <path d="M8.855 16.582l5.535-6.324a2.9 2.9 0 0 0 2.763-.875 2.691 2.691 0 0 0 .558-2.661l-1.465 1.645-1.567-.29-.52-1.487 1.466-1.62a2.866 2.866 0 0 0-2.643.885 2.647 2.647 0 0 0-.54 2.651l-5.9 6.745a1.309 1.309 0 0 0 1.97 1.724z" fill="#949494"/>
+    </symbol>
+    <marker id="tip" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#466a81"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1024" height="429" fill="#ffffff"/>
+  <text x="32" y="47" font-size="29" font-weight="600">What happened after the cancellation request?</text>
+  <g id="history">
+    <rect x="32" y="72" width="350" height="105" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <use xlink:href="#maintenance" x="51" y="87" width="35" height="35"/>
+    <text x="99" y="112" font-size="21" font-weight="600">1. Identify the run</text>
+    <text x="52" y="140" font-size="17">Azure Update Manager &gt; History</text>
+    <text x="52" y="164" font-size="17">Match the correlation ID.</text>
+  </g>
+  <g id="per-vm-evidence">
+    <rect x="428" y="72" width="564" height="105" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <text x="448" y="108" font-size="21" font-weight="600">2. Record both results for each target VM</text>
+    <text x="448" y="140" font-size="17">Did installation start?</text>
+    <text x="448" y="164" font-size="17">Is the workload healthy?</text>
+  </g>
+  <g id="routes" fill="none" stroke="#466a81" stroke-width="2.25" stroke-linejoin="round" aria-hidden="true">
+    <path d="M383 125H424" marker-end="url(#tip)"/>
+    <path d="M710 178V197M242 197H733"/>
+    <path d="M242 197V213" marker-end="url(#tip)"/>
+    <path d="M733 197V213" marker-end="url(#tip)"/>
+  </g>
+  <g id="confirmed">
+    <rect x="32" y="217" width="420" height="122" rx="8" fill="#eff8f4" stroke="#96b9ac"/>
+    <text x="52" y="251" font-size="21" font-weight="600">Confirmed: Cancelled</text>
+    <text x="52" y="284" font-size="17">Only this occurrence is canceled.</text>
+    <text x="52" y="311" font-size="17">Future runs remain scheduled.</text>
+  </g>
+  <g id="unconfirmed">
+    <rect x="476" y="217" width="516" height="144" rx="8" fill="#fff8ef" stroke="#bc915a"/>
+    <text x="496" y="251" font-size="21" font-weight="600">Missed cutoff, failed request, or no confirmation</text>
+    <text x="496" y="283" font-size="18" font-weight="600">Hold later waves. Installation may still proceed.</text>
+    <text x="496" y="316" font-size="17">Alert the workload owner. Monitor the actual targets.</text>
+    <text x="496" y="343" font-size="17">Use the approved recovery procedure if needed.</text>
+  </g>
+  <g id="assignment-warning">
+    <rect x="32" y="379" width="960" height="35" rx="6" fill="#f4f7f9"/>
+    <text x="52" y="402" font-size="17">Deleting an assignment does not stop an installation already in progress.</text>
+  </g>
+</svg>

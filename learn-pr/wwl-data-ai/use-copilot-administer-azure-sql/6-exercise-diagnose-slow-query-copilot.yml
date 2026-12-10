@@ -3,8 +3,8 @@ uid: learn.wwl.use-copilot-administer-azure-sql.exercise-diagnose-slow-query-cop
 title: "Exercise: Diagnose a slow query and generate a fix with Copilot"
 metadata:
   title: "Exercise: Diagnose a Slow Query and Generate a Fix with Copilot"
-  description: "End-to-end exercise: use Copilot in the Azure SQL Database portal and GitHub Copilot in SSMS to identify a slow query, generate an index recommendation, validate it, and apply it."
-  ms.date: 06/02/2026
+  description: "Use GitHub Copilot in SSMS to investigate a slow query, generate an index recommendation, validate it against an execution plan and performance baseline, and test the change."
+  ms.date: 12/04/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit

@@ -6,9 +6,9 @@ The `OVER` clause can take the following arguments:
 
 - **`PARTITION BY`** – divides the query result set into different parts.
 - **`ORDER BY`** - defines the logical order of the rows of the result set.
-- **`ROWS`/`RANGE`** - limits the rows within the partition by specifying start and end points. If you specify `ORDER BY` without an explicit frame, the default is `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`. If you don't specify `ORDER BY`, the entire partition is used as the frame. This default behavior has an important implication for `LAST_VALUE`, covered later in the module.
+- **`ROWS`/`RANGE`** - limits the rows within the partition by specifying start and end points for functions that support a window frame. For these functions, if you specify `ORDER BY` without an explicit frame, the default is `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`. If the function permits you to omit `ORDER BY`, the entire partition is used as the frame when you omit it. This default behavior has an important implication for `LAST_VALUE`, covered later in the module.
 
-If you don't specify an argument to the `OVER` clause, the window functions will be applied on the entire result set.
+For functions that permit an empty `OVER` clause, `OVER()` applies the function to the entire result set. Functions such as `RANK` require `ORDER BY` within `OVER`.
 
 The following diagram shows the relationship between `SELECT`, `OVER`, and `PARTITION BY`:
 

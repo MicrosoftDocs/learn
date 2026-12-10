@@ -1,0 +1,51 @@
+### YamlMime:Module
+uid: learn.devrel.azure-virtual-machine-scale-set-recovery
+metadata:
+  title: "Azure Virtual Machine Scale Set Recovery"
+  description: "Stop a failed Azure virtual machine scale set rollout, restore the approved application release, and verify recovery on each VM and through the order queue."
+  ms.date: 11/27/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: module-standard-concept-based
+  ms.service: azure-virtual-machines
+  ai-usage: ai-assisted
+title: "Azure virtual machine scale set recovery"
+summary: |
+  Minutes before a flooring supplier's order cutoff, a new release of its quote application reaches the first of four virtual machines (VMs) in an Azure scale set. Azure reports that all four VMs are running, but the application on the updated VM fails its health check. Learn how to stop the rollout, restore the approved release, and confirm that every VM calculates the correct quote.
+abstract: |
+  After completing this module, you can:
+
+  - Compare what the scale-set model specifies with how each VM is configured and which application release it runs.
+  - Select a health signal that works with the orchestration mode and validate it before enabling automation.
+  - Contain a failed rollout, distinguish cancellation from rollback, and prove recovery.
+  - Choose a repair action based on state loss, grace periods, protection, and repair service state.
+  - Evaluate scaling decisions against capacity, cost, and concurrency limits.
+  - Use application results, not just a healthy portal summary, to decide when to close an incident.
+prerequisites: |
+  You should be familiar with the following concepts:
+
+  - Azure virtual machines, scale sets, and basic Linux service administration.
+  - Azure CLI commands and the use of health checks and metrics to monitor an application.
+
+  You don't need an Azure subscription to follow the worked incident.
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+- advanced
+roles:
+- administrator
+products:
+- azure-virtual-machines
+subjects:
+- infrastructure
+units:
+- learn.devrel.azure-virtual-machine-scale-set-recovery.introduction
+- learn.devrel.azure-virtual-machine-scale-set-recovery.compare-model-instance-state
+- learn.devrel.azure-virtual-machine-scale-set-recovery.distinguish-health-signals
+- learn.devrel.azure-virtual-machine-scale-set-recovery.restore-approved-release
+- learn.devrel.azure-virtual-machine-scale-set-recovery.select-repair-action
+- learn.devrel.azure-virtual-machine-scale-set-recovery.set-capacity-limits
+- learn.devrel.azure-virtual-machine-scale-set-recovery.confirm-incident-closure
+- learn.devrel.azure-virtual-machine-scale-set-recovery.knowledge-check
+- learn.devrel.azure-virtual-machine-scale-set-recovery.summary
+badge:
+  uid: learn.devrel.azure-virtual-machine-scale-set-recovery.badge

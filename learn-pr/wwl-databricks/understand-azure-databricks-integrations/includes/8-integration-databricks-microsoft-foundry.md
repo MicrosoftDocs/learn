@@ -1,54 +1,51 @@
-Azure Databricks and Microsoft Foundry serve complementary roles in modern AI and data architectures. Azure Databricks provides a platform for large-scale data engineering, transformation, and machine learning, while Microsoft Foundry offers tools for building and deploying AI agents and generative AI applications. Understanding how these platforms integrate helps you design solutions that combine enterprise data capabilities with conversational AI experiences.
+::: zone pivot="video"
 
-The integration between Azure Databricks and Microsoft Foundry uses the **Model Context Protocol (MCP)** to connect AI agents with data insights from Azure Databricks **Genie spaces**. This connection lets AI agents in Microsoft Foundry query data managed in Azure Databricks using natural language, without requiring direct database access or custom API development.
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=5498396c-edf0-47a7-b369-cf809e92ee9e]
 
-## What is the Azure Databricks connector in Microsoft Foundry
+> [!TIP]
+> See the **Text and images** tab for more details!
 
-Microsoft Foundry supports adding external tools and services to AI agents through standardized connectors. The **Azure Databricks Genie connector** appears as a tool option within Microsoft Foundry, enabling AI agents to access curated datasets and business intelligence insights from Azure Databricks.
+::: zone-end
 
-The connector works through Genie spaces, which are conversational interfaces built on top of Azure Databricks data. Domain experts configure these spaces with specific datasets, sample queries, and business terminology. When you add a Genie space as a tool in Microsoft Foundry, your AI agents gain the ability to answer questions about that data using natural language.
+::: zone pivot="text"
 
-With this connector, Microsoft Foundry agents don't query raw tables or write SQL directly. Instead, they interact with the preconfigured Genie space, which translates natural language questions into SQL queries and returns results. This approach provides a layer of abstraction that simplifies integration while maintaining data governance through the Genie space configuration.
+The retailer's engineering team builds an assistant in Microsoft Foundry that combines several capabilities. The Databricks integration lets that assistant use Genie analytics as a tool rather than requiring a separate copy of the sales data.
 
-The integration relies on the Model Context Protocol, an open standard that defines how AI agents communicate with external tools and data sources. Azure Databricks implements MCP through managed servers that expose Genie spaces, Unity Catalog functions, and other resources to compatible AI platforms. Microsoft Foundry acts as an MCP client, sending requests to the Azure Databricks MCP server and receiving structured responses.
+## What does Genie add to a Foundry agent?
 
-## How the integration works
+A Foundry agent manages a conversation and uses tools to perform tasks. The **Azure Databricks Genie tool** supplies an analytical capability backed by Databricks data and curated business context.
 
-The architecture involves three main components working together. **Microsoft Foundry** hosts the AI agent and manages user interactions. The **Azure Databricks MCP server** exposes Genie spaces as MCP-compatible tools. **Genie spaces** contain the curated data, metadata, and business logic that enable natural language querying.
+For the retailer, an assistant might combine product information from one tool with sales comparisons from Genie. The tools contribute different capabilities to a single conversation. Genie doesn't replace the agent, and the agent doesn't replace the Databricks analytical engine.
 
-:::image type="content" source="../media/foundry-data-flow.svg" alt-text="Diagram explaining how the integration between Azure Databricks and Microsoft Foundry works." border="false" lightbox="../media/foundry-data-flow.svg":::
+:::image type="content" source="../media/foundry-data-flow.svg" alt-text="Diagram showing a Foundry agent sending analytical requests through MCP to Databricks Genie." border="false" lightbox="../media/foundry-data-flow.svg":::
 
-When you connect a Genie space to a Microsoft Foundry agent, you specify connection details including your workspace hostname, Genie space ID, and authentication method. Microsoft Foundry uses these details to establish a secure connection to the Azure Databricks MCP server endpoint. The MCP server validates permissions and provides access to the specific Genie space you've configured.
+## What connects the agent to Databricks analytics?
 
-:::image type="content" source="../media/microsoft-foundry.svg" alt-text="Screenshot of Microsoft Foundry, connecting to a Genie workspace in Azure Databricks." border="false" lightbox="../media/microsoft-foundry.svg":::
+The integration uses **Model Context Protocol (MCP)**, a standard for communication between agents and tools. Foundry sends an analytical request to Genie and uses the returned result in its response.
 
-During runtime, when a user asks the AI agent a question, Microsoft Foundry determines whether to route that question to the Genie tool based on the agent's configuration and the question's context. If the Genie tool is invoked, Microsoft Foundry sends the question to the Azure Databricks MCP server. The Genie space processes the question, generates a SQL query, executes it against the underlying data, and returns the results to Microsoft Foundry. The AI agent then incorporates these results into its response to the user.
+The responsibilities remain distinct:
 
-Authentication occurs through **OAuth Identity Passthrough**, which means user identities flow from Microsoft Foundry to Azure Databricks. You can choose between **Managed** OAuth, which uses Microsoft Entra ID authentication, or **Custom** OAuth for other identity providers. Databricks recommends Managed OAuth for most scenarios. Each time the AI agent accesses the Genie space, Azure Databricks validates that the requesting identity has appropriate permissions to use that space.
+| Component | Main responsibility | Retail example |
+| --- | --- | --- |
+| Foundry agent | Manage the conversation and use relevant tools | Combine product context with a sales explanation |
+| Genie | Interpret analytical questions using curated business context | Compare net sales across periods |
+| Databricks | Process data and enforce source access | Query the authorized sales data |
 
-## When to use this integration
+MCP supplies the connection between capabilities. It doesn't define the retailer's sales metrics, make every answer correct, or grant access to restricted data.
 
-This integration enables several practical scenarios where combining conversational AI with enterprise data creates value. You can build **AI assistants** that answer business questions using live data from your lakehouse. Users interact with these assistants through natural language, and the assistants query Databricks data through Genie spaces to provide accurate, data-driven responses.
+## How does this relate to Copilot Studio and governance?
 
-For **self-service analytics**, business users can ask questions about data without learning SQL or understanding database schemas. The Genie space handles the complexity of translating questions into queries, while the Microsoft Foundry agent provides a conversational interface. This pattern works well when you want to extend data access beyond technical teams while maintaining governance through Genie space configuration.
+Both Foundry and Copilot Studio can consume Genie analytics. The difference in this module is where the agent is built and managed, not a requirement for each platform to own a separate sales dataset.
 
-You might use this integration to build **domain-specific assistants** for different parts of your organization. For example, a sales team assistant could connect to a Genie space configured with sales pipeline data, while a finance assistant connects to a different Genie space with financial metrics. Each assistant operates within its defined data scope, and you control what data each Genie space exposes.
+This illustrates **reuse of an analytical capability**: more than one agent experience can rely on curated Databricks analytics. The platform hosting the conversation and the platform answering the data question don't have to be the same.
 
-The integration also supports **multi-tool agents** that combine Databricks data insights with other capabilities. An AI agent in Microsoft Foundry might use the Genie connector to retrieve data, use another tool to perform calculations or predictions, and use additional tools to take actions based on the results. This orchestration happens within Microsoft Foundry's agent framework, while Azure Databricks provides the data foundation.
+Access to an agent and access to its underlying data are still separate. Databricks evaluates the identity used by the tool request. A conversational interface doesn't remove source permissions, and a shared application identity doesn't automatically represent each person using the assistant.
 
-## Key considerations
+## Which responsibility belongs to each platform?
 
-**Security and permissions** require attention at multiple levels. In Azure Databricks, you must enable the **Managed MCP Servers** preview feature in your workspace. Users who configure the connection in Microsoft Foundry need permissions to use the Genie space in Azure Databricks. The Genie space itself enforces permissions on the underlying data through Unity Catalog, so users can only access data they're authorized to see through the Genie space configuration.
+1. An assistant combines product information with a Genie sales comparison. Which component manages the conversation?
+2. Does using the same analytics from Foundry and Copilot Studio inherently require two copies of the sales tables?
 
-**Genie space setup** directly impacts the quality of responses your AI agent can provide. Domain experts should configure Genie spaces with relevant datasets, clear column descriptions, and sample queries that reflect common questions. The better configured your Genie space, the more effectively it can translate natural language questions into accurate SQL queries. Consider this as a one-time setup cost that improves the ongoing experience for all users.
+**Reasoning:** The Foundry agent manages the conversation and uses the tools' results. Both agent platforms can consume the analytical capability; a different conversation host doesn't inherently require a different copy of the data.
 
-Performance depends on both Microsoft Foundry and Azure Databricks. Questions that require complex queries or access large datasets take longer to process than simple lookups. The underlying SQL warehouse or compute resources in Azure Databricks affect query execution speed. Plan your compute capacity based on expected query patterns and user concurrency.
-
-The Genie API enforces a rate limit of **five questions per minute** when called from Microsoft Foundry. Design your agent prompts and user experience to avoid rapid sequential queries. If your scenario requires higher throughput, contact your Databricks account team to discuss options.
-
-The integration has **specific limitations** to consider. The Genie MCP server doesn't maintain conversation history when invoked as an MCP tool, so each question is processed independently. If your scenario requires multi-turn conversations with context, you might need to explore alternative integration patterns. Additionally, network access between Microsoft Foundry and your Azure Databricks workspace must be configured appropriately, considering any IP restrictions or private endpoints you've implemented.
-
-Cost considerations include both Microsoft Foundry and Azure Databricks components. Microsoft Foundry charges for agent usage and API calls. Azure Databricks charges for serverless SQL compute when Genie spaces execute queries. Genie uses serverless SQL compute to run, and pricing follows the standard Databricks SQL serverless pricing model. Evaluate your expected query volume and complexity to estimate costs accurately.
-
-> [!NOTE]
-> The feature is currently in **Public Preview**, which means it's suitable for development and testing but may undergo changes before general availability. Plan for potential updates to configuration requirements or functionality as the feature evolves. Monitor Azure Databricks release notes for updates that affect your implementation.
+::: zone-end

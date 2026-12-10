@@ -1,0 +1,48 @@
+### YamlMime:Module
+uid: learn.wwl.explore-sovereign-landing-zone
+metadata:
+  title: Explore Sovereign Landing Zone
+  description: Explore how Sovereign Landing Zone extends Azure landing zones with sovereignty controls, workload segmentation, implementation options, and ongoing posture visibility.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: module-standard-concept-based
+  ms.service: microsoft-sovereign-cloud
+  ai-usage: ai-assisted
+title: Explore Sovereign Landing Zone
+summary: Learn how to use Sovereign Landing Zone to apply workload-specific sovereignty controls, choose an implementation approach, and combine policy enforcement with Sovereign Control Panel posture visibility.
+abstract: |
+  By the end of this module, you're able to:
+  - Explain how Sovereign Landing Zone extends Azure Landing Zone.
+  - Describe sovereign workload management groups and their policy scopes.
+  - Map L1, L2, and L3 controls to workload sensitivity.
+  - Explain how Sovereign Control Panel and Sovereign Landing Zone support ongoing sovereignty assurance.
+  - Compare hub-and-spoke, Virtual WAN, and management-group-first implementation approaches.
+  - Use the Azure landing zone library as a foundation for repeatable sovereign governance.
+prerequisites: |
+  - Familiarity with Azure landing zones and management groups.
+  - Basic knowledge of Azure Policy and infrastructure as code.
+  - Familiarity with Microsoft Sovereign Cloud and workload data classification.
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+- intermediate
+roles:
+- solution-architect
+- administrator
+products:
+- azure
+subjects:
+- security
+- compliance
+- information-protection-governance
+units:
+- learn.wwl.explore-sovereign-landing-zone.introduction
+- learn.wwl.explore-sovereign-landing-zone.understand-sovereign-landing-zone
+- learn.wwl.explore-sovereign-landing-zone.understand-slz-controls-principles
+- learn.wwl.explore-sovereign-landing-zone.sovereign-control-panel-slz
+- learn.wwl.explore-sovereign-landing-zone.slz-implementation-options
+- learn.wwl.explore-sovereign-landing-zone.azure-landing-zone-library
+- learn.wwl.explore-sovereign-landing-zone.check
+- learn.wwl.explore-sovereign-landing-zone.summary
+badge:
+  uid: learn.wwl.explore-sovereign-landing-zone.badge

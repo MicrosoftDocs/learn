@@ -78,7 +78,9 @@ RECONFIGURE;
 
 ## Use OPENROWSET to access the Azure SQL database
 
-Use [OPENROWSET](/sql/t-sql/functions/openrowset-transact-sql) to connect to the `polybase2025test` database in Azure SQL Database and query the `SalesLT.Customer` table. You need to specify a provider. This example uses the MSOLEDBSQL provider, which is installed with SQL Server 2025. You also need to specify the SQL authentication `<user>` and `<password>`
+This `OPENROWSET` example uses OLE DB, not the PolyBase external data source. Install Microsoft OLE DB Driver 18 for SQL Server, whose provider name is `MSOLEDBSQL`, on the SQL Server host before running it. Allow the host's outbound connection in the Azure SQL logical server firewall. The external table in the next section uses PolyBase and the database scoped credential instead.
+
+Use [OPENROWSET](/sql/t-sql/functions/openrowset-transact-sql) to connect to the `polybase2025test` database in Azure SQL Database and query the `SalesLT.Customer` table. Specify the installed OLE DB provider and replace the SQL authentication `<user>` and `<password>` placeholders.
 
 ```sql
 SELECT

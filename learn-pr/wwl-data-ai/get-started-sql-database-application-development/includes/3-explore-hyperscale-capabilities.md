@@ -29,9 +29,6 @@ In addition to rapid scaling features, Hyperscale provides the following perform
 - Database restores are completed in minutes, rather than hours or days.
 - Overall performance is enhanced due to higher transaction log throughput and faster transaction commit times, regardless of data volumes.
 
-> [!NOTE]
-> To deploy a Hyperscale database in Azure SQL Database, see 
-
 ## Deploy an Azure SQL Database Hyperscale
 
 To deploy Azure SQL Database with the Hyperscale tier:
@@ -56,7 +53,7 @@ To deploy Azure SQL Database with the Hyperscale tier:
     :::image type="content" source="../media/3-create-button.png" alt-text="Screenshot of the review and create page when provisioning an Azure SQL Database Hyperscale.":::
 
 > [!NOTE]
-> After converting a database to Hyperscale, it isn't possible to revert it back to a regular Azure SQL Database. To learn more about Hyperscale limitations see, [known limitations for Hyperscale service tier](/azure/azure-sql/database/service-tier-hyperscale#known-limitations).
+> If you migrate an existing Azure SQL Database to Hyperscale, you can reverse migrate it to General Purpose within 45 days of the original migration. Databases created directly in Hyperscale aren't eligible. See [Reverse migrate from Hyperscale](/azure/azure-sql/database/reverse-migrate-from-hyperscale) for requirements and limitations.
 
 ## Connect to a read-only replica
 

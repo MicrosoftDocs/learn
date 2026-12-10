@@ -6,7 +6,7 @@ These features break down into a few families of features:
 
 Intelligent query processing includes features that improve existing workload performance with minimal implementation effort.
 
-To make workloads automatically eligible for intelligent query processing, change the applicable database compatibility level to 150 or higher. For SQL Server 2022 and Azure SQL, use compatibility level 160 to enable the full set of IQP features. For example:
+The required database compatibility level depends on the intelligent query processing feature. SQL Server 2017 features require level 140 or higher, and SQL Server 2019 features such as table variable deferred compilation require level 150 or higher. For SQL Server 2022, level 160 enables eligibility for the IQP features introduced with that release. For example:
 
 ```sql
 ALTER DATABASE [WideWorldImportersDW] SET COMPATIBILITY_LEVEL = 160;
@@ -20,7 +20,7 @@ Adaptive query processing includes many options that make query processing more 
 
 - **Interleaved Execution –** Currently this feature supports multi-statement table-valued functions (MSTVF). Prior to SQL Server 2017, MSTVFs used a fixed row estimate of either one or 100 rows, depending on the version SQL Server. This estimate could lead to suboptimal query plans if the function returned many more rows. An actual row count is generated from the MSTVF before the rest of the plan is compiled with interleaved execution.
 
-- **Memory Grant Feedback –** SQL Server generates a memory grant in the initial plan of the query, based on row count estimates from statistics. Severe data skew could lead to either over- or under-estimates of row counts, which can cause over-grants of memory that decrease concurrency, or under-grants, which can cause the query to spill data to tempdb. With Memory Grant Feedback, SQL Server detects these conditions and decreases or increases the amount of memory granted to the query to either avoid the spill or overallocation.
+- **Batch mode memory grant feedback –** SQL Server generates a memory grant in the initial plan of the query, based on row count estimates from statistics. Severe data skew could lead to either over- or under-estimates of row counts, which can cause over-grants of memory that decrease concurrency, or under-grants, which can cause the query to spill data to tempdb. With batch mode memory grant feedback, SQL Server detects these conditions and decreases or increases the amount of memory granted to the query to either avoid the spill or overallocation.
 
 These features are automatically enabled under compatibility level 140 or higher and require no other changes to enable.
 

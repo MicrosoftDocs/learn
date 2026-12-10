@@ -1,5 +1,8 @@
 Microsoft Purview is a unified data governance service that helps you manage and govern your on-premises, multicloud, and software-as-a-service (SaaS) data. Create a holistic, up-to-date map of your data landscape with automated data discovery, sensitive data classification, and end-to-end data lineage. Enable data curators to manage and secure your data estate. Empower data consumers to find valuable, trustworthy data.
 
+> [!IMPORTANT]
+> The Microsoft Purview data governance capabilities described in this unit are being retired. New data governance accounts can no longer be created, and existing capabilities remain in maintenance mode through November 12, 2027. Microsoft Purview data security and compliance capabilities aren't affected. The following procedures apply to existing classic data governance accounts. See the [Azure SQL Database scan guidance and retirement notice](/purview/register-scan-azure-sql-database).
+
 ## How it works
 
 Microsoft Purview automates data discovery by providing data scanning and classification as a service for assets across your data estate. Metadata and descriptions of discovered data assets are integrated into a holistic map of your data estate. Atop this map, there are purpose-built apps that create environments for data discovery, access management, and insights about your data landscape.
@@ -34,7 +37,7 @@ Make data easy to find using familiar business and technical search terms, inclu
 
 ### Get an overview of sensitive data
 
-Microsoft Purview provides a comprehensive view of your data management operations with Data Insights (in preview), including the following capabilities:
+For existing classic accounts, the Microsoft Purview Data Estate Insights application provides a comprehensive view of your data management operations, including the following capabilities:
 
 - View your entire data domain and its distribution by asset dimension, such as source type, classification, and file size.
 - Receive status updates on the number of scans that passed, failed, or canceled.
@@ -47,9 +50,9 @@ Microsoft Purview provides a comprehensive view of your data management operatio
 Before you get started with Microsoft Purview, ensure the following requirements are met:
 
 - Access to Microsoft Azure with a development or production subscription.
-- Ability to create Azure resources including Microsoft Purview.
+- Ability to manage the required Azure resources and an existing Microsoft Purview data governance account.
 - Access to data sources such as Azure Data Lake Storage or Azure SQL in test, development, or production environments.
-    - For Data Lake Storage, the required role to scan is **Reader**.
+    - For Azure Data Lake Storage Gen2, the scanning identity needs **Storage Blob Data Reader** access or equivalent filesystem permissions.
     - For Azure SQL, the identity must be able to query tables for sampling of classifications.
 - Access to Microsoft Defender for Cloud or ability to collaborate with Defender for Cloud Admin for data labeling.
 - An active Microsoft Purview account.
@@ -184,9 +187,9 @@ Microsoft Purview supports data lineage from Azure SQL Database. At the time of 
 1. Sign in to Azure SQL Database with Microsoft Entra account and assign proper permission (for example: **db_owner**) to Purview Managed identity. Use below example SQL syntax to create user and grant permission by replacing *purview-account* with your account name.
 
     ```sql
-    CREATE user <purview-account> FROM EXTERNAL PROVIDER
+    CREATE USER [<purview-account>] FROM EXTERNAL PROVIDER;
     GO
-    EXEC sp_addrolemember 'db_owner', <purview-account> 
+    ALTER ROLE db_owner ADD MEMBER [<purview-account>];
     GO
     ```
 

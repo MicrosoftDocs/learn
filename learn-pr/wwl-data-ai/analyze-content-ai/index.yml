@@ -23,8 +23,8 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/analyze-content-ai/index.yml
   title: Create a multimodal analysis solution with Azure Content Understanding 
   description: Use Azure Content Understanding for multimodal content analysis and information extraction.
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.date: 10/16/2026
   ms.service: microsoft-foundry
   ms.topic: module-standard-task-based

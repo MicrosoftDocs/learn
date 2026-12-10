@@ -4,8 +4,8 @@ title: Understand the Azure Language MCP server
 metadata:
   title: Understand the Azure Language MCP server
   description: Learn about the Model Context Protocol and the text analysis capabilities exposed by the Azure Language MCP server.
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.date: 10/16/2026
   ms.topic: unit
   ai-usage: ai-generated

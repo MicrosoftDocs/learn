@@ -1,0 +1,81 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-risk-resilience-framework.check
+title: Module assessment
+metadata:
+  title: Module assessment
+  description: Assess your understanding of sovereignty risk scoring, controls, continuity, assurance, and deployment decisions.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+  ai-usage: ai-generated
+durationInMinutes: 6
+quiz:
+  title: Check what you learned
+  questions:
+  - content: A scenario has service, compliance, trust, and recovery complexity impact scores of 5, 4, 4, and 3. Using the unweighted average and a likelihood of 3, what is its risk rating under the example thresholds?
+    choices:
+    - content: 16, Critical.
+      isCorrect: false
+      explanation: Incorrect. Sixteen is the sum of the impact scores, not the average multiplied by likelihood.
+    - content: 12, High.
+      isCorrect: true
+      explanation: Correct. The average impact is 4. Multiplying by likelihood 3 gives 12, within the example High range of 9 to 15.
+    - content: 4, Medium.
+      isCorrect: false
+      explanation: Incorrect. Four is the average impact alone. The risk rating also includes likelihood.
+  - content: A high-risk privileged operator scenario is tracked in a compliance dashboard, but access approvals and session evidence are missing. What should the team do?
+    choices:
+    - content: Treat the dashboard as sufficient proof that the risk is controlled.
+      isCorrect: false
+      explanation: Incorrect. Reporting doesn't replace access workflow controls or evidence that those controls operated.
+    - content: Map the risk only to residency controls.
+      isCorrect: false
+      explanation: Incorrect. Residency addresses data location, not privileged operator access governance.
+    - content: Map it primarily to operator oversight, with access controls, supporting governance, an owner, and verifiable evidence.
+      isCorrect: true
+      explanation: Correct. The primary domain should address the scenario directly, and supporting controls and evidence make mitigation traceable.
+  - content: Application failover succeeds, but the recovery environment shares an untested identity and key service failure domain. What remains unresolved?
+    choices:
+    - content: Control-plane dependency and concentration risk.
+      isCorrect: true
+      explanation: Correct. Sovereign recovery must restore identity, key governance, and other required controls as well as application traffic.
+    - content: Only the application's visual design.
+      isCorrect: false
+      explanation: Incorrect. The unresolved issue affects the workload's ability to recover with sovereign controls intact.
+    - content: Nothing, because traffic recovery proves sovereign resilience.
+      isCorrect: false
+      explanation: Incorrect. Availability alone doesn't demonstrate control integrity or safe degraded operation.
+  - content: Services recover after a major incident, but emergency approval records and privileged access traces are incomplete. What is the most defensible conclusion?
+    choices:
+    - content: Close the incident because uptime is restored.
+      isCorrect: false
+      explanation: Incorrect. Closure requires both recovery and verification of sovereign control and evidence requirements.
+    - content: Assurance is incomplete; address the evidence gaps and review residual risk.
+      isCorrect: true
+      explanation: Correct. The evidence pack must support governed decisions and control effectiveness, not only technical recovery.
+    - content: Evidence is unnecessary if the technical root cause is known.
+      isCorrect: false
+      explanation: Incorrect. Root cause analysis doesn't replace approval, access, exception, and recovery evidence.
+  - content: A workload requires local infrastructure and operational control but doesn't require sustained disconnection. Which deployment should the team evaluate first against those unmet controls?
+    choices:
+    - content: Disconnected infrastructure without reviewing its dependencies or operational costs.
+      isCorrect: false
+      explanation: Incorrect. Disconnection is justified by requirements, not by a preference for maximum restriction.
+    - content: One public cloud model for every workload regardless of requirements.
+      isCorrect: false
+      explanation: Incorrect. Deployment decisions must address each workload's mandatory controls.
+    - content: Connected Sovereign Private Cloud, documenting residual risks and escalation triggers.
+      isCorrect: true
+      explanation: Correct. Evaluate the minimum sufficient model for the stated local control requirement and escalate only if further mandates remain unmet.
+  - content: What output best demonstrates completion of an applied sovereignty risk workshop?
+    choices:
+    - content: A decision package with scored scenarios, mapped controls, residual risks, owners, and an executive recommendation.
+      isCorrect: true
+      explanation: Correct. The workshop should produce evidence-backed decisions and explicit accountability for mitigation and risk acceptance.
+    - content: A vendor comparison without workload requirements.
+      isCorrect: false
+      explanation: Incorrect. Feature comparisons don't establish scenario severity, required controls, or accepted residual risk.
+    - content: An architecture diagram without scoring or evidence references.
+      isCorrect: false
+      explanation: Incorrect. Architecture is only part of the decision; scoring, controls, evidence, and ownership are also required.

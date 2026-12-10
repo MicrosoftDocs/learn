@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="444" viewBox="0 0 1024 444" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif" fill="#172c3c">
+  <title id="title">Diagram that shows a pilot laptop using CDP to retrieve the root's signed CRL and AIA to retrieve the root certificate.</title>
+  <rect width="1024" height="444" fill="#ffffff" />
+  <defs>
+    <marker id="head" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#486174" />
+    </marker>
+    <symbol id="certificate" data-source="CnE_Enterprise/Certificate.svg" viewBox="187 130 446 408"><path fill="#2A3282" d="M382.9,379.5H234.6c-7.7,0-13.7-6-13.7-13.7V212.4h42.8v-42h275.1c7.7,0,13.7,6,13.7,13.7v1.7     c6.9,1.7,14.6,5.1,21.4,7.7v-10.3c0-18.9-15.4-35.1-35.1-35.1H251.8l-51.4,52.3v165.4c0,18.9,15.4,35.1,35.1,35.1h161.1     C390.6,394.1,386.3,387.3,382.9,379.5z" /><path fill="#2A3282" d="M507.4,3166.4l51.4,77.1l-48-12.9l-13.7,38.6l-51.4-68.6l-38.6,68.6l-18-41.1l-48,12.9l47.1-81.4      c0,0,12.9,22.3,59.1,22.3C494.5,3181.8,507.4,3166.4,507.4,3166.4z" transform="translate(59.286,-2749.37) translate(1.9875,4.54747E-013)" /><path fill="#2A3282" d="M447.9,3165.5c-45.4,0-82.3-36.8-82.3-81.4c0-44.6,36.8-81.4,82.3-81.4s82.3,36.8,82.3,81.4      C529.4,3128.7,493.4,3165.5,447.9,3165.5z M447.9,3020.7c-35.1,0-64.3,28.3-64.3,63.4s29.1,63.4,64.3,63.4s64.3-28.3,64.3-63.4      S483.1,3020.7,447.9,3020.7z" transform="translate(59.286,-2749.37) translate(5.3475,-13.3447)" /><path fill="#2A3282" d="M452.9,3203.5c-69.4,0-126-55.7-126-124.3s56.6-124.3,126-124.3s126,55.7,126,124.3      C578.9,3146.9,522.3,3203.5,452.9,3203.5z M452.9,2973c-59.1,0-108,48-108,106.3c0,58.3,48,106.3,108,106.3s108-48,108-106.3      C560.9,3020.1,512.9,2973,452.9,2973z" transform="translate(59.286,-2749.37) translate(-5.79536E-014,-8.08875)" /></symbol>
+    <symbol id="laptop" data-source="CnE_Enterprise/Laptop computer.svg" viewBox="164 155 465 302"><path fill="#2A3282" d="M579.7,383.7c0-189.7,0-189.7,0-189.7c0-9.4-8.6-24.9-18.9-24.9c-23.2,0-328.7,0-328.7,0   c-10.3,0-20.6,15.5-20.6,24.9c0,189.7,0,189.7,0,189.7c-36.9,39.5-35.2,39.5-35.2,39.5c0,11.2,10.3,19.7,23.2,19.7   c394,0,394,0,394,0c12.9,0,23.2-9.4,23.2-19.7L579.7,383.7L579.7,383.7L579.7,383.7z M426.9,426.6c-68.7,0-68.7,0-68.7,0   c-3.4,0-6.9-1.7-6.9-3.4c7.7-12.9,7.7-12.9,7.7-12.9c0-1.7,2.6-2.6,6-2.6c54.9,0,54.9,0,54.9,0c2.6,0,5.2,0.9,5.2,2.6   c8.6,12.9,8.6,12.9,8.6,12.9C433.8,425.7,430.3,426.6,426.9,426.6L426.9,426.6z M563.4,382.8c-338.2,0-335.6,0-335.6,0   c0-187.1,0-187.1,0-187.1c0-4.3,4.3-10.3,9.4-10.3c319.3,0,317.6,0,317.6,0c5.2,0,8.6,6,8.6,10.3V382.8L563.4,382.8L563.4,382.8   L563.4,382.8z" /></symbol>
+  </defs>
+  <text x="32" y="43" font-size="29" font-weight="600">How pilot laptops use CDP and AIA</text>
+  <text x="32" y="71" font-size="17">Set both URLs on the offline root before signing. Certificates already issued keep their original URLs.</text>
+
+  <g id="certificate-heading">
+    <use x="34" y="99" width="43" height="43" xlink:href="#certificate" aria-hidden="true" />
+    <text x="90" y="128" font-size="21" font-weight="600">Issuing CA certificate</text>
+  </g>
+  <g id="client-heading">
+    <use x="542" y="99" width="43" height="43" xlink:href="#laptop" aria-hidden="true" />
+    <text x="600" y="117" font-size="21" font-weight="600">Pilot laptop</text>
+    <text x="600" y="141" font-size="16" fill="#385a69">Reads from http://pki.contoso.example/pilot/</text>
+  </g>
+
+  <g id="cdp-extension">
+    <rect x="32" y="158" width="426" height="68" rx="8" fill="#f3f8fc" stroke="#8daec9" />
+    <text x="50" y="185" font-size="20" font-weight="600">CRL Distribution Point (CDP)</text>
+    <text x="50" y="210" font-size="15">&lt;CaName&gt;&lt;CRLNameSuffix&gt;.crl</text>
+  </g>
+  <line x1="469" y1="192" x2="528" y2="192" stroke="#486174" stroke-width="2" marker-end="url(#head)" />
+  <g id="cdp-file">
+    <rect x="540" y="158" width="452" height="68" rx="8" fill="#eff9f7" stroke="#83b5af" />
+    <text x="558" y="185" font-size="20" font-weight="600">Root's signed base CRL</text>
+    <text x="558" y="210" font-size="16">Check whether the issuing CA certificate was revoked.</text>
+  </g>
+
+  <g id="aia-extension">
+    <rect x="32" y="242" width="426" height="68" rx="8" fill="#f3f8fc" stroke="#8daec9" />
+    <text x="50" y="269" font-size="20" font-weight="600">Authority Information Access (AIA)</text>
+    <text x="50" y="294" font-size="15">&lt;ServerDNSName&gt;_&lt;CaName&gt;&lt;CertificateName&gt;.crt</text>
+  </g>
+  <line x1="469" y1="276" x2="528" y2="276" stroke="#486174" stroke-width="2" marker-end="url(#head)" />
+  <g id="aia-file">
+    <rect x="540" y="242" width="452" height="68" rx="8" fill="#eff9f7" stroke="#83b5af" />
+    <text x="558" y="269" font-size="20" font-weight="600">Root's public certificate</text>
+    <text x="558" y="294" font-size="16">Build the chain. Downloading the root does not grant trust.</text>
+  </g>
+
+  <line x1="32" y1="332" x2="992" y2="332" stroke="#c3d6e5" stroke-width="1" />
+  <g id="local-output">
+    <text x="32" y="361" font-size="16" font-weight="600">Local output</text>
+    <text x="175" y="361" font-size="16">Write the CRL to CertEnroll. Advertise HTTP for retrieval, not as a write destination.</text>
+  </g>
+  <g id="optional-ldap">
+    <text x="32" y="396" font-size="16" font-weight="600">Optional LDAP</text>
+    <text x="175" y="396" font-size="16">Set DSConfigDN to the forest configuration DN. Include the LDAP CDP in issued certificates</text>
+    <text x="175" y="420" font-size="16">and in CRLs for manual AD publication. Skip this for the HTTP-only pilot.</text>
+  </g>
+</svg>

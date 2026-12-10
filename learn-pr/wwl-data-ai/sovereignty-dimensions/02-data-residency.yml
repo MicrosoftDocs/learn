@@ -1,0 +1,39 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-dimensions.data-residency
+title: Explore data residency and data sovereignty
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Explore data residency and data sovereignty
+  description: Distinguish data location from broader sovereignty requirements and identify relevant control domains.
+  ms.date: 11/16/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 6
+content: |
+  [!include[](includes/02-data-residency.md)]
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: A bank stores its database in an approved region but has no evidence of privileged access approvals. Which conclusion best reflects its sovereignty posture?
+    choices:
+    - content: Region selection establishes control over both data location and privileged access.
+      isCorrect: false
+      explanation: Location controls don't establish who can access data or how access is approved.
+    - content: Residency addresses location, but access governance and evidence still need assessment.
+      isCorrect: true
+      explanation: Residency is one component of sovereignty; access authority and auditability require separate controls.
+    - content: Access evidence matters only when the bank uses disconnected private infrastructure.
+      isCorrect: false
+      explanation: Access governance applies to sensitive workloads in public, private, and partner environments.
+  - content: A team uses an eligible EU Data Boundary service for sensitive records. Which review best supports its residency decision?
+    choices:
+    - content: Verify the service configuration, covered data categories, and documented transfer exceptions.
+      isCorrect: true
+      explanation: EU Data Boundary commitments depend on service scope, configuration, data categories, and limited transfer circumstances.
+    - content: Verify the users' sign-in locations and apply them to all data categories.
+      isCorrect: false
+      explanation: Sign-in location doesn't determine a service's storage, processing, or transfer behavior.
+    - content: Verify the primary database region and apply it to every supporting service.
+      isCorrect: false
+      explanation: Backups, logs, support data, and other services need their own scope and configuration review.

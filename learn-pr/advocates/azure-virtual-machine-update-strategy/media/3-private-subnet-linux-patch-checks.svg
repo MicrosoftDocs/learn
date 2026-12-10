@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1024" height="396" viewBox="0 0 1024 396" role="img" aria-labelledby="patch-checks-title"
+     font-family="Segoe UI, Arial, sans-serif" fill="#172b3b">
+  <title id="patch-checks-title">Diagram that shows the outbound routes a private VM needs for patching and the checks to run inside a Linux guest.</title>
+  <defs>
+    <!-- Azure-Icons: compute/10021 Virtual Machine and networking/10061 Virtual Networks. -->
+    <linearGradient id="screen" x1="8.88" y1="12.21" x2="8.88" y2=".21" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0078d4"/><stop offset=".82" stop-color="#5ea0ef"/>
+    </linearGradient>
+    <linearGradient id="stand" x1="8.88" y1="16.84" x2="8.88" y2="12.21" gradientUnits="userSpaceOnUse">
+      <stop offset=".15" stop-color="#ccc"/><stop offset="1" stop-color="#707070"/>
+    </linearGradient>
+    <symbol id="vm" viewBox="0 0 18 18">
+      <rect x="-.12" y=".21" width="18" height="12" rx=".6" fill="url(#screen)"/>
+      <polygon points="11.88 4.46 11.88 7.95 8.88 9.71 8.88 6.21 11.88 4.46" fill="#50e6ff"/>
+      <polygon points="11.88 4.46 8.88 6.22 5.88 4.46 8.88 2.71 11.88 4.46" fill="#c3f1ff"/>
+      <polygon points="8.88 6.22 8.88 9.71 5.88 7.95 5.88 4.46 8.88 6.22" fill="#9cebff"/>
+      <polygon points="5.88 7.95 8.88 6.21 8.88 9.71 5.88 7.95" fill="#c3f1ff"/>
+      <polygon points="11.88 7.95 8.88 6.21 8.88 9.71 11.88 7.95" fill="#9cebff"/>
+      <path d="M12.49,15.84c-1.78-.28-1.85-1.56-1.85-3.63H7.11c0,2.07-.06,3.35-1.84,3.63a1,1,0,0,0-.89,1h9A1,1,0,0,0,12.49,15.84Z" fill="url(#stand)"/>
+    </symbol>
+    <linearGradient id="net1" x1="9.88" y1="8.59" x2="11.52" y2="10.23" gradientTransform="translate(2.03 -.4) rotate(-.08)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#86d633"/><stop offset="1" stop-color="#5e9624"/>
+    </linearGradient>
+    <linearGradient id="net2" x1="6.18" y1="8.59" x2="7.81" y2="10.23" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#86d633"/><stop offset="1" stop-color="#5e9624"/>
+    </linearGradient>
+    <linearGradient id="net3" x1="2.48" y1="8.59" x2="4.11" y2="10.23" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#86d633"/><stop offset="1" stop-color="#5e9624"/>
+    </linearGradient>
+    <symbol id="vnet" viewBox="0 0 18 18">
+      <circle cx="12.74" cy="8.99" r="1.16" fill="url(#net1)"/><circle cx="9.04" cy="9" r="1.16" fill="url(#net2)"/><circle cx="5.34" cy="9" r="1.16" fill="url(#net3)"/>
+      <path d="M2.61,7.28h.94a.3.3,0,0,1,.3.3v6.94a.6.6,0,0,1-.6.6H2.31a0,0,0,0,1,0,0V7.58a.3.3,0,0,1,.3-.3Z" transform="translate(13.18 16.93) rotate(134.92)" fill="#50e6ff"/>
+      <path d="M2.56,2.91H3.5a.3.3,0,0,1,.3.3v7.43a0,0,0,0,1,0,0H2.86a.6.6,0,0,1-.6-.6V3.21a.3.3,0,0,1,.3-.3Z" transform="translate(5.66 -.16) rotate(44.92)" fill="#1490df"/>
+      <path d="M14.15,7.28h.94a.6.6,0,0,1,.6.6v6.94a.3.3,0,0,1-.3.3h-.94a.3.3,0,0,1-.3-.3V7.28a0,0,0,0,1,0,0Z" transform="translate(12.32 -7.28) rotate(45.08)" fill="#50e6ff"/>
+      <path d="M14.81,2.91h.94a0,0,0,0,1,0,0v7.43a.3.3,0,0,1-.3.3H14.5a.3.3,0,0,1-.3-.3V3.51a.6.6,0,0,1,.6-.6Z" transform="translate(30.36 .99) rotate(135.08)" fill="#1490df"/>
+    </symbol>
+    <marker id="out" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#286792"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1024" height="396" fill="#ffffff"/>
+  <text x="32" y="49" font-size="29" font-weight="600">Patching from a private subnet</text>
+  <text x="32" y="90" font-size="21" font-weight="600">1. Verify outbound access</text>
+  <g id="guest">
+    <rect x="32" y="124" width="245" height="96" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <use xlink:href="#vm" x="51" y="138" width="36" height="36"/>
+    <text x="101" y="166" font-size="21" font-weight="600">Target VM</text>
+    <text x="52" y="197" font-size="17">No public inbound ports</text>
+  </g>
+  <g id="route">
+    <rect x="327" y="124" width="279" height="96" rx="8" fill="#f3f8fc" stroke="#a9c2d5"/>
+    <use xlink:href="#vnet" x="346" y="138" width="36" height="36"/>
+    <text x="396" y="166" font-size="21" font-weight="600">Private subnet</text>
+    <text x="347" y="197" font-size="17">Confirm the outbound route</text>
+  </g>
+  <g id="source">
+    <rect x="678" y="107" width="314" height="54" rx="8" fill="#f3f9f7" stroke="#99bcae"/>
+    <text x="835" y="141" text-anchor="middle" font-size="19" font-weight="600">Approved update source</text>
+  </g>
+  <g id="endpoints">
+    <rect x="678" y="183" width="314" height="54" rx="8" fill="#f3f9f7" stroke="#99bcae"/>
+    <text x="835" y="217" text-anchor="middle" font-size="19" font-weight="600">Azure agent endpoints</text>
+  </g>
+  <g id="connectors" fill="none" stroke="#286792" stroke-width="2.25" stroke-linejoin="round" aria-hidden="true">
+    <path d="M278 172H323" marker-end="url(#out)"/>
+    <path d="M607 172H642M642 134V210"/>
+    <path d="M642 134H674" marker-end="url(#out)"/>
+    <path d="M642 210H674" marker-end="url(#out)"/>
+  </g>
+  <g id="linux">
+    <rect x="32" y="261" width="960" height="111" rx="8" fill="#f6f7fa" stroke="#c6d0da"/>
+    <text x="52" y="295" font-size="21" font-weight="600">2. Inspect the Linux guest</text>
+    <text x="52" y="326" font-size="17">Supported distribution and image</text>
+    <text x="52" y="351" font-size="17">Package-manager errors</text>
+    <text x="398" y="326" font-size="17">Service state (systemd)</text>
+    <text x="398" y="351" font-size="17">Distribution-specific reboot indicators</text>
+    <text x="741" y="326" font-size="17" font-weight="600">Windows service and registry</text>
+    <text x="741" y="351" font-size="17" font-weight="600">checks aren't substitutes.</text>
+  </g>
+</svg>

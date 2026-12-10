@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.azure-virtual-machine-update-strategy.summary
+metadata:
+  title: "Summary"
+  description: "Review the evidence needed to approve a patch wave and consult the supporting Azure documentation."
+  ms.date: 11/30/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Summary"
+durationInMinutes: 2
+content: |
+  [!include[](includes/10-summary.md)]

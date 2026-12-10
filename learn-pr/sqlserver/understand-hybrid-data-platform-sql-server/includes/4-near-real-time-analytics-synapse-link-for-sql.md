@@ -6,7 +6,7 @@ Mirroring in Microsoft Fabric represents a modern approach to hybrid analytics, 
 
 Mirroring in Fabric is a low-latency, low-cost replication solution that continuously replicates data from SQL Server into OneLake, Microsoft Fabric's unified data lake. SQL Server 2025 uses the built-in [Fabric mirroring change feed](/fabric/mirroring/sql-server?azure-portal=true) feature to efficiently track and replicate data changes, and requires Azure Arc connectivity via the Azure Extension for SQL Server. (For SQL Server 2016 through 2022, mirroring uses the [Change Data Capture (CDC)](/sql/relational-databases/track-changes/about-change-data-capture-sql-server?azure-portal=true) feature instead.)
 
-Key capabilities include near real-time replication with minimal latency (typically within seconds), zero-copy integration where data is stored in OneLake's open [Delta Lake](/azure/databricks/delta/?azure-portal=true) format accessible by all Fabric workloads, and simplified management with no complex ETL pipelines to configure. The solution is cost-effective with no additional infrastructure costs and automatically handles schema evolution by synchronizing schema changes.
+Key capabilities include near real-time replication, a shared analytical copy in OneLake's open [Delta Lake](/azure/databricks/delta/?azure-portal=true) format, and simplified management without custom ETL pipelines. Replication latency and infrastructure requirements depend on the workload and connectivity. In SQL Server 2025, a DDL change restarts the affected table's snapshot and reseeds its data; review the [mirroring limitations](/fabric/mirroring/sql-server-limitations) before making schema changes.
 
 ## Explore the architecture
 
@@ -25,7 +25,7 @@ By mirroring SQL Server 2025 data into Microsoft Fabric, you gain access to an a
 
 ### Simplify hybrid architecture
 
-Fabric Mirroring eliminates many traditional hybrid data challenges. Replication is automatic with no pipelines to build or maintain, and there's no need for separate infrastructure like integration runtimes or [SQL Server Integration Services](/sql/integration-services/sql-server-integration-services?azure-portal=true) (SSIS) packages. Schema changes are detected and applied automatically, and you can leverage Fabric's security model with Microsoft Entra ID integration.
+Fabric Mirroring eliminates many traditional hybrid data challenges. Replication is automatic without custom [SQL Server Integration Services](/sql/integration-services/sql-server-integration-services?azure-portal=true) (SSIS) packages. A gateway can still be required for connectivity. Schema changes can trigger a new snapshot, and you can use Fabric's security model with Microsoft Entra ID integration.
 
 The solution minimizes impact on your source SQL Server while providing cost-effective storage optimized for analytics workloads. Analytics workloads don't compete with operational database resources, and Delta Lake provides automatic data optimization and compaction.
 
@@ -36,7 +36,7 @@ Understanding when to use different SQL Server 2025 hybrid features helps you ch
 | Feature | Primary Use Case | Latency | Best For |
 |---------|-----------------|---------|----------|
 | **Fabric Mirroring** | Real-time analytics and reporting | Seconds | Modern analytics, Power BI, data science |
-| **Managed Instance Link** | Disaster recovery and migration | Near-synchronous | Business continuity, cloud migration |
+| **Managed Instance Link** | Disaster recovery and migration | Depends on replication and commit mode | Business continuity, cloud migration |
 
 > [!TIP]
 > Many organizations use multiple hybrid features together. For example, use Fabric Mirroring for analytics, Azure SQL Managed Instance Link for disaster recovery, and Azure Arc for unified management.
@@ -48,9 +48,9 @@ Before setting up Fabric Mirroring for SQL Server 2025, ensure the following pre
 > [!IMPORTANT]
 > Fabric Mirroring for SQL Server 2025 is supported for on-premises instances only. It is currently not supported for SQL Server 2025 instances running in an Azure Virtual Machine or on Linux.
 
-To set up mirroring, navigate to the Microsoft Fabric portal and select or create a workspace with a Fabric capacity. In your workspace, select **+ New** > **Mirrored SQL Database** and choose **SQL Server** as the source type. Configure the connection with your server name, database name, authentication credentials, and gateway if needed for on-premises servers.
+To set up mirroring, open a workspace with a Fabric capacity in the Microsoft Fabric portal. Select **New item**, then **Mirrored SQL Server database**. Enter a name, select **Create**, and choose **SQL Server database** as the source. Configure the connection using the server, source database, credentials, and gateway.
 
-Select which tables from your database to replicate based on your analytics needs. Configure the mirroring settings including initial snapshot, continuous replication, and review estimated storage requirements. Finally, review the configuration summary and select **Create and start mirroring** to begin the process.
+Select the tables to replicate, then follow the final steps in the [SQL Server mirroring tutorial](/fabric/mirroring/sql-server-tutorial) to start and monitor replication.
 
 Once mirroring is configured, you can monitor replication status through the mirroring dashboard, view replicated data through SQL analytics endpoint or Spark, pause and resume mirroring as needed for maintenance, and benefit from automatic schema synchronization with built-in diagnostics and error reporting.
 
@@ -108,7 +108,7 @@ Security is critical in hybrid scenarios. Use Microsoft Entra ID for centralized
 
 ## Explore common use cases
 
-Organizations use Fabric Mirroring to create real-time operational dashboards showing business metrics for sales performance tracking, inventory monitoring, customer service metrics, and manufacturing operations without impacting production databases.
+Organizations use Fabric Mirroring to create near real-time dashboards for sales performance, inventory monitoring, customer service, and manufacturing. Change capture and initial snapshots still consume source resources, so monitor their impact on production workloads.
 
 The hybrid data lakehouse pattern combines operational SQL Server data with other data sources, merging transactional data with IoT sensor data, integrating on-premises data with cloud-based systems, and creating a unified view across multiple SQL Server instances.
 

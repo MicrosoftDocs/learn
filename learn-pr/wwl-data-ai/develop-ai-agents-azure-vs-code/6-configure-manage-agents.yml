@@ -6,8 +6,8 @@ metadata:
   title: Configure and Manage Agents in Visual Studio Code
   description: Learn how to configure agent properties, write instructions, and manage deployed agents.
   ms.date: 10/16/2026
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.topic: unit
   ai-usage: ai-generated
 durationInMinutes: 9

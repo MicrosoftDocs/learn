@@ -1,0 +1,17 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-open-source-portability.operational-portability-continuity-testing
+title: Operational portability and continuity testing
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Operational portability and continuity testing
+  description: Build operational runbooks that preserve portability under stress; Map dependencies that can block
+    continuity transitions; Define recovery pathways across sovereign deployment models; Establish a repeatable
+    portability drill program as a resilience control.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 7
+content: '[!include[](includes/07-operational-portability-continuity-testing.md)]
+
+  '

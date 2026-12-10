@@ -6,7 +6,7 @@ TDE protects data at rest and complies with various industry laws, regulations, 
 
 :::image type="content" source="../media/module-33-security-final-05-1.png" alt-text="Diagram showing the Transparent Data Encryption architecture.":::
 
-Databases created in Azure SQL Database after May 2017 have TDE enabled automatically. Databases created before May 2017 need TDE to be manually enabled. For Azure SQL Managed Instance, TDE is enabled by default for databases created after February 2019. Databases created before February 2019 need TDE to be manually enabled.
+New databases in Azure SQL Database have TDE enabled by default since May 2017. For Azure SQL Managed Instance, TDE is enabled by default for new databases since February 2019. Earlier databases might require TDE to be enabled manually. Databases created through restore, geo-replication, or database copy inherit the source database's encryption state.
 
 To enable TDE in an Azure SQL Database, edit the database in the Azure portal. From the **Transparent data encryption** pane, select to enable data encryption.
 
@@ -73,3 +73,6 @@ You can also take advantage of using a [user-assigned managed identity (UMI)](/a
 ## Azure disk encryption
 
 In addition to these SQL Server security features, Azure VMs include an extra layer of security, Azure Disk Encryption—a feature that helps protect and safeguard data and meet organization and compliance commitments. If you're using TDE, your data is protected by multiple layers of encryption with Azure Disk Encryption.
+
+> [!IMPORTANT]
+> Azure Disk Encryption retires on September 15, 2028. Use encryption at host for new VMs and plan migration for existing Azure Disk Encryption deployments. See [Managed disk encryption options](/azure/virtual-machines/disk-encryption-overview).

@@ -2,13 +2,14 @@
 uid: learn.wwl.understand-azure-databricks-integrations.integration-databricks-power-bi
 title: Understand integration with Power BI
 metadata:
-  title: Understand Integration with Power BI
-  description: Learn how Azure Databricks integrates with Power BI through Desktop connections, service publishing, and Unity Catalog orchestration for business intelligence and reporting.
-  ms.date: 10/02/2026
+  zone_pivot_groups: video-or-text
+  title: Understand integration with Power BI
+  description: Explain how Power BI uses Databricks data, how Import differs from DirectQuery, and where reporting access controls apply.
+  ms.date: 12/3/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit
   ai-usage: ai-generated
-durationInMinutes: 12
+durationInMinutes: 4
 content: |
   [!include[](includes/3-integration-databricks-power-bi.md)]

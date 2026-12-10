@@ -1,0 +1,71 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-encryption-confidential-computing.module-assessment
+title: Module assessment
+metadata:
+  title: Module assessment
+  description: Assess your understanding of sovereign key management, certificates, confidential computing, and secrets governance.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+  module_assessment: true
+  ai_generated_module_assessment: true
+durationInMinutes: 5
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: A workload requires stronger key custody assurance than its current CMK configuration, but it has no external-custody mandate. What should the team evaluate next?
+    choices:
+    - content: Move directly to External Key Management for every service.
+      isCorrect: false
+      explanation: EKM is a specialized choice for explicit external-custody mandates and introduces additional operational complexity.
+    - content: Evaluate Managed HSM against the workload's required assurance and service compatibility.
+      isCorrect: true
+      explanation: Managed HSM is the next option to evaluate when stronger custody assurance is needed. The decision still depends on workload requirements and supported services.
+    - content: Remove key governance because encryption is already enabled.
+      isCorrect: false
+      explanation: Encryption doesn't remove the need for ownership, access control, rotation, recovery, and evidence.
+  - content: A workload uses EKM to meet a contractual custody requirement. Which additional operational preparation addresses its external key-path dependency?
+    choices:
+    - content: Monitor the external key path, define failover and degraded-mode behavior, and test continuity runbooks.
+      isCorrect: true
+      explanation: EKM introduces a key-path dependency that requires monitoring, defined operational responsibilities, and tested disruption handling.
+    - content: Retain only the data residency configuration as evidence.
+      isCorrect: false
+      explanation: Residency evidence doesn't demonstrate key-path readiness, key operations, or continuity behavior.
+    - content: Assume that external custody eliminates availability risks.
+      isCorrect: false
+      explanation: External custody can affect availability and performance, so these impacts must be evaluated and tested.
+  - content: A team automates certificate renewal but hasn't defined what to do after a certificate is compromised. Which control is missing?
+    choices:
+    - content: A longer validity period for every certificate.
+      isCorrect: false
+      explanation: Longer validity doesn't address compromised certificates or provide an incident response process.
+    - content: A shared certificate for production and non-production.
+      isCorrect: false
+      explanation: Sharing certificates across environments doesn't establish governed revocation or appropriate workload-specific policy.
+    - content: A rapid revocation process, defined validation behavior, and retained incident evidence.
+      isCorrect: true
+      explanation: Certificate lifecycle governance must include revocation and incident response as well as issuance, renewal, and audit records.
+  - content: A sensitive analytics workload has residency controls and encryption at rest and in transit. Its risk assessment also identifies exposure during active processing. What should the team evaluate?
+    choices:
+    - content: Remove the existing controls and use confidential computing alone.
+      isCorrect: false
+      explanation: Confidential computing strengthens the control stack but doesn't replace residency or existing encryption and key governance.
+    - content: Supported confidential-compute options, attestation requirements, performance impact, and operational readiness.
+      isCorrect: true
+      explanation: Confidential computing protects data in use. Adoption requires supported services and SKUs, trust verification, and operational evaluation.
+    - content: Treat storage encryption as sufficient for every processing stage.
+      isCorrect: false
+      explanation: Encryption at rest doesn't by itself address data-in-use exposure.
+  - content: A team stores secrets centrally and enables confidential analytics. What evidence best demonstrates that its combined controls remain effective over time?
+    choices:
+    - content: Only a diagram showing where the secret store is deployed.
+      isCorrect: false
+      explanation: A deployment diagram doesn't demonstrate ongoing access control, rotation, runtime protection, or incident readiness.
+    - content: Only the original workload classification decision.
+      isCorrect: false
+      explanation: Classification guides control selection, but ongoing operational evidence is also required.
+    - content: Processing configuration and scope, secret ownership and rotation records, access logs, and revocation test records.
+      isCorrect: true
+      explanation: These records link runtime protection and secrets lifecycle controls to continuous evidence and audit assurance.

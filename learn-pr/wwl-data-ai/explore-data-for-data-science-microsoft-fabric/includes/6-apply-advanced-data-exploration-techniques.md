@@ -1,18 +1,18 @@
-Advanced data exploration techniques like correlation analysis and dimensionality reduction help uncover hidden patterns and relationships in the data, providing valuable insights that can guide decision-making.
+Correlation analysis and dimensionality reduction help you investigate relationships between features before choosing inputs for a model.
 
 ## Correlation
 
-Correlation is a statistical method used to evaluate the strength and direction of the linear relationship between two quantitative variables. The correlation coefficient ranges from -1 to 1.
+Pearson correlation measures the strength and direction of the linear relationship between two quantitative variables. The correlation coefficient ranges from -1 to 1.
 
 | Correlation Coefficient | Description |
 |-------------------------|-------------|
 | **1**   | Indicates a perfect **positive linear correlation**. As one variable increases, the other variable also increases. |
 | **-1**  | Indicates a perfect **negative linear correlation**. As one variable increases, the other variable decreases. |
-| **0**   | Indicates **no linear correlation**. The two variables don't have a relationship with each other. |
+| **0**   | Indicates **no linear correlation**. A nonlinear relationship can still exist. |
 
 Let's use the penguins dataset to explain how correlation works.
 
-> [!Note]
+> [!NOTE]
 > The penguins dataset used is a subset of data collected and made available by [Dr. Kristen Gorman](https://www.uaf.edu/cfos/people/faculty/detail/kristen-gorman.php?azure-portal=true) and the Palmer Station, Antarctica LTER, a member of the [Long Term Ecological Research Network](https://lternet.edu/?azure-portal=true).
 
 ```python
@@ -23,72 +23,71 @@ import pandas as pd
 # Load the penguins dataset
 penguins = pd.read_csv('https://raw.githubusercontent.com/MicrosoftLearning/dp-data/main/penguins.csv')
 
-# Calculate the correlation matrix
-corr = penguins.corr()
+feature_columns = ["CulmenLength", "CulmenDepth", "FlipperLength", "BodyMass"]
+corr = penguins[feature_columns].corr()
 
 # Create a heatmap
 sns.heatmap(corr, annot=True)
 plt.show()
 ```
 
-:::image type="content" border="false" source="../media/6-correlation-analysis.png" alt-text="Screenshot of the correlation using heat maps in a notebook.":::
+This calculation includes the four measurement features. It excludes `Species`, which is a categorical label even though the CSV encodes it with numbers.
 
-The strongest correlation in the dataset is between `FlipperLength` and `BodyMass` variables, with a correlation coefficient of **0.87**. This suggests that penguins with larger flippers tend to have a larger body mass.
+The strongest positive correlation among these features is between `FlipperLength` and `BodyMass`, with a coefficient of about **0.87**. In this dataset, penguins with longer flippers tend to have greater body mass.
 
 The identification and analysis of correlations are important for the following reasons.
 
-- **Predictive analysis:** If two variables are highly correlated, we can predict one variable from the other.
-- **Feature selection:** If two features are highly correlated, we might drop one as it doesn't provide unique information.
-- **Understanding relationships:** Correlation helps in understanding the relationship between different variables in the data.
+- **Predictive analysis:** Use a strong correlation as a reason to investigate a feature, then validate predictive performance on held-out data.
+- **Feature selection:** Investigate whether highly correlated features provide redundant information before deciding to remove one.
+- **Understanding relationships:** Compare the heatmap with scatter plots to identify outliers, groups, or nonlinear patterns that a coefficient can hide.
 
-> [!Important]
+> [!IMPORTANT]
 > Fundamentally, correlation doesn't imply causation. Just because two variables are correlated doesn't mean that changes in one variable cause changes in the other.
 
-## Principal Component Analysis (PCA)
+## Principal component analysis (PCA)
 
-[Principal Component Analysis (PCA)](https://en.wikipedia.org/wiki/Principal_component_analysis?azure-portal=true) can be used for both exploration and preprocessing of data. 
+Principal component analysis (PCA) creates new variables that are linear combinations of the input features. You can use these components to visualize high-dimensional data in fewer dimensions.
 
-In many real-world data scenarios, we deal with high-dimensional data that can be hard to work with. When used for exploration, PCA helps in reducing the number of variables while retaining most of the original information. This makes the data easier to work with and less resource-intensive for machine learning algorithms.
+PCA finds directions of greatest variance. When features use different units, scaling them first helps prevent a large numerical scale from dominating the result. In the penguin data, body mass is measured in grams and the length measurements are in millimeters.
 
-To simplify the example, we're working with the penguins dataset that contains only five variables. However, you would follow a similar approach when working with a larger dataset.
+The following example standardizes the **four measurement features** and reduces them to two components. The species label is used only to color the plot, not to calculate the components.
 
 ```python
 import pandas as pd
-import seaborn as sns
 from sklearn.decomposition import PCA
+from sklearn.preprocessing import StandardScaler
 import matplotlib.pyplot as plt
 
-# Load the penguins dataset
 penguins = pd.read_csv('https://raw.githubusercontent.com/MicrosoftLearning/dp-data/main/penguins.csv')
-
-# Remove missing values
-penguins = penguins.dropna()
-
-# Prepare the data and target
-X = penguins.drop('Species', axis=1)
+feature_columns = ["CulmenLength", "CulmenDepth", "FlipperLength", "BodyMass"]
+penguins = penguins.dropna(subset=feature_columns + ["Species"])
+X = penguins[feature_columns]
 y = penguins['Species']
 
-# Initialize and apply PCA
+X_scaled = StandardScaler().fit_transform(X)
 pca = PCA(n_components=2)
-X_pca = pca.fit_transform(X)
+X_pca = pca.fit_transform(X_scaled)
+print(f"Variance retained: {pca.explained_variance_ratio_.sum():.1%}")
 
-# Plot the data
 plt.figure(figsize=(8, 6))
-for color, target in zip(['navy', 'turquoise', 'darkorange'], penguins['Species'].unique()):
-    plt.scatter(X_pca[y == target, 0], X_pca[y == target, 1], color=color, alpha=.8, lw=2,
-                label=target)
-plt.legend(loc='best', shadow=False, scatterpoints=1)
-plt.title('PCA of Penguins dataset')
+for species in sorted(y.unique()):
+    mask = y == species
+    plt.scatter(X_pca[mask, 0], X_pca[mask, 1], alpha=0.8,
+                label=f"Species {species}")
+plt.xlabel('Principal component 1')
+plt.ylabel('Principal component 2')
+plt.legend()
+plt.title('PCA of standardized penguin measurements')
 plt.show()
-
 ```
 
-:::image type="content" border="false" source="../media/7-pca-analysis.png" alt-text="Screenshot of how to apply the principal component analysis to reduce the dimensionality, and then plot the data points in a scatter plot.":::
-
-By applying PCA in the penguins dataset, we can reduce these five variables to two principal components that capture the most variance in the data. This transformation reduces the dimensionality of the data from five dimensions to two. We can then create a 2D scatter plot to visualize the data and identify clusters of penguins with similar characteristics.
+After removing rows with missing measurements, this example uses 342 penguins. The two components retain about **88.2%** of the variance in the standardized features. Reducing the number of dimensions loses some information, so inspect the explained variance rather than assuming two components are always sufficient.
 
 Each point on the plot represents a penguin from the dataset. The values for the first and second principal components (*x* and *y*) determine the position of a point.
 
-These are new variables that PCA creates from linear combinations of the `CulmenLength`, `CulmenDepth`, `FlipperLength`, `BodyMass`, and `Species` variables. The first principal component captures the most variance in the data, and each subsequent component captures less variance.
+PCA creates the components from `CulmenLength`, `CulmenDepth`, `FlipperLength`, and `BodyMass` only. The first component captures the most variance, and the second captures the greatest remaining variance along an orthogonal direction.
 
-The results show a separation between penguins of different species. That is, points of the same color (species) are closer together and points of different colors are further apart. Differences in the feature distributions for different classes result in this separation, suggesting that we can distinguish these species based on their attributes.
+The plot helps you inspect overlap and separation between species. Separation in an exploratory plot isn't a substitute for evaluating a classification model.
+
+> [!NOTE]
+> Removing incomplete rows keeps this example short; it isn't a general missing-data strategy. For predictive modeling, fit scaling and PCA on training data only, then use those fitted transformations for validation and test data.

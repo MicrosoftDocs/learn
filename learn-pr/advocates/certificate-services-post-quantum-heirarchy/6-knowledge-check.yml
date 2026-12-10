@@ -1,0 +1,86 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-heirarchy.knowledge-check
+title: Module assessment
+metadata:
+  title: Module Assessment
+  description: Assess pilot topology, subordinate certificate issuance, signature algorithms, revocation, and payroll release decisions.
+  ms.date: 12/07/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  module_assessment: true
+durationInMinutes: 3
+content: |
+  Before Thursday's payroll cutoff, Contoso reviews its post-quantum pilot. Choose one answer for each question.
+quiz:
+  questions:
+    - content: |
+        **Choose the pilot topology**
+
+        The payroll publisher must renew its signing certificate while the pilot root is disconnected. Which setup supports renewal without changing the production RSA hierarchy?
+      choices:
+        - content: Use a separate standalone pilot root and a domain-joined enterprise subordinate CA.
+          isCorrect: true
+          explanation: The enterprise issuing CA handles enrollment while its standalone root stays offline. The production RSA hierarchy remains separate.
+        - content: Use the production RSA CA as the parent of a new ML-DSA issuing CA.
+          isCorrect: false
+          explanation: This uses the production RSA hierarchy instead of the separate pilot hierarchy. The pilot root should sign the subordinate CA certificate.
+        - content: Use a single enterprise pilot root and enroll the publisher directly with that root.
+          isCorrect: false
+          explanation: A single root can't issue a renewed publisher certificate while it's disconnected. The separate enterprise subordinate CA handles enrollment while the pilot root stays offline.
+    - content: |
+        **Obtain the issuing CA certificate**
+
+        The issuing server has generated its key pair. What should the administrator take to the offline root, and what should come back?
+      choices:
+        - content: Take a backup of the issuing CA's private key. Return a signed certificate and restore the key on the issuing server.
+          isCorrect: false
+          explanation: The issuing CA's private key stays on the issuing server. Only its public-key request needs to reach the root.
+        - content: Take the issuing CA's public-key request. Return the root certificate in place of an issuing CA certificate.
+          isCorrect: false
+          explanation: The root certificate establishes root trust but doesn't replace the subordinate CA certificate that binds the issuing CA's identity to its public key.
+        - content: Take the issuing CA's public-key request. Return the signed issuing CA certificate to the server that holds the private key.
+          isCorrect: true
+          explanation: The root needs the public-key request, not the private key. The signed certificate belongs on the issuing server with the matching key.
+    - content: |
+        **Interpret the signature**
+
+        The issuing CA certificate shows an ML-DSA-87 signature and an ML-DSA-65 public key. What does this tell you about Contoso's pilot?
+      choices:
+        - content: The issuing CA signed its own certificate with ML-DSA-87. The ML-DSA-65 public key belongs to the root.
+          isCorrect: false
+          explanation: The pilot root signed the issuing CA's certificate. The public key belongs to the issuing CA named in the certificate's subject, not the root.
+        - content: The issuing CA enrolled with the wrong provider. Its public key must use the same parameter set as the certificate signature.
+          isCorrect: false
+          explanation: The issuer's signature and the subject's public key can use different ML-DSA parameter sets. The certificate doesn't indicate a provider error.
+        - content: The root signed the certificate with ML-DSA-87. The ML-DSA-65 public key belongs to the issuing CA.
+          isCorrect: true
+          explanation: The signature identifies the algorithm the issuer used. The public key belongs to the certificate's subject.
+    - content: |
+        **Check the publisher for revocation**
+
+        A shop laptop can retrieve the root's current CRL. Which list must it also check to learn whether the payroll publisher's certificate was revoked?
+      choices:
+        - content: The issuing CA's CRL at the distribution point in the publisher certificate.
+          isCorrect: true
+          explanation: Each CA reports revocations for certificates it issued. The issuing CA issued the publisher certificate. The root issued the issuing CA certificate.
+        - content: The root's CRL at the distribution point in the issuing CA certificate.
+          isCorrect: false
+          explanation: The root's CRL reports revocation of the issuing CA certificate, not the publisher certificate issued by the subordinate CA.
+        - content: A CRL signed by the payroll publisher and distributed with the update.
+          isCorrect: false
+          explanation: The issuing CA, not the payroll publisher, publishes the revocation information for the publisher certificate.
+    - content: |
+        **Decide whether to release**
+
+        The spare laptop accepts the signed update for the new overnight pay rate. It also accepts a copy whose pay-rate data was changed after signing. What should the release team do?
+      choices:
+        - content: Renew the publisher certificate and release the newly signed package without repeating the updater test.
+          isCorrect: false
+          explanation: Renewing the certificate doesn't demonstrate that the updater rejects modified packages. The integrity failure must be investigated before a pilot release.
+        - content: Stop the pilot release and investigate the updater. Keep the existing RSA release path in service.
+          isCorrect: true
+          explanation: Accepting a modified package means the updater hasn't demonstrated integrity protection. It must reject the modified copy before the pilot proceeds.
+        - content: Release the original signed package to the pilot because its signature passed the test.
+          isCorrect: false
+          explanation: Accepting both the original and the modified package doesn't demonstrate integrity protection. The pilot release must stop until the updater rejects the modified copy.

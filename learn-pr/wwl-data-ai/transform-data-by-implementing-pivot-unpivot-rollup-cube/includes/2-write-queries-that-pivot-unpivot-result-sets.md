@@ -38,7 +38,7 @@ The result set is now a total of eight rows. In the pivoting process, each disti
 You can pivot a result set using the `PIVOT` operator. The Transact-SQL `PIVOT` table operator works on the output of the `FROM` clause in a `SELECT` statement. To use `PIVOT`, you need to supply three elements to the operator:
 
 - **Grouping**: in the `FROM` clause, you provide the input columns. From those columns, `PIVOT` will determine which column(s) will be used to group the data for aggregation. This is based on looking at which columns aren't being used as other elements in the `PIVOT` operator.
-- **Spreading**: you provide a comma-delimited list of values to be used as the column headings for the pivoted data. The values need to occur in the source data.
+- **Spreading**: you provide a comma-delimited list of values to be used as the column headings for the pivoted data. A listed value doesn't need to occur in the source data. With `SUM`, a column with no matching source rows contains `NULL`.
 - **Aggregation**: you provide an aggregation function (SUM, and so on) to be performed on the grouped rows.
 
 Additionally, you need to assign a table alias to the result table of the `PIVOT` operator. The following example shows the elements in place:

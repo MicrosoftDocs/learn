@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 08/11/2026
+  ms.date: 12/02/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -22,7 +22,7 @@ quiz:
       explanation: "Incorrect. Temporary tables don't automatically pass values to stored procedures."
     - content: "Use an output parameter"
       isCorrect: false
-      explanation: "Incorrect. Output parameters don't pass values to stored procedures."
+      explanation: "Incorrect. Output parameters return values to the caller and can also accept input values, but input parameters are the most straightforward choice here."
     - content: "Use an input parameter"
       isCorrect: true
       explanation: "Correct. Input parameters are used as local variables within the body of the procedure."
@@ -42,9 +42,9 @@ quiz:
     - content: "Only inside stored procedures"
       isCorrect: false
       explanation: "Incorrect. Table-valued functions aren't limited to stored procedures."
-    - content: "Anywhere in SQL that you can use a table"
+    - content: "In the FROM clause of a SELECT statement"
       isCorrect: true
-      explanation: "Correct. You can use a table-valued function anywhere in SQL that you can use a table."
+      explanation: "Correct. A table-valued function returns a table that can be used as a source in the FROM clause."
     - content: "When you need to update rows"
       isCorrect: false
       explanation: "Incorrect. Table-valued functions don't update rows."

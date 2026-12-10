@@ -17,7 +17,7 @@ Most SQL Server high availability solutions are available on Azure virtual machi
 
 ### Availability Zones
 
-Availability Zones are unique physical locations within a region. Each zone is made up of one or more data centers equipped with independent power, cooling, and networking. Within Azure regions that support Availability Zones, you can specify in which zone you want the virtual machine to reside when you choose to use Available Zones during VM creation. There are three Availability Zones within each supported Azure region. Availability Zones provide high availability against data center failures when you deploy multiple VMs into different zones. In addition, they also provide a means for Microsoft to perform maintenance (using a grouping called an update domain) within each region by only updating one zone at any given time. You can spread out your virtual machine ecosystem across three zones in the region. Utilizing Availability Zones in conjunction with your Azure virtual machines raises your uptime to four nines (99.99%) which equates to a maximum of 52.60 minutes of downtime per year. You can identify which Azure regions support Availability Zones at [docs.microsoft.com](/azure/availability-zones/az-overview). If Availability Zones are available in your region, and your application can support the minimal cross-zone latency, Availability Zones will provide the highest level of availability for your application.
+Availability Zones are unique physical locations within a region. Each zone is made up of one or more data centers equipped with independent power, cooling, and networking. Within Azure regions that support Availability Zones, you can specify in which zone you want the virtual machine to reside when you choose to use Available Zones during VM creation. There are three Availability Zones within each supported Azure region. Availability Zones provide high availability against data center failures when you deploy multiple VMs into different zones. Update domains are a separate maintenance grouping used by availability sets. You can spread out your virtual machine ecosystem across three zones in the region. Deploying two or more VMs across availability zones qualifies for the 99.99% VM availability SLA. Configure SQL Server replication and failover separately to make the database workload highly available. You can identify which Azure regions support Availability Zones at [docs.microsoft.com](/azure/availability-zones/az-overview). If Availability Zones are available in your region, and your application can support the minimal cross-zone latency, Availability Zones will provide the highest level of availability for your application.
 
 :::image type="content" source="../media/module-22-plan-implement-final-03.png" alt-text="Azure Availability Zones":::
 
@@ -45,7 +45,7 @@ For Azure workloads, availability groups are the preferred solution for newer de
 
 ## Disaster Recovery options
 
-While the Azure platform offers 99.9% up time by default, disasters can still occur and affect application uptime. It's important that you have a proper disaster recovery plan in place when you are performing any type of migration. Azure offers us several methods to ensure that your SQL Server on a virtual machine is protected in case of a disaster. There are two components to this protection. First, there are Azure platform options like geo-replicated storage for backups and Azure Site Recovery, which is an all-encompassing disaster recovery solution for all of your workloads. Second, there are SQL Server specific offerings like Availability Groups and backups.
+Even with Azure platform availability guarantees, disasters can still occur and affect application uptime. It's important that you have a proper disaster recovery plan in place when you are performing any type of migration. Azure offers us several methods to ensure that your SQL Server on a virtual machine is protected in case of a disaster. There are two components to this protection. First, there are Azure platform options like geo-replicated storage for backups and Azure Site Recovery, which is an all-encompassing disaster recovery solution for all of your workloads. Second, there are SQL Server specific offerings like Availability Groups and backups.
 
 ### Native SQL Server backups
 
@@ -65,7 +65,7 @@ As shown above, the Azure Backup solution is a comprehensive, enterprise backup 
 
 Azure Site Recovery is a low-cost solution that will perform block level replication of your Azure virtual machine. This service offers various options, including the ability to test and verify your disaster recovery strategy. This solution is best used for stateless environments (for example, web servers) versus transactional database virtual machines. 
 
-Azure Site Recovery is supported for use with SQL Server, but keep in mind that you will need to set a higher recovery point which means potential loss. In this case, your RTO will essentially be your RPO.
+Azure Site Recovery is supported for use with SQL Server. Evaluate its recovery point objective (RPO), which measures potential data loss, separately from its recovery time objective (RTO), which measures the time needed to restore service. Validate both against your workload's requirements through recovery testing.
 
 :::image type="content" source="../media/module-55-optimize-queries-final-17.png" alt-text="Azure Site Recovery Architecture":::
 
@@ -75,4 +75,3 @@ Azure Site Recovery is supported for use with SQL Server, but keep in mind that 
 1. During failover the virtual machine is added to the target environment
 
 ::: zone-end
-

@@ -4,7 +4,7 @@ title: Automate DBA work with GitHub Copilot
 metadata:
   title: Automate DBA Work with GitHub Copilot
   description: Generate Bicep templates, PowerShell scripts, Azure CLI commands, and SQL Agent job scripts for DBA automation tasks using GitHub Copilot.
-  ms.date: 06/12/2026
+  ms.date: 12/04/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit

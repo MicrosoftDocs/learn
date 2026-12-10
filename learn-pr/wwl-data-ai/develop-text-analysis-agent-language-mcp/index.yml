@@ -24,8 +24,8 @@ metadata:
   title: Develop a Text Analysis Agent with the Azure Language MCP Server
   description: Learn how to build an AI agent that uses the Azure Language MCP server to perform text analysis tasks like language detection, entity recognition, and personal information redaction.
   ms.date: 10/16/2026
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.topic: module-standard-task-based
   ms.service: azure-language-foundry-tools
   ai-usage: ai-generated

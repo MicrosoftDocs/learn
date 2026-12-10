@@ -29,7 +29,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/explore-data-manipulation-azure-sql-database/index.yml
   title: Explore data manipulation options in Azure SQL Database
   description: "Learn how to invoke REST endpoints in Azure SQL Database and manipulate data using Azure Functions. Also, explore various tools and options for importing and exporting data to and from Azure SQL Database."
-  ms.date: 08/11/2026
+  ms.date: 12/02/2026
   author: jupadrao
   ms.author: jupadrao
   ms.topic: module-standard-task-based

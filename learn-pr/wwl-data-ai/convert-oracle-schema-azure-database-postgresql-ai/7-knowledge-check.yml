@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check for the AI-powered Oracle to Azure Database for PostgreSQL schema conversion module."
-  ms.date: 11/02/2026
+  ms.date: 12/04/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -23,17 +23,17 @@ quiz:
     - content: "Scratch-schema validation, where the tool applies generated DDL to the Azure Database for PostgreSQL flexible server."
       isCorrect: false
       explanation: "Incorrect. Scratch-schema validation applies the generated DDL to scratch schemas in Azure Database for PostgreSQL flexible server to verify syntax correctness and dependency order. This stage is deterministic and does not involve the Microsoft Foundry language model."
-  - content: "You're configuring Oracle connectivity for a schema conversion project. The source Oracle environment uses native network encryption: the `sqlnet.ora` file sets `SQLNET.ENCRYPTION_CLIENT` to `REQUIRED`. What does the conversion tool do, and what must you prepare before starting the conversion?"
+  - content: "A migration engineer configures an Oracle source that requires native network encryption. What must be prepared before schema conversion?"
     choices:
-    - content: "The tool uses thin client mode because Oracle 12.1 and later are supported, and no extra preparation is needed."
+    - content: "Use thin client mode without Oracle Client libraries because the source database supports Oracle 12.1 or later."
       isCorrect: false
-      explanation: "Incorrect. Thin client mode is the default and suits most environments, but when `sqlnet.ora` requires native network encryption (SQLNET.ENCRYPTION_CLIENT = REQUIRED), thin mode can't satisfy the requirement. The tool switches to thick client mode automatically."
-    - content: "The tool switches to thick client mode automatically and requires Oracle Instant Client to be installed on the VS Code machine before you start the conversion."
+      explanation: "Incorrect. A connection that requires Oracle native network encryption needs thick mode, regardless of the supported Oracle version."
+    - content: "Install matching Oracle Instant Client libraries so the extension can detect and load them for thick client mode."
       isCorrect: true
-      explanation: "Correct. The tool detects the `SQLNET.ENCRYPTION_CLIENT = REQUIRED` setting in `sqlnet.ora` and switches to thick client mode automatically. Thick mode depends on Oracle Instant Client libraries, so Oracle Instant Client must be installed on the machine running VS Code and its directory must be on the system PATH before the conversion starts."
+      explanation: "Correct. The extension selects thick mode when it detects Oracle Client libraries that it can load. A detected client that can't load is a configuration error, not a successful fallback to thin mode."
     - content: "The tool prompts you to select thin or thick mode manually in the Migration Wizard and works with either choice as long as Oracle is reachable."
       isCorrect: false
-      explanation: "Incorrect. The Migration Wizard doesn't expose a manual connectivity-mode selector. The tool reads your `sqlnet.ora` and `tnsnames.ora` configuration and selects thin or thick mode automatically based on the settings it finds."
+      explanation: "Incorrect. The Migration Wizard doesn't expose a manual connectivity-mode selector. The extension selects the mode based on detected Oracle Client libraries."
   - content: "After a conversion run, the HTML report shows a 92% conversion rate. Your project sponsor asks whether the converted schema is ready to deploy to production. How should you interpret this number?"
     choices:
     - content: "The rate is the number of Converted objects divided by the conversion total. It doesn't indicate production readiness; you review both Converted and Not converted objects and independently validate behavior."
@@ -45,14 +45,14 @@ quiz:
     - content: "The conversion rate is the proportion of objects that passed scratch-schema validation, so only the remaining objects need review."
       isCorrect: false
       explanation: "Incorrect. The conversion rate uses Converted objects, not a scratch-validation pass count. Converted objects can contain placeholders and still need review and independent testing."
-  - content: "You use Fix in Conversion Object Explorer to correct a generated PostgreSQL file. What must you do before relying on that correction for deployment?"
+  - content: "After a correction to a tool-generated PostgreSQL file, what must a migration engineer do before deploying it with Setup?"
     choices:
-    - content: "Rerun the completed conversion to regenerate deploy.sql with the correction."
+    - content: "Rerun the completed conversion so Setup regenerates a deployment script that includes the correction."
       isCorrect: false
-      explanation: "Incorrect. Rerunning completed conversions isn't supported. Correct generated definitions manually, compile and test them, and confirm that deployment SQL includes the corrections."
-    - content: "Review the edit, compile and test it in a nonproduction database where the schema is deployed, and confirm that deployment SQL includes the tested correction."
+      explanation: "Incorrect. Rerunning completed conversions isn't supported. Review, save, and validate corrections in the tool-generated files before deployment."
+    - content: "Save and validate the corrected tool-generated file so Setup reads its latest saved contents during deployment."
       isCorrect: true
-      explanation: "Correct. Editing a file, applying the definition to a database, and updating deploy.sql are separate actions. Compilation alone doesn't establish equivalent business behavior."
-    - content: "Deploy immediately because Fix automatically updates the database and deploy.sql."
+      explanation: "Correct. Setup reads the latest saved contents of mapped, tool-generated files in postgres_ddl. Independently validate the correction in a nonproduction database because compilation alone doesn't establish equivalent business behavior."
+    - content: "Add a corrected copy under a new filename in postgres_ddl so Setup deploys the replacement automatically."
       isCorrect: false
-      explanation: "Incorrect. Copilot assists with edits to the PostgreSQL file. You must review the changes, apply and validate them explicitly, and confirm that deployment SQL includes them."
+      explanation: "Incorrect. Setup ignores manually added files in postgres_ddl. Save the correction in the mapped, tool-generated file and review the deployment package's scope."

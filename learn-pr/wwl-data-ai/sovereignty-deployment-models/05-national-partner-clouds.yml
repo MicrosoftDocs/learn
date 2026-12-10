@@ -1,0 +1,50 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-deployment-models.national-partner-clouds
+title: Evaluate national partner clouds
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Evaluate national partner clouds
+  description: Assess national ownership, independent operation, service scope, contractual accountability, and continuity.
+  ms.date: 11/18/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 6
+content: |
+  [!include[](includes/05-national-partner-clouds.md)]
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: A registry requires national ownership and independent local operation. Which evidence most directly supports a National Partner Cloud recommendation?
+    choices:
+    - content: Ownership and operating agreements that establish the required authority and accountability.
+      isCorrect: true
+      explanation: The decisive requirement concerns ownership and operation, which need contractual and governance evidence.
+    - content: Regional deployment records that list the distances between datacenters and users.
+      isCorrect: false
+      explanation: Physical location doesn't establish national ownership or independent operation.
+    - content: Global Azure service announcements that describe features planned for other regions.
+      isCorrect: false
+      explanation: Global announcements don't prove the specific national offering's authority or service coverage.
+  - content: A ministry's identity registry requires a national operator, but its engagement portal meets its public cloud obligations. Which placement approach best fits?
+    choices:
+    - content: Move both systems to a national partner because one ministry owns them.
+      isCorrect: false
+      explanation: Common ownership doesn't establish the same mandatory controls for both workloads.
+    - content: Move both systems to disconnected private infrastructure before considering a national partner.
+      isCorrect: false
+      explanation: Disconnection doesn't establish national operating authority, and there is no required model progression.
+    - content: Assess national partner operation for the registry and retain suitable public cloud controls for the portal.
+      isCorrect: true
+      explanation: Each workload should use the least restrictive model that meets its mandatory requirements.
+  - content: A national partner presents a service catalogue and a local datacenter diagram. What else is essential before approving a regulated workload?
+    choices:
+    - content: Documented accountability and auditable records of access, controls, and continuity.
+      isCorrect: true
+      explanation: Approval needs evidence that responsibilities and required controls operate in practice.
+    - content: A global Azure roadmap used as a guarantee of identical service release dates.
+      isCorrect: false
+      explanation: Global Azure plans don't establish the specific offering's availability or operating commitments.
+    - content: An assumption that domestic ownership eliminates the need for recovery tests.
+      isCorrect: false
+      explanation: Ownership doesn't demonstrate continuity; the operator must provide relevant evidence.

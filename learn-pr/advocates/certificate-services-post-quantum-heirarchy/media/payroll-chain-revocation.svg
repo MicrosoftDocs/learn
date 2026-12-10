@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1040" height="336" viewBox="0 0 1040 336" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif" fill="#172c3c">
+  <title id="title">Diagram that shows a laptop using the issuing CA's CRL for the publisher certificate and the root's CRL for the issuing CA certificate.</title>
+  <rect width="1040" height="336" fill="#ffffff" />
+  <defs>
+    <marker id="head" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#486174" />
+    </marker>
+    <symbol id="certificate" data-source="CnE_Enterprise/Certificate.svg" viewBox="187 130 446 408"><path fill="#2A3282" d="M382.9,379.5H234.6c-7.7,0-13.7-6-13.7-13.7V212.4h42.8v-42h275.1c7.7,0,13.7,6,13.7,13.7v1.7     c6.9,1.7,14.6,5.1,21.4,7.7v-10.3c0-18.9-15.4-35.1-35.1-35.1H251.8l-51.4,52.3v165.4c0,18.9,15.4,35.1,35.1,35.1h161.1     C390.6,394.1,386.3,387.3,382.9,379.5z" /><path fill="#2A3282" d="M507.4,3166.4l51.4,77.1l-48-12.9l-13.7,38.6l-51.4-68.6l-38.6,68.6l-18-41.1l-48,12.9l47.1-81.4      c0,0,12.9,22.3,59.1,22.3C494.5,3181.8,507.4,3166.4,507.4,3166.4z" transform="translate(59.286,-2749.37) translate(1.9875,4.54747E-013)" /><path fill="#2A3282" d="M447.9,3165.5c-45.4,0-82.3-36.8-82.3-81.4c0-44.6,36.8-81.4,82.3-81.4s82.3,36.8,82.3,81.4      C529.4,3128.7,493.4,3165.5,447.9,3165.5z M447.9,3020.7c-35.1,0-64.3,28.3-64.3,63.4s29.1,63.4,64.3,63.4s64.3-28.3,64.3-63.4      S483.1,3020.7,447.9,3020.7z" transform="translate(59.286,-2749.37) translate(5.3475,-13.3447)" /><path fill="#2A3282" d="M452.9,3203.5c-69.4,0-126-55.7-126-124.3s56.6-124.3,126-124.3s126,55.7,126,124.3      C578.9,3146.9,522.3,3203.5,452.9,3203.5z M452.9,2973c-59.1,0-108,48-108,106.3c0,58.3,48,106.3,108,106.3s108-48,108-106.3      C560.9,3020.1,512.9,2973,452.9,2973z" transform="translate(59.286,-2749.37) translate(-5.79536E-014,-8.08875)" /></symbol>
+    <symbol id="laptop" data-source="CnE_Enterprise/Laptop computer.svg" viewBox="164 155 465 302"><path fill="#2A3282" d="M579.7,383.7c0-189.7,0-189.7,0-189.7c0-9.4-8.6-24.9-18.9-24.9c-23.2,0-328.7,0-328.7,0   c-10.3,0-20.6,15.5-20.6,24.9c0,189.7,0,189.7,0,189.7c-36.9,39.5-35.2,39.5-35.2,39.5c0,11.2,10.3,19.7,23.2,19.7   c394,0,394,0,394,0c12.9,0,23.2-9.4,23.2-19.7L579.7,383.7L579.7,383.7L579.7,383.7z M426.9,426.6c-68.7,0-68.7,0-68.7,0   c-3.4,0-6.9-1.7-6.9-3.4c7.7-12.9,7.7-12.9,7.7-12.9c0-1.7,2.6-2.6,6-2.6c54.9,0,54.9,0,54.9,0c2.6,0,5.2,0.9,5.2,2.6   c8.6,12.9,8.6,12.9,8.6,12.9C433.8,425.7,430.3,426.6,426.9,426.6L426.9,426.6z M563.4,382.8c-338.2,0-335.6,0-335.6,0   c0-187.1,0-187.1,0-187.1c0-4.3,4.3-10.3,9.4-10.3c319.3,0,317.6,0,317.6,0c5.2,0,8.6,6,8.6,10.3V382.8L563.4,382.8L563.4,382.8   L563.4,382.8z" /></symbol>
+  </defs>
+  <g id="heading">
+    <use x="32" y="21" width="48" height="48" xlink:href="#laptop" aria-hidden="true" />
+    <text x="96" y="44" font-size="28" font-weight="600">Revocation checks on a pilot laptop</text>
+    <text x="96" y="72" font-size="17">Configure the issuing CA's AIA and CDP before issuing publisher certificates.</text>
+  </g>
+
+  <g id="publisher">
+    <rect x="32" y="103" width="268" height="74" rx="8" fill="#f3f8fc" stroke="#8daec9" />
+    <use x="48" y="120" width="40" height="40" xlink:href="#certificate" aria-hidden="true" />
+    <text x="99" y="135" font-size="20" font-weight="600">Payroll publisher</text>
+    <text x="99" y="160" font-size="16">Code-signing certificate</text>
+  </g>
+  <g id="publisher-aia">
+    <text x="327" y="130" font-size="15" font-weight="600">AIA</text>
+    <line x1="309" y1="146" x2="377" y2="146" stroke="#486174" stroke-width="2" marker-end="url(#head)" />
+  </g>
+  <g id="issuer">
+    <rect x="386" y="103" width="268" height="74" rx="8" fill="#f3f8fc" stroke="#8daec9" />
+    <use x="402" y="120" width="40" height="40" xlink:href="#certificate" aria-hidden="true" />
+    <text x="453" y="135" font-size="20" font-weight="600">Issuing CA</text>
+    <text x="453" y="160" font-size="16">Subordinate CA certificate</text>
+  </g>
+  <g id="issuer-aia">
+    <text x="681" y="130" font-size="15" font-weight="600">AIA</text>
+    <line x1="663" y1="146" x2="731" y2="146" stroke="#486174" stroke-width="2" marker-end="url(#head)" />
+  </g>
+  <g id="root">
+    <rect x="740" y="103" width="268" height="74" rx="8" fill="#f3f8fc" stroke="#8daec9" />
+    <use x="756" y="120" width="40" height="40" xlink:href="#certificate" aria-hidden="true" />
+    <text x="807" y="135" font-size="20" font-weight="600">Pilot root CA</text>
+    <text x="807" y="160" font-size="16">Trusted root certificate</text>
+  </g>
+
+  <g id="publisher-cdp">
+    <line x1="71" y1="183" x2="71" y2="225" stroke="#486174" stroke-width="2" marker-end="url(#head)" />
+    <text x="87" y="209" font-size="15" font-weight="600">CDP</text>
+  </g>
+  <g id="issuer-crl">
+    <rect x="32" y="232" width="268" height="78" rx="8" fill="#eff9f7" stroke="#83b5af" />
+    <text x="50" y="265" font-size="20" font-weight="600">Issuing CA's CRL</text>
+    <text x="50" y="291" font-size="16">Check the publisher certificate.</text>
+  </g>
+  <g id="issuer-cdp">
+    <line x1="425" y1="183" x2="425" y2="225" stroke="#486174" stroke-width="2" marker-end="url(#head)" />
+    <text x="441" y="209" font-size="15" font-weight="600">CDP</text>
+  </g>
+  <g id="root-crl">
+    <rect x="386" y="232" width="268" height="78" rx="8" fill="#eff9f7" stroke="#83b5af" />
+    <text x="404" y="265" font-size="20" font-weight="600">Root CA's CRL</text>
+    <text x="404" y="291" font-size="16">Check the issuing CA certificate.</text>
+  </g>
+</svg>

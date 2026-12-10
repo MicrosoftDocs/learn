@@ -1,0 +1,31 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-microsoft-sovereign-cloud.introduction-ai-sovereignty
+title: "Explore AI sovereignty"
+metadata:
+  zone_pivot_groups: video-or-text
+  title: "Explore AI sovereignty"
+  description: Define AI sovereignty and select workload-level controls for AI data, models, operator access, continuity, and evidence.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 10
+content: |
+  [!include[](includes/04-introduction-ai-sovereignty.md)]
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: An agency wants to deploy an AI assistant for regulated casework. It needs strict access governance and auditable operations, but no requirement for disconnected infrastructure. What is the best starting approach?
+    choices:
+    - content: Move directly to disconnected private cloud.
+      isCorrect: false
+      explanation: Incorrect. Disconnection isn't required in this scenario. Evaluate the Sovereign Public Cloud baseline before escalating the deployment model.
+    - content: Start with Sovereign Public Cloud controls, then add advanced controls as required by risk and evidence needs.
+      isCorrect: true
+      explanation: Correct. Start with policy and access governance, then add controls based on workload risk and the evidence required to demonstrate compliance.
+    - content: Use National Partner Cloud by default.
+      isCorrect: false
+      explanation: Incorrect. A National Partner Cloud can address national operator requirements, but the scenario doesn't state such a mandate.
+    - content: Delay control design until after pilot launch.
+      isCorrect: false
+      explanation: Incorrect. Define control and evidence requirements during design rather than deferring them until after deployment.
