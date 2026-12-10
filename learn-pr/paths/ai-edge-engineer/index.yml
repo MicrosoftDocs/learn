@@ -101,7 +101,7 @@ modules:
 #- learn.introduction-to-azure-iot
 - learn.oxford.intro-to-iot-hub
 - learn.oxford.intro-to-iot-edge
-- learn.oxford.deploy-prebuilt-module-edge-device
+# - learn.oxford.deploy-prebuilt-module-edge-device
 #- learn.oxford.intro-iot-funtions-iot
 #- learn.oxford.deploy-cognitive-service-iot-edge-azure-func
 - learn.oxford.run-cognitive-services-iot-edge

@@ -1,0 +1,81 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-certificate-chain.knowledge-check
+title: Module assessment
+metadata:
+  title: Module Assessment
+  description: Assess ML-DSA parameter selection, signature verification, certificate trust, and mixed certificate chains.
+  ms.date: 12/06/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  module_assessment: true
+durationInMinutes: 4
+content: |
+quiz:
+  questions:
+    - content: Contoso requires at least NIST level 3 for the issuing CA. Which parameter set produces the smallest signature that meets the policy?
+      choices:
+        - content: ML-DSA-87 (4,627 bytes)
+          isCorrect: false
+          explanation: Incorrect. ML-DSA-87 meets the security requirement, but its 4,627-byte signature is larger than ML-DSA-65's 3,309-byte signature.
+        - content: ML-DSA-44 (2,420 bytes)
+          isCorrect: false
+          explanation: Incorrect. ML-DSA-44 provides NIST level 2, which doesn't meet the minimum level 3 requirement.
+        - content: ML-DSA-65 (3,309 bytes)
+          isCorrect: true
+          explanation: Correct. ML-DSA-44 only reaches level 2. ML-DSA-87 meets the policy but adds 1,318 bytes per certificate signature compared with ML-DSA-65.
+    - content: The publisher's certificate shows ML-DSA-65 under Signature algorithm and ML-DSA-44 under Public key. Which public key verifies the signature on the payroll update itself?
+      choices:
+        - content: The publisher's ML-DSA-44 public key
+          isCorrect: true
+          explanation: "Correct. The publisher signed the update. The issuing CA's key verifies a different signature on a different object: the publisher's certificate."
+        - content: The issuing CA's ML-DSA-65 public key
+          isCorrect: false
+          explanation: Incorrect. The issuing CA's public key verifies the signature on the publisher's certificate, not the signature on the update.
+        - content: The root CA's ML-DSA-87 public key
+          isCorrect: false
+          explanation: Incorrect. The root CA's public key verifies the issuing CA's certificate. It doesn't verify the publisher's package signature.
+    - content: A depot laptop asks Contoso's Online Responder for the status of one publisher certificate. Whose private key signs the OCSP response?
+      choices:
+        - content: The authorized Online Responder's private key
+          isCorrect: true
+          explanation: Correct. The responder signs the status statement. A good status doesn't by itself prove the updater should trust the certificate.
+        - content: The payroll app publisher's private key
+          isCorrect: false
+          explanation: Incorrect. The publisher's private key signs the payroll update, not the Online Responder's status response.
+        - content: The payroll server's private key
+          isCorrect: false
+          explanation: Incorrect. The payroll server's private key authenticates its TLS handshake, not the Online Responder's status response.
+    - content: Which test shows whether Contoso's largest signed update fits the oldest updater's size limit and can finish installing between shifts?
+      choices:
+        - content: Compare the raw key and signature sizes with the limit, then time certificate enrollment.
+          isCorrect: false
+          explanation: Incorrect. Raw key and signature sizes omit encoding and packaging overhead, and enrollment timing doesn't measure update verification or installation.
+        - content: Install the largest update on a current laptop, then check the Windows build on the oldest laptop.
+          isCorrect: false
+          explanation: Incorrect. A current laptop doesn't establish verification and installation performance on the oldest supported updater.
+        - content: Measure the signed package and encoded chain, then time verification and installation on the oldest supported laptop over a typical depot link.
+          isCorrect: true
+          explanation: Correct. The updater processes encoded data, not just raw keys and signatures. Running the actual updater on the oldest supported laptop also measures the time dispatch needs to allow.
+    - content: The genuine update installs on a laptop that trusts the pilot root. Which follow-up test isolates certificate trust from package integrity?
+      choices:
+        - content: Change the signed contents and try the package again on the laptop that trusts the pilot root.
+          isCorrect: false
+          explanation: Incorrect. Changing the signed contents tests package integrity rather than isolating certificate trust.
+        - content: Try the same signed package on an otherwise identical laptop that doesn't trust the pilot root.
+          isCorrect: true
+          explanation: Correct. The signed bytes stay the same. Without a trusted path to the pilot root, the updater must reject the package even though its contents haven't changed.
+        - content: Try the same signed package on the trusted laptop over a slower depot link.
+          isCorrect: false
+          explanation: Incorrect. A slower connection changes delivery conditions but doesn't isolate whether the certificate path is trusted.
+    - content: A publisher has an ML-DSA-44 public key, but an RSA issuing CA signs its certificate. What can you conclude?
+      choices:
+        - content: The certification path is fully post-quantum because the publisher uses ML-DSA.
+          isCorrect: false
+          explanation: Incorrect. The leaf key doesn't replace the classical issuer signature that authenticates its certificate.
+        - content: The path can be valid for a compatible verifier, but it still relies on a classical issuer signature.
+          isCorrect: true
+          explanation: Correct. The publisher key and the issuer signature serve different roles. An ML-DSA package signature doesn't replace the RSA signature on the publisher's certificate. Evaluate every certificate signature relied on by the selected path. Different algorithms at different tiers don't create a composite signature.
+        - content: The two algorithms automatically form a composite signature on the payroll update.
+          isCorrect: false
+          explanation: Incorrect. Different algorithms at different certificate tiers don't combine signatures on the same object into a composite signature.

@@ -1,0 +1,17 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-open-source-portability.exercise-build-portability-plan
+title: 'Applied exercise: Build a portability plan for one regulated workload'
+metadata:
+  zone_pivot_groups: video-or-text
+  title: 'Applied exercise: Build a portability plan for one regulated workload'
+  description: Produce an end-to-end portability plan for a regulated workload; Define target states and constraints
+    across sovereign deployment models; Set migration triggers and risk thresholds for transition decisions; Specify
+    evidence criteria to prove control integrity after migration.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 15
+content: '[!include[](includes/08-exercise-build-portability-plan.md)]
+
+  '

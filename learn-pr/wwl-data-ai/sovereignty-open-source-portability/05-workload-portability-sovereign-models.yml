@@ -1,0 +1,17 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-open-source-portability.workload-portability-sovereign-models
+title: Workload portability across sovereign models
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Workload portability across sovereign models
+  description: Explain how workloads move across Sovereign Public, Sovereign Private, and partner-operated models;
+    Identify design choices that minimize redesign during model transitions; Plan portability for application, data,
+    identity, and operations layers together; Define migration triggers, readiness checks, and residual risks.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 7
+content: '[!include[](includes/05-workload-portability-sovereign-models.md)]
+
+  '

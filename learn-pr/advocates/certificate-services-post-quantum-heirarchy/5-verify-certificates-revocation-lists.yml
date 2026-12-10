@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-heirarchy.verify-certificates-revocation-lists
+title: Verify the certificates and the CRL
+metadata:
+  title: Verify the Certificates and the CRL
+  description: Distinguish each certificate issuer's signature from the subject's public key and inspect the issuing CA's revocation list.
+  ms.date: 12/07/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+durationInMinutes: 4
+content: |
+  [!include[](includes/5-verify-certificates-revocation-lists.md)]

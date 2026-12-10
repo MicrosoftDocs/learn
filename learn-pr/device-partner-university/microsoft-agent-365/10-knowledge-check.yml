@@ -1,0 +1,88 @@
+### YamlMime:ModuleUnit
+uid: learn.dpu.microsoft-agent-365.knowledge-check
+title: Knowledge check
+metadata:
+  title: Knowledge Check
+  description: This content is part of the "Get started with Microsoft Agent 365" module.
+  ms.date: 12/07/2026
+  author: ozahran7
+  ms.author: v-zahranomar
+  ms.topic: unit
+durationInMinutes: 5
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: "What is the primary purpose of Microsoft Agent 365?"
+    choices:
+    - content: "To automatically create and deploy AI agents across every department."
+      isCorrect: false
+      explanation: "Incorrect. Microsoft Agent 365 focuses on managing and governing AI agents rather than automatically creating and deploying them."
+    - content: "To provide centralized visibility and oversight for managing, governing, and securing AI agents."
+      isCorrect: true
+      explanation: "Correct! Microsoft Agent 365 provides centralized visibility and oversight to help organizations manage, govern, and secure AI agents across their environment."
+    - content: "To replace existing Microsoft management and security solutions with a dedicated AI platform."
+      isCorrect: false
+      explanation: "Incorrect. Microsoft Agent 365 works with existing Microsoft management and security solutions rather than replacing them."
+    - content: "To eliminate the need for human oversight when AI agents perform business tasks."
+      isCorrect: false
+      explanation: "Incorrect. Human oversight remains important for ensuring AI agents operate securely, responsibly, and in alignment with organizational policies."
+
+  - content: "An organization discovers that employees frequently use an AI agent, but it is unclear whether the agent improves productivity. What should the organization do next?"
+    choices:
+    - content: "Expand the agent's availability because frequent usage demonstrates business value."
+      isCorrect: false
+      explanation: "Incorrect. Frequent usage indicates adoption, but it doesn't necessarily demonstrate measurable improvements in productivity or business outcomes."
+    - content: "Retire the agent because its business value hasn't been established."
+      isCorrect: false
+      explanation: "Incorrect. Before retiring the agent, the organization should evaluate its performance and determine whether it delivers measurable business value."
+    - content: "Focus exclusively on how quickly the agent completes tasks."
+      isCorrect: false
+      explanation: "Incorrect. Task completion speed is only one measure of effectiveness. Organizations should also consider quality, efficiency, and overall business impact."
+    - content: "Compare agent usage and performance with measurable improvements in business processes."
+      isCorrect: true
+      explanation: "Correct! Comparing agent usage and performance with measurable business outcomes helps organizations determine whether an agent delivers meaningful productivity improvements."
+
+  - content: "A finance department introduces an AI agent to help prepare monthly reports. How should the organization manage the agent's access to information?"
+    choices:
+    - content: "Grant access only to the approved financial information and resources required for its assigned tasks."
+      isCorrect: true
+      explanation: "Correct! Following the principle of least privilege helps ensure AI agents access only the information and resources necessary to complete their assigned tasks."
+    - content: "Provide access to all departmental information to prevent interruptions during reporting."
+      isCorrect: false
+      explanation: "Incorrect. Providing unrestricted access increases security and data exposure risks. Access should be limited to approved resources required for the agent's tasks."
+    - content: "Allow the agent to determine its own access permissions as reporting requirements change."
+      isCorrect: false
+      explanation: "Incorrect. Agent permissions should be managed through organizational identity and access controls rather than allowing agents to independently assign their own permissions."
+    - content: "Remove access restrictions after the agent successfully completes its initial reports."
+      isCorrect: false
+      explanation: "Incorrect. Successful task completion doesn't eliminate security requirements. Access controls should remain in place and be reviewed as the agent's responsibilities change."
+
+  - content: "An organization wants to protect sensitive customer information accessed by an AI agent. Which Microsoft solution supports data protection and helps identify potential data exposure?"
+    choices:
+    - content: "Microsoft Intune"
+      isCorrect: false
+      explanation: "Incorrect. Microsoft Intune primarily supports endpoint management and device security rather than providing the data protection and governance capabilities described in this scenario."
+    - content: "Microsoft Entra"
+      isCorrect: false
+      explanation: "Incorrect. Microsoft Entra focuses on identity and access management. Although it helps control access to resources, Microsoft Purview provides the data protection capabilities needed in this scenario."
+    - content: "Microsoft Purview"
+      isCorrect: true
+      explanation: "Correct! Microsoft Purview provides data security and governance capabilities that help organizations protect sensitive information, apply data protection policies, and identify potential data exposure risks."
+    - content: "Microsoft Defender"
+      isCorrect: false
+      explanation: "Incorrect. Microsoft Defender focuses on detecting, investigating, and responding to security threats. Microsoft Purview is the more appropriate solution for protecting sensitive data and identifying potential data exposure."
+
+  - content: "A company operates an AI agent that consumes significant resources but provides limited measurable benefits. What is the most appropriate next step?"
+    choices:
+    - content: "Increase the agent's spending limit to encourage greater adoption."
+      isCorrect: false
+      explanation: "Incorrect. Increasing spending without evaluating the agent's effectiveness could lead to additional costs without delivering meaningful business value."
+    - content: "Review the agent's costs, usage, and business outcomes to determine whether improvements or resource adjustments are needed."
+      isCorrect: true
+      explanation: "Correct! Reviewing costs, usage patterns, and business outcomes helps organizations optimize agent performance, manage resource consumption, and make informed decisions about continued investment."
+    - content: "Continue operating the agent without changes because its initial deployment was approved."
+      isCorrect: false
+      explanation: "Incorrect. Initial approval doesn't guarantee ongoing value. Organizations should continuously evaluate agent performance, costs, and effectiveness."
+    - content: "Evaluate the agent exclusively by the number of Copilot Credits it consumes."
+      isCorrect: false
+      explanation: "Incorrect. Copilot Credit consumption can help organizations understand resource usage, but it doesn't independently measure business value. Evaluation should also consider productivity, effectiveness, and business outcomes."

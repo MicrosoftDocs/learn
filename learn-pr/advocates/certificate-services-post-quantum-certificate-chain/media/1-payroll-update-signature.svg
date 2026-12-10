@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="928" height="248" viewBox="0 0 928 248" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">Diagram that shows the publisher signing an update with its private key and a laptop using the matching public key to detect changes to signed contents.</title>
+<rect width="928" height="248" fill="#ffffff"/>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#36586e"/></marker></defs>
+<rect class="card" x="16" y="16" width="294" height="184" rx="12" fill="#eff7fc" stroke="#34718d" stroke-width="1.6"/>
+<!-- Azure Icons: CnE_Enterprise/Key, permissions.svg -->
+<svg x="37" y="38" viewBox="300 137 192 337" width="46" height="46" aria-hidden="true"><g>
+	
+</g>
+
+
+
+<g>
+	<g transform="translate(1.50075,-1.50075)">
+		
+		<path fill="#2A3282" d="M455.7,152.9H334.5c-11.1,0-20.5,9.4-20.5,20.5v84.5c0,11.1,9.4,19.6,21.3,19.6h23.9v151.1
+			c0,19.6,12,33.3,29,33.3c15.4,0,27.3-12,29-28.2c4.3-0.9,7.7-0.9,7.7-0.9s0.9-15.4,0-20.5c-0.9-5.1,9.4-11.1,9.4-11.1
+			s0.9-8.5,0-9.4c-9.4-4.3-14.5-8.5-17.1-12v-10.2c2.6-3.4,6-6,7.7-7.7c3.4-4.3,11.1-16.2,11.1-16.2s-8.5-12-11.1-14.5
+			c-4.3-5.1-6.8-10.2-7.7-14.5v-7.7c2.6-17.1,22.2-31.6,22.2-31.6h-22.2l0,0h39.3c10.2,0,19.6-8.5,19.6-19.6v-84.5
+			C475.3,162.2,466.8,152.9,455.7,152.9z M385.7,432.9c0,5.1-0.9,11.1-6.8,11.1c-6,0-6.8-6-6.8-11.1v-140c0-5.1,1.7-11.1,6.8-11.1
+			s6.8,6,6.8,11.1V432.9z M395.1,204.1c-10.2,0-18.8-8.5-18.8-18.8c0-10.2,8.5-18.8,18.8-18.8c10.2,0,18.8,8.5,18.8,18.8
+			C413.9,195.5,405.3,204.1,395.1,204.1z"/>
+	</g>
+</g></svg>
+<text x="96" y="70" font-size="23" font-weight="650" fill="#142d3c" text-anchor="start">1. Publisher signs</text>
+<text x="42" y="125" font-size="21" font-weight="400" fill="#142d3c" text-anchor="start">The private key stays</text>
+<text x="42" y="159" font-size="21" font-weight="400" fill="#142d3c" text-anchor="start">with the payroll publisher.</text>
+<text x="411" y="87" font-size="18" font-weight="400" fill="#142d3c" text-anchor="middle">Update + signature</text>
+<line x1="322" y1="110" x2="500" y2="110" stroke="#36586e" stroke-width="2.5" marker-end="url(#tip)"/>
+<rect class="card" x="512" y="16" width="400" height="184" rx="12" fill="#f4faf8" stroke="#47736c" stroke-width="1.6"/>
+<!-- Azure Icons: CnE_Enterprise/Laptop.svg -->
+<svg x="533" y="30" viewBox="165 155 465 303" width="46" height="46" aria-hidden="true"><g>
+	
+</g>
+
+
+
+<g>
+	<path fill="#2A3282" d="M579.7,383.7c0-189.7,0-189.7,0-189.7c0-9.4-8.6-24.9-18.9-24.9c-23.2,0-328.7,0-328.7,0
+		c-10.3,0-20.6,15.5-20.6,24.9c0,189.7,0,189.7,0,189.7c-36.9,39.5-35.2,39.5-35.2,39.5c0,11.2,10.3,19.7,23.2,19.7
+		c394,0,394,0,394,0c12.9,0,23.2-9.4,23.2-19.7L579.7,383.7L579.7,383.7L579.7,383.7z M426.9,426.6c-68.7,0-68.7,0-68.7,0
+		c-3.4,0-6.9-1.7-6.9-3.4c7.7-12.9,7.7-12.9,7.7-12.9c0-1.7,2.6-2.6,6-2.6c54.9,0,54.9,0,54.9,0c2.6,0,5.2,0.9,5.2,2.6
+		c8.6,12.9,8.6,12.9,8.6,12.9C433.8,425.7,430.3,426.6,426.9,426.6L426.9,426.6z M563.4,382.8c-338.2,0-335.6,0-335.6,0
+		c0-187.1,0-187.1,0-187.1c0-4.3,4.3-10.3,9.4-10.3c319.3,0,317.6,0,317.6,0c5.2,0,8.6,6,8.6,10.3V382.8L563.4,382.8L563.4,382.8
+		L563.4,382.8z"/>
+</g></svg>
+<text x="595" y="62" font-size="23" font-weight="650" fill="#142d3c" text-anchor="start">2. Laptop verifies</text>
+<text x="540" y="103" font-size="21" font-weight="400" fill="#142d3c" text-anchor="start">Uses the matching public key.</text>
+<text x="540" y="146" font-size="20" font-weight="400" fill="#142d3c" text-anchor="start">Signed data unchanged</text>
+<text x="814" y="146" font-size="20" font-weight="650" fill="#142d3c" text-anchor="start">Pass</text>
+<text x="540" y="181" font-size="20" font-weight="400" fill="#142d3c" text-anchor="start">Signed data changed</text>
+<text x="814" y="181" font-size="20" font-weight="650" fill="#142d3c" text-anchor="start">Fail</text>
+<text x="464" y="232" font-size="18" font-weight="400" fill="#142d3c" text-anchor="middle">Whose public key? Check the publisher's certificate.</text>
+</svg>

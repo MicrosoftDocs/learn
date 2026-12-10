@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-sovereign-public-cloud.exercise-implement-workload
+title: 'Exercise: Implement a workload in Sovereign Public Cloud'
+metadata:
+  zone_pivot_groups: video-or-text
+  title: 'Exercise: Implement a workload in Sovereign Public Cloud'
+  description: Deploy a regulated case-management workload with EU residency guardrails, customer-managed keys,
+    access governance, and an audit evidence pack.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 30
+content: |
+  [!include[](includes/06-exercise-implement-workload.md)]

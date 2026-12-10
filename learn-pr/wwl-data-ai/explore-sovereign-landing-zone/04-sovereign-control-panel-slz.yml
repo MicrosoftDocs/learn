@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-sovereign-landing-zone.sovereign-control-panel-slz
+title: Explain how Sovereign Control Panel and SLZ work together
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Explain how Sovereign Control Panel and SLZ work together
+  description: Explain how Sovereign Control Panel and SLZ work together.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 20
+content: |
+  [!include[](includes/04-sovereign-control-panel-slz.md)]

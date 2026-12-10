@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-certificate-chain.identify-signature-roles
+title: Match each signing operation to its key
+metadata:
+  title: Match Each Signing Operation to Its Key
+  description: Match certificate, code, revocation-list, TLS, and OCSP signatures to the keys that create them.
+  ms.date: 12/06/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+durationInMinutes: 5
+content: |
+  [!include[](includes/3-identify-signature-roles.md)]

@@ -1,20 +1,64 @@
 {
-  "redirections": [
+  "redirections": [                               
+    {
+      "source_path": "learn-pr/student-evangelism/deploy-prebuilt-module-edge-device/1-introduction.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/student-evangelism/deploy-prebuilt-module-edge-device/2-what-is-prebuilt-module.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/student-evangelism/deploy-prebuilt-module-edge-device/3-how-setup-communication.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true      
+    },
+        {
+      "source_path": "learn-pr/student-evangelism/deploy-prebuilt-module-edge-device/4-exercise-setup-communication.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/student-evangelism/deploy-prebuilt-module-edge-device/5-how-deploy-prebuilt-module.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },{
+      "source_path": "learn-pr/student-evangelism/deploy-prebuilt-module-edge-device/6-exercise-deploying-prebuilt-module.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/student-evangelism/deploy-prebuilt-module-edge-device/7-knowledge-check.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/student-evangelism/deploy-prebuilt-module-edge-device/8-summary.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },     
+    {
+      "source_path": "learn-pr/student-evangelism/deploy-prebuilt-module-edge-device/index.yml",
+      "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },
     {
       "source_path": "learn-pr/student-evangelism/intro-mlops-iot-edge/index.yml",
       "redirect_url": "/azure/iot-edge/",
       "redirect_document_id": true
-    },
-    {
+    },  
+    {            
       "source_path": "learn-pr/student-evangelism/intro-mlops-iot-edge/1-introduction.yml",
       "redirect_url": "/azure/iot-edge/",
       "redirect_document_id": true
     },
-    {
+    {                  
       "source_path": "learn-pr/student-evangelism/intro-mlops-iot-edge/2-what-mlops.yml",
       "redirect_url": "/azure/iot-edge/",
-      "redirect_document_id": true      
-    },
+      "redirect_document_id": true
+    },                  
     {
       "source_path": "learn-pr/student-evangelism/intro-mlops-iot-edge/3-how-mlops-works.yml",
       "redirect_url": "/azure/iot-edge/",
@@ -25,22 +69,22 @@
       "redirect_url": "/azure/iot-edge/",
       "redirect_document_id": true
     },
-    {
+    { 
       "source_path": "learn-pr/student-evangelism/intro-mlops-iot-edge/5-knowledge-check.yml",
       "redirect_url": "/azure/iot-edge/",
       "redirect_document_id": true
     },
-    {
+    {  
       "source_path": "learn-pr/student-evangelism/intro-mlops-iot-edge/6-summary.yml",
       "redirect_url": "/azure/iot-edge/",
       "redirect_document_id": true
     },
-    {
+    {   
       "source_path": "learn-pr/student-evangelism/implement-cicd-iot-edge/1-introduction.yml",
       "redirect_url": "/azure/iot-edge/",
-      "redirect_document_id": true
+      "redirect_document_id": true                               
     },
-    {
+    {   
       "source_path": "learn-pr/student-evangelism/implement-cicd-iot-edge/2-design-cicd-pipeline-iot-edge.yml",
       "redirect_url": "/azure/iot-edge/",
       "redirect_document_id": true
@@ -78,6 +122,86 @@
     {
       "source_path": "learn-pr/student-evangelism/implement-cicd-iot-edge/10-knowledge-check.yml",
       "redirect_url": "/azure/iot-edge/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-keras/1-introduction.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-keras/2-data.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-keras/3-neural-network.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-keras/4-train.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-keras/5-predict.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-keras/6-summary.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-keras/index.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-tensorflow/1-introduction.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-tensorflow/2-tensors-variables.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-tensorflow/3-automatic-differentiation.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-tensorflow/4-model.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-tensorflow/5-train.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-tensorflow/6-execution.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-tensorflow/7-predict.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-tensorflow/8-summary.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
+      "redirect_document_id": true
+    },
+    {
+      "source_path": "learn-pr/tensorflow/intro-machine-learning-tensorflow/index.yml",
+      "redirect_url": "/windows/ai/windows-ml/tutorials/tensorflow-train-model",
       "redirect_document_id": true
     },
     {
@@ -73960,6 +74084,41 @@
     {
       "source_path": "learn-pr/wwl-data-ai/retrieval-augmented-generation-azure-databricks/2-workflow.md",
       "redirect_url": "/training/paths/build-operate-machine-learning-solutions-azure-databricks/",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "learn-pr/wwl-data-ai/evaluate-strategies-for-migrating-to-azure-sql/index.md",
+      "redirect_url": "/training/paths/migrate-sql-workloads-azure/",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "learn-pr/wwl-data-ai/evaluate-strategies-for-migrating-to-azure-sql/4-describe-azure-database-migration-options.md",
+      "redirect_url": "/training/paths/migrate-sql-workloads-azure/",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "learn-pr/wwl-data-ai/evaluate-strategies-for-migrating-to-azure-sql/1-introduction.md",
+      "redirect_url": "/training/paths/migrate-sql-workloads-azure/",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "learn-pr/wwl-data-ai/evaluate-strategies-for-migrating-to-azure-sql/5-knowledge-check.md",
+      "redirect_url": "/training/paths/migrate-sql-workloads-azure/",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "learn-pr/wwl-data-ai/evaluate-strategies-for-migrating-to-azure-sql/6-summary.md",
+      "redirect_url": "/training/paths/migrate-sql-workloads-azure/",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "learn-pr/wwl-data-ai/evaluate-strategies-for-migrating-to-azure-sql/3-understand-azure-preview-features.md",
+      "redirect_url": "/training/paths/migrate-sql-workloads-azure/",
+      "redirect_document_id": false
+    },
+    {
+      "source_path": "learn-pr/wwl-data-ai/evaluate-strategies-for-migrating-to-azure-sql/2-understand-compatibility-level.md",
+      "redirect_url": "/training/paths/migrate-sql-workloads-azure/",
       "redirect_document_id": false
     }
   ]

@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-sovereign-landing-zone.slz-implementation-options
+title: Explore SLZ implementation options
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Explore SLZ implementation options
+  description: Explore SLZ implementation options.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 10
+content: |
+  [!include[](includes/05-slz-implementation-options.md)]

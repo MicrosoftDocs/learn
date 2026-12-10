@@ -30,9 +30,9 @@ A private endpoint uses a private IP address from your virtual network to bring 
 
 **Key differences from service endpoints**
 
-- Private endpoints assign a private IP from your VNet to the storage account, keeping all traffic within the Microsoft backbone. Use private endpoints for production workloads requiring complete network isolation and compliance requirements
+- **Private endpoints** provide a private IP address from your virtual network for access to Azure Storage over Microsoft's backbone. To restrict access to private endpoints only, disable public network access to the storage account.
   
-- Service endpoints keep the storage account on its public endpoint but restrict access to specific VNets and subnets. Use service endpoints for development scenarios or when you need simpler configuration with some public internet access
+- **Service endpoints** let specified virtual networks and subnets access the storage account's public endpoint over Microsoft's backbone. They don't create a private IP address for the storage service.
 
 
 

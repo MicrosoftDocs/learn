@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-sovereign-public-cloud.use-public-sovereign-cloud-guardrails
+title: Use Microsoft Sovereign Public Cloud with guardrails
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Use Microsoft Sovereign Public Cloud with guardrails
+  description: Apply workload-first architecture, policy, operational, cryptographic, and assurance guardrails in
+    Microsoft Sovereign Public Cloud.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 6
+content: |
+  [!include[](includes/02-use-public-sovereign-cloud-guardrails.md)]

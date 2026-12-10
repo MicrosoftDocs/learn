@@ -1,0 +1,39 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-dimensions.scenario-mapping
+title: Map public sector and regulated industry scenarios
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Map public sector and regulated industry scenarios
+  description: Select minimum sufficient controls and operating models using workload triggers, evidence, and continuity requirements.
+  ms.date: 11/16/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/06-scenario-mapping.md)]
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: A healthcare organization operates booking, sensitive AI, and emergency systems with different continuity needs. Which approach best supports sovereignty?
+    choices:
+    - content: Select disconnected infrastructure for all systems because they share an industry.
+      isCorrect: false
+      explanation: Industry context doesn't establish that each workload requires the same operating model.
+    - content: Select one public cloud baseline because all systems belong to one organization.
+      isCorrect: false
+      explanation: A shared baseline alone doesn't address differing confidentiality and disconnected continuity requirements.
+    - content: Map each system's requirements to controls and validate appropriate operating models.
+      isCorrect: true
+      explanation: A mixed estate can apply stronger confidentiality and local continuity capabilities where requirements justify them.
+  - content: A procurement rule requires national ownership and independent local operation. Which option merits evaluation?
+    choices:
+    - content: A public cloud region selected only for its proximity to users.
+      isCorrect: false
+      explanation: A nearby region doesn't establish national ownership or independent local operation.
+    - content: A National Partner Cloud assessed against the rule and required services.
+      isCorrect: true
+      explanation: National Partner Clouds address local ownership and operation; teams still need to verify the specific offering's suitability.
+    - content: A standard hosted workload with only geographic sign-in restrictions configured.
+      isCorrect: false
+      explanation: Geographic sign-in restrictions don't determine infrastructure ownership or the operator model.

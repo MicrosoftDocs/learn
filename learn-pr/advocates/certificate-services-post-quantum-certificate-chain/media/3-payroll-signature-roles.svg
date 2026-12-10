@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="928" height="496" viewBox="0 0 928 496" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">Diagram that shows what the root CA, issuing CA, payroll app publisher, payroll server, and Online Responder each sign.</title>
+<rect width="928" height="496" fill="#ffffff"/>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#36586e"/></marker></defs>
+<!-- Azure Icons: CnE_Enterprise/Key, permissions.svg -->
+<svg x="15" y="11" viewBox="300 137 192 337" width="46" height="46" aria-hidden="true"><g>
+	
+</g>
+
+
+
+<g>
+	<g transform="translate(1.50075,-1.50075)">
+		
+		<path fill="#2A3282" d="M455.7,152.9H334.5c-11.1,0-20.5,9.4-20.5,20.5v84.5c0,11.1,9.4,19.6,21.3,19.6h23.9v151.1
+			c0,19.6,12,33.3,29,33.3c15.4,0,27.3-12,29-28.2c4.3-0.9,7.7-0.9,7.7-0.9s0.9-15.4,0-20.5c-0.9-5.1,9.4-11.1,9.4-11.1
+			s0.9-8.5,0-9.4c-9.4-4.3-14.5-8.5-17.1-12v-10.2c2.6-3.4,6-6,7.7-7.7c3.4-4.3,11.1-16.2,11.1-16.2s-8.5-12-11.1-14.5
+			c-4.3-5.1-6.8-10.2-7.7-14.5v-7.7c2.6-17.1,22.2-31.6,22.2-31.6h-22.2l0,0h39.3c10.2,0,19.6-8.5,19.6-19.6v-84.5
+			C475.3,162.2,466.8,152.9,455.7,152.9z M385.7,432.9c0,5.1-0.9,11.1-6.8,11.1c-6,0-6.8-6-6.8-11.1v-140c0-5.1,1.7-11.1,6.8-11.1
+			s6.8,6,6.8,11.1V432.9z M395.1,204.1c-10.2,0-18.8-8.5-18.8-18.8c0-10.2,8.5-18.8,18.8-18.8c10.2,0,18.8,8.5,18.8,18.8
+			C413.9,195.5,405.3,204.1,395.1,204.1z"/>
+	</g>
+</g></svg>
+<text x="72" y="45" font-size="24" font-weight="650" fill="#142d3c" text-anchor="start">Private key holder</text>
+<text x="398" y="45" font-size="24" font-weight="650" fill="#142d3c" text-anchor="start">What it signs</text>
+<rect class="card" x="16" y="70" width="286" height="74" rx="12" fill="#eff7fc" stroke="#34718d" stroke-width="1.6"/>
+<text x="36" y="115" font-size="22" font-weight="650" fill="#142d3c" text-anchor="start">Root CA</text>
+<line x1="313" y1="107" x2="365" y2="107" stroke="#36586e" stroke-width="2.5" marker-end="url(#tip)"/>
+<rect class="card" x="377" y="70" width="535" height="74" rx="12" fill="#f4faf8" stroke="#47736c" stroke-width="1.6"/>
+<text x="398" y="100" font-size="20" font-weight="650" fill="#142d3c" text-anchor="start">Root and subordinate CA certificates, root CRL</text>
+<text x="398" y="129" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">The laptop must already trust the root.</text>
+<rect class="card" x="16" y="154" width="286" height="74" rx="12" fill="#eff7fc" stroke="#34718d" stroke-width="1.6"/>
+<text x="36" y="199" font-size="22" font-weight="650" fill="#142d3c" text-anchor="start">Issuing CA</text>
+<line x1="313" y1="191" x2="365" y2="191" stroke="#36586e" stroke-width="2.5" marker-end="url(#tip)"/>
+<rect class="card" x="377" y="154" width="535" height="74" rx="12" fill="#f4faf8" stroke="#47736c" stroke-width="1.6"/>
+<text x="398" y="184" font-size="20" font-weight="650" fill="#142d3c" text-anchor="start">Leaf certificates and the issuing CA's CRL</text>
+<text x="398" y="213" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">The CDP points to the list of revoked certificates.</text>
+<rect class="card" x="16" y="238" width="286" height="74" rx="12" fill="#eff7fc" stroke="#34718d" stroke-width="1.6"/>
+<text x="36" y="283" font-size="22" font-weight="650" fill="#142d3c" text-anchor="start">Payroll app publisher</text>
+<line x1="313" y1="275" x2="365" y2="275" stroke="#36586e" stroke-width="2.5" marker-end="url(#tip)"/>
+<rect class="card" x="377" y="238" width="535" height="74" rx="12" fill="#f4faf8" stroke="#47736c" stroke-width="1.6"/>
+<text x="398" y="268" font-size="20" font-weight="650" fill="#142d3c" text-anchor="start">Payroll update package</text>
+<text x="398" y="297" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">Changed signed contents invalidate the signature.</text>
+<rect class="card" x="16" y="322" width="286" height="74" rx="12" fill="#eff7fc" stroke="#34718d" stroke-width="1.6"/>
+<text x="36" y="367" font-size="22" font-weight="650" fill="#142d3c" text-anchor="start">Payroll server</text>
+<line x1="313" y1="359" x2="365" y2="359" stroke="#36586e" stroke-width="2.5" marker-end="url(#tip)"/>
+<rect class="card" x="377" y="322" width="535" height="74" rx="12" fill="#f4faf8" stroke="#47736c" stroke-width="1.6"/>
+<text x="398" y="352" font-size="20" font-weight="650" fill="#142d3c" text-anchor="start">TLS handshake data</text>
+<text x="398" y="381" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">Proves the server controls its private key.</text>
+<rect class="card" x="16" y="406" width="286" height="74" rx="12" fill="#eff7fc" stroke="#34718d" stroke-width="1.6"/>
+<text x="36" y="451" font-size="22" font-weight="650" fill="#142d3c" text-anchor="start">Online Responder</text>
+<line x1="313" y1="443" x2="365" y2="443" stroke="#36586e" stroke-width="2.5" marker-end="url(#tip)"/>
+<rect class="card" x="377" y="406" width="535" height="74" rx="12" fill="#f4faf8" stroke="#47736c" stroke-width="1.6"/>
+<text x="398" y="436" font-size="20" font-weight="650" fill="#142d3c" text-anchor="start">OCSP response</text>
+<text x="398" y="465" font-size="17" font-weight="400" fill="#142d3c" text-anchor="start">Reports good, revoked, or unknown for one certificate.</text>
+</svg>

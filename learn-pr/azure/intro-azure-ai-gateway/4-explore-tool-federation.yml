@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.intro-azure-ai-gateway.explore-tool-federation
+title: Explore tool federation
+metadata:
+  title: Explore tool federation
+  description: Explore how Azure AI Gateway combines tools behind shared Model Context Protocol endpoints and why backend permissions matter for agent tool calls.
+  ms.date: 12/02/2026
+  author: vrapolinario
+  ms.author: viniap
+  ms.topic: unit
+durationInMinutes: 4
+content: |
+  [!include[](includes/4-explore-tool-federation.md)]

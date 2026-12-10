@@ -100,7 +100,7 @@ Trimming is especially useful when multiple applications share a configuration s
 
 ## Enable dynamic configuration refresh
 
-The provider supports dynamic configuration refresh so your application can pick up changes from App Configuration without a restart. You enable refresh by specifying one or more sentinel keys to watch through the `refresh_on` parameter. When the provider detects a change to a watched key, it reloads the entire configuration to maintain consistency. The `refresh_interval` parameter controls how frequently the provider checks for changes, specified in seconds.
+The provider supports dynamic configuration refresh so your application can pick up changes from App Configuration without a restart. You enable refresh by specifying one or more sentinel keys to watch through the `refresh_on` parameter. When the provider detects a change to a watched key, it reloads the entire configuration to maintain consistency. The `refresh_interval` parameter specifies the minimum time, in seconds, between change-detection checks when `refresh()` is called. The provider does not automatically poll App Configuration; your application must call `refresh()`.
 
 ```python
 # Code fragment - focus on enabling dynamic refresh with a sentinel key

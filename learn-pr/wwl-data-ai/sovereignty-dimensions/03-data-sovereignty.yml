@@ -1,0 +1,39 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-dimensions.data-sovereignty
+title: Evaluate data sovereignty controls
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Evaluate data sovereignty controls
+  description: Map legal, access, encryption, and continuity requirements to controls and evidence for each workload.
+  ms.date: 11/16/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 6
+content: |
+  [!include[](includes/03-data-sovereignty.md)]
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: A regulated enterprise publishes privacy notices and stores records in-region. What additional work best supports a defensible sovereignty assessment?
+    choices:
+    - content: Apply the same architecture to every application to simplify the assessment.
+      isCorrect: false
+      explanation: Workloads can have different jurisdiction, access, confidentiality, and continuity requirements.
+    - content: Treat privacy notices as evidence that operational and cryptographic controls work.
+      isCorrect: false
+      explanation: Privacy notices don't demonstrate privileged access governance, key custody, or recovery capability.
+    - content: Map each workload's obligations to controls, owners, evidence, and recovery tests.
+      isCorrect: true
+      explanation: A defensible assessment connects requirements to implemented controls and evidence of their effectiveness.
+  - content: A contract requires the root encryption key to remain outside Microsoft infrastructure. Which approach should the organization evaluate?
+    choices:
+    - content: Choose a closer Azure region and retain its existing key custody model.
+      isCorrect: false
+      explanation: Region selection doesn't establish physical custody of keys outside Microsoft infrastructure.
+    - content: Assess supported external key management and the availability of its external dependencies.
+      isCorrect: true
+      explanation: External key management can address this requirement but adds responsibility for external HSMs, connectivity, and recovery.
+    - content: Configure customer-managed keys and assume their hardware is outside Microsoft infrastructure.
+      isCorrect: false
+      explanation: Customer-managed keys can reside in Azure; customer management and external physical custody are distinct.

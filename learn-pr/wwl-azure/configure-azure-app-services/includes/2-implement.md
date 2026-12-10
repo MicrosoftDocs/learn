@@ -1,6 +1,6 @@
 [Azure App Service](/azure/app-service/overview) brings together everything you need to create websites, mobile backends, and web APIs for any platform or device. Applications run and scale with ease in both Windows and Linux-based environments.
 
-App Service provides Quickstarts for programming languages. These languages include: ASP.NET, Java, Node.js, Python, and PHP. 
+App Service provides quickstarts for supported languages, frameworks, and runtimes, including ASP.NET, Java, Node.js, Python, and PHP.
 
 ### App Service benefits
 

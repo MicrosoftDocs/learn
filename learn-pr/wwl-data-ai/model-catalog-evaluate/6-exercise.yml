@@ -5,8 +5,8 @@ metadata:
   title: Exercise - Select, deploy, and evaluate models
   description: Practice selecting, deploying, and evaluating models in Microsoft Foundry portal.
   ms.date: 10/16/2026
-  author: ivorb
-  ms.author: berryivor
+  author: buzahid
+  ms.author: buzahid
   ms.topic: unit
   ai-usage: ai-assisted
 durationInMinutes: 20

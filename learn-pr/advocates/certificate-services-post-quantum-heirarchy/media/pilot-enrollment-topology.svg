@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1040" height="300" viewBox="0 0 1040 300" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif" fill="#172c3c">
+  <title id="title">Diagram that shows the payroll publisher renewing its certificate through the domain-joined issuing CA while the root CA stays offline.</title>
+  <rect width="1040" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="head" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#486174"/>
+    </marker>
+    <symbol id="root-host" data-source="CnE_Enterprise/Server (generic).svg" viewBox="29 16 31 48" fill="#2a3282">
+      <path d="M52.6,19.1h-16c-1.1,0-2,0.9-2,2v39h20v-39C54.6,20,53.7,19.1,52.6,19.1z M51.6,56.1h-14v-2h14V56.1z M51.6,52.1h-14v-2h14V52.1z M51.6,27.1h-14v-2h14V27.1z"/>
+    </symbol>
+    <symbol id="issuing-host" data-source="CnE_Enterprise/Windows server.svg" viewBox="249 130 279 352" fill="#00188f">
+      <path d="M333.5,387.9v-79.6l86.6-13.4V159.5c0-8.7-7.1-15.8-15.8-15.8h-126c-8.7,0-15.8,7.1-15.8,15.8v307.2 h130.7l-59.9-8.7v-22.8h-47.3v-15.8h47.3v-15.8h-47.3v-15.8L333.5,387.9L333.5,387.9z M286.2,191h110.3v15.8H286.2V191z"/>
+      <polygon points="420.1,379.3 514.7,379.3 514.7,298.9 420.1,311.5 420.1,379.3"/>
+      <polygon points="412.3,379.3 412.3,312.3 349.3,321 349.3,379.3 412.3,379.3"/>
+      <polygon points="412.3,387.9 349.3,387.9 349.3,444.6 412.3,454.1 412.3,387.9"/>
+      <polygon points="420.1,387.9 420.1,454.9 514.7,468.3 514.7,387.9 420.1,387.9"/>
+    </symbol>
+    <symbol id="publisher-host" data-source="CnE_Enterprise/Application server.svg" viewBox="207 106 329 377" fill="#2a3282">
+      <path d="M374.2,118.3H236.9c-9.4,0-17.2,7.7-17.2,17.2v334.8h94.4v-34.3h-68.7v-17.2h68.7v-17.2h-68.7v-17.2h68.7 v-51.5v-8.6h8.6h51.5c5.2,0,8.6,0,17.2,0V135.5C391.4,126,383.6,118.3,374.2,118.3z M365.6,187H245.4v-17.2h120.2 C365.6,169.8,365.6,187,365.6,187z"/>
+      <path d="M326.1,337.2v133h197.4v-133H326.1z M514.1,459.9H333.9v-94.4h180.3V459.9z"/>
+      <polygon points="351,442.8 411.1,442.8 411.1,382.7 351,382.7"/>
+      <polygon points="432.6,442.8 496.9,442.8 496.9,434.2 432.6,434.2"/>
+      <polygon points="432.6,425.6 496.9,425.6 496.9,417 432.6,417"/>
+      <polygon points="432.6,408.4 496.9,408.4 496.9,399.8 432.6,399.8"/>
+      <polygon points="432.6,391.3 496.9,391.3 496.9,382.7 432.6,382.7"/>
+    </symbol>
+  </defs>
+  <text x="32" y="46" font-size="30" font-weight="600">Payroll certificate renewal</text>
+  <g id="offline-zone">
+    <text x="32" y="88" font-size="18" font-weight="600" fill="#234e75">Offline signing</text>
+    <line x1="32" y1="101" x2="254" y2="101" stroke="#90b1ce" stroke-width="2"/>
+  </g>
+  <g id="enrollment-zone">
+    <text x="394" y="88" font-size="18" font-weight="600" fill="#095e58">Online enrollment</text>
+    <line x1="394" y1="101" x2="1008" y2="101" stroke="#79aea8" stroke-width="2"/>
+  </g>
+  <g id="root">
+    <rect x="32" y="121" width="222" height="149" rx="8" fill="#f3f8fc" stroke="#8daec9"/>
+    <use x="46" y="137" width="44" height="44" xlink:href="#root-host" aria-hidden="true"/>
+    <text x="101" y="153" font-size="21" font-weight="600">Root CA</text>
+    <text x="101" y="178" font-size="16">Standalone</text>
+    <line x1="50" y1="196" x2="236" y2="196" stroke="#c3d6e5" stroke-width="1"/>
+    <text x="50" y="224" font-size="18" font-weight="600">ML-DSA-87 key</text>
+    <text x="50" y="249" font-size="15">Microsoft Software KSP</text>
+  </g>
+  <g id="offline-handoff">
+    <text x="274" y="157" font-size="15">Signed issuing</text>
+    <text x="274" y="178" font-size="15">CA certificate</text>
+    <line x1="263" y1="196" x2="384" y2="196" stroke="#486174" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#head)"/>
+    <text x="274" y="224" font-size="15">Offline transfer</text>
+  </g>
+  <g id="issuer">
+    <rect x="394" y="121" width="244" height="149" rx="8" fill="#eff9f7" stroke="#83b5af"/>
+    <use x="407" y="137" width="44" height="44" xlink:href="#issuing-host" aria-hidden="true"/>
+    <text x="460" y="153" font-size="21" font-weight="600">Issuing CA</text>
+    <text x="460" y="178" font-size="14">Enterprise, domain-joined</text>
+    <line x1="412" y1="196" x2="620" y2="196" stroke="#bedbd7" stroke-width="1"/>
+    <text x="412" y="224" font-size="18" font-weight="600">ML-DSA-65 key</text>
+    <text x="412" y="249" font-size="15">Microsoft Software KSP</text>
+  </g>
+  <g id="renewal">
+    <text x="659" y="152" font-size="15">Renewal request</text>
+    <line x1="787" y1="168" x2="647" y2="168" stroke="#486174" stroke-width="2" marker-end="url(#head)"/>
+    <text x="659" y="207" font-size="15">Signed certificate</text>
+    <line x1="647" y1="223" x2="787" y2="223" stroke="#486174" stroke-width="2" marker-end="url(#head)"/>
+  </g>
+  <g id="publisher">
+    <rect x="796" y="140" width="212" height="111" rx="8" fill="#ffffff" stroke="#83b5af"/>
+    <use x="812" y="173" width="46" height="46" xlink:href="#publisher-host" aria-hidden="true"/>
+    <text x="871" y="188" font-size="21" font-weight="600">Payroll</text>
+    <text x="871" y="216" font-size="21" font-weight="600">publisher</text>
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+### YamlMime:Module
+uid: learn.intro-azure-ai-gateway
+metadata:
+  moduleType: introduction
+  title: Introduction to Azure AI Gateway
+  description: Explore how Azure AI Gateway governs access to models and tools, and evaluate its routing, security, consumption controls, and observability for your workloads.
+  ms.date: 12/02/2026
+  author: vrapolinario
+  ms.author: viniap
+  ms.topic: module
+  ms.custom: team=cloud_advocates
+  ms.service: azure
+title: Introduction to Azure AI Gateway
+summary: Explore Azure AI Gateway, a dedicated managed service for AI model and tool traffic. Evaluate how shared access controls, model aliases, tool federation, and usage visibility fit your organization's needs.
+abstract: |
+  By the end of this module, you're able to:
+  - Describe Azure AI Gateway and distinguish it from Azure API Management.
+  - Explain how model aliases, routing, and tool federation support applications and agents.
+  - Describe access controls, consumption policies, networking, and observability considerations.
+  - Evaluate when to use Azure AI Gateway for your workloads.
+prerequisites: |
+  - Familiarity with AI applications, model inference, and agents that call tools
+  - Familiarity with application programming interfaces (APIs), authentication, and Azure resources
+  - Basic understanding of Microsoft Entra ID and network access controls
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+  - intermediate
+roles:
+  - developer
+  - solution-architect
+  - administrator
+  - ai-engineer
+products:
+  - azure
+subjects:
+  - artificial-intelligence
+  - cloud-computing
+units:
+  - learn.intro-azure-ai-gateway.introduction
+  - learn.intro-azure-ai-gateway.what-is-azure-ai-gateway
+  - learn.intro-azure-ai-gateway.explore-model-routing
+  - learn.intro-azure-ai-gateway.explore-tool-federation
+  - learn.intro-azure-ai-gateway.evaluate-governance-controls
+  - learn.intro-azure-ai-gateway.when-to-use-azure-ai-gateway
+  - learn.intro-azure-ai-gateway.knowledge-check
+  - learn.intro-azure-ai-gateway.summary
+badge:
+  uid: learn.intro-azure-ai-gateway.badge

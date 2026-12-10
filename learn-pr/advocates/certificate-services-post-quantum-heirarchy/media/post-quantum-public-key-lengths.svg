@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="810" height="266" viewBox="0 0 810 266" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif" fill="#172c3c">
+  <title id="title">Diagram that shows ML-DSA-44, ML-DSA-65, and ML-DSA-87 public keys at 10,496, 15,616, and 20,736 bits, respectively.</title>
+  <rect width="810" height="266" fill="#ffffff"/>
+  <defs>
+    <symbol id="key" data-source="CnE_Enterprise/Key, permissions.svg" viewBox="305 144 182 325">
+      <path fill="#2A3282" transform="translate(1.50075,-1.50075)" d="M455.7,152.9H334.5c-11.1,0-20.5,9.4-20.5,20.5v84.5c0,11.1,9.4,19.6,21.3,19.6h23.9v151.1 c0,19.6,12,33.3,29,33.3c15.4,0,27.3-12,29-28.2c4.3-0.9,7.7-0.9,7.7-0.9s0.9-15.4,0-20.5c-0.9-5.1,9.4-11.1,9.4-11.1 s0.9-8.5,0-9.4c-9.4-4.3-14.5-8.5-17.1-12v-10.2c2.6-3.4,6-6,7.7-7.7c3.4-4.3,11.1-16.2,11.1-16.2s-8.5-12-11.1-14.5 c-4.3-5.1-6.8-10.2-7.7-14.5v-7.7c2.6-17.1,22.2-31.6,22.2-31.6h-22.2l0,0h39.3c10.2,0,19.6-8.5,19.6-19.6v-84.5 C475.3,162.2,466.8,152.9,455.7,152.9z M385.7,432.9c0,5.1-0.9,11.1-6.8,11.1c-6,0-6.8-6-6.8-11.1v-140c0-5.1,1.7-11.1,6.8-11.1 s6.8,6,6.8,11.1V432.9z M395.1,204.1c-10.2,0-18.8-8.5-18.8-18.8c0-10.2,8.5-18.8,18.8-18.8c10.2,0,18.8,8.5,18.8,18.8 C413.9,195.5,405.3,204.1,395.1,204.1z"/>
+    </symbol>
+  </defs>
+  <g id="header">
+    <use x="32" y="23" width="48" height="48" xlink:href="#key" aria-hidden="true"/>
+    <text x="96" y="45" font-size="29" font-weight="600">Fixed ML-DSA public-key lengths</text>
+    <text x="96" y="73" font-size="17" fill="#385a69">Microsoft Software Key Storage Provider</text>
+  </g>
+  <g id="ml-dsa-44">
+    <text x="32" y="131" font-size="20" font-weight="600">ML-DSA:44</text>
+    <rect x="176" y="113" width="246" height="22" rx="2" fill="#266b87"/>
+    <text x="438" y="131" font-size="19">10,496 bits</text>
+  </g>
+  <g id="ml-dsa-65">
+    <text x="32" y="183" font-size="20" font-weight="600">ML-DSA:65</text>
+    <rect x="176" y="165" width="366" height="22" rx="2" fill="#266b87"/>
+    <text x="558" y="183" font-size="19">15,616 bits</text>
+  </g>
+  <g id="ml-dsa-87">
+    <text x="32" y="235" font-size="20" font-weight="600">ML-DSA:87</text>
+    <rect x="176" y="217" width="486" height="22" rx="2" fill="#266b87"/>
+    <text x="678" y="235" font-size="19">20,736 bits</text>
+  </g>
+</svg>

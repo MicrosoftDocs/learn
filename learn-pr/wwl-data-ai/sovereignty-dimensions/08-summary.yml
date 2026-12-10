@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.sovereignty-dimensions.summary
+title: Summary
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Summary
+  description: Review how to turn sovereignty requirements into proportionate controls, evidence, and operating models.
+  ms.date: 11/16/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 2
+content: |
+  [!include[](includes/08-summary.md)]
