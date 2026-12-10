@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.explore-sovereign-public-cloud.foundational-controls-principles
+title: Understand foundational controls and principles
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Understand foundational controls and principles
+  description: Make explicit workload control decisions across data residency, confidentiality, operator access
+    and auditing, policy and governance, and business continuity.
+  ms.date: 11/24/2026
+  author: salisburysimon
+  ms.author: sidicken
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/03-foundational-controls-principles.md)]
