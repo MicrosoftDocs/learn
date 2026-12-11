@@ -1,13 +1,14 @@
 ### YamlMime:ModuleUnit
 uid: learn.wwl.work-delta-lake-tables-fabric.use-delta-lake-streaming-data
-title: Use delta tables with streaming data
+title: Use Delta tables with streaming data
 metadata:
-  title: Use delta tables with streaming data
-  description: "Use delta tables with streaming data"
-  ms.date: 05/23/2025
-  author: theresa-i
-  ms.author: lumac
+  title: Use Delta tables with streaming data
+  description: "Use Delta tables with streaming data"
+  ms.date: 12/10/2026
+  ai-usage: ai-assisted
+  author: AngieRudduck
+  ms.author: anrudduc
   ms.topic: unit
-durationInMinutes: 5
+durationInMinutes: 6
 content: |
   [!include[](includes/5-use-delta-lake-streaming-data.md)]
