@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.intro-azure-catalyst.explore-migration-lifecycle
+title: Explore the migration lifecycle
+metadata:
+  title: Explore the migration lifecycle
+  description: Explain how Azure Catalyst connects discovered inventory, business cases, readiness assessments, dependency analysis, and migration execution.
+  ms.date: 12/11/2026
+  author: vrapolinario
+  ms.author: viniap
+  ms.topic: unit
+durationInMinutes: 6
+content: |
+  [!include[](includes/3-explore-migration-lifecycle.md)]
