@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="300" viewBox="0 0 1000 300" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+  <title id="title">Diagram that shows the update publisher and payroll server using separate templates, private keys, and enrollment permissions.</title>
+  <rect width="1000" height="300" fill="#ffffff"/>
+  <defs>
+    <!-- CnE_Enterprise/Workstation client.svg -->
+    <symbol id="workstation" viewBox="241 144 349 349">
+      <path fill="#00188F" d="M567.7,274.8H346.4c-3.9,0-7.9,3.2-7.9,7.9v140.2c0,3.9,3.2,10.2,7.9,10.2h94.5c0,8.7,0,14.2,0,15c0,4.7-7.1,13.4-12.6,13.4c-1.6,0-15.8,0-15.8,0c-17.3,0-29.9,4.7-29.9,14.2c0,4.7-0.8,4.7,16.5,4.7c0,0,4.7,0,8.7,0c13.4,0,15.8-7.9,29.1-7.9c4.7,0,29.1,0,33.9,0c13.4,0,23.6,7.9,32.3,7.9c4.7,0,8.7,0,8.7,0c17.3,0,17.3-0.8,17.3-4.7c0-8.7-13.4-14.2-30.7-14.2c0,0-14.2,0-15.8,0c-4.7,0-11-8.7-11-13.4c0-0.8,0-6.3,0-15h94.5c3.9,0,7.9-5.5,7.9-10.2V282.6C575.6,278.7,572.4,274.8,567.7,274.8z M552,408.7h-189V298.4h189V408.7z"/>
+      <path fill="#00188F" d="M323.5,400.8V282.6c0-12.6,10.2-23.6,23.6-23.6h63v-86.6c0-8.7-7.1-15.8-15.8-15.8h-126c-8.7,0-15.8,7.1-15.8,15.8v307.2h115.8c0-1.6,0-3.9,0-4.7V474c0-5.5,1.6-19.7,22.1-26.8h-3.2H348h-70.9v-15.8h49.6c-1.6-3.2-2.4-7.1-2.4-10.2v-5.5h-47.3V400h46.5V400.8z M276.3,196h110.3v23.6H276.3V196z"/>
+    </symbol>
+    <!-- CnE_Enterprise/Server (generic).svg -->
+    <symbol id="server" viewBox="30 16 30 48">
+      <path fill="#2A3282" d="M52.6,19.1h-16c-1.1,0-2,0.9-2,2v39h20v-39C54.6,20,53.7,19.1,52.6,19.1z M51.6,56.1h-14v-2h14V56.1z M51.6,52.1h-14v-2h14V52.1z M51.6,27.1h-14v-2h14V27.1z"/>
+    </symbol>
+    <marker id="tip-blue" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#335e84"/></marker>
+    <marker id="tip-teal" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#246d64"/></marker>
+  </defs>
+  <g id="headings">
+    <text x="24" y="35" font-size="20" font-weight="600" fill="#142f43">Role and private key</text>
+    <text x="500" y="35" text-anchor="middle" font-size="20" font-weight="600" fill="#142f43">Who can enroll</text>
+    <text x="656" y="35" font-size="20" font-weight="600" fill="#142f43">Certificate template</text>
+  </g>
+  <g id="publisher">
+    <rect x="24" y="54" width="320" height="102" rx="8" fill="#f2f7fc" stroke="#7191a9" stroke-width="1.6"/>
+    <use xlink:href="#workstation" x="42" y="81" width="46" height="46" aria-hidden="true"/>
+    <text x="102" y="86" font-size="22" font-weight="600" fill="#142f43">Update publisher</text>
+    <text x="102" y="113" font-size="17" fill="#324d60">ML-DSA-44 user key</text>
+    <text x="102" y="137" font-size="17" fill="#324d60">On the release workstation</text>
+  </g>
+  <g id="publisher-access">
+    <text x="500" y="89" text-anchor="middle" font-size="17" font-weight="600" fill="#142f43">Publisher's user account only</text>
+    <line x1="345" y1="105" x2="651" y2="105" stroke="#335e84" stroke-width="2.2" marker-end="url(#tip-blue)"/>
+    <text x="500" y="135" text-anchor="middle" font-size="17" fill="#324d60">Read and Enroll</text>
+  </g>
+  <g id="code-signing-template">
+    <rect x="656" y="54" width="320" height="102" rx="8" fill="#ffffff" stroke="#7191a9" stroke-width="1.6"/>
+    <text x="676" y="86" font-size="22" font-weight="600" fill="#142f43">PQC Code Signing</text>
+    <text x="676" y="113" font-size="17" fill="#324d60">Copy of Code Signing</text>
+    <text x="676" y="137" font-size="17" fill="#324d60">For signing payroll app releases</text>
+  </g>
+  <g id="payroll-server">
+    <rect x="24" y="176" width="320" height="102" rx="8" fill="#f0f8f6" stroke="#639a90" stroke-width="1.6"/>
+    <use xlink:href="#server" x="42" y="203" width="46" height="46" aria-hidden="true"/>
+    <text x="102" y="208" font-size="22" font-weight="600" fill="#142f43">Payroll server</text>
+    <text x="102" y="235" font-size="17" fill="#324d60">ML-DSA-65 machine key</text>
+    <text x="102" y="259" font-size="17" fill="#324d60">On the payroll server</text>
+  </g>
+  <g id="server-access">
+    <text x="500" y="211" text-anchor="middle" font-size="17" font-weight="600" fill="#142f43">Server's computer account only</text>
+    <line x1="345" y1="227" x2="651" y2="227" stroke="#246d64" stroke-width="2.2" marker-end="url(#tip-teal)"/>
+    <text x="500" y="257" text-anchor="middle" font-size="17" fill="#324d60">Read and Enroll</text>
+  </g>
+  <g id="tls-template">
+    <rect x="656" y="176" width="320" height="102" rx="8" fill="#ffffff" stroke="#639a90" stroke-width="1.6"/>
+    <text x="676" y="208" font-size="22" font-weight="600" fill="#142f43">Copy of Web Server</text>
+    <text x="676" y="235" font-size="17" fill="#324d60">Server Authentication only</text>
+    <text x="676" y="259" font-size="17" fill="#324d60">For proving server identity over TLS</text>
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="416" viewBox="0 0 1024 416" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+  <title id="title">Diagram that shows how to distinguish a permissions denial from a setup failure and handle unauthorized requests or issued certificates.</title>
+  <rect width="1024" height="416" fill="#ffffff"/>
+  <defs>
+    <!-- CnE_Enterprise/Key, permissions.svg -->
+    <symbol id="permissions-key" viewBox="310 148 170 320">
+      <path fill="#2A3282" d="M455.7,152.9H334.5c-11.1,0-20.5,9.4-20.5,20.5v84.5c0,11.1,9.4,19.6,21.3,19.6h23.9v151.1
+        c0,19.6,12,33.3,29,33.3c15.4,0,27.3-12,29-28.2c4.3-0.9,7.7-0.9,7.7-0.9s0.9-15.4,0-20.5c-0.9-5.1,9.4-11.1,9.4-11.1
+        s0.9-8.5,0-9.4c-9.4-4.3-14.5-8.5-17.1-12v-10.2c2.6-3.4,6-6,7.7-7.7c3.4-4.3,11.1-16.2,11.1-16.2s-8.5-12-11.1-14.5
+        c-4.3-5.1-6.8-10.2-7.7-14.5v-7.7c2.6-17.1,22.2-31.6,22.2-31.6h-22.2l0,0h39.3c10.2,0,19.6-8.5,19.6-19.6v-84.5
+        C475.3,162.2,466.8,152.9,455.7,152.9z M385.7,432.9c0,5.1-0.9,11.1-6.8,11.1c-6,0-6.8-6-6.8-11.1v-140c0-5.1,1.7-11.1,6.8-11.1
+        s6.8,6,6.8,11.1V432.9z M395.1,204.1c-10.2,0-18.8-8.5-18.8-18.8c0-10.2,8.5-18.8,18.8-18.8c10.2,0,18.8,8.5,18.8,18.8
+        C413.9,195.5,405.3,204.1,395.1,204.1z"/>
+    </symbol>
+    <marker id="tip" markerWidth="9" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L9 5 L0 10 Z" fill="#335e84"/>
+    </marker>
+  </defs>
+  <use xlink:href="#permissions-key" x="24" y="12" width="22" height="34" aria-hidden="true"/>
+  <text x="58" y="39" font-size="26" font-weight="600" fill="#142f43">When an unauthorized requester tries to enroll</text>
+  <text x="24" y="77" font-size="20" font-weight="600" fill="#142f43">What happened?</text>
+  <text x="440" y="77" font-size="20" font-weight="600" fill="#142f43">What to do</text>
+  <g id="permission-denial">
+    <rect x="24" y="88" width="358" height="68" rx="8" fill="#f2f7fc" stroke="#7191a9" stroke-width="1.6"/>
+    <text x="42" y="129" font-size="19" fill="#142f43">Enrollment unavailable or denied</text>
+    <line x1="390" y1="122" x2="431" y2="122" stroke="#335e84" stroke-width="2" marker-end="url(#tip)"/>
+    <rect x="440" y="88" width="560" height="68" rx="8" fill="#f0f8f6" stroke="#729b93" stroke-width="1.6"/>
+    <text x="458" y="117" font-size="19" font-weight="600" fill="#142f43">Confirm that permissions blocked enrollment.</text>
+    <text x="458" y="141" font-size="17" fill="#324d60">Check effective Enroll permission, including group grants.</text>
+  </g>
+  <g id="setup-failure">
+    <rect x="24" y="168" width="358" height="68" rx="8" fill="#f2f7fc" stroke="#7191a9" stroke-width="1.6"/>
+    <text x="42" y="197" font-size="19" fill="#142f43">Wrong store, missing algorithm,</text>
+    <text x="42" y="221" font-size="19" fill="#142f43">or unreachable CA</text>
+    <line x1="390" y1="202" x2="431" y2="202" stroke="#335e84" stroke-width="2" marker-end="url(#tip)"/>
+    <rect x="440" y="168" width="560" height="68" rx="8" fill="#f6f7f8" stroke="#86949d" stroke-width="1.6"/>
+    <text x="458" y="197" font-size="19" font-weight="600" fill="#142f43">Permissions are still untested.</text>
+    <text x="458" y="221" font-size="17" fill="#324d60">Correct the setup and retry.</text>
+  </g>
+  <g id="accepted-or-pending">
+    <rect x="24" y="248" width="358" height="68" rx="8" fill="#f2f7fc" stroke="#7191a9" stroke-width="1.6"/>
+    <text x="42" y="277" font-size="19" fill="#142f43">Request accepted for issuance</text>
+    <text x="42" y="301" font-size="19" fill="#142f43">or held pending</text>
+    <line x1="390" y1="282" x2="431" y2="282" stroke="#335e84" stroke-width="2" marker-end="url(#tip)"/>
+    <rect x="440" y="248" width="560" height="68" rx="8" fill="#fff6ec" stroke="#aa7d46" stroke-width="1.6"/>
+    <text x="458" y="277" font-size="19" font-weight="600" fill="#142f43">Stop. Don't approve the request.</text>
+    <text x="458" y="301" font-size="17" fill="#324d60">Review effective permissions and policy before expanding the pilot.</text>
+  </g>
+  <g id="unexpected-issuance">
+    <rect x="24" y="328" width="358" height="68" rx="8" fill="#f2f7fc" stroke="#7191a9" stroke-width="1.6"/>
+    <text x="42" y="369" font-size="19" fill="#142f43">Unexpected certificate already issued</text>
+    <line x1="390" y1="362" x2="431" y2="362" stroke="#335e84" stroke-width="2" marker-end="url(#tip)"/>
+    <rect x="440" y="328" width="560" height="68" rx="8" fill="#fff6ec" stroke="#aa7d46" stroke-width="1.6"/>
+    <text x="458" y="357" font-size="19" font-weight="600" fill="#142f43">Follow certificate incident and revocation procedures.</text>
+    <text x="458" y="381" font-size="17" fill="#324d60">Unpublishing the template doesn't revoke the certificate.</text>
+  </g>
+</svg>

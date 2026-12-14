@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="448" viewBox="0 0 1000 448" role="img" aria-label="Diagram that shows new ML-DSA root and issuing CAs alongside classical CAs that can't switch to ML-DSA in place." font-family="Segoe UI, Arial, sans-serif">
+  <title id="title">Reasons for running a parallel infrastructure include</title>
+  <rect width="1000" height="448" fill="#ffffff"/>
+  <defs>
+    <!-- CnE_Enterprise/Server (generic).svg -->
+    <symbol id="ca-server" viewBox="30 16 30 48">
+      <path fill="#2A3282" d="M52.6,19.1h-16c-1.1,0-2,0.9-2,2v39h20v-39C54.6,20,53.7,19.1,52.6,19.1z M51.6,56.1h-14v-2h14V56.1z M51.6,52.1h-14v-2h14V52.1z M51.6,27.1h-14v-2h14V27.1z"/>
+    </symbol>
+    <marker id="production-tip" markerWidth="9" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L9 5 L0 10 Z" fill="#335e84"/>
+    </marker>
+    <marker id="pilot-tip" markerWidth="9" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L9 5 L0 10 Z" fill="#246d64"/>
+    </marker>
+  </defs>
+  <text x="24" y="39" font-size="28" font-weight="600" fill="#142f43">Reasons for running a parallel infrastructure include</text>
+  <g id="production">
+    <text x="24" y="85" font-size="24" font-weight="600" fill="#142f43">Classical production</text>
+    <text x="24" y="115" font-size="18" fill="#324d60">AD CS can't migrate an existing classical CA to an</text>
+    <text x="24" y="139" font-size="18" fill="#324d60">ML-DSA signing certificate in place.</text>
+    <rect x="24" y="161" width="452" height="48" rx="8" fill="#f2f7fc" stroke="#7191a9" stroke-width="1.6"/>
+    <use xlink:href="#ca-server" x="42" y="170" width="22" height="30" aria-hidden="true"/>
+    <text x="79" y="192" font-size="20" fill="#142f43">Production root CA</text>
+    <line x1="250" y1="214" x2="250" y2="232" stroke="#335e84" stroke-width="2" marker-end="url(#production-tip)"/>
+    <rect x="24" y="238" width="452" height="48" rx="8" fill="#f2f7fc" stroke="#7191a9" stroke-width="1.6"/>
+    <use xlink:href="#ca-server" x="42" y="247" width="22" height="30" aria-hidden="true"/>
+    <text x="79" y="269" font-size="20" fill="#142f43">Production issuing CA</text>
+    <line x1="250" y1="291" x2="250" y2="309" stroke="#335e84" stroke-width="2" marker-end="url(#production-tip)"/>
+    <rect x="24" y="315" width="452" height="72" rx="8" fill="#f2f7fc" stroke="#7191a9" stroke-width="1.6"/>
+    <text x="44" y="344" font-size="20" font-weight="600" fill="#142f43">Existing clients</text>
+    <text x="44" y="369" font-size="18" fill="#324d60">Keep using and renewing classical certificates.</text>
+  </g>
+  <g id="pilot">
+    <text x="524" y="85" font-size="24" font-weight="600" fill="#142f43">ML-DSA pilot</text>
+    <text x="524" y="115" font-size="18" fill="#324d60">A fully post-quantum pilot chain needs ML-DSA</text>
+    <text x="524" y="139" font-size="18" fill="#324d60">signatures on every certificate, from root to leaf.</text>
+    <rect x="524" y="161" width="452" height="48" rx="8" fill="#f0f8f6" stroke="#729b93" stroke-width="1.6"/>
+    <use xlink:href="#ca-server" x="542" y="170" width="22" height="30" aria-hidden="true"/>
+    <text x="579" y="192" font-size="20" fill="#142f43">New ML-DSA-87 root CA</text>
+    <line x1="750" y1="214" x2="750" y2="232" stroke="#246d64" stroke-width="2" marker-end="url(#pilot-tip)"/>
+    <rect x="524" y="238" width="452" height="48" rx="8" fill="#f0f8f6" stroke="#729b93" stroke-width="1.6"/>
+    <use xlink:href="#ca-server" x="542" y="247" width="22" height="30" aria-hidden="true"/>
+    <text x="579" y="269" font-size="20" fill="#142f43">New ML-DSA-65 enterprise issuing CA</text>
+    <line x1="750" y1="291" x2="750" y2="309" stroke="#246d64" stroke-width="2" marker-end="url(#pilot-tip)"/>
+    <rect x="524" y="315" width="452" height="72" rx="8" fill="#f0f8f6" stroke="#729b93" stroke-width="1.6"/>
+    <text x="544" y="344" font-size="20" font-weight="600" fill="#142f43">Pilot hosts only</text>
+    <text x="544" y="369" font-size="18" fill="#324d60">Trust the pilot root. Test signed updates and TLS.</text>
+  </g>
+  <text x="24" y="428" font-size="20" font-weight="600" fill="#142f43">If a pilot client rejects ML-DSA, stop pilot issuance without changing production trust.</text>
+</svg>

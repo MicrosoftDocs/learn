@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.intro-azure-catalyst.explore-azure-catalyst-agent
+title: Explore Azure Catalyst agent
+metadata:
+  title: Explore Azure Catalyst agent
+  description: Describe how Azure Catalyst agent uses project data for conversational migration planning, and distinguish recommendations from execution decisions.
+  ms.date: 12/11/2026
+  author: vrapolinario
+  ms.author: viniap
+  ms.topic: unit
+durationInMinutes: 4
+content: |
+  [!include[](includes/4-explore-azure-catalyst-agent.md)]

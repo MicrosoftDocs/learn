@@ -1,0 +1,49 @@
+### YamlMime:Module
+uid: learn.devrel.certificate-services-post-quantum-templates
+metadata:
+  title: Configure Post-Quantum ML-DSA Templates in Active Directory Certificate Services
+  description: Configure and publish ML-DSA certificate templates for code signing and server authentication in Active Directory Certificate Services, then diagnose enrollment and certificate usage issues.
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.date: 12/10/2026
+  ms.topic: module-standard-task-based
+  ms.service: windows-server
+  ai-usage: ai-assisted
+title: Configure post-quantum ML-DSA templates in Active Directory Certificate Services
+summary: |
+  You maintain an in-house payroll app. Employees' laptops verify the publisher's signature before installing an update, and the app checks the payroll server's identity before retrieving a payslip.
+
+  In this pilot, you configure two Active Directory Certificate Services (AD CS) templates that use the post-quantum Module-Lattice-Based Digital Signature Algorithm (ML-DSA). One lets the publisher sign releases. The other lets the payroll server prove its identity to the app.
+abstract: |
+  By the end of this module, you can:
+
+  - Configure a template for ML-DSA signing without allowing encryption.
+  - Publish a template and request a certificate through Microsoft Management Console (MMC) or a script.
+  - Diagnose a missing algorithm, an unavailable template, or a certificate with the wrong usage.
+prerequisites: |
+  Before you start, you should have:
+
+  - Familiarity with Active Directory Certificate Services, enterprise certification authorities, and certificate templates.
+  - Experience managing certificates in the Current User and Local Computer stores on Windows.
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+  - advanced
+roles:
+  - administrator
+  - security-engineer
+products:
+  - windows-server
+subjects:
+  - identity-access
+  - security
+units:
+  - learn.devrel.certificate-services-post-quantum-templates.introduction
+  - learn.devrel.certificate-services-post-quantum-templates.configure-signature-templates
+  - learn.devrel.certificate-services-post-quantum-templates.define-workload-profiles
+  - learn.devrel.certificate-services-post-quantum-templates.publish-templates-console-enrollment
+  - learn.devrel.certificate-services-post-quantum-templates.script-certificate-enrollment
+  - learn.devrel.certificate-services-post-quantum-templates.inspect-certificates-diagnose-enrollment
+  - learn.devrel.certificate-services-post-quantum-templates.knowledge-check
+  - learn.devrel.certificate-services-post-quantum-templates.summary
+badge:
+  uid: learn.devrel.certificate-services-post-quantum-templates.badge
