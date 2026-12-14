@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="340" viewBox="0 0 960 340" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+  <title id="title">Diagram that shows where to check ML-DSA-44 support for signed updates and ML-DSA-65 key and certificate chain support for TLS.</title>
+  <rect width="960" height="340" fill="#ffffff"/>
+  <defs>
+    <!-- CnE_Enterprise/Laptop.svg -->
+    <symbol id="laptop" viewBox="172 164 450 284">
+      <path fill="#2A3282" d="M579.7,383.7c0-189.7,0-189.7,0-189.7c0-9.4-8.6-24.9-18.9-24.9c-23.2,0-328.7,0-328.7,0
+        c-10.3,0-20.6,15.5-20.6,24.9c0,189.7,0,189.7,0,189.7c-36.9,39.5-35.2,39.5-35.2,39.5c0,11.2,10.3,19.7,23.2,19.7
+        c394,0,394,0,394,0c12.9,0,23.2-9.4,23.2-19.7L579.7,383.7L579.7,383.7L579.7,383.7z M426.9,426.6c-68.7,0-68.7,0-68.7,0
+        c-3.4,0-6.9-1.7-6.9-3.4c7.7-12.9,7.7-12.9,7.7-12.9c0-1.7,2.6-2.6,6-2.6c54.9,0,54.9,0,54.9,0c2.6,0,5.2,0.9,5.2,2.6
+        c8.6,12.9,8.6,12.9,8.6,12.9C433.8,425.7,430.3,426.6,426.9,426.6L426.9,426.6z M563.4,382.8c-338.2,0-335.6,0-335.6,0
+        c0-187.1,0-187.1,0-187.1c0-4.3,4.3-10.3,9.4-10.3c319.3,0,317.6,0,317.6,0c5.2,0,8.6,6,8.6,10.3V382.8L563.4,382.8L563.4,382.8
+        L563.4,382.8z"/>
+    </symbol>
+    <!-- CnE_Enterprise/Server (generic).svg -->
+    <symbol id="server" viewBox="30 16 30 48">
+      <path fill="#2A3282" d="M52.6,19.1h-16c-1.1,0-2,0.9-2,2v39h20v-39C54.6,20,53.7,19.1,52.6,19.1z M51.6,56.1h-14v-2h14V56.1z M51.6,52.1h-14v-2h14V52.1z M51.6,27.1h-14v-2h14V27.1z"/>
+    </symbol>
+    <marker id="signing-tip" markerWidth="9" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L9 5 L0 10 Z" fill="#335e84"/>
+    </marker>
+    <marker id="tls-tip" markerWidth="9" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L9 5 L0 10 Z" fill="#246d64"/>
+    </marker>
+  </defs>
+  <text x="24" y="39" font-size="26" font-weight="600" fill="#142f43">Enrollment alone doesn't prove application compatibility</text>
+  <g id="code-signing">
+    <text x="24" y="85" font-size="22" font-weight="600" fill="#142f43">Code signing</text>
+    <text x="24" y="111" font-size="18" fill="#324d60">Check ML-DSA-44 support in each deployed version.</text>
+    <rect x="24" y="126" width="248" height="52" rx="8" fill="#f2f7fc" stroke="#7191a9" stroke-width="1.6"/>
+    <text x="148" y="159" text-anchor="middle" font-size="20" fill="#142f43">Signing tool</text>
+    <line x1="280" y1="152" x2="319" y2="152" stroke="#335e84" stroke-width="2" marker-end="url(#signing-tip)"/>
+    <rect x="328" y="126" width="304" height="52" rx="8" fill="#f2f7fc" stroke="#7191a9" stroke-width="1.6"/>
+    <text x="480" y="159" text-anchor="middle" font-size="20" fill="#142f43">Package or signature format</text>
+    <line x1="640" y1="152" x2="679" y2="152" stroke="#335e84" stroke-width="2" marker-end="url(#signing-tip)"/>
+    <rect x="688" y="126" width="248" height="52" rx="8" fill="#f2f7fc" stroke="#7191a9" stroke-width="1.6"/>
+    <text x="812" y="159" text-anchor="middle" font-size="20" fill="#142f43">Updater's verifier</text>
+  </g>
+  <g id="tls">
+    <text x="24" y="222" font-size="22" font-weight="600" fill="#142f43">TLS server authentication</text>
+    <text x="24" y="248" font-size="18" fill="#324d60">Both endpoints must support the server's ML-DSA-65 key and the algorithms in its certificate chain.</text>
+    <rect x="24" y="263" width="296" height="56" rx="8" fill="#f0f8f6" stroke="#729b93" stroke-width="1.6"/>
+    <use xlink:href="#laptop" x="62" y="275" width="48" height="32" aria-hidden="true"/>
+    <text x="124" y="298" font-size="20" fill="#142f43">Payroll app (client)</text>
+    <line x1="330" y1="291" x2="630" y2="291" stroke="#246d64" stroke-width="2" marker-start="url(#tls-tip)" marker-end="url(#tls-tip)"/>
+    <rect x="640" y="263" width="296" height="56" rx="8" fill="#f0f8f6" stroke="#729b93" stroke-width="1.6"/>
+    <use xlink:href="#server" x="694" y="270" width="30" height="42" aria-hidden="true"/>
+    <text x="742" y="298" font-size="20" fill="#142f43">Payroll server</text>
+  </g>
+</svg>
