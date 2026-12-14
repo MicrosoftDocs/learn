@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="340" viewBox="0 0 960 340" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+  <title id="title">Diagram that shows the original Code Signing template used by shops and an ML-DSA copy limited to the pilot CA and payroll publisher.</title>
+  <rect width="960" height="340" fill="#ffffff"/>
+  <defs>
+    <!-- CnE_Enterprise/Document.svg -->
+    <symbol id="document" viewBox="250 126 292 360">
+      <g fill="#2A3282">
+        <path d="M447.6,134.2H258.8v343.3h274.7V220.1L447.6,134.2z M516.3,460.4H276v-309h163.1v77.3h77.3V460.4z"/>
+        <polygon points="473.4,288.7 318.9,288.7 318.9,271.6 473.4,271.6"/>
+        <polygon points="473.4,331.6 318.9,331.6 318.9,314.5 473.4,314.5"/>
+        <polygon points="473.4,374.6 318.9,374.6 318.9,357.4 473.4,357.4"/>
+        <polygon points="473.4,417.5 318.9,417.5 318.9,400.3 473.4,400.3"/>
+      </g>
+    </symbol>
+    <!-- CnE_Enterprise/Server (generic).svg -->
+    <symbol id="issuer" viewBox="30 16 30 48">
+      <path fill="#2A3282" d="M52.6,19.1h-16c-1.1,0-2,0.9-2,2v39h20v-39C54.6,20,53.7,19.1,52.6,19.1z M51.6,56.1h-14v-2h14V56.1z M51.6,52.1h-14v-2h14V52.1z M51.6,27.1h-14v-2h14V27.1z"/>
+    </symbol>
+    <marker id="tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#47687d"/>
+    </marker>
+  </defs>
+  <g id="original">
+    <rect x="28" y="22" width="376" height="106" rx="8" fill="#f3f7fa" stroke="#7191a6" stroke-width="1.6"/>
+    <use xlink:href="#document" x="48" y="52" width="44" height="44" aria-hidden="true"/>
+    <text x="108" y="55" font-size="22" font-weight="600" fill="#142f43">Code Signing (v1)</text>
+    <text x="108" y="84" font-size="17" fill="#374f61">Shared across enterprise CAs</text>
+    <text x="108" y="108" font-size="17" fill="#374f61">Only permissions are editable</text>
+  </g>
+  <line id="duplicate" x1="405" y1="75" x2="551" y2="75" stroke="#47687d" stroke-width="2.2" marker-end="url(#tip)"/>
+  <text x="480" y="60" font-size="17" fill="#374f61" text-anchor="middle">Duplicate</text>
+  <g id="pilot-copy">
+    <rect x="556" y="22" width="376" height="106" rx="8" fill="#eff8f6" stroke="#43847a" stroke-width="1.6"/>
+    <use xlink:href="#document" x="576" y="52" width="44" height="44" aria-hidden="true"/>
+    <text x="636" y="55" font-size="22" font-weight="600" fill="#142f43">PQC Code Signing</text>
+    <text x="636" y="84" font-size="17" fill="#374f61">Payroll pilot copy</text>
+    <text x="636" y="108" font-size="17" fill="#374f61">Signing algorithm: ML-DSA</text>
+  </g>
+  <line id="production-path" x1="216" y1="129" x2="216" y2="167" stroke="#47687d" stroke-width="2.2" marker-end="url(#tip)"/>
+  <line id="pilot-path" x1="744" y1="129" x2="744" y2="167" stroke="#47687d" stroke-width="2.2" marker-end="url(#tip)"/>
+  <g id="production">
+    <rect x="28" y="172" width="376" height="82" rx="8" fill="#ffffff" stroke="#7191a6" stroke-width="1.6"/>
+    <use xlink:href="#issuer" x="48" y="191" width="44" height="44" aria-hidden="true"/>
+    <text x="108" y="206" font-size="22" font-weight="600" fill="#142f43">Production CAs</text>
+    <text x="108" y="234" font-size="17" fill="#374f61">Shops enroll and renew as before.</text>
+  </g>
+  <g id="pilot-ca">
+    <rect x="556" y="172" width="376" height="82" rx="8" fill="#ffffff" stroke="#43847a" stroke-width="1.6"/>
+    <use xlink:href="#issuer" x="576" y="191" width="44" height="44" aria-hidden="true"/>
+    <text x="636" y="206" font-size="22" font-weight="600" fill="#142f43">Pilot issuing CA only</text>
+    <text x="636" y="234" font-size="17" fill="#374f61">Only the payroll publisher can enroll.</text>
+  </g>
+  <line x1="28" y1="279" x2="932" y2="279" stroke="#cad8e0" stroke-width="1.2"/>
+  <g id="stop-pilot">
+    <text x="28" y="312" font-size="18" font-weight="600" fill="#142f43">Stop the pilot</text>
+    <text x="162" y="312" font-size="17" fill="#374f61">Remove the copy from the pilot CA's issuance list. Existing certificates stay unchanged.</text>
+  </g>
+</svg>

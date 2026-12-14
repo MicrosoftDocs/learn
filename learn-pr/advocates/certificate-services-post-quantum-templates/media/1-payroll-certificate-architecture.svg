@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="544" viewBox="0 0 960 544" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">Diagram that shows how the domain controller and CAs support code signing for the update publisher and TLS for the payroll server.</title>
+<rect width="960" height="544" fill="#ffffff"/>
+<defs>
+  <!-- CnE_Enterprise/Certificate.svg -->
+  <symbol id="icon-cert" viewBox="184 125 485 420">
+    <path fill="#2A3282" d="M382.9,379.5H234.6c-7.7,0-13.7-6-13.7-13.7V212.4h42.8v-42h275.1c7.7,0,13.7,6,13.7,13.7v1.7 c6.9,1.7,14.6,5.1,21.4,7.7v-10.3c0-18.9-15.4-35.1-35.1-35.1H251.8l-51.4,52.3v165.4c0,18.9,15.4,35.1,35.1,35.1h161.1 C390.6,394.1,386.3,387.3,382.9,379.5z"/>
+    <path fill="#2A3282" transform="translate(59.286,-2749.37) translate(1.9875,4.54747E-013)" d="M507.4,3166.4l51.4,77.1l-48-12.9l-13.7,38.6l-51.4-68.6l-38.6,68.6l-18-41.1l-48,12.9l47.1-81.4 c0,0,12.9,22.3,59.1,22.3C494.5,3181.8,507.4,3166.4,507.4,3166.4z"/>
+    <path fill="#2A3282" transform="translate(59.286,-2749.37) translate(5.3475,-13.3447)" d="M447.9,3165.5c-45.4,0-82.3-36.8-82.3-81.4c0-44.6,36.8-81.4,82.3-81.4s82.3,36.8,82.3,81.4 C529.4,3128.7,493.4,3165.5,447.9,3165.5z M447.9,3020.7c-35.1,0-64.3,28.3-64.3,63.4s29.1,63.4,64.3,63.4s64.3-28.3,64.3-63.4 S483.1,3020.7,447.9,3020.7z"/>
+    <path fill="#2A3282" transform="translate(59.286,-2749.37) translate(-5.79536E-014,-8.08875)" d="M452.9,3203.5c-69.4,0-126-55.7-126-124.3s56.6-124.3,126-124.3s126,55.7,126,124.3 C578.9,3146.9,522.3,3203.5,452.9,3203.5z M452.9,2973c-59.1,0-108,48-108,106.3c0,58.3,48,106.3,108,106.3s108-48,108-106.3 C560.9,3020.1,512.9,2973,452.9,2973z"/>
+  </symbol>
+  <!-- CnE_Enterprise/Domain controller.svg -->
+  <symbol id="icon-directory" viewBox="255 120 281 373">
+    <path fill="#2A3282" d="M368.4,481.4c-6,0-8.6-4.3-6-9.4l74.5-123.3c3.4-5.1,8.6-5.1,12,0L523.4,472c3.4,5.1,0.9,9.4-6,9.4H368.4 L368.4,481.4L368.4,481.4z"/>
+    <path fill="#2A3282" d="M421.5,130.4h-137c-9.4,0-17.1,7.7-17.1,17.1v333.9h77.9c-1.7-6,0-12,2.6-18l9.4-16.3h-64.2V430h74.5 l10.3-17.1h-84.8v-17.1h94.2l30.8-53.9c3.4-5.1,7.7-9.4,12-12c2.6-1.7,5.1-2.6,8.6-2.6V146.7 C438.6,138.1,430.9,130.4,421.5,130.4z M412.9,198.9H293.1v-17.1h119.9V198.9z"/>
+  </symbol>
+  <!-- CnE_Enterprise/Workstation client.svg -->
+  <symbol id="icon-workstation" viewBox="241 144 349 349">
+    <path fill="#00188F" d="M567.7,274.8H346.4c-3.9,0-7.9,3.2-7.9,7.9v140.2c0,3.9,3.2,10.2,7.9,10.2h94.5c0,8.7,0,14.2,0,15 c0,4.7-7.1,13.4-12.6,13.4c-1.6,0-15.8,0-15.8,0c-17.3,0-29.9,4.7-29.9,14.2c0,4.7-0.8,4.7,16.5,4.7c0,0,4.7,0,8.7,0 c13.4,0,15.8-7.9,29.1-7.9c4.7,0,29.1,0,33.9,0c13.4,0,23.6,7.9,32.3,7.9c4.7,0,8.7,0,8.7,0c17.3,0,17.3-0.8,17.3-4.7 c0-8.7-13.4-14.2-30.7-14.2c0,0-14.2,0-15.8,0c-4.7,0-11-8.7-11-13.4c0-0.8,0-6.3,0-15h94.5c3.9,0,7.9-5.5,7.9-10.2V282.6 C575.6,278.7,572.4,274.8,567.7,274.8z M552,408.7h-189V298.4h189V408.7z"/>
+    <path fill="#00188F" d="M323.5,400.8V282.6c0-12.6,10.2-23.6,23.6-23.6h63v-86.6c0-8.7-7.1-15.8-15.8-15.8h-126 c-8.7,0-15.8,7.1-15.8,15.8v307.2h115.8c0-1.6,0-3.9,0-4.7V474c0-5.5,1.6-19.7,22.1-26.8h-3.2H348h-70.9v-15.8h49.6 c-1.6-3.2-2.4-7.1-2.4-10.2v-5.5h-47.3V400h46.5V400.8z M276.3,196h110.3v23.6H276.3V196z"/>
+  </symbol>
+  <!-- CnE_Enterprise/Server (generic).svg -->
+  <symbol id="icon-server" viewBox="30 16 30 48">
+    <path fill="#2A3282" d="M52.6,19.1h-16c-1.1,0-2,0.9-2,2v39h20v-39C54.6,20,53.7,19.1,52.6,19.1z M51.6,56.1h-14v-2h14V56.1z M51.6,52.1h-14v-2h14V52.1z M51.6,27.1h-14v-2h14V27.1z"/>
+  </symbol>
+  <!-- CnE_Enterprise/Laptop computer.svg -->
+  <symbol id="icon-laptop" viewBox="160 140 480 330">
+    <path fill="#2A3282" d="M579.7,383.7c0-189.7,0-189.7,0-189.7c0-9.4-8.6-24.9-18.9-24.9c-23.2,0-328.7,0-328.7,0 c-10.3,0-20.6,15.5-20.6,24.9c0,189.7,0,189.7,0,189.7c-36.9,39.5-35.2,39.5-35.2,39.5c0,11.2,10.3,19.7,23.2,19.7 c394,0,394,0,394,0c12.9,0,23.2-9.4,23.2-19.7L579.7,383.7L579.7,383.7L579.7,383.7z M426.9,426.6c-68.7,0-68.7,0-68.7,0 c-3.4,0-6.9-1.7-6.9-3.4c7.7-12.9,7.7-12.9,7.7-12.9c0-1.7,2.6-2.6,6-2.6c54.9,0,54.9,0,54.9,0c2.6,0,5.2,0.9,5.2,2.6 c8.6,12.9,8.6,12.9,8.6,12.9C433.8,425.7,430.3,426.6,426.9,426.6L426.9,426.6z M563.4,382.8c-338.2,0-335.6,0-335.6,0 c0-187.1,0-187.1,0-187.1c0-4.3,4.3-10.3,9.4-10.3c319.3,0,317.6,0,317.6,0c5.2,0,8.6,6,8.6,10.3V382.8L563.4,382.8L563.4,382.8 L563.4,382.8z"/>
+  </symbol>
+  <marker id="tip-pki" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#335e84"/></marker>
+  <marker id="tip-directory" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#576f80"/></marker>
+  <marker id="tip-app" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#176a63"/></marker>
+</defs>
+<text x="32" y="41" font-size="28" font-weight="600" fill="#142f43" text-anchor="start">Contoso payroll infrastructure</text>
+<polyline id="signs-issuing-ca" class="connector" points="208,142 208,209 307,209" fill="none" stroke="#335e84" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip-pki)"/>
+<polyline id="reads-directory" class="connector" points="649,209 752,209 752,146" fill="none" stroke="#576f80" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#tip-directory)"/>
+<polyline id="issues-code-signing" class="connector" points="456,247 456,290 208,290 208,316" fill="none" stroke="#335e84" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip-pki)"/>
+<polyline id="issues-server-auth" class="connector" points="504,247 504,290 752,290 752,316" fill="none" stroke="#335e84" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip-pki)"/>
+<polyline id="delivers-update" class="connector" points="208,399 208,480 307,480" fill="none" stroke="#176a63" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip-app)"/>
+<polyline id="requests-payslip" class="connector" points="649,480 752,480 752,402" fill="none" stroke="#176a63" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#tip-app)"/>
+<g id="root-ca" class="node">
+<rect x="32" y="64" width="352" height="76" rx="7" fill="#ffffff" stroke="#7090a8" stroke-width="1.6"/>
+<use href="#icon-cert" xlink:href="#icon-cert" x="50" y="79" width="46" height="46" aria-hidden="true"/>
+<text x="112" y="96" font-size="22" font-weight="600" fill="#142f43" text-anchor="start">Root CA</text>
+<text x="112" y="120" font-size="16" fill="#374f61" text-anchor="start">Signs the issuing CA certificate</text>
+</g>
+<g id="domain-controller" class="node">
+<rect x="576" y="64" width="352" height="76" rx="7" fill="#ffffff" stroke="#7090a8" stroke-width="1.6"/>
+<use href="#icon-directory" xlink:href="#icon-directory" x="594" y="79" width="46" height="46" aria-hidden="true"/>
+<text x="656" y="96" font-size="22" font-weight="600" fill="#142f43" text-anchor="start">Domain controller</text>
+<text x="656" y="120" font-size="16" fill="#374f61" text-anchor="start">Authenticates users and computers</text>
+</g>
+<text x="768" y="181" font-size="16" fill="#576f80" text-anchor="start">Reads templates</text>
+<g id="issuing-ca" class="node">
+<rect x="312" y="171" width="336" height="76" rx="7" fill="#eaf3fa" stroke="#335e84" stroke-width="1.6"/>
+<use href="#icon-cert" xlink:href="#icon-cert" x="330" y="186" width="46" height="46" aria-hidden="true"/>
+<text x="392" y="215" font-size="22" font-weight="600" fill="#142f43" text-anchor="start">Enterprise issuing CA</text>
+</g>
+<text x="332" y="277" font-size="17" fill="#335e84" text-anchor="middle">Code-signing certificate</text>
+<text x="628" y="277" font-size="17" fill="#335e84" text-anchor="middle">Server authentication certificate</text>
+<g id="publisher" class="node">
+<rect x="32" y="321" width="352" height="76" rx="7" fill="#f6fafd" stroke="#61849e" stroke-width="1.6"/>
+<use href="#icon-workstation" xlink:href="#icon-workstation" x="50" y="336" width="46" height="46" aria-hidden="true"/>
+<text x="112" y="353" font-size="22" font-weight="600" fill="#142f43" text-anchor="start">Update publisher</text>
+<text x="112" y="377" font-size="16" fill="#374f61" text-anchor="start">User account on release workstation</text>
+</g>
+<g id="payroll-server" class="node">
+<rect x="576" y="321" width="352" height="76" rx="7" fill="#f6fafd" stroke="#61849e" stroke-width="1.6"/>
+<use href="#icon-server" xlink:href="#icon-server" x="594" y="336" width="46" height="46" aria-hidden="true"/>
+<text x="656" y="353" font-size="22" font-weight="600" fill="#142f43" text-anchor="start">Payroll server</text>
+<text x="656" y="377" font-size="16" fill="#374f61" text-anchor="start">Computer account</text>
+</g>
+<text x="224" y="430" font-size="17" fill="#176a63" text-anchor="start">Signed app update</text>
+<text x="736" y="430" font-size="17" fill="#176a63" text-anchor="end">Payslip request over TLS</text>
+<g id="shop-laptop" class="node">
+<rect x="312" y="442" width="336" height="76" rx="7" fill="#f0f8f6" stroke="#176a63" stroke-width="1.6"/>
+<use href="#icon-laptop" xlink:href="#icon-laptop" x="330" y="457" width="46" height="46" aria-hidden="true"/>
+<text x="392" y="474" font-size="22" font-weight="600" fill="#142f43" text-anchor="start">Break-room laptop</text>
+<text x="392" y="498" font-size="16" fill="#374f61" text-anchor="start">Windows payroll app</text>
+</g>
+</svg>

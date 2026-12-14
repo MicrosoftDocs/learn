@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.intro-azure-catalyst.evaluate-azure-catalyst
+title: Evaluate when to use Azure Catalyst
+metadata:
+  title: Evaluate when to use Azure Catalyst
+  description: Apply workload coverage, data quality, migration goals, and operational requirements to decide whether Azure Catalyst fits your scenario.
+  ms.date: 12/11/2026
+  author: vrapolinario
+  ms.author: viniap
+  ms.topic: unit
+durationInMinutes: 5
+content: |
+  [!include[](includes/5-evaluate-azure-catalyst.md)]

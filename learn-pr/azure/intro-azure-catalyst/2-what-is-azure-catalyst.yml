@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.intro-azure-catalyst.what-is-azure-catalyst
+title: What is Azure Catalyst?
+metadata:
+  title: What is Azure Catalyst?
+  description: Describe Azure Catalyst, its relationship to Azure Migrate, and how it brings workload discovery, assessment, and migration tools together.
+  ms.date: 12/11/2026
+  author: vrapolinario
+  ms.author: viniap
+  ms.topic: unit
+durationInMinutes: 4
+content: |
+  [!include[](includes/2-what-is-azure-catalyst.md)]

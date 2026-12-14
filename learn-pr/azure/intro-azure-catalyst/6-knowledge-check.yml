@@ -1,0 +1,58 @@
+### YamlMime:ModuleUnit
+uid: learn.intro-azure-catalyst.knowledge-check
+title: Module assessment
+metadata:
+  title: Module Assessment
+  description: Check your understanding of Azure Catalyst discovery, assessment, agent-assisted planning, and migration decisions through practical scenarios.
+  ms.date: 12/11/2026
+  author: vrapolinario
+  ms.author: viniap
+  ms.topic: unit
+durationInMinutes: 3
+quiz:
+  title: Check your knowledge
+  questions:
+    - content: A team has an incomplete inventory and needs to compare the cost of staying on-premises with moving to Azure. What should the team do first?
+      choices:
+        - content: Select target virtual machine sizes from the existing server names.
+          isCorrect: false
+          explanation: Server names don't provide the configuration, utilization, or business context needed for useful sizing and cost comparisons.
+        - content: Discover the workloads and use the inventory to build a business case.
+          isCorrect: true
+          explanation: Discovery establishes the inventory. A business case then helps compare estimated on-premises and Azure costs before committing to a migration strategy.
+        - content: Run a readiness assessment and use its monthly estimate as the full business case.
+          isCorrect: false
+          explanation: An assessment evaluates target readiness, sizing, and estimated costs. It doesn't replace the broader comparison of on-premises and Azure costs in a business case.
+    - content: An assessment recommends smaller Azure virtual machines, but discovery didn't capture the application's seasonal peak. How should the architect use the recommendation?
+      choices:
+        - content: Review the performance history and sizing assumptions, then reassess with representative data.
+          isCorrect: true
+          explanation: Assessment results depend on the collected data and settings. Representative performance history and appropriate sizing assumptions help account for workload peaks.
+        - content: Approve the recommendation because a readiness result guarantees peak performance.
+          isCorrect: false
+          explanation: Readiness indicates suitability for a target. It doesn't guarantee performance for demand that isn't represented in the assessment inputs.
+        - content: Use the lowest estimated monthly cost as the deciding factor.
+          isCorrect: false
+          explanation: Cost estimates must be evaluated alongside performance, compatibility, and business requirements. A lower estimate alone doesn't establish that a target is suitable.
+    - content: Azure Catalyst agent proposes a wave plan for a business application. What is the appropriate next action?
+      choices:
+        - content: Treat the proposed plan as proof that the application has migrated.
+          isCorrect: false
+          explanation: A proposed wave plan is a planning artifact. It doesn't mean migration tools have moved or validated the application.
+        - content: Review only the agent's cost summary before authorizing migration.
+          isCorrect: false
+          explanation: Cost is only one consideration. The team must also review dependencies, target readiness, required inputs, and operational responsibilities.
+        - content: Review the wave grouping and dependencies, then prepare and approve execution through the migration workflow.
+          isCorrect: true
+          explanation: Agent recommendations support planning. Teams remain responsible for reviewing the plan, meeting execution prerequisites, and making migration decisions.
+    - content: An application needs ongoing replication and failover to recover from outages. Which service is the appropriate starting point for that requirement?
+      choices:
+        - content: Azure Catalyst, because a migration project replaces a disaster recovery design.
+          isCorrect: false
+          explanation: Azure Catalyst focuses on migration and modernization. A migration project doesn't provide an ongoing disaster recovery strategy.
+        - content: Azure Site Recovery, because the requirement is disaster recovery rather than a one-time migration.
+          isCorrect: true
+          explanation: Azure Site Recovery addresses disaster recovery scenarios. Azure Catalyst is the starting point for assessing and moving workloads to Azure.
+        - content: Azure Catalyst agent, because a generated landing zone configuration supplies failover protection.
+          isCorrect: false
+          explanation: A landing zone configuration helps plan the target environment. Generating it doesn't configure ongoing workload replication or failover.

@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-templates.configure-signature-templates
+title: Configure ML-DSA in AD CS templates
+metadata:
+  title: Configure ML-DSA in AD CS Templates
+  description: Duplicate the Code Signing and Web Server templates and configure each copy with the ML-DSA parameter set, key usage, and permissions for its role.
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.date: 12/10/2026
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/2-configure-signature-templates.md)]

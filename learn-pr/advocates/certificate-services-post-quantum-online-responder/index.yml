@@ -1,0 +1,48 @@
+### YamlMime:Module
+uid: learn.devrel.certificate-services-post-quantum-online-responder
+metadata:
+  title: Configure and Validate ML-DSA Online Responder Signing
+  description: Configure an AD CS Online Responder to sign with ML-DSA and compare OCSP results for a disposable certificate before and after revocation.
+  ms.date: 12/11/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: module-standard-task-based
+  ms.service: windows-server
+  ai-usage: ai-assisted
+title: Configure and validate ML-DSA Online Responder signing
+summary: |
+  Contoso's payroll team wants to see how the Online Responder reports a change in certificate status. On the pilot laptop, what OCSP result does Windows report for the same disposable certificate before and after you revoke it? You'll check a public copy without connecting to payroll.
+
+  The Online Certificate Status Protocol (OCSP) lets the laptop ask about one certificate. You'll configure the responder to sign its answers with ML-DSA, a post-quantum signature algorithm.
+abstract: |
+  By the end of this module, you can:
+
+  - Configure the responder to sign answers for the certificate authority (CA) that issued the payroll certificate.
+  - Add the responder's address to new certificates without changing where clients download the CA certificate.
+  - Identify the responder's configured signing credential and compare the two OCSP results that `certutil` reports for the test certificate.
+prerequisites: |
+  Before you start, you'll need:
+
+  - Familiarity with Windows Server, Active Directory Certificate Services (AD CS), certificate templates, and revocation lists.
+  - For the pilot, access to an ML-DSA certificate hierarchy, a domain-joined Online Responder, a test computer, and a supported Windows laptop that trusts the pilot root.
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+  - advanced
+roles:
+  - administrator
+  - security-engineer
+products:
+  - windows-server
+subjects:
+  - security
+  - infrastructure
+units:
+  - learn.devrel.certificate-services-post-quantum-online-responder.introduction
+  - learn.devrel.certificate-services-post-quantum-online-responder.issue-responder-credential
+  - learn.devrel.certificate-services-post-quantum-online-responder.configure-issuer-revocation
+  - learn.devrel.certificate-services-post-quantum-online-responder.advertise-responder-address
+  - learn.devrel.certificate-services-post-quantum-online-responder.compare-revocation-results
+  - learn.devrel.certificate-services-post-quantum-online-responder.knowledge-check
+  - learn.devrel.certificate-services-post-quantum-online-responder.summary
+badge:
+  uid: learn.devrel.certificate-services-post-quantum-online-responder.badge
