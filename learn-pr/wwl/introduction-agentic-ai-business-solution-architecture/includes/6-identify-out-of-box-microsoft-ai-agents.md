@@ -16,24 +16,20 @@ Microsoft provides **Out-of-the-Box (OOB) AI Agents** to help organizations quic
 
 ### Core concepts
 
-**What are OOB AI agents**
+**What are OOB AI agents?**
 
-- Prebuilt AI agents and templates available in **Microsoft Copilot Studio** and **Microsoft 365**
+OOB AI agents are prebuilt AI agents and templates available in Microsoft Copilot Studio and Microsoft 365.
 
-- Designed for common scenarios such as: 
+These agents are designed for common business scenarios, such as:
 
 - Customer service automation.
-
 - Workflow optimization.
-
 - Data-driven decision-making.
 
 **Benefits**
 
 - **Faster Deployment:** Reduce development time with ready-to-use agents.
-
 - **Scalability:** Built to integrate with Microsoft 365 and Dynamics 365.
-
 - **Compliance:** Align with Microsoft's Responsible AI standards.
 
 **Key resources**
