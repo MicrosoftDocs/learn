@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=a37e9160-348d-45e7-99f6-76b433d4cd3b]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 The Adventure Works Cycles app is in production, and a regional manager reports that they can open the app but see no inventory data. The cause is rarely the app. Access has layers, and this unit teaches you to trace which layer failed.
 
 ## Share the app through item permissions
@@ -59,3 +70,5 @@ A Fabric administrator can also block an app. A blocked app can't be loaded by a
 ## Next step
 
 In the next unit, you learn how to monitor a released app and diagnose failures by layer.
+
+::: zone-end

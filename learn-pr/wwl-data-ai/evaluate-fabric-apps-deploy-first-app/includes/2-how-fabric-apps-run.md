@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=c256b9cb-49f6-4e1f-83db-ae51675772d2]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 You want to know what a Fabric app actually is before building the sales dashboard. This unit explains what runs where, so the later evaluation of fit rests on a clear picture of the platform.
 
 ## A Fabric app is a managed Fabric item
@@ -72,3 +83,5 @@ Fabric Apps and Rayfin 2.0 are generally available. Individual features carry th
 ## Next step
 
 In the next unit, you evaluate whether Fabric Apps fits the Adventure Works dashboard scenario by comparing capabilities, constraints, licensing options, and capacity cost. Then you scaffold a project and identify these files in a real Universal App.
+
+::: zone-end

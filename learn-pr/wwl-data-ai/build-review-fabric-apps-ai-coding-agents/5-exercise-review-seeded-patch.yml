@@ -2,9 +2,10 @@
 uid: learn.wwl.build-review-fabric-apps-ai-coding-agents.exercise-review-seeded-patch
 title: Exercise - Review a seeded-defect patch
 metadata:
+  zone_pivot_groups: video-or-text
   title: Exercise - review a seeded-defect patch
   description: "Review a supplied patch for permission gaps, unbounded text, exposed secrets, unsafe data access, and version drift, and fix the permission gap."
-  ms.date: 11/20/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit

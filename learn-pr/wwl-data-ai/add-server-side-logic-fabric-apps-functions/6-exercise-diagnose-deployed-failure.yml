@@ -2,9 +2,10 @@
 uid: learn.wwl.add-server-side-logic-fabric-apps-functions.exercise-diagnose-deployed-failure
 title: Exercise - Diagnose a function that fails after deployment
 metadata:
+  zone_pivot_groups: video-or-text
   title: Exercise - diagnose a function that fails after deployment
   description: "Diagnose a function that works locally and fails after deployment, identify the identity and missing permission, and propose the narrowest fix."
-  ms.date: 11/23/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit

@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=2a2996cf-c6eb-4fe9-ad0b-e07ebfa5c445]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 The Adventure Works Cycles agent produced a diff, and the build passes. A passing build says the code compiles, not that it's safe. This unit gives you a checklist for reading an agent's diff, so you catch what the compiler doesn't.
 
 ## Review the diff, not the summary
@@ -58,3 +69,5 @@ For each finding, decide to fix it, send it back to the agent with a precise ins
 ## Next step
 
 In the next exercise, you review a supplied patch that has seeded defects, and you fix the permission gap.
+
+::: zone-end

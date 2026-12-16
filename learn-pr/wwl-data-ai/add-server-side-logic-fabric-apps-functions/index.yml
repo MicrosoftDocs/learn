@@ -3,7 +3,7 @@ uid: learn.wwl.add-server-side-logic-fabric-apps-functions
 metadata:
   title: Add secure server-side logic using Fabric Apps Functions
   description: "Add server-side functions to a Fabric app to keep secrets off the client and call external and Microsoft services as the app identity."
-  ms.date: 11/23/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: module

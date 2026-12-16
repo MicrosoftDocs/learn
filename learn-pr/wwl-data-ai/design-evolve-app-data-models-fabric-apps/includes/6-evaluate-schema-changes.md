@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=076de3e9-7aba-48bc-a90b-244ca98e8c8e]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 The Adventure Works Cycles issue tracker now holds real reports, and requirements change. This unit teaches you to classify a change to a class before you apply it to data that already exists.
 
 ## Why schema changes carry risk
@@ -52,3 +63,5 @@ The database that Fabric Apps creates belongs to the app, and the code defines i
 ## Next step
 
 In the next exercise, you add an optional field, verify that existing records remain, and then see the CLI block a destructive change.
+
+::: zone-end

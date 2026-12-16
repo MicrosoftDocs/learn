@@ -3,7 +3,7 @@ uid: learn.wwl.evaluate-fabric-apps-deploy-first-app
 metadata:
   title: Evaluate Fabric Apps by deploying a first app to Microsoft Fabric
   description: "Decide whether Fabric Apps fits an application scenario by learning how a Fabric app runs and what it costs, then scaffold, run, and deploy a first app."
-  ms.date: 11/20/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: module

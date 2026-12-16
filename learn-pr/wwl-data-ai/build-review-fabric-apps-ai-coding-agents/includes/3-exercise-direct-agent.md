@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=4565990f-61b7-4d1d-b208-9fdb8aea5681]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you create a new app and direct GitHub Copilot in agent mode to add a vendor-tracking feature. You start from a fresh project without completing exercises in other modules.
 
 ## Prerequisites
@@ -111,3 +122,5 @@ In this exercise, you create a new app and direct GitHub Copilot in agent mode t
 - Why did you complete the sign-in yourself?
 
 The instructions not to run `rayfin up` and not to pass `--force` until you approve were the gates. Sign-in is interactive and tied to your identity, so you complete it.
+
+::: zone-end

@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=680d15db-95f5-412f-b813-36782f7ae302]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you verify the work that the agent produced in your project, approve a deployment, and test the deployed app. You group the changes so that one deployment covers them. You also add a lab-only entity so that one signed-in user can test cross-owner behavior.
 
 > [!WARNING]
@@ -135,3 +146,5 @@ In three sentences, state what evidence supports release, and what the checks do
 - Why add a lab-only `VendorProbe` entity instead of weakening the `Vendor` rules?
 
 Client tests exercise your code, and the backend enforces policies. The probe lets you test cross-owner behavior with one account, and weakening `Vendor` would expose real data. The probe mirrors the `Vendor` read, update, and delete rule, so it tests the same policy pattern but not the `Vendor` entity itself. The unauthenticated check runs against `Vendor`.
+
+::: zone-end

@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=ebc694b7-8bc9-4ad9-a965-3a4f6e614d53]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you add a `Store` entity, relate issues to stores, and apply the schema. You then seed a few records and show them in the app.
 
 ## Add the Store entity and the relationship
@@ -159,3 +170,5 @@ The component loads existing issues when it first appears. When you select **See
 If you prefer, give a coding agent such as GitHub Copilot this task: add a component that seeds one store and three issues, and lists issues with their store name by using `client.data.Issue.select(['id', 'title', 'store.name']).execute()`. Review the result against the code in this exercise.
 
 You see three issues, each with the store name. Select the button once, because each selection adds another store and three more issues. That visible result confirms that the relationship, the owner-scoped policy, and the registration work together.
+
+::: zone-end

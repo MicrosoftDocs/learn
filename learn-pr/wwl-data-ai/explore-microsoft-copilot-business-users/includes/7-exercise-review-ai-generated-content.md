@@ -1,6 +1,6 @@
 In this exercise, you review an AI-generated executive update before it's shared with leadership.
 
-You'll see how people play an important role in:
+You'll explore how people play an important role in:
 
 - Reviewing AI-generated content
 - Identifying missing or outdated information
@@ -80,7 +80,7 @@ Consider the following questions:
 - Would you share this update with leadership as written?
 
 > [!TIP]
-> When reviewing AI-generated content, look for information that is:
+> When reviewing AI-generated content, identify information that is:
 >
 > - Missing
 > - Outdated
@@ -94,7 +94,7 @@ After identifying potential concerns, imagine asking the AI to revise the execut
 
 For example:
 
-> Update the executive summary to reflect the latest project information. Include the customer requirement to complete mobile performance improvements before launch approval. Reassess launch readiness and highlight any risks leadership should consider.
+> Update the executive summary to reflect the current project information. Include the customer requirement to complete mobile performance improvements before launch approval. Reassess launch readiness and highlight any risks leadership should consider.
 
 Consider:
 
@@ -102,9 +102,9 @@ Consider:
 - What information would still require human review?
 - Would you share the revised version without reviewing it?
 
-## Step 5: Review the revised draft
+## Step 5: Revise the draft
 
-Revise the executive update based on the project information.
+Revise the executive update yourself based on the project information, then compare your revision with the original draft. You don't need access to an AI tool to complete this exercise.
 
 Think about:
 
@@ -122,7 +122,7 @@ Think about:
 Think about the changes you made.
 
 - Which issues did you identify in the AI-generated update?
-- How did the revised AI response compare to the original draft?
+- How did your revised update compare to the original draft?
 - What information still required human judgment?
 - What role did human review play in improving the final version?
 
@@ -131,7 +131,7 @@ Think about the changes you made.
 In this exercise, you observed that:
 
 - AI can generate a useful starting point.
-- AI responses can often be improved through more interaction and refinement.
+- Reviewing and refining an AI-generated draft can improve its accuracy and completeness.
 - AI-generated content should be reviewed before it's shared.
 - People remain responsible for evaluating information and making decisions.
 
