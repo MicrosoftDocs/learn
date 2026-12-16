@@ -53,10 +53,6 @@ To generate images with the OpenAI Python SDK, you need:
 - **A Foundry resource**
 - A **vision‑capable model deployed** (the deployment name is what you pass as `MODEL_NAME`) 
 - **Authentication** via **API key** or **Microsoft Entra ID** 
-- **OpenAI Responses API** calls that include *image input* (URL or base64 data URL)
-
->[!NOTE]
->**Base64** refers to files like images are binary (raw bytes). JSON and URLs are text‑only. Base64 encoding converts binary data into safe ASCII text, allows binary files to be embedded inside JSON or URLs.
 
 For example, consider the following Python code: 
 
