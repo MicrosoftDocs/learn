@@ -17,7 +17,7 @@ You also learned how to use Microsoft Copilot to:
 - Identify when AI agents can help
 - Work with confidence and responsibility
 
-As you continue your AI journey, look for opportunities to experiment with these capabilities in your own work. With practice, you can develop the skills and confidence to use AI as a valuable partner in helping you achieve more.
+As you continue learning about AI, identify opportunities to experiment with these capabilities in your own work. With practice, you can develop the skills and confidence to use AI as a valuable partner in helping you achieve more.
 
 **Continue your learning journey**
 
