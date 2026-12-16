@@ -17,7 +17,7 @@ Microsoft Foundry includes models for video generation, which you can use to cre
 
 ![Screenshot of Foundry model catalog with video generation models displayed.](../media/video-generation-playground.png)
 
-Video-generation models are available from muleiple providers including a leading-edge family of models from **Fal** and the **Cosmos** range of omnimodal models from **Nvidia**.
+Video-generation models are available from multiple providers including a leading-edge family of models from **Fal** and the **Cosmos** range of omnimodal models from **Nvidia**.
 
 Typical uses of video generation models include:
 
