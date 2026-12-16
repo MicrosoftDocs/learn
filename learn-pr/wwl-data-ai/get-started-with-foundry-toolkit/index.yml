@@ -1,0 +1,68 @@
+### YamlMime:Module
+uid: learn.wwl.get-started-with-foundry-toolkit
+metadata:
+  gs-content.levels: 100
+  gs-content.locale: en-us
+  gs-duration: 93
+  gs-last.refresh.date: null
+  gs-modality: module
+  gs-products:
+    - microsoft-foundry
+  gs-publish.locations: null
+  gs-release.date: null
+  gs-retired.data: null
+  gs-reusable: null
+  gs-roles:
+    - developer
+    - ai-engineer
+  gs-skills:
+    - "Generative AI"
+    - "AI Agent Development"
+  gs-solution.area: "Cloud & AI Platforms"
+  gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/get-started-with-foundry-toolkit/index.yml
+  title: Get started with Microsoft Foundry Toolkit
+  description: Develop prompt agents in Microsoft Foundry by using the Foundry Toolkit extension in Visual Studio Code.
+  ms.date: 12/15/2026
+  author: graememalcolm
+  ms.author: gmalc
+  ms.topic: module-standard-task-based # Please don't edit, used for our analytics
+  ai-usage: ai-assisted
+  ms.service: artificial-intelligence
+title: Get started with Microsoft Foundry Toolkit
+summary: Explore models, configure prompt agents, connect tools and knowledge, and use an agent from a client application with Microsoft Foundry Toolkit.
+abstract: |
+  After completing this module, you'll be able to:
+  - Use the Foundry Toolkit extension in Visual Studio Code.
+  - Browse the model catalog, deploy a model, and test it in the model chat playground.
+  - Create, configure, and test a prompt agent in Agent Builder.
+  - Extend an agent with knowledge sources, code execution, and MCP tools.
+  - Develop a client application that authenticates and communicates with an agent.
+prerequisites: |
+  Before starting this module, you should have:
+  - Familiarity with generative AI and basic software development concepts.
+  - Experience using Visual Studio Code and reading simple Python code.
+  - For the exercise, an Azure subscription with permission and quota to create Foundry resources and deploy a model.
+  - For the exercise, Visual Studio Code with Foundry Toolkit and the Python extension, Git, Python 3.12 or later, and the Azure CLI. Follow the exercise setup instructions.
+iconUrl: /learn/achievements/generic-badge.svg
+levels:
+  - beginner
+roles:
+  - developer
+  - ai-engineer
+products:
+  - microsoft-foundry
+  - vs-code
+subjects:
+  - artificial-intelligence
+units:
+  - learn.wwl.get-started-with-foundry-toolkit.introduction
+  - learn.wwl.get-started-with-foundry-toolkit.foundry-toolkit
+  - learn.wwl.get-started-with-foundry-toolkit.explore-models
+  - learn.wwl.get-started-with-foundry-toolkit.create-prompt-agent
+  - learn.wwl.get-started-with-foundry-toolkit.connect-tools
+  - learn.wwl.get-started-with-foundry-toolkit.use-agent-client
+  - learn.wwl.get-started-with-foundry-toolkit.exercise
+  - learn.wwl.get-started-with-foundry-toolkit.knowledge-check
+  - learn.wwl.get-started-with-foundry-toolkit.summary
+badge:
+  uid: learn.wwl.get-started-with-foundry-toolkit.badge

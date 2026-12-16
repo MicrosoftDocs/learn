@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.get-started-with-foundry-toolkit.connect-tools
+title: Connect tools to an agent
+metadata:
+  title: Connect tools to an agent
+  description: Explore web search, file search, code interpreter, and Model Context Protocol tools.
+  ms.date: 12/15/2026
+  author: graememalcolm
+  ms.author: gmalc
+  ms.topic: unit
+  zone_pivot_groups: video-or-text
+durationInMinutes: 8
+content: |
+  [!include[](includes/05-connect-tools.md)]
