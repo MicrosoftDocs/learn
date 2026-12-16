@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=4316dcfc-3a9a-4bbe-acf1-5de8c20fc9d4]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you scaffold the Adventure Works Cycles sales dashboard as a Fabric app. You first confirm that your tenant and workspace are ready, then you create the project and find its key files. You keep the project for the next exercises.
 
 ## Check your environment
@@ -104,3 +115,5 @@ services:
         embedded:
             only: false
 ```
+
+::: zone-end

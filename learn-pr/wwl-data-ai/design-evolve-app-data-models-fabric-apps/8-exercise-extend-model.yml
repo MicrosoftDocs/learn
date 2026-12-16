@@ -2,9 +2,10 @@
 uid: learn.wwl.design-evolve-app-data-models-fabric-apps.exercise-extend-model
 title: Exercise - Extend the model on your own
 metadata:
+  zone_pivot_groups: video-or-text
   title: Exercise - extend the model on your own
   description: "Add another bounded optional field, predict its effect, apply it, and verify it, then clean up."
-  ms.date: 11/20/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit

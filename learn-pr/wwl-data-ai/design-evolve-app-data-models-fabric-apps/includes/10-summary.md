@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=cbeddf56-4a47-464b-bda6-056720e744d3]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 You designed a Fabric app's data model with TypeScript decorators and applied schema changes while protecting existing data. The Adventure Works Cycles issue tracker shows how a few well-chosen entities and a careful change workflow keep a model reliable as requirements change.
 
 ## What you learned
@@ -19,3 +30,5 @@ If you don't plan to reuse the project, delete the app item and any remaining ch
 - [Rayfin: Modeling entities](https://rayfin.ai/docs/data/modeling)
 - [Rayfin: Relationships](https://rayfin.ai/docs/data/relationships)
 - [Rayfin: Schema changes](https://rayfin.ai/docs/data/migrations)
+
+::: zone-end

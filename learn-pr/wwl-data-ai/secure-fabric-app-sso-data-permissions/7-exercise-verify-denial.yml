@@ -2,9 +2,10 @@
 uid: learn.wwl.secure-fabric-app-sso-data-permissions.exercise-verify-denial
 title: Exercise - Verify that unauthenticated requests are denied
 metadata:
+  zone_pivot_groups: video-or-text
   title: Exercise - Verify that unauthenticated requests are denied
   description: "Inspect hosting and anonymous access controls without enabling anonymous access, and confirm that a signed-out request is rejected."
-  ms.date: 11/20/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit

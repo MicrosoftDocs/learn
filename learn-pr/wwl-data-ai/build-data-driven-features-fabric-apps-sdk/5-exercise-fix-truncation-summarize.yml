@@ -2,9 +2,10 @@
 uid: learn.wwl.build-data-driven-features-fabric-apps-sdk.exercise-fix-truncation-summarize
 title: Exercise - Fix truncation and summarize issues by status
 metadata:
+  zone_pivot_groups: video-or-text
   title: Exercise - fix truncation and summarize issues by status
   description: "Reproduce the 100-record truncation, fix it with forward cursor pagination, and add a grouped status summary."
-  ms.date: 11/20/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit

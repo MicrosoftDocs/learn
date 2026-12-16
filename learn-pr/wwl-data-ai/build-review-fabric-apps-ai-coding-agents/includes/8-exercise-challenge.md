@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=09222904-b314-4de9-b3a0-30d0e9def7e7]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this challenge, you direct a small follow-up change, review it, and verify it using the same approval boundaries, without step-by-step instructions.
 
 ## Challenge
@@ -41,3 +52,5 @@ The `VendorProbe` entity has a create rule that accepts any owner. Remove it bef
 ## Check your understanding
 
 An agent says that the follow-up change is complete and the build passes. What evidence do you still need before you release? You need a clean diff review, a dry run, a healthy deployment, and a deployed-app test of ownership and sign-in requirements.
+
+::: zone-end

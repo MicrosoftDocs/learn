@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=ae8cf4b1-ae24-4ebc-af27-8d08e699ce65]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 You released a Fabric app through development and production workspaces, shared it, and diagnosed problems by layer. The Adventure Works Cycles scenario shows that a release is a controlled promotion, and that access to an app is separate from access to the data behind it.
 
 ## What you learned
@@ -25,3 +36,5 @@ Delete test app items and any workspaces that you created for this module. Remov
 - [Rayfin: rayfin up](https://rayfin.ai/docs/reference/cli/up)
 - [Rayfin: rayfin login](https://rayfin.ai/docs/reference/cli/login)
 - [Rayfin: deployment pipelines](https://rayfin.ai/docs/deploy/deployment-pipelines)
+
+::: zone-end

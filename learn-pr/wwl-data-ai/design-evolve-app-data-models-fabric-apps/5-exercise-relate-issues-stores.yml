@@ -2,9 +2,10 @@
 uid: learn.wwl.design-evolve-app-data-models-fabric-apps.exercise-relate-issues-stores
 title: Exercise - Relate issues to stores and apply the schema
 metadata:
+  zone_pivot_groups: video-or-text
   title: Exercise - relate issues to stores and apply the schema
   description: "Add a Store entity, relate issues to stores, apply the schema, verify it, and display seeded records in the app."
-  ms.date: 11/20/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit

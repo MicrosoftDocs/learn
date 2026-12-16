@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=791557ae-aa32-4f88-a076-1b86f4d2c9ce]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you prepare sample inventory and sales data, add a connector for each source with an explicit identity, and verify that both return data. The connector commands follow three steps: `search` finds a source, `add` declares it in `rayfin/rayfin.yml`, and `inspect` and `invoke` verify access from the command line.
 
 ## Prepare your environment
@@ -304,3 +315,5 @@ Answer these questions before you continue:
 - Does a successful `invoke` prove that the deployed app can query the semantic model for every manager?
 
 The CLI commands ran under your developer identity, so they prove that you can reach the sources. They don't prove what the deployed connector can do. The warehouse connector runs as the app identity and the semantic model connector runs as each signed-in manager, so both need testing in the deployed app, which you do in later units.
+
+::: zone-end

@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=880d3334-87de-4962-bc04-91c3e1e28063]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you prepare a Fabric Apps project for the Adventure Works Cycles issue-reporting tool and define its first entity. You keep the project for the exercises that follow.
 
 ## Prepare the project
@@ -125,3 +136,5 @@ A trial capacity allows only a few SQL databases, so reuse this one app for the 
 1. If the build reports `TS2835`, a relative import is missing its `.js` extension. Fix it and build again.
 
 The build finishes without errors. Nothing changes in the database yet, because you apply the model in a later exercise.
+
+::: zone-end

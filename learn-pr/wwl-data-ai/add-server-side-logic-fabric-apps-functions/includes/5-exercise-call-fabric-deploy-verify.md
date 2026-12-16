@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=12021a87-9848-4655-a30c-5a6bb2972c61]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you learn how resource audiences and function identities support a call to the Fabric REST API. You add a workspace-list function, deploy it alongside the shipment lookup, and compare local and deployed behavior.
 
 ## Prerequisites
@@ -154,3 +165,5 @@ Locally, `ctx.Tokens` uses the account you sign in with when the Functions host 
 ## Next step
 
 In the next challenge, you diagnose a supplied scenario where a function works locally but fails after deployment because the identities have different workspace access.
+
+::: zone-end

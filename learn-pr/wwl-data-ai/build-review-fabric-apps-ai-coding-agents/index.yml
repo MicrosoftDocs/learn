@@ -3,7 +3,7 @@ uid: learn.wwl.build-review-fabric-apps-ai-coding-agents
 metadata:
   title: Build and Review Fabric Apps Using AI Coding Agents
   description: "Use a coding agent to scaffold, change, and deploy a Fabric app, and learn to review its work before it reaches production."
-  ms.date: 11/20/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: module

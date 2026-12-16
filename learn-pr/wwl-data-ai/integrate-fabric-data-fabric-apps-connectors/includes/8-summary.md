@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=8e697b34-7261-4de6-bd08-a82cf8e89955]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 You brought existing Fabric data into an app and chose the identity that accesses it. The Adventure Works Cycles scenario shows that the identity setting decides who sees what, so it's a governance decision.
 
 ## What you learned
@@ -21,3 +32,5 @@ Remove connectors that you no longer need and delete leftover connector folders.
 - [Rayfin: Connector authentication](https://rayfin.ai/docs/connectors/auth)
 - [Rayfin: Wiring connectors into your app](https://rayfin.ai/docs/connectors/client-setup)
 - [Rayfin: rayfin connector reference](https://rayfin.ai/docs/reference/cli/connector)
+
+::: zone-end

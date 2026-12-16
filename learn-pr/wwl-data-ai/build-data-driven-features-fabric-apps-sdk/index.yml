@@ -3,7 +3,7 @@ uid: learn.wwl.build-data-driven-features-fabric-apps-sdk
 metadata:
   title: Build data-driven app features using the Fabric Apps SDK
   description: "Build app features that query, change, and store data through the typed Fabric Apps client, and learn the client behaviors that cause silent bugs."
-  ms.date: 11/23/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: module
