@@ -50,6 +50,8 @@ Depending on your organization, this might include:
 
 Understanding which AI tools are approved for business use and how they handle data can help you work more securely.
 
+Use only plugins that your organization has approved, and follow its requirements for the information you provide to them.
+
 ## Responsible AI at Microsoft
 
 Microsoft is committed to developing AI systems that are trustworthy, secure, and designed to support people. To help guide the development and use of AI, Microsoft follows six Responsible AI principles:
@@ -71,6 +73,8 @@ When working with AI, you can use the following framework: Ask, review, verify, 
 
 This simple framework can help you use AI effectively while maintaining appropriate human oversight.
 
+Before allowing Copilot to write to shared content or act on your behalf, review the proposed work and give your approval in accordance with your organization's policies.
+
 > [!TIP]
 > The most effective use of AI combines the speed and scale of AI with human expertise, judgment, and accountability.
 
@@ -80,7 +84,7 @@ This simple framework can help you use AI effectively while maintaining appropri
 
 Earlier, Jo used the Researcher agent to gather information and create a draft presentation for an executive review of the Contoso website redesign project.
 
-The draft gives Jo a strong starting point, but it isn't ready to share yet. Before sending it to leadership, she reviews the AI-generated content to make sure it reflects the latest information, supports informed decision-making, and is appropriate for the executive audience.
+The draft gives Jo a strong starting point, but it isn't ready to share yet. Before sending it to leadership, she reviews the AI-generated content to make sure it reflects the most current project information, supports informed decision-making, and is appropriate for the executive audience.
 
 By taking a few moments to review and refine the draft, Jo can use AI with confidence while maintaining appropriate human oversight.
 
@@ -92,7 +96,7 @@ She checks that the information is accurate, current, and aligned with the purpo
 
 **Refine the content** ✏️
 
-While reviewing the draft, Jo notices that a recent customer update isn't reflected in the presentation. She verifies the latest information, updates the relevant slide, and adds context that will help the executive team make informed decisions.
+While reviewing the draft, Jo notices that a recent customer update isn't reflected in the presentation. She verifies the most current project information, updates the relevant slide, and adds context that will help the executive team make informed decisions.
 
 **Share the final version** ✅
 
@@ -109,7 +113,7 @@ The most effective use of AI combines the strengths of both AI and people. AI ca
 
 As you observed in Jo's example, reviewing and refining AI-generated content helps ensure the final result is accurate, relevant, and appropriate for the situation. Working effectively with AI means combining its capabilities with your own knowledge and experience.
 
-Next, practice using AI to create content, analyze information, and generate ideas.
+Next, practice reviewing and refining an AI-generated executive update before it's shared with leadership.
 
 ::: zone-end
 

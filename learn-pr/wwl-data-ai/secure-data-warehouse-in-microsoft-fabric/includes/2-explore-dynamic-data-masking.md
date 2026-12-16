@@ -9,7 +9,7 @@ Masking rules are defined at the column level. Fabric warehouses support four ma
 | Masking type | What it shows | Masking rule |
 |---|---|---|
 | **Default** | Fully replaces the value based on the data type — numbers become 0, strings become XXXX, dates become 1900-01-01. | `default()` |
-| **Email** | Shows the first character and appends a fixed `.com` suffix. For example, `johndoe@contoso.com` becomes `j*****@contoso.com`. | `email()` |
+| **Email** | Shows the first character followed by `XXX@XXXX.com`, regardless of the original domain. For example, `johndoe@contoso.com` becomes `jXXX@XXXX.com`. | `email()` |
 | **Custom text** | Exposes a specified number of characters at the start and end, with custom padding in between. Useful for partial identifiers like the last four digits of a credit card. | `partial(prefix, padding, suffix)` |
 | **Random** | Replaces numeric or binary values with a random number within a specified range. | `random(low, high)` |
 
@@ -39,7 +39,7 @@ Once masks are in place, a nonprivileged user querying the `Customers` table see
 
 ```
 CustomerName: John Doe
-Email: j*****@contoso.com
+Email: jXXX@XXXX.com
 PhoneNumber: XXX-XXX-7890
 CreditCardNumber: XXXX-XXXX-XXXX-3456
 ```

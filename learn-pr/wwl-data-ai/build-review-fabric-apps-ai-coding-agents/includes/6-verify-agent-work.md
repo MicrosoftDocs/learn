@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=6c7db309-c31c-4520-babb-457a0a599ccf]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 You reviewed the diff for the Adventure Works Cycles app and fixed the findings. Review isn't enough on its own, because it can't prove how the deployed app behaves. This unit describes the evidence to gather before you approve a release, and what each piece of evidence doesn't prove.
 
 ## Layer the evidence
@@ -34,3 +45,5 @@ Client-side tests that stub `fetch` or the client verify your client code, such 
 ## Next step
 
 In the next exercise, you run the checks, approve a deployment, and verify the deployed app with an owner-only check and an unauthenticated request.
+
+::: zone-end

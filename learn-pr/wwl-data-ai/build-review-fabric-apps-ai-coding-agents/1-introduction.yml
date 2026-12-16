@@ -2,9 +2,10 @@
 uid: learn.wwl.build-review-fabric-apps-ai-coding-agents.introduction
 title: Introduction
 metadata:
+  zone_pivot_groups: video-or-text
   title: Introduction
   description: "This unit introduces the module on building and reviewing Fabric apps with AI coding agents."
-  ms.date: 11/20/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit

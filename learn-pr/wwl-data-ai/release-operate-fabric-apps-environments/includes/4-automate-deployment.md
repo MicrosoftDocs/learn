@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=3511825c-44a1-406f-bd6f-6d5090dd3292]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 You deploy the Adventure Works Cycles app by hand, and a mistake in a manual deployment is easy to make. A pipeline makes the process repeatable and puts guardrails around production. This unit describes the parts of a protected deployment workflow and the choices that keep it safe.
 
 ## Sign in without a person
@@ -116,3 +127,5 @@ Pass secrets to steps through `env`, not by interpolating them into the command,
 ## Next step
 
 In the next exercise, you build this workflow and review its target and sign-in configuration without exposing credentials.
+
+::: zone-end

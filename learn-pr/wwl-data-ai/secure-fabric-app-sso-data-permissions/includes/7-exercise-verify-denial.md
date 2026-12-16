@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=ba14c845-af6a-4db4-854a-f9bc5d439349]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you inspect the controls that govern hosting and anonymous access without enabling anonymous access. You then confirm that a request without a session is denied.
 
 ## Inspect the controls
@@ -27,3 +38,5 @@ In this exercise, you inspect the controls that govern hosting and anonymous acc
 1. Sign in again, run **Run permission check**, and confirm that your own record is visible again.
 
 The call reached the data API through the same client, with no session. The server refused it, regardless of what your UI would have shown.
+
+::: zone-end

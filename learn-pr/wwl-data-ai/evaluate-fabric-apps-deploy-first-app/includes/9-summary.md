@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=92c2f8ba-7d01-4b18-b375-0ddcbf04fc91]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 You evaluated whether Fabric Apps suits an application scenario and proved the answer with a prototype scaffolded, run, and deployed to Microsoft Fabric. The Adventure Works Cycles dashboard scenario shows how the decision rests on both the platform's limits and evidence from a real workspace.
 
 ## What you learned
@@ -19,3 +30,5 @@ If you don't plan to reuse the prototype, delete the app item and any remaining 
 - [Fabric trial capacity](/fabric/fundamentals/fabric-trial)
 - [Rayfin: Develop locally](https://rayfin.ai/docs/start/develop-locally)
 - [Rayfin: Project structure](https://rayfin.ai/docs/start/project-structure)
+
+::: zone-end

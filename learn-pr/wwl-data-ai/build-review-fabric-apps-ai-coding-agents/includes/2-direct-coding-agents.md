@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=0bb0aa31-d71e-4091-88e6-25fb18185689]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 You want an agent to add vendor tracking to the Adventure Works Cycles app, but an agent only works well with the right context and a clear brief. This unit shows how to give an agent the platform rules and how to write prompts that direct work while keeping you in control.
 
 ## Give the agent the platform rules
@@ -55,3 +66,5 @@ The review unit that follows describes what to look for at each gate.
 ## Next step
 
 In the next exercise, you install the agent files and direct GitHub Copilot in agent mode to add a vendor entity and its UI.
+
+::: zone-end

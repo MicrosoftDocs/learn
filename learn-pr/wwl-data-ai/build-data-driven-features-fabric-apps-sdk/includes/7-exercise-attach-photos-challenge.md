@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=d58efcd3-1a3a-491f-83e6-f0f7f5c9ec45]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you add Storage to the issue tracker and manage photos of defective parts through the typed client. A short challenge then connects a photo to an issue and combines the skills from the module.
 
 ## Prerequisites
@@ -218,3 +229,5 @@ If you need a hint: filter with `where` and keep `select` and `orderBy` identica
 
 1. Delete test files from the `Attachment` folder with `delete`. Don't remove the folder declaration to clean up.
 1. Delete the app item from your Fabric workspace, and check whether any child items remain.
+
+::: zone-end

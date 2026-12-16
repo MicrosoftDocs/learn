@@ -74,7 +74,7 @@ Jo needs a project status update before an upcoming customer discussion.
 
 **Without grounding** 🌐
 
-Jo asks Copilot:
+In this example, Copilot has no relevant project sources available. Jo asks:
 
 > Create a project status update.
 
@@ -120,7 +120,7 @@ Microsoft Copilot combines your request with available work information from you
 > [!NOTE]
 > Behind the scenes, Microsoft Copilot uses [Microsoft Graph](/graph/overview) and [Work IQ](https://www.microsoft.com/en-us/microsoft-365/blog/2025/11/18/microsoft-ignite-2025-copilot-and-agents-built-to-power-the-frontier-firm/?msockid=13b554c0ff596ffe0cbe4226fb596127#microsoft-365-copilot-with-work-iq-ai-built-for-work) to help connect relevant information you have permission to access. You don't need to understand the underlying technology to use Copilot effectively.
 
-Now, let's look at how AI agents can help you complete tasks that involve multiple steps and require coordination across different activities.
+Now, let's explore how AI agents can help you complete tasks that involve multiple steps and require coordination across different activities.
 
 ::: zone-end
 

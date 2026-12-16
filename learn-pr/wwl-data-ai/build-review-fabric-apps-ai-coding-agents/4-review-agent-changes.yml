@@ -2,9 +2,10 @@
 uid: learn.wwl.build-review-fabric-apps-ai-coding-agents.review-agent-changes
 title: Review agent-generated changes for risk
 metadata:
+  zone_pivot_groups: video-or-text
   title: Review agent-generated changes for risk
   description: "Review an agent's diff for permission gaps, destructive schema changes, exposed secrets, unsafe patterns, and version drift."
-  ms.date: 11/20/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit

@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=a69cb110-107f-45f7-9c25-fa985a1a9334]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you reproduce the silent truncation in the issue list, fix it with cursor pagination, and add a status summary that the server computes.
 
 ## Generate more than 100 issues
@@ -145,3 +156,5 @@ In this exercise, you reproduce the silent truncation in the issue list, fix it 
 
 1. Display each status with its counted and summed values. Sort the rows in TypeScript if you want a fixed order.
 1. Verify that the `issues` counts add up to the number of rows you reached with **Load more**. The summary is correct even though the unpaged list isn't, because the server computes it across all rows.
+
+::: zone-end

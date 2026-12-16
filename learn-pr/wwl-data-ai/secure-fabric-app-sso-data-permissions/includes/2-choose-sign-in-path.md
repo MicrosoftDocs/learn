@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=76cc1492-71b8-44a8-9d3a-d8e0fc28b4cd]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 You need store managers at Adventure Works Cycles to sign in before they see any issue reports. This unit compares the sign-in paths that Fabric Apps offers so you can choose the one that fits the app and configure it safely.
 
 ## Choose a sign-in path
@@ -61,3 +72,5 @@ services:
 `ensureSignedInWithFabric()` rejects with an error that has a user-safe `message` and a `code`. Catch every sign-in call and show `error.message`. Never swallow the error with an empty `catch`, because a silent failure leaves the user with no explanation. Use `code` only for branching. For example, `FABRIC_AUTH_POPUP_CLOSED` means the user closed the sign-in window, and `TAB_BLOCKED` means the browser blocked the popup.
 
 In the next exercise, you review the template's sign-in code, add sign-out, and make sign-in errors visible.
+
+::: zone-end

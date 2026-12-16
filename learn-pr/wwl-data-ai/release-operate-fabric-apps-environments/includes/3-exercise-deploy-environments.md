@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=8acd701f-388f-4c29-b687-8adf878b8149]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you create a new starter app and deploy it to separate development and production workspaces. You preview the production deployment and verify the active target.
 
 ## Prerequisites
@@ -143,3 +154,5 @@ If you continue to the deployment workflow exercise in this module, keep this pr
 1. In the Fabric portal, open **Adventure Works Dev**, open **Workspace settings**, and delete the workspace. Confirm that you're deleting the practice workspace, not an existing team workspace.
 1. Repeat for **Adventure Works Prod**. Deleting these workspaces removes their app items and data, so don't use this cleanup procedure for real production resources.
 1. Remove the local **adventure-release-lab** folder when you no longer need it.
+
+::: zone-end

@@ -2,9 +2,10 @@
 uid: learn.wwl.add-server-side-logic-fabric-apps-functions.decide-function-or-client
 title: Decide when logic belongs in a function
 metadata:
+  zone_pivot_groups: video-or-text
   title: Decide when logic belongs in a function
   description: "Decide which work to move to a server-side function, and learn how functions are written, registered, and called."
-  ms.date: 11/20/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit

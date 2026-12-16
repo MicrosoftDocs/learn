@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=81e4ddcd-45dc-4959-813e-3ce95eb31ae4]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 The shipment lookup at Adventure Works Cycles depends on a carrier API key, so some work belongs on the server rather than in the browser. This unit explains that distinction and illustrates function registration and invocation through code examples that prepare you for the next exercise.
 
 ## What belongs in a function
@@ -84,3 +95,5 @@ In the invocation example, the `name` key matches the handler's parameter. `invo
 ## Next step
 
 In the next exercise, you check that Functions work in your workspace, scaffold a function package, and run it locally.
+
+::: zone-end

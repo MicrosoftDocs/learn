@@ -2,9 +2,10 @@
 uid: learn.wwl.add-server-side-logic-fabric-apps-functions.exercise-scaffold-function
 title: Exercise - Check Functions availability and scaffold a function
 metadata:
+  zone_pivot_groups: video-or-text
   title: Exercise - check Functions availability and scaffold a function
   description: "Confirm that Functions deploy in your workspace, scaffold a function package, and run a sample function locally."
-  ms.date: 11/23/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit

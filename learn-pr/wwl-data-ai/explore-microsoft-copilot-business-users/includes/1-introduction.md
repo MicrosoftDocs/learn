@@ -13,7 +13,7 @@ As AI becomes more common at work, it's helpful to understand what AI is, what i
 In this module, you explore the basics of AI and discover how AI can support your work.
 
 > [!NOTE]
-> The examples in this training use Microsoft Copilot. Your experience with Copilot might differ from what is presented in this training. See [What Copilot license do I have?](https://support.microsoft.com/en-us/topic/what-copilot-license-do-i-have-5058f273-5e28-4a9d-9de6-bf07478ae152?azure-portal=true) for reference.
+> The examples in this training use Microsoft Copilot. Your experience with Copilot might differ from what is presented in this training. For licensing information, refer to [What Copilot license do I have?](https://support.microsoft.com/en-us/topic/what-copilot-license-do-i-have-5058f273-5e28-4a9d-9de6-bf07478ae152?azure-portal=true) for reference.
 
 ::: zone-end
 

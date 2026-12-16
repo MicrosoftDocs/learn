@@ -2,9 +2,10 @@
 uid: learn.wwl.release-operate-fabric-apps-environments.exercise-monitor-release
 title: Exercise - Monitor an app and decide whether to release
 metadata:
+  zone_pivot_groups: video-or-text
   title: Exercise - monitor an app and decide whether to release
   description: "Generate app activity, read App Metrics, diagnose supplied failures by layer, and justify a release or stop decision."
-  ms.date: 11/20/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit

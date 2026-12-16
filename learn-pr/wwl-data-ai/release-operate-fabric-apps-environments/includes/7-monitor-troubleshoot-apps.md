@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=ea0dbad4-2bb0-4685-bbd5-56c1a21a679d]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 After release, you need to know how the Adventure Works Cycles app behaves and where a failure sits. This unit introduces App Metrics for monitoring and a layered routine for diagnosing problems.
 
 ## Monitor with app metrics
@@ -53,3 +64,5 @@ Never fix a layer by weakening a lower one. For example, don't widen entity poli
 ## Next step
 
 In the final exercise, you generate app activity, read App Metrics, diagnose a supplied set of failures, and make a release decision with evidence.
+
+::: zone-end

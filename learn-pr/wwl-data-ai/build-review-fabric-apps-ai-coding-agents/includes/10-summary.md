@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=bbc2e1e3-0182-4731-ba31-cac9e6f14db5]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 You directed a coding agent to build and deploy a Fabric app, and you reviewed what it generated before release. The Adventure Works Cycles scenario shows that the agent is a fast collaborator while you remain the reviewer who decides what ships.
 
 ## What you learned
@@ -23,3 +34,5 @@ Delete lab-only entities such as `VendorProbe` and its test component, and disca
 - [Rayfin: Rules for coding agents](https://rayfin.ai/docs/reference/agent-rules)
 - [Rayfin: Known limitations](https://rayfin.ai/docs/reference/known-limitations)
 - [Rayfin: Testing a Rayfin app](https://rayfin.ai/docs/recipes/testing)
+
+::: zone-end
