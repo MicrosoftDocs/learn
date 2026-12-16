@@ -53,7 +53,7 @@ Tools allow the model to:
 
 ## Write code to use an agent
 
-You can use an agent from a client application by using the **Foundry Projects SDK** to connect to the project and call it from a client using the **Project API**.
+You can use an agent from a client application by using the **Foundry Projects SDK** to connect to the project and calling it from a client using the **Project API**.
 
 The Project API enables you to:
 

@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.defend-artex-attacks-microsoft-perception.exercise-decide-next-action
+title: Exercise - Decide the next defensive action
+metadata:
+  title: Exercise - Decide the next defensive action
+  description: Review pre-breach detection proposals and approvals, then evaluate synthetic evidence and simulated Perception findings through three defensive decision rounds.
+  ms.date: 12/15/2026
+  author: wwlpublish
+  ms.author: jdetwiler
+  ms.topic: unit
+  ai-usage: ai-generated
+durationInMinutes: 6
+content: |
+  [!include[](includes/5-exercise-decide-next-action.md)]

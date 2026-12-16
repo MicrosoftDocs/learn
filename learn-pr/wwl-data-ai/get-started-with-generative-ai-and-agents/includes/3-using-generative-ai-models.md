@@ -33,7 +33,7 @@ import os
 from openai import OpenAI
 
 client = OpenAI(
-    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT']}/openai",
+    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT']}",
     api_key=os.environ["AZURE_OPENAI_API_KEY"]
 )
 
