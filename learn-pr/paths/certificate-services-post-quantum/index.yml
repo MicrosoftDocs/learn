@@ -1,0 +1,29 @@
+### YamlMime:LearningPath
+uid: learn.devrel.certificate-services-post-quantum
+metadata:
+  title: Post Quantum Active Directory Certificate Services
+  description: Learn about integrating post quantum technologies into Active Directory Certificate Serviecs.
+  ms.date: 12/15/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: learning-path
+title: Post quantum Active Directory Certificate Services
+summary: |
+   Learn about how to integrate post quantum technologies into Active Directory Certificate Services. This learning path covers post quantum technologies, introducing post quantum signing algorithms to Active Directory, AD CS heirarchies, templates and online responders.
+prerequisites: Familiarity with Active Directory Certificate Services concepts
+iconUrl: /training/achievements/generic-trophy.svg
+levels:
+- intermediate
+roles:
+- administrator
+- security-engineer
+products:
+- windows-server
+modules:
+- learn.devrel.certificate-services-post-quantum-readiness
+- learn.devrel.certificate-services-post-quantum-certificate-chain
+- learn.devrel.certificate-services-post-quantum-heirarchy
+- learn.devrel.certificate-services-post-quantum-templates
+- learn.devrel.certificate-services-post-quantum-online-responder
+trophy:
+  uid: learn.devrel.certificate-services-post-quantum.trophy

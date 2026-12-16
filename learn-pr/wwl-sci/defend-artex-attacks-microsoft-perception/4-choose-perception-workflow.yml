@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.defend-artex-attacks-microsoft-perception.choose-perception-workflow
+title: Choose a Perception workflow and evaluate its findings
+metadata:
+  title: Choose a Perception workflow and evaluate its findings
+  description: Compare eight preparation and response playbooks, use Protect against a threat before a breach, and evaluate evidence, scope, and approvals.
+  ms.date: 12/15/2026
+  author: wwlpublish
+  ms.author: jdetwiler
+  ms.topic: unit
+  ai-usage: ai-generated
+durationInMinutes: 6
+content: |
+  [!include[](includes/4-choose-perception-workflow.md)]

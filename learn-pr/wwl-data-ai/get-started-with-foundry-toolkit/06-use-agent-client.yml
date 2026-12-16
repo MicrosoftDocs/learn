@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.get-started-with-foundry-toolkit.use-agent-client
+title: Create an agent client application
+metadata:
+  title: Create an agent client application
+  description: Understand endpoints, identity, conversation state, and response handling in an agent client.
+  ms.date: 12/15/2026
+  author: graememalcolm
+  ms.author: gmalc
+  ms.topic: unit
+  zone_pivot_groups: video-or-text
+durationInMinutes: 6
+content: |
+  [!include[](includes/06-use-agent-client.md)]
