@@ -1,38 +1,42 @@
 
 Model registration allows MLflow and Azure Databricks to keep track of models; which is important for two reasons:
 
-- Registering a model allows you to serve the model for real-time, streaming, or batch inferencing. Registration makes the process of using a trained model easy, as now data scientists don't need to develop application code; the serving process builds that wrapper and exposes a REST API or method for batch scoring automatically.
+- Registering a model makes it available for deployment. Registration doesn't create an endpoint or run batch or streaming inference by itself.
 - Registering a model allows you to create new versions of that model over time; giving you the opportunity to track model changes and even perform comparisons between different historical versions of models.
 
 ## Registering a model
 
-When you run an experiment to train a model, you can log the model itself as part of the experiment run, as shown here:
+With MLflow 3, you can log a trained model as part of an experiment run. For Models in Unity Catalog, include a model signature that describes the inputs and outputs. In this example, `model` is a trained Spark model and `signature` is its MLflow model signature. Replace the example volume path with a Unity Catalog volume where you have write access. MLflow uses it for temporary Spark model files.
 
 ```python
-with mlflow.start_run():
-    # code to train model goes here
+import mlflow.spark
 
-    # log the model itself (and the environment it needs to be used)
-    unique_model_name = "my_model-" + str(time.time())
-    mlflow.spark.log_model(spark_model = model,
-                           artifact_path=unique_model_name,
-                           conda_env=mlflow.spark.get_default_conda_env())
+temp_path = "/Volumes/my_catalog/my_schema/my_volume/mlflow-tmp"
+
+with mlflow.start_run():
+    mlflow.spark.log_model(
+        spark_model=model,
+        artifact_path="my_model",
+        signature=signature,
+        dfs_tmpdir=temp_path,
+    )
 ```
 
-When you review the experiment run, including the logged metrics that indicate how well the model predicts, the model is included in the run artifacts. You can then select the option to *register* the model using the user interface in the experiment viewer.
+When you review the experiment run, you can open the associated logged model and register it.
 
-Alternatively, if you want to register the model without reviewing the metrics in the run, you can include the **registered_model_name** parameter in the **log_model** method; in which case the model is automatically registered during the experiment run.
+To register the model during logging, pass a three-part `catalog.schema.model` name as `registered_model_name`. Use an existing catalog and schema where you have permission to create a model.
 
 ```python
-with mlflow.start_run():
-    # code to train model goes here
+mlflow.set_registry_uri("databricks-uc")
 
-    # log the model itself (and the environment it needs to be used)
-    unique_model_name = "my_model-" + str(time.time())
-    mlflow.spark.log_model(spark_model=model,
-                           artifact_path=unique_model_name
-                           conda_env=mlflow.spark.get_default_conda_env(),
-                           registered_model_name="my_model")
+with mlflow.start_run():
+    mlflow.spark.log_model(
+        spark_model=model,
+        artifact_path="my_model",
+        signature=signature,
+        dfs_tmpdir=temp_path,
+        registered_model_name="my_catalog.my_schema.my_model",
+    )
 ```
 
 You can register multiple versions of a model, enabling you to compare the performance of model versions over a period of time before moving all client applications to the best performing version.
@@ -45,6 +49,4 @@ The process of using a model to predict labels from new feature data is known as
 - Use the model to perform perpetual streaming inferencing of labels based on a delta table of features, writing the results to an output table.
 - Use the model for batch inferencing based on a delta table, writing the results of each batch operation to a specific folder.
 
-You can deploy a model for inferencing from its page in the **Models** section of the Azure Databricks portal as shown here:
-
-![Screenshot of the Set up model inference dialog box in the Azure Databricks portal.](../media/deploy-model.png)
+Use [Model Serving](/azure/databricks/machine-learning/model-serving/) to expose a supported model through an endpoint. For batch or streaming inference, load the registered model in your scoring code.

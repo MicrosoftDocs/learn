@@ -11,7 +11,7 @@
 
 ::: zone pivot="text"
 
-To use Azure Databricks, you must create an Azure Databricks workspace in your Azure subscription. A workspace is an Azure Databricks deployment in a cloud service account. It provides a unified environment for working with Azure Databricks assets for a specified set of users.
+To use Azure Databricks, you need access to a workspace. The provisioning options below apply when you create a workspace in your Azure subscription. A workspace provides a unified environment for working with Azure Databricks assets for a specified set of users.
 
 You can create an Azure Databricks workspace by:
 

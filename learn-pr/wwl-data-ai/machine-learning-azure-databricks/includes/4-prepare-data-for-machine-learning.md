@@ -24,7 +24,7 @@ On Azure Databricks, the most common way to detect and handle these kinds of iss
 For example, the following code loads data from a text file into a dataframe:
 
 ```python
-df = spark.read.format("csv").option("header", "true").load("/myfolder/mydata.csv")
+df = spark.read.format("csv").option("header", "true").load("/Volumes/my_catalog/my_schema/my_volume/mydata.csv")
 ```
 
 Alternatively, if the data has been loaded into a delta table in the Azure Databricks workspace, you can use a SQL query to load its data into a dataframe:
@@ -36,6 +36,8 @@ df = spark.sql("SELECT * FROM mytable")
 After the data is loaded into a dataframe, you can use its methods and other functions in the Spark SQL library to explore and transform the data. For example, the following code uses the **dropna** method to remove any rows that include null values, and assigns specific data types to columns in the dataframe.
 
 ```python
+from pyspark.sql.functions import col
+
 clean_data = df.dropna().select(col("column1").astype("string"),
                                 col("column2").astype("float"))
 ```

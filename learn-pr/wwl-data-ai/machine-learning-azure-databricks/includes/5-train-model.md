@@ -3,7 +3,7 @@ Training a machine learning model involves fitting a machine learning algorithm 
 
 ## Training and validation data
 
-A common approach when training a machine learning model is to randomly split the data into subsets for *training* and *validation*. You can then use the training dataset to fit an algorithm and train a model, and then test how well the model performs with the validation data you held back. This helps ensure that the model *generalizes* well - in other words it generates accurate predictions for training on which it wasn't trained.
+A common approach when training a machine learning model is to randomly split the data into subsets for *training* and *validation*. You can then use the training dataset to fit an algorithm and train a model, and then test how well the model performs with the validation data you held back. This helps you assess whether the model *generalizes* well to data it wasn't trained on.
 
 > [!NOTE]
 > Models that predict well for the data on which they were trained but which don't work well with new data are described as *overfitted* to the training data.
@@ -24,7 +24,7 @@ The "best" algorithm depends on your data, and usually requires iterative trial 
 
 ## Hyperparameters
 
-The *parameters* to a machine learning algorithm are the data features (and labels) on which it's trained. Additionally, most machine learning algorithms provide *hyperparameters* that you can use to influence the way the algorithm works. Hyperparameters enable you to control things like the level of randomness you want to allow in the model (so it generalizes well but still produces acceptably accurate predictions), the number of iterations performed to find an optimal model (enabling you to avoid overfitting and optimize training time), the number of branches considered in a tree model, and other algorithm-specific factors.
+The training data provides the features and, for supervised learning, the labels. The algorithm learns model *parameters*, such as the coefficients in logistic regression, from that data. *Hyperparameters* are settings you choose before fitting the model, such as the maximum number of iterations, the strength of regularization, or the maximum depth of a decision tree.
 
 ## Fitting a model
 
