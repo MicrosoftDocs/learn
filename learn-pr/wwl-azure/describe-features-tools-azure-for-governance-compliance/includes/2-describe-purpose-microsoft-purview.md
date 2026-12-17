@@ -1,4 +1,4 @@
-Microsoft Purview is a family of data governance, risk, and compliance solutions that helps you get a single, unified view into your data. Microsoft Purview brings insights about your on-premises, multicloud, and software-as-a-service data together.
+Microsoft Purview is a family of data security, data governance, and data compliance solutions that helps you get a single, unified view into your data. Microsoft Purview brings insights about your on-premises, multicloud, and software-as-a-service data together.
 
 With Microsoft Purview, you can stay up-to-date on your data landscape thanks to:
 
@@ -6,20 +6,25 @@ With Microsoft Purview, you can stay up-to-date on your data landscape thanks to
  -  Sensitive data classification
  -  End-to-end data lineage
 
-Two main solution areas comprise Microsoft Purview: **risk and compliance** and **unified data governance**.
+Three main solution areas comprise Microsoft Purview: **data security**, **data governance**, and **data compliance**.
 
-:::image type="content" source="../media/purview-funnel-streams.png" alt-text="Diagram showing Microsoft Purview processing data from multiple sources into risk and compliance and unified data governance solutions.":::
+:::image type="content" source="../media/purview-three-solution-areas.svg" alt-text="Diagram showing Microsoft Purview data discovery, classification, and lineage connected to data security, data governance, and data compliance.":::
 
+## Data security
 
-## Microsoft Purview risk and compliance solutions
+Microsoft Purview data security solutions help you protect sensitive data across clouds, apps, and devices. These solutions include Microsoft Purview Information Protection, Data Loss Prevention, and Insider Risk Management.
 
-Microsoft 365 features as a core component of the Microsoft Purview risk and compliance solutions. Microsoft Teams, OneDrive, and Exchange are just some of the Microsoft 365 services that Microsoft Purview uses to help manage and monitor your data. Microsoft Purview, by managing and monitoring your data, helps your team:
+## Data compliance
 
- -  Protect sensitive data across clouds, apps, and devices.
+Microsoft Purview data compliance solutions help you manage compliance risks and regulatory requirements. Microsoft Teams, OneDrive, and Exchange are some of the Microsoft 365 services that Microsoft Purview uses to help manage and monitor your data. These solutions help your team:
+
  -  Identify data risks and manage regulatory compliance requirements.
  -  Get started with regulatory compliance.
 
-## Unified data governance
+## Data governance
+
+> [!IMPORTANT]
+> Microsoft Purview data governance capabilities are retiring. New data governance accounts can no longer be created, and existing capabilities remain in maintenance mode through November 12, 2027. This retirement doesn't affect Microsoft Purview's data security and compliance capabilities. For transition guidance, see the [Microsoft Purview data governance retirement announcement](https://aka.ms/DG-Deprecation).
 
 Microsoft Purview has robust, unified data governance solutions that help manage your on-premises, multicloud, and software as a service data. Microsoft Purview’s robust data governance capabilities enable you to manage your data stored in Azure, SQL and Hive databases, locally, and even in other clouds like Amazon S3.
 
@@ -29,5 +34,5 @@ Microsoft Purview’s unified data governance helps your team:
  -  Identify where sensitive data is stored in your estate.
  -  Create a secure environment for data consumers to find valuable data.
  -  Generate insights about how your data is stored and used.
- -  Manage access to the data in your estate securely and at scale.
+ -  Help data consumers discover data and request access through governance workflows. Access to the underlying data requires permissions on the source system.
 

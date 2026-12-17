@@ -24,7 +24,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-azure/design-authentication-authorization-solutions/index.yml
   title: Design Authentication and Authorization Solutions
   description: "Azure Architects design and recommend authentication and authorization solutions."
-  ms.date: 03/23/2026
+  ms.date: 12/17/2026
   author: wwlpublish
   ms.author: robbarefoot
   ms.topic: module

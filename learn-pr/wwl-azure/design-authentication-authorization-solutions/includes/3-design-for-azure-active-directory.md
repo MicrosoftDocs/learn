@@ -10,7 +10,7 @@ As you plan the identity and access management strategy for Tailwind Traders, co
 
 - You can implement Microsoft Entra ID as a **cloud-only identity solution** for all your Tailwind Traders employee user accounts.
 
-- The cloud-only identity solution provides both identity management and protection for your accounts, including role-based access control (RBAC), conditional access, and access reviews. We examine these features later in this module.
+- The cloud-only identity solution provides both identity management and protection for your accounts, including role-based access control (RBAC), Conditional Access, and access reviews. Conditional Access and access reviews require appropriate licenses. You explore these features later in this module.
 
 - Microsoft Entra ID also offers a **hybrid identity solution** for identity management in Tailwind Traders hybrid environments.
 
@@ -28,7 +28,7 @@ Tailwind Traders plans to use Microsoft Entra ID in its identity management solu
 
 - **Consider using a single Microsoft Entra instance**. Use a single authoritative source and consistency to increase clarity and reduce security risks from human errors and configuration complexity. Designate a single Microsoft Entra directory as the authoritative source for Tailwind Traders corporate and organizational accounts.
 
-- **Consider limiting account synchronization**. Don't synchronize accounts to Active Directory that have high privileges in your existing Microsoft Entra Tailwind Traders instance. By default, Microsoft Entra Connect filters out these high privileged accounts. This configuration mitigates the risk of adversaries pivoting from cloud to on-premises assets (which could result in a major incident).
+- **Consider limiting account synchronization**. Explicitly exclude on-premises privileged administrative accounts from synchronization to Microsoft Entra ID. By default, Microsoft Entra Connect Sync filters out Active Directory objects with `isCriticalSystemObject=True`, but other users in privileged groups can still synchronize. Don't assume that privileged group membership automatically excludes an account. For more information, see [Configure filtering in Microsoft Entra Connect Sync](/entra/identity/hybrid/connect/how-to-connect-sync-configure-filtering).
 
 - **Consider phishing-resistant authentication methods**. Microsoft recommends designing passwordless phishing-resistant credentials, like security keys and passkeys. These methods use origin-bound public-key cryptography and satisfy MFA in a single step.
 

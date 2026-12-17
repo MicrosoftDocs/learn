@@ -24,7 +24,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/azure/azure-well-architected-reliability/index.yml
   title: Microsoft Azure Well-Architected Framework - Reliability
   description: Apply reliability guidance in your architecture to improve your workload's availability and resilience.
-  ms.date: 05/15/2025
+  ms.date: 12/17/2026
   author: Rob-Barefoot
   ms.author: robbarefoot
   ms.topic: module
