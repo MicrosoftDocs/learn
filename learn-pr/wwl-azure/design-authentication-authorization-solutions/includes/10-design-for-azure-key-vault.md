@@ -16,7 +16,7 @@ As CTO for Tailwind Traders, you'd like to know how Azure Key Vault can enhance 
    - **Standard tier** lets you encrypt your data with a software key.
    - **Premium tier** offers hardware security module (HSM)-protected keys.
 
-- You can build access policies with restricted secret access that are tailored to the apps and individuals that need them.
+- Use Azure role-based access control (Azure RBAC) to grant apps and users only the key, secret, or certificate permissions they require. Key Vault access policies remain supported as a legacy alternative. For more information, see [Azure RBAC versus access policies](/azure/key-vault/general/rbac-access-policy).
 
 - Sensitive app information can be separated from other configuration and code, which reduces the risk of accidental leaks.
 
@@ -38,7 +38,7 @@ You're on your last step in planning how to implement authentication and authori
 
 - **Consider access to the key vault**. Secure access to your key vaults by allowing only authorized applications and users. Here are some suggestions. 
 
-   - Create access policies for every vault.
+   - Use the Azure RBAC permission model and assign roles that grant only the required key, secret, or certificate permissions.
    - Use the principle of least privilege access to grant access.
    - Turn on firewall and virtual network service endpoints.
 

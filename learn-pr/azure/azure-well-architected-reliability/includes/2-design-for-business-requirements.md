@@ -35,11 +35,13 @@ Service-level agreements (SLAs) vary by service. Not all services and features a
 
 *Contoso's challenge*
 
-- The workload team and stakeholders need the app's data to have a recovery time objective (RTO) of no more than 30 seconds for critical flows.
+- The workload team and stakeholders set a recovery time objective (RTO) of no more than 30 seconds for critical flows after an availability zone outage within a region. They define separate recovery objectives for regional outages.
 
 *Applying the approach and outcomes*
 
-- After the team reviews Microsoft SLAs, they decide to deploy the business critical tier with active geo-replication to achieve this RTO target.
+- After reviewing Microsoft SLAs and the [Azure SQL Database business continuity guidance](/azure/azure-sql/database/business-continuity-high-availability-disaster-recover-hadr-overview#rto-and-rpo), the team selects the Business Critical tier with zone redundancy. The documented recovery time for zone-redundant high availability is typically less than 30 seconds, not a guaranteed end-to-end application recovery time.
+
+- The team performs failover tests that include database recovery, application connection retries, and other dependencies in the critical flows to validate whether the application meets the 30-second target.
 
 ## Determine dependencies and their effect on resiliency
 

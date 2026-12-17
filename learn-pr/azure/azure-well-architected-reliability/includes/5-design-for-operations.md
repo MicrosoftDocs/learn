@@ -19,9 +19,9 @@ Monitoring and diagnostics are crucial operations. If something fails, you need 
 
 *Applying the approach and outcomes*
 
-- The workload team uses Application Insights to capture logs and metrics and configures logging for all platform services. All logs are forwarded to the workload's Azure Monitor workspace.
+- The workload team uses Application Insights to capture logs and metrics and configures logging for all platform services. All logs are forwarded to the workload's Log Analytics workspace.
 
-- Data in the Azure Monitor workspace can be used to analyze the health of individual components and the overall solution. 
+- Data in the Log Analytics workspace can be used to analyze the health of individual components and the overall solution.
 - Correlating entries that belong to the same request across components and tiers helps the team determine the workload health and troubleshoot problems more easily.
 
 ## Predict potential problems and unusual behavior

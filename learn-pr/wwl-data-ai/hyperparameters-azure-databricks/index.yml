@@ -30,7 +30,7 @@ metadata:
   ms.collection:
     - wwl-ai-copilot
 title: Tune hyperparameters in Azure Databricks
-summary: Tuning hyperparameters is an essential part of machine learning. In Azure Databricks, you can use the Optune library to optimize hyperparameters automatically.
+summary: Tuning hyperparameters is an essential part of machine learning. In Azure Databricks, you can use the Optuna library to optimize hyperparameters automatically.
 abstract: |
   In this module, you learn how to:
   - Use the Optuna library to optimize hyperparameters.
@@ -57,4 +57,3 @@ units:
 - learn.wwl.hyperparameters-azure-databricks.summary
 badge:
   uid: learn.wwl.hyperparameters-azure-databricks.badge
-
