@@ -56,13 +56,13 @@ Azure Databricks uses a two-layer architecture:
 
 :::image type="content" source="../media/high-level-azure-databricks-architecture.png" alt-text="Diagram showing the Azure Databricks high level architecture." lightbox="../media/high-level-azure-databricks-architecture.png":::
 
-**Clusters** are the core computational engines in Azure Databricks. They provide the processing power required to run data engineering, data science, and analytics tasks. Each cluster consists of a **driver node**, which coordinates execution, and one or more **worker nodes**, which handle the distributed computations. Clusters can be created manually with fixed resources or set to **auto-scale**, allowing Databricks to add or remove worker nodes depending on workload demand. This flexibility ensures efficient resource use and cost control.
+**Clusters** are the core computational engines in Azure Databricks. They provide the processing power required to run data engineering, data science, and analytics tasks. In a multi-node cluster, the **driver node** coordinates execution and **worker nodes** handle distributed computations. Single-node compute runs everything on the driver and has no workers. Clusters can be created manually with fixed resources or set to **auto-scale**, allowing Databricks to add or remove worker nodes depending on workload demand. This flexibility ensures efficient resource use and cost control.
 
 Azure Databricks Compute offers a broad set of compute options available for different workload types:
 
 - **Serverless compute**: Fully managed, on-demand compute that automatically scales up or down to meet workload needs. Ideal for teams that want fast startup times, minimal management overhead, and elastic scaling.
 - **Classic compute**: User-provisioned and configured clusters that offer full control over compute settings, such as VM sizes, libraries, and runtime versions. Best for specialized workloads that require customization or consistent performance.
-- **SQL warehouses**: Compute resources optimized for SQL-based analytics and BI queries. SQL warehouses can be provisioned as either **serverless** (elastic, managed) or **classic** (user-configured) depending on governance and performance requirements.
+- **SQL warehouses**: Compute resources optimized for SQL-based analytics and BI queries. The main types are **serverless**, **pro**, and **classic**.
 
 This allows you to tailor compute to specific needs—from exploratory analysis in notebooks, to large-scale ETL pipelines, to high-performance dashboards and reporting.
 

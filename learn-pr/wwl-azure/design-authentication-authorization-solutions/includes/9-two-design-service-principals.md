@@ -56,9 +56,9 @@ Now you're ready to review how you can use managed identities and service princi
    - When you register an app by using the Azure portal, a service principal is created automatically.
    - You can create service principal objects in a tenant by using Azure PowerShell, the Azure CLI, Microsoft Graph, and other tools.
 
-- **Consider service principals without managed identities**. Use service principals _without_ managed identities when you want to be able to manage the credentials.
+- **Consider managed identities first**. Managed identities are a type of service principal. Prefer them for supported Azure-hosted workloads to avoid managing application credentials. If managed identities and workload identity federation aren't suitable, use an application service principal with credentials that you store securely and rotate.
 
-- **Consider authentication of external apps to Azure resources**. Authenticate external apps to Azure resources by using service principals.
+- **Consider authentication of external apps to Azure resources**. For supported external workloads, use workload identity federation with an application service principal to access Azure resources without application-managed client secrets or certificates. For more information, see [Secretless authentication in Azure](/entra/identity/managed-identities-azure-resources/secretless-authentication).
 
 - **Consider the best practices for requesting permissions**. (Recommended) Review these suggestions for how to build apps that use Microsoft Entra ID to provide sign-in and access tokens for secured endpoints:
 

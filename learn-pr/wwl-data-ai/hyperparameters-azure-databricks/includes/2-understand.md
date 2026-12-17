@@ -13,17 +13,14 @@ Optuna works by iteratively calling an *objective* function that returns a numer
 - Evaluates the model based on a target metric for predictive performance.
 - Returns a numeric value that reflects the performance metric, such that improving model performance *lowers* the return value.
 
-For example, the following function trains a machine learning model using the **LogisticRegression** algorithm from the Spark MLlib library, with hyperparameters suggested by Optuna:
+For example, the following function trains a machine learning model using the **LogisticRegression** algorithm from the Spark MLlib library, with hyperparameters suggested by Optuna. Split the data once before running the study so each trial uses the same training and validation sets.
 
 ```python
+training_df, validation_df = data_df.randomSplit([0.7, 0.3], seed=42)
+
 def objective(trial):
   from pyspark.ml.classification import LogisticRegression
   from pyspark.ml.evaluation import MulticlassClassificationEvaluator
-
-  data_df = get_training_data()  # This is just an example!
-  splits = data_df.randomSplit([0.7, 0.3])
-  training_df = splits[0]
-  validation_df = splits[1]
 
   # Suggest hyperparameters using Optuna's trial object
   max_iter = trial.suggest_int('Iterations', 1, 10)

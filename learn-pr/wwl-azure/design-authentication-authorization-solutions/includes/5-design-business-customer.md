@@ -1,6 +1,8 @@
-[Azure AD B2C](/azure/active-directory-b2c/overview) is a type of Microsoft Entra tenant for managing customer identities and their access to your apps. Azure AD B2C requires a Microsoft Entra tenant, but this tenant _isn't_ the same as the Microsoft Entra tenant for your organization.
-- The **Microsoft Entra tenant** represents your organization.
-- The **Azure AD B2C tenant** represents the identities for your customer apps. 
+[Azure AD B2C](/azure/active-directory-b2c/overview) is a customer identity and access management solution that uses a dedicated Azure AD B2C tenant to manage customer identities and their access to your apps.
+- The **Microsoft Entra workforce tenant** manages your organization's employees, business apps, and other organizational resources.
+- The **Azure AD B2C tenant** manages identities for your customer apps separately from your organization's workforce tenant.
+
+New customer identity deployments that use Microsoft Entra External ID use an [external tenant](/entra/external-id/tenant-configurations#external-tenants), not an Azure AD B2C tenant.
 
 After you set up your Azure AD B2C tenant, you must register your app. You use user flows to manage things like user sign-ins and sign-ups. Your Azure AD B2C tenant lets you create multiple types of user flows.
 

@@ -20,7 +20,7 @@ The warm data path is where stream processing occurs to discover patterns over t
 - The batch layer creates precalculated aggregate views to enable fast query responses over long periods. The Azure platform provides diverse technology options for this layer.
 - The cold path includes a long-term data store for the solution, and Azure Storage is a common approach. Azure Storage includes Azure Blobs (objects), Azure Data Lake Storage Gen2, Azure Files, Azure Queues, and Azure Tables.
 - Cold storage can be either Blobs, Data Lake Storage Gen2, Azure Tables, or a combination.
-- To store massive amounts of unstructured data, the best options are Blob Storage, Azure Files, or Azure Data Lake Storage Gen2. Cold path storage is ideal for original messages that contain unprocessed data received by IoT applications.
+- For this cold-path analytics workload, prefer Blob Storage or Azure Data Lake Storage Gen2 to store massive amounts of unstructured data. Cold path storage is ideal for original messages that contain unprocessed data received by IoT applications.
 
 #### Business scenario
 

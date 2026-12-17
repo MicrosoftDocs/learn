@@ -5,7 +5,7 @@ Azure Databricks is a great choice of platform for training deep learning models
 
 - It enables you to work with the large volumes of data needed to effectively train deep learning models.
 - It offers support for scalable GPU-based clusters, which provide the best performance for the kinds of matrix and vector operations that deep learning model training involves.
-- Common deep learning frameworks such as *PyTorch* and *TensorFlow* are preinstalled in Azure Databricks ML clusters; as are other useful libraries such as *Horovod* for distributed training of deep learning models.
+- Databricks Runtime for Machine Learning includes deep learning frameworks such as *PyTorch* and *TensorFlow*. Use *TorchDistributor* to launch distributed PyTorch training.
 
 This module provides an introduction to some of the core principles of deep learning, with a focus on how to use PyTorch in Azure Databricks.
 

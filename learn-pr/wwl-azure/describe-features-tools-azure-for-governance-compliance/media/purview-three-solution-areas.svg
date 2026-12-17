@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 700" font-family="Segoe UI, sans-serif" role="img" aria-labelledby="title description">
+  <title id="title">Microsoft Purview solution areas</title>
+  <desc id="description">Data sources from on-premises environments, multiple clouds, and SaaS applications feed a funnel showing discovery, classification, and lineage. Three panels describe data security, data governance, and data compliance.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M 0,0 L 8,3 L 0,6 Z" fill="#3b82f6"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M 0,0 L 8,3 L 0,6 Z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect width="800" height="700" rx="12" fill="#f8fafc"/>
+  <text x="400" y="34" text-anchor="middle" fill="#0f766e" font-size="22" font-weight="bold">Microsoft Purview</text>
+  <text x="400" y="60" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="700" letter-spacing="1.5">DATA SOURCES</text>
+
+  <rect x="70" y="76" width="130" height="36" rx="8" fill="#e0f2fe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="135" y="99" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="600">On-premises</text>
+  <rect x="335" y="76" width="130" height="36" rx="8" fill="#e0f2fe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="400" y="99" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="600">Multicloud</text>
+  <rect x="600" y="76" width="130" height="36" rx="8" fill="#e0f2fe" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="665" y="99" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="600">SaaS</text>
+
+  <path d="M 200,88 C 245,88 268,120 285,155" fill="none" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 200,94 C 255,94 282,125 300,155" fill="none" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 200,100 C 265,100 298,130 315,155" fill="none" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 382,112 C 382,130 380,140 372,155" fill="none" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="400" y1="112" x2="400" y2="152" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 418,112 C 418,130 420,140 428,155" fill="none" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 600,88 C 555,88 532,120 515,155" fill="none" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 600,94 C 545,94 518,125 500,155" fill="none" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <path d="M 600,100 C 535,100 502,130 485,155" fill="none" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+  <path d="M 270,162 A 130,22 0 0,1 530,162 L 482,358 A 82,14 0 0,0 318,358 Z" fill="#0d9488" opacity="0.14"/>
+  <path d="M 270,162 A 130,22 0 0,0 530,162 L 482,358 A 82,14 0 0,1 318,358 Z" fill="#0d9488" opacity="0.06"/>
+  <path d="M 270,162 L 318,358 M 530,162 L 482,358" fill="none" stroke="#0d9488" stroke-width="2"/>
+  <ellipse cx="400" cy="162" rx="130" ry="22" fill="none" stroke="#0d9488" stroke-width="2"/>
+  <ellipse cx="400" cy="358" rx="82" ry="14" fill="#f8fafc" stroke="#0d9488" stroke-width="1.5"/>
+
+  <rect x="296" y="192" width="208" height="42" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="400" y="218" text-anchor="middle" fill="#0f766e" font-size="14" font-weight="600">Data discovery</text>
+  <rect x="310" y="250" width="180" height="42" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="400" y="276" text-anchor="middle" fill="#0f766e" font-size="14" font-weight="600">Data classification</text>
+  <rect x="322" y="306" width="156" height="42" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="400" y="332" text-anchor="middle" fill="#0f766e" font-size="14" font-weight="600">Data lineage</text>
+
+  <path d="M 360,372 C 330,410 140,410 140,460" fill="none" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+  <path d="M 400,372 L 400,460" fill="none" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+  <path d="M 440,372 C 470,410 660,410 660,460" fill="none" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+
+  <g id="data-security">
+    <rect x="20" y="460" width="240" height="210" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="140" y="490" text-anchor="middle" fill="#7c3aed" font-size="16" font-weight="bold">Data security</text>
+    <line x1="40" y1="504" x2="240" y2="504" stroke="#7c3aed" stroke-width="1" opacity="0.3"/>
+    <circle cx="40" cy="529" r="3.5" fill="#7c3aed"/>
+    <text x="53" y="533" fill="#334155" font-size="12">
+      <tspan x="53">Protect sensitive data across</tspan>
+      <tspan x="53" dy="18">clouds, apps, and devices</tspan>
+    </text>
+    <circle cx="40" cy="577" r="3.5" fill="#7c3aed"/>
+    <text x="53" y="581" fill="#334155" font-size="12">Prevent data loss</text>
+    <circle cx="40" cy="607" r="3.5" fill="#7c3aed"/>
+    <text x="53" y="611" fill="#334155" font-size="12">Manage insider risks</text>
+  </g>
+
+  <g id="data-governance">
+    <rect x="280" y="460" width="240" height="210" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="400" y="490" text-anchor="middle" fill="#7c3aed" font-size="16" font-weight="bold">Data governance</text>
+    <line x1="300" y1="504" x2="500" y2="504" stroke="#7c3aed" stroke-width="1" opacity="0.3"/>
+    <circle cx="300" cy="529" r="3.5" fill="#7c3aed"/>
+    <text x="313" y="533" fill="#334155" font-size="12">Discover and classify data</text>
+    <circle cx="300" cy="559" r="3.5" fill="#7c3aed"/>
+    <text x="313" y="563" fill="#334155" font-size="12">Track data lineage</text>
+    <circle cx="300" cy="589" r="3.5" fill="#7c3aed"/>
+    <text x="313" y="593" fill="#334155" font-size="12">Support data access requests</text>
+  </g>
+
+  <g id="data-compliance">
+    <rect x="540" y="460" width="240" height="210" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="660" y="490" text-anchor="middle" fill="#7c3aed" font-size="16" font-weight="bold">Data compliance</text>
+    <line x1="560" y1="504" x2="760" y2="504" stroke="#7c3aed" stroke-width="1" opacity="0.3"/>
+    <circle cx="560" cy="529" r="3.5" fill="#7c3aed"/>
+    <text x="573" y="533" fill="#334155" font-size="12">
+      <tspan x="573">Manage regulatory</tspan>
+      <tspan x="573" dy="18">requirements</tspan>
+    </text>
+    <circle cx="560" cy="577" r="3.5" fill="#7c3aed"/>
+    <text x="573" y="581" fill="#334155" font-size="12">Audit data-related activity</text>
+    <circle cx="560" cy="607" r="3.5" fill="#7c3aed"/>
+    <text x="573" y="611" fill="#334155" font-size="12">Investigate with eDiscovery</text>
+  </g>
+</svg>

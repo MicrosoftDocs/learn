@@ -4,7 +4,7 @@ title: Design to meet capacity requirements
 metadata:
   title: Design to meet capacity requirements
   description: Learn how to design your workload to meet capacity requirements.
-  ms.date: 05/28/2025
+  ms.date: 12/17/2026
   author: Rob-Barefoot
   ms.author: robbarefoot
   ms.topic: unit
@@ -49,7 +49,7 @@ quiz:
       explanation: "Incorrect. Contoso already knew that the Azure platform could support their application design."
     - content: "That they could use Azure Kubernetes Service (AKS) to host their application"
       isCorrect: false
-      explanation: "Incorrect. In this scenario, Contoso was migrating to Azure Spring Apps, not AKS."
+      explanation: "Incorrect. In this scenario, Contoso selects Azure Container Apps, not AKS."
     - content: "That they could successfully migrate their data to Azure"
       isCorrect: false
       explanation: "Incorrect. Contoso wasn't looking at this factor for their POC."

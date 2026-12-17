@@ -40,7 +40,9 @@ By building self-preservation capabilities into the system, you can prevent a pr
 - The team adds custom logic in the flow to retry the transaction after a short delay when a retryable failure is detected.
 
 - They're changing the design to use the Retry pattern. This pattern makes the wait time between retries slightly longer until the request goes through or reaches the maximum number of attempts.
-- The team also decides to separate the user interaction and back-end payment processing by using an event-driven approach with Service Bus. After the maximum number of retries, if the system still can't process the message, the back-end processor stops processing that request and leaves it in the queue for later processing.
+- The team also decides to separate the user interaction and back-end payment processing by using an event-driven approach with Service Bus. The back-end processor receives messages in Peek-Lock mode and completes each message after successful processing. If its application-level retries are exhausted, it abandons the message so that Service Bus can deliver it again.
+
+- Application-level retries are distinct from Service Bus delivery attempts. When repeated unsuccessful deliveries cause a message's delivery count to exceed the configured maximum delivery count (`MaxDeliveryCount`), Service Bus moves the message to the [dead-letter queue](/azure/service-bus-messaging/service-bus-dead-letter-queues#maximum-delivery-count). The team investigates dead-lettered messages and explicitly resubmits those that are safe to retry after resolving the underlying issue.
 
 ## Build comprehensive redundancy and resiliency
 
@@ -58,4 +60,4 @@ Adding intermediaries prevents direct dependency between components and improves
 
 - The team decides to upgrade to the Service Bus premium tier. This upgrade lets them use availability zones, which means that multiple copies of the data are stored across three physically separated facilities. So if one datacenter goes down completely, the service can handle it without any problems.
 
-- The team configures Service Bus geo-disaster recovery to continuously replicate data to a secondary region. So if the primary region fails completely, the secondary region can take over.
+- The team configures [Service Bus Geo-Replication](/azure/service-bus-messaging/service-bus-geo-replication) to continuously replicate messages and metadata to a secondary region. If the primary region becomes unavailable, the team can initiate promotion of the secondary region to primary. This feature differs from Geo-Disaster Recovery, which replicates metadata only, not messages.

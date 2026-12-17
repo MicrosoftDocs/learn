@@ -3,7 +3,7 @@ MLflow experiments allow data scientists to track training runs in a collection 
 
 ## Running an experiment
 
-Creating an experiment in Azure Databricks happens automatically when you start a run. Here's an example of starting a run in MLflow, logging two parameters, and logging one metric:
+If you haven't selected an experiment, starting a run from an Azure Databricks notebook uses its notebook experiment. Here's an example of starting a run in MLflow, logging two parameters, and logging one metric:
 
 ```python
 with mlflow.start_run():
@@ -13,7 +13,7 @@ with mlflow.start_run():
     mlflow.log_metric("rmse", rmse)
 ```
 
-In this case, the experiment's name is the name of the notebook. It's possible to export a variable named *MLFLOW_EXPERIMENT_NAME* to change the name of your experiment should you choose.
+To send runs to a different experiment, call `mlflow.set_experiment("/Workspace/Users/<your-user-name>/<experiment-name>")` before starting the run.
 
 ## Reviewing an experiment run
 
