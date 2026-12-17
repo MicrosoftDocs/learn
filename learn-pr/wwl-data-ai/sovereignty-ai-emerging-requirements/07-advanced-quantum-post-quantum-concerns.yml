@@ -12,3 +12,20 @@ metadata:
 durationInMinutes: 10
 content: |
   [!include[](includes/07-advanced-quantum-post-quantum-concerns.md)]
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: What is the most defensible way to address quantum risk in sovereign AI programs?
+    choices:
+    - content: Wait for universal quantum-safe defaults before making changes.
+      isCorrect: false
+      explanation: Incorrect. Long-lived sensitive data faces harvest-now-decrypt-later risk, so cryptographic inventory and transition planning should start now.
+    - content: Apply PQC only to data-at-rest encryption and defer identity modernization.
+      isCorrect: false
+      explanation: Incorrect. Post-quantum readiness also requires planning for identity, certificates, signatures, and model supply-chain integrity.
+    - content: Start now with crypto inventory, prioritize high-impact/long-lifetime AI workloads, implement crypto-agile hybrid transition patterns, and target auditable quantum-safe readiness by 2030.
+      isCorrect: true
+      explanation: Correct. Start with inventory and crypto agility, prioritize long-lived sensitive workloads, and validate transition controls with auditable evidence. The 2030 target is the phased planning model described in this unit, not a universal deadline.
+    - content: Treat quantum as relevant only to research workloads, not operational AI systems.
+      isCorrect: false
+      explanation: Incorrect. Operational AI systems can hold long-lived sensitive data, strategic models, and signed evidence that require post-quantum transition planning.
