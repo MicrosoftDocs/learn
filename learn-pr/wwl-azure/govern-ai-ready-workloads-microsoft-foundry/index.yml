@@ -24,7 +24,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-azure/govern-ai-ready-workloads-microsoft-foundry/index.yml
   title: "Govern AI Ready Workloads with Microsoft Foundry"
   description: "Learn to govern AI workloads using Microsoft Foundry by enforcing policy‑driven controls, securing identity access, monitoring compliance, and managing model lifecycle, quotas, and costs through practical, hands‑on exercises."
-  ms.date: 02/02/2026
+  ms.date: 12/18/2026
   author: wwlpublish
   ms.author: robbarefoot
   ms.topic: module

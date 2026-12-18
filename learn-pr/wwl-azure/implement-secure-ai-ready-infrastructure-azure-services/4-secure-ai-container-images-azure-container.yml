@@ -4,7 +4,7 @@ title: "Secure AI container images with Azure Container Registry"
 metadata:
   title: "Secure AI Container Images with Azure Container Registry"
   description: "Secure AI container images using Azure Container Registry with automated vulnerability scanning, access control, and content trust features."
-  ms.date: 02/04/2026
+  ms.date: 12/18/2026
   author: wwlpublish
   ms.author: robbarefoot
   ms.topic: unit
