@@ -1,9 +1,9 @@
 This section covers two hands-on exercises that explore governance policies for AI infrastructure using Microsoft Foundry.
 
-- **Exercise 1** focuses on understanding and configuring quotas and limits for Microsoft Foundry model deployments. In this exercise, learners explore how token‑based rate limits and subscription‑level quotas apply across different deployment options, including standard deployments, serverless API endpoints, and managed computes. By examining how tokens‑per‑minute (TPM) and requests‑per‑minute (RPM) limits are enforced at regional, subscription, and model levels, learners gain insight into how capacity planning and quota allocation affect scalability, cost management, and deployment strategy for enterprise AI workloads.
+- **Exercise 1** focuses on understanding and configuring quotas and limits for Microsoft Foundry model deployments. In this exercise, learners explore quota considerations for Serverless API deployments, including Standard deployment types, and distinguish them from managed compute deployments. By examining how tokens‑per‑minute (TPM) and requests‑per‑minute (RPM) limits are enforced at regional, subscription, and model levels, learners gain insight into how capacity planning and quota allocation affect scalability, cost management, and deployment strategy for enterprise AI workloads.
 
 
-- **Exercise 2** builds on this foundation by introducing project‑level usage controls using the AI Gateway in Microsoft Foundry. Learners configure an AI Gateway backed by Azure API Management to enforce tokens‑per‑minute rate limits and total token quotas across model deployments within a project. This exercise demonstrates how gateway‑level enforcement complements underlying model and subscription limits, enabling organizations to prevent runaway usage, enforce governance boundaries between teams and projects, and establish predictable consumption patterns as AI solutions scale across regions and business scenarios.
+- **Exercise 2** builds on this foundation by introducing usage controls with AI gateway capabilities in Azure API Management. Learners import a Foundry model API, configure a tokens-per-minute rate limit, and test successful and throttled requests through the gateway. This exercise demonstrates how gateway policies complement underlying model and subscription limits.
 
 Learners can find the full list of labs and launch each exercise directly by visiting Govern [AI-ready Infrastructure](https://go.microsoft.com/fwlink/?linkid=2346535) GitHub repository, which serves as the single entry point for the course’s hands‑on activities.
 
@@ -11,36 +11,31 @@ Learners can find the full list of labs and launch each exercise directly by vis
 ### Estimated duration
 15 minutes
 ## Background information
-Quotas and limits in Microsoft Foundry are inherently tied to model deployments, so understanding deployment options is essential to identifying the most suitable approach to optimizing utilization and billing of Microsoft Foundry services. In particular, Microsoft Foundry offers the following deployment options depending on the type of models and resources you want to provision:
-- Standard deployment in Microsoft Foundry resources
-- Deployment to serverless API endpoints
-- Deployment to managed computes
+Quotas and limits in Microsoft Foundry depend on the deployment option and model you choose. The [deployment overview](/azure/foundry/concepts/deployments-overview) describes the following options:
+- **Serverless API**: Deploy supported Foundry Models by using deployment types such as Standard, provisioned throughput, or batch.
+- **Managed compute**: Deploy supported open-source, partner, and custom models on dedicated GPU capacity managed by Foundry.
+- **Foundry Local on Azure Local (preview)**: Deploy eligible models to Azure Arc-enabled Kubernetes clusters on connected Azure Local infrastructure that your organization owns and operates.
 
-### Standard deployment in Microsoft Foundry resources
-Microsoft Foundry resources represent the preferred deployment option in Microsoft Foundry. It offers the widest range of capabilities, including regional, data zone, or global processing, and it offers standard and provisioned throughput (PTU) options. All flagship models in Microsoft Foundry support this deployment option. You can use it in combination with:
-- Microsoft Foundry resources
-- Azure OpenAI resources
-- Azure AI hub, when connected to a Microsoft Foundry resource
+This exercise focuses on cloud model deployments. The Azure Local preview is a separate infrastructure scenario and isn't part of the exercise.
 
-As part of deployments, you set token utilization rate limits, up to a global limit determined by quotas. Quotas can be assigned to your subscription on a per-region, per-model basis in units of Tokens-per-Minute (TPM). When you onboard a subscription to Azure OpenAI, you receive default quota for most available models. Then, you assign TPM to each deployment as it is created, and the available quota for that model will be reduced by that amount. You can continue to create deployments and assign them TPM until you reach your quota limit. Once that happens, you can only create new deployments of that model by reducing the TPM assigned to other deployments of the same model (thus freeing TPM for use), or by requesting and being approved for a model quota increase in the desired region.
+### Serverless API deployments
+Serverless API is the preferred deployment option for supported Foundry Models. It includes Standard, provisioned throughput, batch, and other deployment types. Regional, data zone, and global processing options depend on the model and deployment type.
 
-When a deployment is created, the assigned TPM will directly map to the tokens-per-minute rate limit enforced on its inferencing requests. A Requests-Per-Minute (RPM) rate limit will also be enforced. 
+Serverless API deployments are available in Foundry resources and Azure OpenAI resources; they don't require an Azure AI hub. Azure OpenAI resources expose Azure OpenAI models, while Foundry resources provide access to the broader supported model selection.
 
-Tokens per minute (TPM) and requests per minute (RPM) limits are defined per region, per subscription, and per model or deployment type, including standard, batch, and provisioned. The highest level of quota restrictions is scoped at the Azure subscription level. 
+For models and deployment types that use regional TPM allocation, quota is assigned to your subscription by region, model, and deployment type. You allocate TPM to each deployment from the applicable quota pool. As you create deployments and allocate TPM, the remaining available quota in that pool decreases. If the pool has insufficient quota, reduce allocations to other deployments that use the same pool or request a quota increase, subject to eligibility and approval.
+
+For these deployments, the assigned TPM determines the tokens-per-minute rate limit enforced on inference requests. A requests-per-minute (RPM) limit also applies, with the TPM-to-RPM relationship depending on the model.
+
+Regional allocation isn't universal. Foundry is introducing shared subscription-level quota pools for supported models: Global Standard deployments of the same model and version share a pool across regions, while Data Zone Standard deployments share a pool within each data zone. The highest quota scope remains the Azure subscription. Check the current quota rules for your selected model and deployment type rather than assuming that each region has a separate pool. For details, see [Subscription-level quota management](/azure/foundry/openai/quotas-limits#subscription-level-quota-management).
 
 ### Azure OpenAI quotas and limits
 There are also default quotas and limits that apply to Azure OpenAI, which define, for example, maximum number of Azure OpenAI resources per subscription and per region, maximum standard deployments per resource, or maximum fine-tuned model deployments. 
 
-### Serverless API endpoints
-This deployment option is available only when using Azure AI hub resources. It allows you to create dedicated endpoints to host a model, accessible through an API. It's limited to a subset of Microsoft Foundry Models and it supports only regional deployments.
+### Managed compute deployments
+Managed compute hosts supported open-source, partner, and custom models on dedicated GPU capacity managed by Foundry. Deployments use the unified Foundry project endpoint and don't require an Azure AI hub. Availability depends on the selected model.
 
-### Managed computes
-This deployment option is also available only when using Azure AI hub resources. It allows you to create a dedicated endpoint to host the model in a dedicated compute. You need to have sufficient compute quota in your subscription to host the model and you're billed per compute uptime. Managed compute deployment is required for model collections that include:
-- Hugging Face
-- NVIDIA inference microservices (NIMs)
-- Industry models
-- Databricks
-- Custom models
+Billing is hourly per accelerator SKU. Managed compute quota is granted per accelerator SKU and region through the Foundry quota process, separately from Azure virtual machine quota. For current requirements, see [Managed compute deployment](/azure/foundry/concepts/deployments-overview#managed-compute-deployment).
 
 ### Scenario
 Your company plans to develop a global analytics platform that will integrate conversational agents and batch inference workflows for tasks such as financial forecasting and scientific research. The current focus is on exploring quotas, limits, and capacity allocation in Microsoft Foundry to understand how resources can be managed and scaled effectively. This exploration provides insights to guide decisions about platform structure, regional rollout, and cost management as the platform evolves toward broader adoption.
@@ -58,46 +53,35 @@ Your company plans to develop a global analytics platform that will integrate co
 
 ## Exercise 2: Enforce token limits with AI Gateway
 ### Estimated duration
-15 minutes
+30 minutes, plus resource provisioning time.
 ### Background information
-You can use AI Gateway in Microsoft Foundry to enforce tokens-per-minute (TPM) rate limits and total token quotas for model deployments at the project scope. This integration uses Azure API Management (APIM) and applies limits per project to prevent runaway token consumption and align usage with organizational guardrails for models deployments.
+Azure API Management (APIM) provides AI gateway capabilities for model endpoints hosted in Microsoft Foundry. In this exercise, you import a Foundry model API into APIM, configure the `llm-token-limit` policy, and test requests through the gateway.
 
-An AI Gateway sits between client applications and model deployments created in a Foundry project. All inference requests flow through the associated APIM instance once the gateway is enabled. Limits apply at the project level (each project can have its own TPM and quota settings) and can target specific model deployments. Supported features for this release are TPM rate limits and total token quotas only. No other APIM policy types are enforced.
+Gateway policies apply only to requests sent to the APIM endpoint. Calls sent directly to the Foundry endpoint bypass these controls. The policy scope and `counter-key` determine which requests share a token counter. This exercise uses an API-level policy and a constant key so callers of this lab API share one limit. It doesn't automatically apply a limit to an entire Foundry project.
 
-As part of setting up this control layer, when you create a new AI Gateway, you need to decide whether to create a new APIM instance (isolated governance, predictable usage boundary), or reuse an existing APIM instance (centralized management, shared cost). You can use any existing APIM instance in the same Azure region as the Microsoft Foundry resource hosting your project.
+The [llm-token-limit policy](/azure/api-management/llm-token-limit-policy) supports two complementary controls:
 
-If you choose to create a new instance from the Foundry portal flow, the APIM SKU defaults to Basic v2, which is required for gateway integration.
+- **Tokens-per-minute (TPM) rate limit**: Returns **429 Too Many Requests** when the token rate limit is exceeded. Basic v2 and other v2 tiers use a token bucket algorithm. Classic tiers use a sliding window.
+- **Total token quota**: Returns **403 Forbidden** when the token quota is exceeded. Quota periods use fixed UTC boundaries, such as the start of an hour, day, or month.
 
-Once the gateway is in place, token limits are enforced through two complementary dimensions:
+These controls complement the model deployment's underlying limits. Token counts are tracked independently at each gateway, not aggregated across regional gateways. Concurrent requests can temporarily exceed a configured limit before responses update the counter. Token limits help control consumption, but they aren't an exact monetary spending cap. Changing a limit doesn't erase recorded usage.
 
-- Tokens per minute (TPM) rate limit: Evaluated on a rolling 60-second window. Each request’s token usage is aggregated, and once the rolling window total exceeds the configured TPM value, subsequent requests within that window receive 429 Too Many Requests responses until usage falls below the threshold.
-- Total token quota: Aggregates tokens consumed across the defined quota window (for example, daily or monthly allocation). When cumulative usage reaches the configured quota, further requests receive 403 Forbidden until the window resets. The quota counter automatically resets at the start of the next window boundary.
+This exercise uses Basic v2, but the policy also supports Developer, Basic, Standard, Standard v2, Premium, and Premium v2. Basic v2 isn't an exclusive requirement, and the APIM instance doesn't have to be in the same region as the Foundry resource.
 
-In addition to these gateway-level controls, the limits are enforced alongside any underlying model or regional limits (such as per-deployment TPM or RPM quotas defined for Azure OpenAI models within a subscription and region).
-
-Because enforcement is based on accumulated usage, adjusting a quota or TPM value mid-window affects only subsequent decisions; it doesn't retroactively clear already consumed tokens. To effectively "reset" a quota before the natural window boundary, you can temporarily increase the quota value or remove and recreate the limit.
-
-The AI Gateway useful in many governance-focused scenarios, including:
-
-- Multi-team token containment (prevent one project from monopolizing model capacity).
-- Cost control by capping aggregate usage of deployed models.
-- Compliance boundaries for regulated workloads (enforce predictable usage ceilings across projects and regions).
-
-The AI Gateway in Microsoft Foundry is built on top of Azure API Management (APIM), which provides the underlying infrastructure for enforcing token limits and quotas, routing requests, and enabling project-level governance. It's worth noting that, while Foundry exposes a simplified interface for managing limits per project and deployment, the gateway itself applies APIM’s broader functionality, inheriting its scalability, security, and monitoring features.
-
-At the APIM level, the AI Gateway provides a unified set of capabilities to manage, secure, scale, monitor, and govern AI endpoints across a wide range of deployments, including Microsoft Foundry and Azure OpenAI models, Azure AI Model Inference API deployments, remote MCP servers, OpenAI-compatible endpoints, and self-hosted models. It helps organizations authenticate and authorize access, load balance requests, monitor interactions, manage token usage and quotas across applications, and enable self-service for developer teams, providing the foundation for effective enterprise-scale AI governance.
+Create the APIM instance and manage its policies in the Azure portal. The former **Add AI Gateway** linking flow in Foundry is no longer available, and token settings for existing APIM links are read-only in Foundry. API Management also supports other policies, such as authentication and routing. The separate Azure AI Gateway service isn't used in this exercise. For details, see [Gateway options in Microsoft Foundry](/azure/foundry/configuration/enable-ai-api-management-gateway-portal).
 
 ### Scenario
 Your company is planning to develop a global customer engagement and knowledge automation platform that integrates virtual support agents and document analysis workflows to streamline operations such as customer service, compliance reviews, and internal knowledge discovery.
 
-To prepare for this initiative, the company plans to use Microsoft Foundry to create a project, deploy a chat completion model, and configure an AI Gateway to explore how token limits, quotas, and capacity allocation can be applied at the project level. This evaluation helps understand how to control usage across different projects, prevent individual workloads from exhausting shared capacity, and guide decisions on governance, scaling, and regional deployment as the platform grows.
-
-:::image type="content" source="../media/gateway-management-enforce-token-limits.png" alt-text="Diagram summarizing configuring an AI Gateway backed by Azure API Management to enforce tokens.":::
+To prepare for this initiative, you create a Foundry project, deploy a chat completion model, and place an APIM gateway in front of its API. You test a shared token rate limit to understand how gateway policies help prevent individual workloads from exhausting shared capacity.
 
 ### Prerequisites
 - **Azure subscription**: If you don't have an Azure subscription, [create a free account](https://azure.microsoft.com/pricing/purchase-options/azure-account?cid=msft_learn) before you begin.
-- **Permissions**: To create AI Gateway, you should have the Owner or Contributor role assigned at the Azure subscription level.
+- **Permissions**: Use an account with the Owner role on the subscription or lab resource group. The API import assigns the gateway's managed identity an **Azure AI User** role on the Foundry resource, so Contributor alone doesn't provide all required permissions.
 - Familiarity with Microsoft API Management
+
+> [!IMPORTANT]
+> This exercise creates a paid Basic v2 API Management instance and uses a pay-as-you-go model deployment. APIM incurs charges while the instance exists, even when you aren't sending requests. Delete the lab resource group when you finish.
 
 [:::image type="content" source="../media/launch-exercise-button.png" alt-text="Button to launch exercise.":::](https://go.microsoft.com/fwlink/?linkid=2346534)
 
