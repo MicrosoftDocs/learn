@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.github.supervise-agentic-execution.recover-from-failure
+title: Recover from failure
+metadata:
+  title: Recover from failure
+  description: Learn how to recover from failure.
+  ms.date: 10/27/2026
+  author: v-antonyvieira
+  ms.author: v-antvieira
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/5-recover-from-failure.md)]

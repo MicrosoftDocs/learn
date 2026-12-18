@@ -2,11 +2,11 @@ SQL Server 2025 introduces deployment, edition, and licensing options that suppo
 
 ## Choose deployment options for SQL Server 2025
 
-SQL Server 2025 expands deployment flexibility, supporting Windows and Linux operating systems, virtual machines, and a wide range of cloud platforms. New in this release are advanced containerization features, improved orchestration for Kubernetes and Azure Arc, and seamless integration with Azure for hybrid and multicloud scenarios.
+SQL Server 2025 expands deployment flexibility, supporting Windows and Linux operating systems, virtual machines, and a wide range of cloud platforms. Deployment options include containers orchestrated with Kubernetes and non-containerized instances connected to Azure Arc.
 
 Key deployment enhancements in SQL Server 2025 include:
 
-- **Enhanced containerization**: Native support for containerized deployments with improved scalability, security, and orchestration using Kubernetes, Azure Arc, and other cloud-native tools.
+- **Container deployments**: Use Kubernetes to orchestrate SQL Server containers. SQL Server enabled by Azure Arc doesn't support SQL Server running in containers.
 - **Cloud-connected options**: Deploy SQL Server 2025 on Azure Virtual Machines or connect instances hosted elsewhere to Azure Arc. Azure SQL Database and Azure SQL Managed Instance are separate, fully managed Azure services.
 - **Immutable infrastructure**: Support for immutable deployments and automated scaling, making it easier to manage and update SQL Server instances in DevOps and CI/CD pipelines.
 - **Simplified provisioning**: Streamlined setup and configuration for both on-premises and cloud environments, with unified tooling and improved upgrade paths.

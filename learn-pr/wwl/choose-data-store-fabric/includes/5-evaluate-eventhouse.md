@@ -1,59 +1,40 @@
-An eventhouse in Microsoft Fabric is designed for real-time analytics on streaming and time-series data. It efficiently handles large volumes of events arriving continuously, and it provides fast query performance on data with a natural time component. If your workload involves telemetry, logs, IoT data, or any event-based pattern, the eventhouse is purpose-built for that scenario.
+The warehouse addresses coordinated sales updates, but the operations team asks a different question: which distribution centers show unusual sensor readings in the last few minutes? The team needs to ingest events continuously and investigate patterns over time.
 
-In the retail scenario, the operations team monitors IoT sensor data from distribution centers in real time. They need dashboards that show temperature trends and anomaly alerts with minimal latency. The eventhouse is the right store for this workload. This unit examines the eventhouse's capabilities and helps you evaluate when to choose it.
+An eventhouse groups one or more Kusto Query Language (KQL) databases and shares compute resources across them. It is designed for **event and time-series investigation**. Choose it because ingestion and query patterns fit, rather than assuming any frequently updated data requires an eventhouse.
 
-## Eventhouse architecture and capabilities
+## Investigate events in useful time windows
 
-An eventhouse is a workspace of KQL databases that share capacity and resources. Each KQL database stores event-based data that's automatically indexed and partitioned by ingestion time. This time-based partitioning is fundamental to how the eventhouse achieves fast query performance on large volumes of event data.
+The operations team needs to compare recent sensor readings with earlier behavior, not repeatedly update a sales model. Routing incoming readings through Eventstream into a KQL database gives the team event data to investigate as it arrives. Eventhouse is an item within a Fabric workspace, not a workspace itself.
 
-The eventhouse accepts data from multiple sources and pipelines, including Eventstream, SDKs, Kafka, Logstash, dataflows, and more. Data arrives in various formats and is ingested in near real-time. Unlike the lakehouse and warehouse, the eventhouse is optimized for append-heavy workloads where new events stream in continuously and existing data is rarely modified.
+KQL time-window aggregations help the team compare readings by distribution center and identify unusual patterns. Eventhouse's event-oriented storage and indexing support this investigation without requiring the team to turn every reading into a dimensional reporting model first.
 
-The primary query language for the eventhouse is **Kusto Query Language (KQL)**. KQL is designed specifically for time-series analysis and provides built-in operators for aggregations over time windows, anomaly detection, pattern matching, and geospatial analysis. The eventhouse also supports a subset of T-SQL for teams that prefer SQL syntax, though KQL provides the richest analytics experience.
+The same reasoning applies to historical logs loaded nightly: batch arrival doesn't rule out an eventhouse when text searches and time-series comparisons are the main task. Choose for how the team investigates data, not just how frequently it arrives.
 
-:::image type="content" source="../media/eventhouse-overview.png" alt-text="Screenshot of the main Eventhouse page showing the explorer pane, system overview, and database details." lightbox="../media/eventhouse-overview.png":::
+In the following diagram, sensor readings and application or audit logs enter an eventhouse through streaming or batch ingestion, allowing the team to use KQL to investigate patterns over time. Enabling OneLake availability also lets other Fabric engines access the data in Delta format, but that shared access follows the source database's retention policy. The team gains another way to use the events, not an independent archive.
 
-| Capability | Details |
-|---|---|
-| **Data types** | Time-series, event-based, semistructured (JSON, text), structured |
-| **Primary development tool** | KQL (Kusto Query Language) |
-| **Write support** | Streaming ingestion, batch ingestion, Eventstream, SDKs, Kafka |
-| **Read support** | KQL, T-SQL (subset), Power BI DirectQuery |
-| **Storage format** | Columnar store with automatic indexing and compression |
-| **Schema management** | Schema-on-write with dynamic fields for semistructured data |
-| **Transaction support** | Append-optimized; not designed for UPDATE/DELETE operations |
+:::image type="complex" source="../media/eventhouse-analysis-whiteboard.png" alt-text="Diagram of eventhouse ingestion, KQL investigation, and optional Delta access." lightbox="../media/eventhouse-analysis-whiteboard.png":::
+   Temperature, pressure, and vibration readings, application logs, and audit logs enter an eventhouse through streaming or batch ingestion. The eventhouse contains two KQL databases, not sequential storage tiers. One path leads to a KQL time-window query and a pattern chart. An optional OneLake availability path leads to Delta access, with a note that source retention still applies.
+:::image-end:::
 
-## When to choose an eventhouse
+## Reuse event data without confusing access and retention
 
-The eventhouse is the right choice when your scenario matches several of these characteristics:
+Other teams might need the same events for historical analysis or feature preparation. Turning on **OneLake availability** exposes selected KQL database or table data in Delta format for other Fabric engines. This provides shared access, not an independently retained archive: the KQL retention policy also applies to the exposed data.
 
-- **IoT telemetry and sensor data.** You ingest data from equipment, sensors, or devices that generate continuous streams of measurements. The eventhouse's streaming ingestion and time-based partitioning handle this pattern efficiently.
-- **Log and event analytics.** You collect application logs, security events, or system metrics that need to be searchable and analyzable in near real-time. KQL's full-text search and pattern-matching operators are designed for this type of data.
-- **Real-time dashboards and monitoring.** You need dashboards that refresh frequently and show current state alongside historical trends. The eventhouse's fast query engine and Power BI integration support low-latency visualizations.
-- **Time-series analysis.** You analyze trends, seasonality, or anomalies in data with a natural time dimension. KQL provides built-in time-series functions like `make-series`, `series_decompose`, and `series_decompose_anomalies`.
-- **High-volume ingestion.** You receive millions of events per day and need them to be queryable within seconds. The eventhouse is optimized for high-throughput ingestion with automatic scaling.
+If operations retains 30 days but finance needs a year, compare two ways to preserve the required history:
+
+- **Extend source retention.** Keep the required history in the KQL database so shared access can still reach it. Account for the resources needed to retain that data.
+- **Retain a separate copy.** Route incoming events through Eventstream to both eventhouse and lakehouse destinations. The lakehouse copy can have an independent lifecycle, but adds storage and another dataset to manage.
+
+## Weigh the investigation benefit against the alternatives
+
+For operations, event-oriented queries and continuous ingestion justify eventhouse. It is optimized for append-heavy analysis, not the sales team's coordinated T-SQL updates. It supports data management operations, but a warehouse is a better fit for that multi-table write requirement. If the main work is mixed-format transformations and feature engineering with Spark, evaluate a lakehouse instead.
+
+Before accepting the monitoring design, check two outcomes beyond the query itself:
+
+- **Can the team act on the result?** Calculating an anomaly doesn't automatically send a notification. Connect the results to an appropriate alerting process when the business needs a response.
+- **Does the result arrive in time?** Test ingestion freshness and query response under representative load. Keeping compute available can reduce delays after inactivity but consumes resources; a real-time workload doesn't guarantee a particular latency.
+
+The operations recommendation now has a reason: event ingestion and time-based queries fit together. Historical retention and notifications remain explicit design decisions.
 
 > [!TIP]
-> The eventhouse includes an **Always-On** option for time-sensitive systems that can't tolerate any startup latency. When enabled, the service stays available continuously and scales according to the autoscale mechanism.
-
-## When an eventhouse isn't the best fit
-
-The eventhouse has characteristics that make other stores better choices for certain scenarios:
-
-- **Traditional dimensional modeling.** If you're building star schemas with fact and dimension tables for structured BI reporting, the warehouse provides better support for that pattern. The eventhouse is optimized for flat, denormalized event data, not normalized relational models.
-- **Transactional updates.** If you need to update or delete individual records frequently, the warehouse or lakehouse is a better fit. The eventhouse is designed for append-only workloads. While it supports some data management operations, it isn't built for heavy UPDATE/DELETE patterns.
-- **Batch-only workloads.** If all your data arrives in scheduled batch loads and you don't need real-time query performance, a lakehouse or warehouse handles batch processing efficiently without the overhead of streaming infrastructure.
-- **Spark-based data engineering.** If your team works primarily in Spark notebooks for data transformation and ML, the lakehouse is the right choice. The eventhouse doesn't provide a Spark execution environment.
-
-## Eventhouse in the broader Fabric solution
-
-In many Fabric solutions, the eventhouse runs alongside a lakehouse or warehouse. The eventhouse handles hot data that arrives in real time and needs immediate analysis. When that data ages and becomes part of historical analysis, it can be made available in OneLake for access by other Fabric workloads.
-
-The eventhouse supports real-time AI scenarios that the other stores can't handle at the same speed:
-
-- **Anomaly detection.** KQL's `series_decompose_anomalies` function identifies outliers in time-series data as events arrive, enabling automated alerts for unusual patterns.
-- **Time-series forecasting.** Built-in functions like `series_decompose_forecast` project future values based on historical patterns without exporting data to a separate ML environment.
-- **Streaming predictions.** Events flowing through Eventstream can trigger real-time scoring pipelines, so you detect problems as they happen rather than discovering them hours or days later in a batch report.
-
-When your AI use case requires acting on data within seconds of arrival, the eventhouse provides both the ingestion speed and the built-in analytics to make that possible.
-
-You now understand the strengths and trade-offs of all three analytical data stores. In the next unit, you apply this knowledge to real-world business scenarios.
+> Operations retains events for 30 days, but finance needs a year of history. Why wouldn't turning on OneLake availability alone satisfy finance's requirement?

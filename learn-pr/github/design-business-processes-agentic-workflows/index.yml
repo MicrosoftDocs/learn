@@ -1,0 +1,49 @@
+### YamlMime:Module
+uid: learn.github.design-business-processes-agentic-workflows
+metadata:
+  title: Design business processes for agentic workflows
+  description: Learn to evaluate automation opportunities, map business processes, define decision rights, and specify and maintain GitHub Agentic Workflows.
+  ms.date: 10/28/2026
+  author: v-chukslord1
+  ms.author: v-ochukoo
+  ms.service: github
+  ms.topic: module
+title: Design business processes for agentic workflows
+summary: Learn to evaluate automation opportunities, map business processes, define decision rights, and specify and maintain GitHub Agentic Workflows.
+abstract: |
+  In this module, you'll:
+  - Evaluate whether a business task is suitable for agentic automation.
+  - Map the inputs, steps, decisions, exceptions, and outputs of a process.
+  - Distinguish agent-owned, human-approved, and human-only decisions.
+  - Choose a workflow pattern that fits the business need.
+  - Write a specification with clear access, validation, and completion requirements.
+  - Review, version, and recover workflow configurations.
+prerequisites: |
+  - Familiarity with basic GitHub concepts.
+  - An understanding of a business process you'd like to improve, such as preparing a weekly status report, triaging new issues, or reviewing changes before a release.
+
+  No programming experience or running workflow is required. The design activities can be completed in a document. Accessing private repositories or implementing a workflow requires appropriate authorization and setup.
+iconUrl: /learn/achievements/generic-badge.svg
+ratingEnabled: true
+levels:
+- intermediate
+roles:
+- business-user
+- business-analyst
+- business-owner
+products:
+- github
+subjects:
+- artificial-intelligence
+units:
+- learn.github.design-business-processes-agentic-workflows.introduction
+- learn.github.design-business-processes-agentic-workflows.identify-right-automation-problem
+- learn.github.design-business-processes-agentic-workflows.map-business-process
+- learn.github.design-business-processes-agentic-workflows.define-decision-rights
+- learn.github.design-business-processes-agentic-workflows.choose-workflow-pattern
+- learn.github.design-business-processes-agentic-workflows.write-workflow-specification
+- learn.github.design-business-processes-agentic-workflows.version-workflow
+- learn.github.design-business-processes-agentic-workflows.knowledge-check
+- learn.github.design-business-processes-agentic-workflows.summary
+badge:
+  uid: learn.github.design-business-processes-agentic-workflows.badge

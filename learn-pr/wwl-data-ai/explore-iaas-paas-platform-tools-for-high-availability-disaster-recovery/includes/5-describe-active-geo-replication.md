@@ -24,6 +24,6 @@ After the secondary replica is created, you can manually fail over your secondar
 
 Some scenarios require you as a DBA to configure a secondary replica on a different subscription than the primary database. Cross subscription geo-replication is a feature that allows you to perform this task.
 
-Cross subscription geo-replication is only available programmatically.
+You can configure cross-subscription geo-replication in the Azure portal when both subscriptions belong to the same Microsoft Entra tenant. For subscriptions in different tenants, use the documented T-SQL procedure with SQL authentication. See [Configure active geo-replication](/azure/azure-sql/database/active-geo-replication-configure-portal).
 
 To learn more about the steps required to configure a cross subscription geo-replication, see [Cross-subscription geo-replication](/azure/azure-sql/database/active-geo-replication-overview).

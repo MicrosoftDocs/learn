@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.github.work-orchestration-github-copilot.choose-working-surface
+title: Choose the working surface
+metadata:
+  title: Choose the working surface
+  description: Choose where to work with GitHub Copilot for a given task.
+  ms.date: 10/27/2026
+  author: v-chukslord1
+  ms.author: v-ochukoo
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/2-choose-working-surface.md)]

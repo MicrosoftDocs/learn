@@ -23,11 +23,11 @@ In the pane in the image below, you’ll notice that the subscription should alr
 - **Database Name** – Provide a name for your database.
 - **Server** – Each database must reside on a logical server. If you already have one in the appropriate region, you can select it. Otherwise, select the **Create new** link and follow the prompts to create a new logical server to host the database.
 - **Want to use SQL elastic pool?** – Decide whether to use an elastic pool.
-- **Compute + storage** – Determine the appropriate compute resources needed. By default, it's set to Gen5, 2vCore, with 32 GB of storage. Select **Configure database** to view and choose alternate configuration options.
+- **Compute + storage** – Determine the appropriate compute resources needed. The **Development** example shown uses Standard-series (Gen5), 1 vCore, and 32 GB of storage. Initial settings depend on the **Workload environment** selection. Select **Configure database** to view and choose alternate configuration options.
 
 :::image type="content" source="../media/module-22-plan-implement-final-14.png" alt-text="Screenshot showing the Create SQL Database page in Azure portal." lightbox="../media/module-22-plan-implement-final-14.png":::
 
-Here, you'll notice that the service tier is General Purpose and the compute tier is Serverless, as discussed previously. Serverless is billed per second based on the number of vCores in use. The alternative option is Provisioned, where compute resources are preallocated and billed per hour based on the number of configured vCores.
+Here, you'll notice that the service tier is General Purpose and the compute tier is Serverless, as discussed previously. Serverless compute is billed per second based on the greater of CPU usage and memory usage normalized to vCore units, subject to configured minimums while the database is online. The alternative option is Provisioned, where compute resources are preallocated and billed per hour based on the number of configured vCores.
 
 :::image type="content" source="../media/module-22-plan-implement-final-15.png" alt-text="Service Tier selection in Azure portal." lightbox="../media/module-22-plan-implement-final-15.png":::
 

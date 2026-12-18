@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.github.supervise-agentic-execution.stop-contain-execution
+title: Stop and contain execution
+metadata:
+  title: Stop and contain execution
+  description: Learn how to stop and contain execution.
+  ms.date: 10/27/2026
+  author: v-antonyvieira
+  ms.author: v-antvieira
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/6-stop-contain-execution.md)]

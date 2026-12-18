@@ -4,7 +4,7 @@ title: Estimate parallel jobs
 metadata:
   title: Estimate Parallel Jobs
   description: "Calculate and plan the number of parallel jobs needed for your organization's pipeline workload and usage patterns."
-  ms.date: 09/26/2025
+  ms.date: 12/18/2026
   author: petender
   ms.author: petender
   ms.topic: unit

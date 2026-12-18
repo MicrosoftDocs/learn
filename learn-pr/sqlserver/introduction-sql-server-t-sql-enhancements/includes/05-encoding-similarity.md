@@ -7,7 +7,7 @@ They make it easier to detect duplicates, standardize records, or find near matc
 Converts a **varbinary** value into a Base64-encoded **varchar** string. Commonly used to safely encode binary data for storage or transmission in JSON payloads and web APIs. To encode a text string, cast it to **varbinary** first: `BASE64_ENCODE(CAST(@text AS VARBINARY(MAX)))`.
 
 ### BASE64_DECODE  
-Converts a Base64-encoded **varchar** string back into **varbinary**. To recover a text string, cast the **varbinary** result: `CAST(BASE64_DECODE(@encoded) AS NVARCHAR(MAX))`.
+Converts a Base64-encoded **varchar** string back into **varbinary**. To recover text, cast the **varbinary** result to the original character type, preserving its encoding.
 
 Together, these two functions help manage portable data exchange between SQL Server and other systems.
 
@@ -23,7 +23,7 @@ Together, these two functions help manage portable data exchange between SQL Ser
 > They are generally available on Azure SQL Database, Azure SQL Managed Instance, and SQL database in Microsoft Fabric.
 
 ### EDIT_DISTANCE  
-Computes the number of single-character edits (insertions, deletions, or substitutions) required to change one string into another.
+Computes the minimum number of insertions, deletions, substitutions, or transpositions required to change one string into another.
 
 ### EDIT_DISTANCE_SIMILARITY  
 Converts edit distance into an integer similarity score from 0 (no similarity) to 100 (exact match), computed as `(1 – edit_distance / max_length) × 100` using the Damerau-Levenshtein algorithm.
@@ -124,8 +124,8 @@ SELECT
     @Encoded1 AS EncodedA,
     @Encoded2 AS EncodedB,
     EDIT_DISTANCE_SIMILARITY(
-        CAST(BASE64_DECODE(@Encoded1) AS VARCHAR(MAX)),
-        CAST(BASE64_DECODE(@Encoded2) AS VARCHAR(MAX))
+        CAST(BASE64_DECODE(@Encoded1) AS VARCHAR(100)),
+        CAST(BASE64_DECODE(@Encoded2) AS VARCHAR(100))
     ) AS EditSimilarity;
 ```
 

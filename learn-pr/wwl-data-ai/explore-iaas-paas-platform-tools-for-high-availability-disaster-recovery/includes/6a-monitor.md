@@ -27,7 +27,7 @@ The following sections describe some examples of using these tools to monitor av
 
 The availability of regions and datacenters is critical for the availability of a managed instance or a database deployment. *Azure status* and *Azure Service Health* are key to understanding any outages for a datacenter or region, including specific services like Azure SQL.
 
-Azure status is a dashboard that shows any service that's causing problems in any Azure global region. You can use an RSS feed to get notifications of changes to Azure status.
+Azure status is a public dashboard for widespread service incidents. Use personalized Azure Service Health for incidents and maintenance that affect your subscriptions, and Resource Health for the health of individual resources. You can use an RSS feed to get notifications of changes to Azure status.
 
 You can view Azure Service Health in the Azure portal. Azure Service Health provides information about service problems, planned maintenance events, health advisories, and health history. You can also set up alerts that notify you through email or SMS of any event that might affect availability.
 
@@ -51,7 +51,7 @@ You can also use PowerShell commands to determine the availability of an Azure S
 
 ### Backup and restore history
 
-Azure SQL automatically backs up databases and transaction logs. Standard backup history isn't available, but you can view long-term backup retention history by using the Azure portal or CLI interfaces. Also, in Azure SQL Managed Instance, you can use XEvents to track backup history.
+Azure SQL automatically backs up databases and transaction logs. In Azure SQL Database, query [sys.dm_database_backups](/sql/relational-databases/system-dynamic-management-objects/sys-dm-database-backups-azure-sql-database) with the required permissions to view backup history. This view returns no rows for Hyperscale databases. You can view long-term backup retention history by using the Azure portal or CLI interfaces. In Azure SQL Managed Instance, you can also use XEvents to track backup history.
 
 Any database restore that uses point in time restore creates a new database. You can use the Azure Activity Log to view operations that create databases.
 

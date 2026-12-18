@@ -11,10 +11,10 @@
   <text x="94" y="178" text-anchor="middle" fill="#FFF" font-size="12" font-weight="600">Lakehouse</text>
   <text x="94" y="196" text-anchor="middle" fill="#E0F2F1" font-size="11">Delta Tables</text>
 
-  <!-- Dashed arrow: Lakehouse → Star Schema (horizontal) -->
+  <!-- Source query loads warehouse-owned tables. -->
   <line x1="168" y1="183" x2="244" y2="183" stroke="#008080" stroke-width="2" stroke-dasharray="8,4"/>
   <polyline points="238,178 245,183 238,188" fill="none" stroke="#008080" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="206" y="175" text-anchor="middle" fill="#006060" font-size="9" font-weight="600">Cross-DB Query</text>
+  <text x="206" y="175" text-anchor="middle" fill="#006060" font-size="9" font-weight="600">Query + load</text>
 
   <!-- CENTER: Star Schema -->
   <!-- Schema background area -->
@@ -69,7 +69,7 @@
     <line x1="0" y1="8" x2="30" y2="8" stroke="#555" stroke-width="1.5"/>
     <text x="36" y="12" fill="#555" font-size="10">Dataflow</text>
     <line x1="0" y1="26" x2="30" y2="26" stroke="#008080" stroke-width="2" stroke-dasharray="8,4"/>
-    <text x="36" y="30" fill="#555" font-size="10">Cross-DB Query</text>
+    <text x="36" y="30" fill="#555" font-size="10">Source query and load</text>
     <rect x="0" y="38" width="12" height="12" rx="2" fill="#6B2FA0"/>
     <text x="36" y="48" fill="#555" font-size="10">Warehouse tables</text>
     <rect x="0" y="54" width="12" height="12" rx="2" fill="#008080"/>
