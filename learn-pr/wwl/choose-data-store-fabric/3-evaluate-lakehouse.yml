@@ -3,30 +3,37 @@ uid: learn.wwl.choose-data-store-fabric.evaluate-lakehouse
 title: Evaluate lakehouse capabilities
 metadata:
   title: Evaluate Lakehouse Capabilities
-  description: "Evaluate when to choose a lakehouse in Microsoft Fabric. Understand lakehouse architecture, dual Spark and SQL access, schema flexibility, and ideal use cases for data engineering and data science."
-  ms.date: 02/24/2026
+  description: "Evaluate lakehouse capabilities for mixed-format Spark preparation and shared SQL reads. Distinguish files from queryable tables and identify when write requirements favor another store."
+  ms.date: 12/14/2026
   author: angierudduck
   ms.author: anrudduc
   ms.topic: unit
+  ai-usage: ai-assisted
 durationInMinutes: 6
 content: |
   [!include[](includes/3-evaluate-lakehouse.md)]
 quiz:
   title: "Check your understanding"
   questions:
-  - content: "A data science team needs to process 50 TB of mixed structured CSV files and semi-structured JSON web logs using Python notebooks for exploratory analysis and ML model training. Is lakehouse the right choice?"
+  - content: "A university research team uses PySpark to combine CSV measurements and JSON instrument logs. Other researchers need SQL reads over the curated results. Which store best supports both needs?"
     choices:
-    - content: "Yes, lakehouse is ideal for this scenario"
+    - content: "A lakehouse with curated Delta tables"
       isCorrect: true
-      explanation: "Correct. Mixed data formats (CSV and JSON), Python/Spark notebooks for processing, exploratory analysis with evolving schema, and big data scale (50 TB) are all core lakehouse strengths."
-    - content: "No, choose a different store"
+      explanation: "Correct. Spark handles the mixed-format transformations, and the SQL analytics endpoint provides read-only SQL access to supported Delta tables."
+    - content: "A warehouse with only T-SQL transformations"
       isCorrect: false
-      explanation: "Incorrect. Lakehouse is purpose-built for exactly this type of data engineering and data science workload."
-  - content: "A finance team needs to build a star schema where dimension tables require daily UPDATE operations via T-SQL to maintain slowly changing dimensions. Is lakehouse the right choice?"
+      explanation: "Incorrect. This choice doesn't meet the team's PySpark transformation requirement, even though a warehouse supports SQL consumers."
+    - content: "An eventhouse with KQL ingestion rules"
+      isCorrect: false
+      explanation: "Incorrect. Event and time-series processing isn't the main requirement. The team needs mixed-format Spark transformations and SQL reads."
+  - content: "A financial analytics team must update related dimension tables together through T-SQL. Its existing lakehouse SQL analytics endpoint supports stored procedures. Which recommendation meets the write requirement?"
     choices:
-    - content: "Yes, lakehouse is ideal for this scenario"
+    - content: "Put the updates in an endpoint stored procedure"
       isCorrect: false
-      explanation: "Incorrect. While lakehouse has a SQL analytics endpoint, it's read-only. You cannot execute UPDATE, DELETE, or MERGE statements via T-SQL against the lakehouse."
-    - content: "No, choose a different store"
+      explanation: "Incorrect. Stored procedures don't change the endpoint's read-only boundary for lakehouse table data."
+    - content: "Maintain the related tables in a warehouse"
       isCorrect: true
-      explanation: "Correct. The warehouse provides full T-SQL DML support including UPDATE, DELETE, and MERGE operations for maintaining dimensional models with transactional consistency."
+      explanation: "Correct. A warehouse supports T-SQL data modification and multi-table transactions for the required coordinated updates."
+    - content: "Put the updates in an endpoint SQL view"
+      isCorrect: false
+      explanation: "Incorrect. A view doesn't enable T-SQL writes to lakehouse table data through the endpoint."

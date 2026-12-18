@@ -1,0 +1,46 @@
+### YamlMime:Module
+uid: learn.github.control-copilot-costs-model-choice-governance
+metadata:
+  title: Control Copilot costs, model choice, and governance
+  description: Learn to monitor Copilot usage, choose models for business tasks, set spending controls, and govern agentic work with human review.
+  ms.date: 10/28/2026
+  author: v-antonyvieira
+  ms.author: v-antvieira
+  ms.service: github-copilot
+  ms.topic: module
+title: Control Copilot costs, model choice, and governance
+summary: Learn to monitor Copilot usage, choose models for business tasks, set spending controls, and govern agentic work with human review.
+abstract: |
+  In this module, you'll:
+  - Explain what drives Copilot costs, including tokens, context, model prices, AI credits, and compute usage from Actions runners and cloud sandboxes.
+  - Read usage reports, find the cause of an increase, and set spending controls.
+  - Choose a model and its settings for the task.
+  - Limit what the agent can reach and keep human review where it matters.
+  - Check AI-generated work against requirements and know when to stop.
+prerequisites: |
+  - A GitHub account.
+  - A basic understanding of GitHub repositories, branches, commits, issues, and pull requests.
+  - Familiarity with GitHub Copilot and its basic capabilities.
+iconUrl: /learn/achievements/generic-badge.svg
+ratingEnabled: true
+levels:
+- intermediate
+roles:
+- business-user
+- administrator
+- business-owner
+products:
+- github
+subjects:
+- artificial-intelligence
+units:
+- learn.github.control-copilot-costs-model-choice-governance.introduction
+- learn.github.control-copilot-costs-model-choice-governance.understand-copilot-cost-model
+- learn.github.control-copilot-costs-model-choice-governance.read-manage-usage
+- learn.github.control-copilot-costs-model-choice-governance.choose-model-operating-decision
+- learn.github.control-copilot-costs-model-choice-governance.control-model-operating-decision
+- learn.github.control-copilot-costs-model-choice-governance.apply-responsible-ai-workflows
+- learn.github.control-copilot-costs-model-choice-governance.knowledge-check
+- learn.github.control-copilot-costs-model-choice-governance.summary
+badge:
+  uid: learn.github.control-copilot-costs-model-choice-governance.badge

@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.github.design-business-processes-agentic-workflows.identify-right-automation-problem
+title: Identify the right automation problem
+metadata:
+  title: Identify the right automation problem
+  description: Learn how to identify the right automation problem.
+  ms.date: 10/27/2026
+  author: v-chukslord1
+  ms.author: v-ochukoo
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/2-identify-right-automation-problem.md)]

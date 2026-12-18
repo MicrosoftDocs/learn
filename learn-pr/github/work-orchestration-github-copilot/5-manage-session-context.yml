@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.github.work-orchestration-github-copilot.manage-session-context
+title: Manage session context
+metadata:
+  title: Manage session context
+  description: Manage the context GitHub Copilot uses during a session.
+  ms.date: 10/27/2026
+  author: v-chukslord1
+  ms.author: v-ochukoo
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/5-manage-session-context.md)]

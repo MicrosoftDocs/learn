@@ -63,9 +63,9 @@ Most of the existing on-premises SQL Server performance features are also availa
 
 [Table partitioning](/sql/relational-databases/partitions/partitioned-tables-and-indexes) provides many benefits, but often this strategy is only considered when the table becomes large enough that starts compromising query performance. Identifying which tables are candidates for table partitioning is a good practice that could lead to fewer disruptions and interventions. When you filter your data using your partition column, only a subset of the data is accessed, not the entire table. Similarly, maintenance operations on a partitioned table will reduce maintenance duration, for example, by compressing specific data in a particular partition or rebuilding specific partitions of an index.
 
-There are four main steps required when defining a table partition:
+Creating a partitioned table typically involves three required steps and an optional filegroup setup step:
 
-- The filegroups creation, which defines the files involved when the partitions are created.
+- Optionally create filegroups and data files. You can also use an existing filegroup for all partitions.
 - The partition function creation, which defines the partition rules based on the specified column.
 - The partition scheme creation, which defines the filegroup of each partition.
 - The table to be partitioned.

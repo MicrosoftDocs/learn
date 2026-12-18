@@ -24,11 +24,10 @@ With the help of the Query Store, the database engine can detect when query exec
 
 In the given example, a check mark appears next to **Plan ID 1**, indicating that the plan is forced. 
 
-Once you [enable automatic tuning](/azure/azure-sql/database/automatic-tuning-enable), the database engine will automatically enforce any suggested query execution plan under the following conditions:
+Once you [enable automatic plan correction](/azure/azure-sql/database/automatic-tuning-enable), the database engine automatically forces a recommended plan when either of the following conditions applies:
 
-- The error rate of the previous plan exceeds that of the recommended plan
-- The estimated CPU gain surpasses 10 seconds
-- The forced plan outperforms the previous one
+- The current plan has more execution errors than the recommended plan.
+- The estimated CPU gain exceeds 10 seconds.
 
 When automatic plan forcing occurs, the database engine applies the last good plan and monitors its performance. If the forced plan doesn't perform better than the previous plan, it's unforced and a new plan is compiled. If it outperforms the previous plan, it stays forced until a recompile happens.
 

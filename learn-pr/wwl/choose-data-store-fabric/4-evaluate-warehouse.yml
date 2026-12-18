@@ -3,30 +3,37 @@ uid: learn.wwl.choose-data-store-fabric.evaluate-warehouse
 title: Evaluate warehouse capabilities
 metadata:
   title: Evaluate Warehouse Capabilities
-  description: "Evaluate when to choose a warehouse in Microsoft Fabric. Understand full T-SQL support, multi-table ACID transactions, schema-on-write governance, and ideal use cases for BI reporting and dimensional modeling."
-  ms.date: 02/24/2026
+  description: "Evaluate warehouse capabilities for T-SQL development and coordinated analytical table updates. Distinguish multi-table transactions from key enforcement and identify data quality checks the load process still needs."
+  ms.date: 12/14/2026
   author: angierudduck
   ms.author: anrudduc
   ms.topic: unit
+  ai-usage: ai-assisted
 durationInMinutes: 6
 content: |
   [!include[](includes/4-evaluate-warehouse.md)]
 quiz:
   title: "Check your understanding"
   questions:
-  - content: "A BI team with 10+ years of SQL Server experience needs to build dimensional models with daily dimension updates. They need to support complex multi-table joins for Power BI reports. Is warehouse the right choice?"
+  - content: "A public-sector reporting team loads warehouse customer and payment tables in one transaction. Duplicate customer keys still enter the data. Which change addresses the data quality gap?"
     choices:
-    - content: "Yes, warehouse is ideal for this scenario"
-      isCorrect: true
-      explanation: "Correct. SQL Server expertise translates directly to warehouse T-SQL, dimensional models are optimized in warehouse, transactional updates work for dimension maintenance, and Power BI Direct Lake provides optimal performance."
-    - content: "No, choose a different store"
+    - content: "Declare a warehouse primary key and repeat the load"
       isCorrect: false
-      explanation: "Incorrect. Warehouse is purpose-built for structured BI workloads with T-SQL and dimensional modeling."
-  - content: "An analytics team works entirely in T-SQL and needs to query data across multiple sources: two different warehouses and Delta tables from a lakehouse. They don't want to copy or move data. Is warehouse the right choice for their queries?"
+      explanation: "Incorrect. Warehouse primary-key constraints aren't enforced, so declaring one doesn't reject duplicate keys."
+    - content: "Validate key uniqueness before accepting the load"
+      isCorrect: true
+      explanation: "Correct. The load process must check uniqueness and relationships. Transactional commit behavior doesn't replace these checks."
+    - content: "Move the same load into a single stored procedure"
+      isCorrect: false
+      explanation: "Incorrect. Packaging the statements in a procedure doesn't add a missing data quality check."
+  - content: "A logistics team needs to join existing warehouse tables with supported lakehouse tables in the same workspace. Permissions are in place, and the team only needs query results. Which approach avoids another stored copy?"
     choices:
-    - content: "Yes, warehouse is ideal for this scenario"
-      isCorrect: true
-      explanation: "Correct. Warehouse cross-database queries support three-part naming to join data across multiple warehouses and lakehouse SQL analytics endpoints without copying data. This is exactly what the team needs."
-    - content: "No, choose a different store"
+    - content: "Load the lakehouse rows into a new staging table"
       isCorrect: false
-      explanation: "Incorrect. Since the team uses T-SQL and needs to query across warehouses and lakehouses, warehouse's cross-database query capability is ideal."
+      explanation: "Incorrect. Loading a staging table creates another stored copy when the requirement only calls for reading the source."
+    - content: "Load a new warehouse fact table before each query"
+      isCorrect: false
+      explanation: "Incorrect. Materializing a fact table can be useful for other requirements, but it creates data that this query-only scenario doesn't require."
+    - content: "Use a cross-database query through the SQL endpoint"
+      isCorrect: true
+      explanation: "Correct. Cross-database queries can read supported lakehouse tables through the SQL analytics endpoint in the same workspace without materializing another copy."

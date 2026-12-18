@@ -14,5 +14,5 @@ You gained expertise in describing the benefits and implementation approaches fo
 - [Connect to Microsoft Azure - Azure Pipelines \| Microsoft Learn](/azure/devops/pipelines/library/connect-to-azure).
 - [Service connections in Azure Pipelines - Azure Pipelines \| Microsoft Learn](/azure/devops/pipelines/library/service-endpoints).
 - [Run Functional Tests task - Azure Pipelines \| Microsoft Learn](/azure/devops/pipelines/tasks/test/run-functional-tests).
-- [Monitor availability with URL ping tests - Azure Monitor \| Microsoft Learn](/azure/azure-monitor/app/monitor-web-app-availability).
+- [Monitor availability with Standard tests - Azure Monitor \| Microsoft Learn](/azure/azure-monitor/app/availability).
 - [Testing your app and Azure environment - Azure Architecture Center \| Microsoft Learn](/azure/devops/server/download/azuredevopsserver).

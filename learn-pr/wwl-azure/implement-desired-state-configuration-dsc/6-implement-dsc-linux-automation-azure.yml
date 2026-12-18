@@ -1,10 +1,10 @@
 ### YamlMime:ModuleUnit
 uid: learn.wwl.implement-desired-state-configuration-dsc.implement-dsc-linux-automation-azure
-title: Implement DSC and Linux automation on Azure
+title: Evaluate Linux configuration management options
 metadata:
-  title: Implement DSC and Linux Automation on Azure
-  description: "Learn to implement DSC for Linux environments on Azure, including DSC for Linux extension and configuration management."
-  ms.date: 12/02/2026
+  title: Evaluate Linux configuration management options
+  description: "Recognize the retirement of legacy DSC for Linux and Azure Automation Linux support, and evaluate Azure Machine Configuration and Microsoft DSC."
+  ms.date: 12/17/2026
   author: petender
   ms.author: petender
   ms.topic: unit

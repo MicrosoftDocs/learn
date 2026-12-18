@@ -3,11 +3,12 @@ uid: learn.wwl.choose-data-store-fabric.exercise
 title: "Case study - Choose data stores for an integrated analytics solution"
 metadata:
   title: "Case Study - Choose Data Stores for an Integrated Analytics Solution"
-  description: "Explore how lakehouse, warehouse, eventhouse, and other data stores work together in a complete Fabric architecture through a real-world retail scenario."
-  ms.date: 02/24/2026
+  description: "Apply workload decision criteria to a retail scenario. Explain data store recommendations, distinguish shared access from materialized copies, and identify retention and isolation requirements."
+  ms.date: 12/14/2026
   author: angierudduck
   ms.author: anrudduc
   ms.topic: unit
-durationInMinutes: 8
+  ai-usage: ai-assisted
+durationInMinutes: 13
 content: |
   [!include[](includes/6-exercise.md)]

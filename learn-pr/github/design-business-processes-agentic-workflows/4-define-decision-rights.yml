@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.github.design-business-processes-agentic-workflows.define-decision-rights
+title: Define decision rights
+metadata:
+  title: Define decision rights
+  description: Learn how to define decision rights.
+  ms.date: 10/27/2026
+  author: v-chukslord1
+  ms.author: v-ochukoo
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/4-define-decision-rights.md)]

@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.github.design-business-processes-agentic-workflows.write-workflow-specification
+title: Write a workflow specification
+metadata:
+  title: Write a workflow specification
+  description: Learn how to write a workflow specification.
+  ms.date: 10/27/2026
+  author: v-chukslord1
+  ms.author: v-ochukoo
+  ms.topic: unit
+durationInMinutes: 15
+content: |
+  [!include[](includes/6-write-workflow-specification.md)]

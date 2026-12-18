@@ -17,13 +17,13 @@ DevOps teams must implement quality vision principles that enable sustainable te
 Critical testing characteristics for effective shift-left implementation:
 
 - **Unit tests:** Require fast execution and reliable results to support continuous integration workflows
-  - Microsoft teams execute over 60,000 unit tests in parallel within 6 minutes, targeting sub-minute execution times
+  - The Microsoft case study describes one team running over 60,000 unit tests in parallel in less than 6 minutes, with a goal of reducing that time to less than a minute
 - **Functional tests:** Must maintain independence to enable parallel execution and isolated failure analysis
 - **Test taxonomy definition:** Essential DevOps practice enabling developers to select appropriate testing approaches for specific scenarios
-  - **L0 tests:** In-memory unit tests with isolated code dependencies, providing fastest feedback cycles
-  - **L1 tests:** Assembly-dependent tests requiring external resources like databases or file systems
-  - **L2 tests:** Functional tests executing against deployed services with stubbed critical dependencies
-  - **L3 tests:** Integration tests requiring complete production deployments and full system connectivity
+  - **L0 and L1 tests:** Unit tests that depend only on code in the assembly under test. L0 includes fast, in-memory tests
+  - **L2 tests:** Functional tests that can require the assembly plus dependencies such as SQL or the file system
+  - **L3 tests:** Functional tests that run against testable service deployments and can use stubs for key service dependencies
+  - **L4 tests:** A restricted class of integration tests that run against production and require a full product deployment
 
 Check the case study in shifting left at Microsoft: [Shift left to make testing fast and reliable](/devops/develop/shift-left-make-testing-fast-reliable).
 
