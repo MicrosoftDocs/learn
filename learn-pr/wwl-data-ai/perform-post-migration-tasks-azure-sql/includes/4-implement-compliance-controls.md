@@ -78,7 +78,7 @@ Dynamic Data Masking supports the following masking patterns that can be used:
 |**Number** | This masking format should be used on numeric columns. It shows a random number as the masked value instead of the actual value. With each query, a different number is displayed. | `ALTER TABLE [Customer] ALTER COLUMN [Month] ADD MASKED WITH (FUNCTION = 'random(1, 12)')` |
 |**Custom string** | This option allows text to be masked with any value, and to display a custom number of characters at either end of the masked value. If the length of the value being masked is equal to or less than the number of characters, which the mask specifies are to be displayed, then only the masked characters are displayed. | `ALTER TABLE [Customer] ALTER COLUMN [PhoneNumber] ADD MASKED WITH (FUNCTION = 'partial(1,"XXXXXXX",0)')` |
 
-To enable users to retrieve unmasked data from the columns for which masking is defined, you need to explicitly grant the `UNMASK` permission.
+Grant `UNMASK` to allow users with `SELECT` permission to retrieve unmasked data from masked columns. Users with `CONTROL` permission, including members of `db_owner` or `sysadmin`, already have `UNMASK` permission and don't require a separate grant.
 
 >[!NOTE]
 > It is possible to identify masked data using inference based on the results. If you are using data masking, you should also limit the ability of the user to run ad hoc queries.

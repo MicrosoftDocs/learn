@@ -14,8 +14,8 @@ Another common scenario is to use Azure Automation for periodic maintenance oper
 
 | Component | Description |
 | ------------- | ------------------- |
-| **Runbook** | Runbooks are the unit of execution in Azure Automation. Runbooks are defined as one of three types: a graphical runbook based on PowerShell, a PowerShell script, or Python script. PowerShell runbooks are most commonly used to manage Azure SQL resources. |
-| **Module** | Azure Automation defines an execution context for the PowerShell or Python code you're executing in your runbook. In order to execute your code, you need to import the supporting modules. For example, if you needed to run the `Get-AzSqlDatabase` PowerShell cmdlet, you would need to import the `Az.SQL` PowerShell module into your automation account. |
+| **Runbook** | Runbooks are the unit of execution in Azure Automation. Supported types are PowerShell, PowerShell Workflow, Python, Graphical, and Graphical PowerShell Workflow. PowerShell runbooks are most commonly used to manage Azure SQL resources. |
+| **Module** | A runbook needs its required modules in its execution environment. For example, `Get-AzSqlDatabase` requires `Az.Sql`. New Automation accounts include Az modules by default. Check the selected runtime's modules and add or update `Az.Sql` only when needed. |
 | **Credential** | Credentials store sensitive information that runbooks or configurations can use at runtime. |
 | **Schedule** | Schedules are linked to runbooks and trigger a runbook at a specific time. |
 
@@ -42,7 +42,9 @@ Let's review the elastic jobs components:
 - **Target group** - a collection of servers, elastic pools, and single databases in which a job will be run.
 - **Job** - one or more T-SQL scripts that compose a job step.
 
-If a server or elastic pool is the target, a credential within the master database of the server or pool should be created so that the job agent can enumerate the databases within. For a single database, a database credential is all that is needed. Credentials should have the least privileges necessary to perform the job step.
+Elastic jobs support Microsoft Entra authentication with a user-assigned managed identity (recommended) or database-scoped credentials. For setup instructions, see [Create the job authentication](/azure/azure-sql/database/elastic-jobs-tsql-create-manage#create-the-job-authentication).
+
+When you use database-scoped credentials, create them in the **job database**, not in the target server's `master` database. For server or elastic pool targets, use a refresh credential to connect to the target `master` database and enumerate its databases. Create matching logins or users on the targets and grant only the permissions required for enumeration and job execution.
 
 :::image type="content" source="../media/7-elastic-job-creation.png" alt-text="Screenshot of the elastic job agent creation page.":::
 
@@ -89,7 +91,7 @@ The script is a tool that automates the process of converting these jobs, saving
 
 The file is a zipped folder that contains the script and associated documentation. To use it, you'd download the file, and follow the instructions. 
 
-After you've entered all the parameters listed in the instructions, the job list will appear. The script will then create each job individually in a disabled state, assuming it doesn't already exist. Following the creation of a job, the steps are added with the same IDs, Command Text, Retry Attempts, and Initial Retry Interval Seconds. The database linked to the job step will be the target group. If the target group doesn't exist, it will be created automatically. The copy doesn’t include schedules, alerts, and notifications.
+After you enter the parameters listed in the instructions, the script processes enabled SQL Agent jobs. It creates each elastic job in a disabled state if the job doesn't already exist, then copies only Transact-SQL steps that run against user databases. The copied steps retain their IDs, command text, and retry attempts. The script converts each retry interval from minutes to seconds for `InitialRetryIntervalSeconds`. It creates a target group for each step's database if needed. The copy doesn't include schedules, alerts, or notifications.
 
 ## Migrate SQL Agent jobs to SQL Agent on Azure
 

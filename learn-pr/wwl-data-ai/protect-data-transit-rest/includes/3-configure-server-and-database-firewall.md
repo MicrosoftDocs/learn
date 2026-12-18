@@ -1,4 +1,4 @@
-Firewalls prevent unauthorized users from accessing protected resources. Each Azure SQL Database maps to a public IP address hosted by Microsoft. In each Azure region, one or more public IP addresses allow you to reach your database gateway, which then directs you to your database.
+Firewalls limit network access to protected resources. Azure SQL Database provides a public endpoint for the logical server, such as `yourservername.database.windows.net`. Clients connect through regional gateway IP addresses, which route connections to the appropriate database.
 
 ## How firewall works
 
@@ -10,7 +10,7 @@ Azure provides built-in firewalls to limit access in order to protect your datab
 
 ### Server-level firewall rules
 
-Both server and database level firewalls use IP Address rules instead of SQL Server Logins, and allow all users at the same public IP Address to access the SQL Server. For most companies, this is their outbound IP address.
+Both server-level and database-level firewalls use IP address rules to control network access. Allowing a client IP address doesn't authenticate the user or grant database permissions. Each client must still authenticate and have the required permissions. For most companies, the client IP address seen by the firewall is their outbound public IP address.
 
 Server-level firewalls are configured to allow users to connect to all databases on the server. Database level firewalls are used to grant or block specific IP Addresses from accessing specific databases.
 

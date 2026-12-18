@@ -62,7 +62,7 @@ HorizonDB separates network access, identity, encryption, and database configura
 | --- | --- |
 | Private endpoints | Azure Private Link provides a private IP address in your virtual network. Each private endpoint reaches either the read-write endpoint or a pool's read-only endpoint. Create separate private endpoints if you need both. Public access remains enabled unless you disable it separately. |
 | Microsoft Entra authentication | Connect with tokens for Microsoft Entra users, groups, or managed identities instead of a local database password. Authentication settings apply across the cluster. Configure a Microsoft Entra administrator to manage Entra-based database roles. |
-| Customer-managed keys (CMK, preview) | Service-managed encryption is the default. Choose CMK at cluster creation to control encryption keys through Azure Key Vault or Managed HSM. You must maintain key access. CMK can't be combined with geo-redundant backups. |
+| Customer-managed keys (CMK, preview) | Service-managed encryption is the default. Choose CMK at cluster creation to control encryption keys through Azure Key Vault. Azure Key Vault Managed HSM isn't supported. You must maintain key access. CMK can't be combined with geo-redundant backups. |
 | Parameter groups | Reuse PostgreSQL settings across compatible compute pools in the same subscription and region. Default groups are read-only. Assign a custom group after pool creation to change settings. |
 
 When you edit and save a restart-required setting in a custom parameter group, every assigned pool that needs a restart restarts automatically, interrupting connections. Assigning a different group can instead leave changes pending until you explicitly restart the pool. Check the effective settings after a change.
