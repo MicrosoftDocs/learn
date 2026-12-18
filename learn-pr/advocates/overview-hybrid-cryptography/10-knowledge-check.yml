@@ -1,0 +1,126 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.overview-hybrid-cryptography.knowledge-check
+metadata:
+  title: "Module Assessment"
+  description: "Apply the report policy to key establishment, TLS authentication, signature verification, archive recovery and migration decisions."
+  ms.date: 12/15/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+  module_assessment: true
+title: "Module assessment"
+durationInMinutes: 15
+content: |
+quiz:
+  questions:
+    - content: "The client uses ML-KEM alone to establish a secret. The gateway signs the handshake with RSA-PSS. How should you describe the connection?"
+      choices:
+        - content: "Hybrid key establishment because the handshake uses both algorithm types."
+          isCorrect: false
+          explanation: "Incorrect. The two algorithms serve different purposes. Only ML-KEM contributes to the shared secret."
+        - content: "Post-quantum key establishment with traditional authentication."
+          isCorrect: true
+          explanation: "Correct. ML-KEM establishes the secret. RSA-PSS authenticates the gateway with a traditional signature."
+        - content: "Hybrid authentication because the gateway knows the shared secret."
+          isCorrect: false
+          explanation: "Incorrect. Possession of the shared secret isn't a second identity check."
+    - content: "Which two values form the 64-byte input to extraction for `X25519MLKEM768`, in order?"
+      choices:
+        - content: "The X25519 secret and the ML-KEM ciphertext."
+          isCorrect: false
+          explanation: "Incorrect. The ML-KEM ciphertext travels on the network. The peers use the secret recovered from it, not the ciphertext itself."
+        - content: "The client's encapsulation key and its X25519 public share."
+          isCorrect: false
+          explanation: "Incorrect. Both values travel in the client share. Extraction uses the locally computed secrets, not the public values."
+        - content: "The ML-KEM shared secret and the X25519 shared secret."
+          isCorrect: true
+          explanation: "Correct. This group places the 32-byte ML-KEM secret first and the 32-byte X25519 secret second, despite the order in its name."
+    - content: "The gateway can't validate a required ML-KEM key. The X25519 calculation succeeds. What should the gateway do?"
+      choices:
+        - content: "Stop the handshake."
+          isCorrect: true
+          explanation: "Correct. The gateway must stop when a required key check fails. Both components must succeed."
+        - content: "Accept the exchange if the gateway can still sign its transcript."
+          isCorrect: false
+          explanation: "Incorrect. Signing the transcript can't supply the missing contribution or repair a failed key check."
+        - content: "Use X25519 alone under the selected hybrid group."
+          isCorrect: false
+          explanation: "Incorrect. Omitting the ML-KEM contribution would change the selected exchange. X25519 alone is a different group."
+    - content: "Lynette's app completes a full hybrid handshake. An observer later recovers only the X25519 secret from the recording. Neither endpoint leaked any keys. What follows?"
+      choices:
+        - content: "The unrecovered ML-KEM contribution can still protect the connection."
+          isCorrect: true
+          explanation: "Correct. The ML-KEM contribution can still protect the recorded traffic under the assumptions of the hybrid construction."
+        - content: "The observer can now decrypt the report because X25519 is part of the group."
+          isCorrect: false
+          explanation: "Incorrect. The observer still lacks the ML-KEM contribution needed to reconstruct the traffic keys."
+        - content: "The connection's RSA signature now has post-quantum protection."
+          isCorrect: false
+          explanation: "Incorrect. The key exchange doesn't change the RSA signature or the protection it provides."
+    - content: "The route is approved and the gateway's connection to intake meets policy. Lynette's app hasn't sent any report data. It gets these results from three full TLS 1.3 handshake attempts: Attempt A selected X25519MLKEM768. Attempt B selected X25519. In both, the app verified the gateway identity and completed the handshake successfully. Attempt C selected X25519MLKEM768 but failed verification or completion. Which attempts meet Contoso's requirements for sending report S-104?"
+      choices:
+        - content: "A and C, because the selected group is what matters."
+          isCorrect: false
+          explanation: "Incorrect. Attempt C lacks successful verification or completion. Selecting a hybrid group alone is insufficient."
+        - content: "A and B, because the gateway identity was verified."
+          isCorrect: false
+          explanation: "Incorrect. Attempt B authenticates the gateway but uses only X25519. The report requires a fresh hybrid exchange."
+        - content: "A only."
+          isCorrect: true
+          explanation: "Correct. Only attempt A combines an approved hybrid exchange with a verified identity and a completed handshake. Withhold the report if any required evidence is missing."
+    - content: "Assume the route is approved and the second connection meets policy. The previous session used hybrid key establishment. The client resumes, and the gateway will supply a new hybrid share. When can the client send report S-104?"
+      choices:
+        - content: "After receiving a retry request for the hybrid group."
+          isCorrect: false
+          explanation: "Incorrect. A retry request asks for a share. It doesn't establish which group was finally selected or that the handshake succeeded."
+        - content: "After the new authenticated hybrid handshake completes and the original identity still meets policy."
+          isCorrect: true
+          explanation: "Correct. After completion, the verified fresh hybrid exchange protects subsequent application data. The original authentication must still meet policy."
+        - content: "In early data because the previous session was hybrid."
+          isCorrect: false
+          explanation: "Incorrect. Early data is protected before the new gateway share arrives. A later exchange can't change that protection."
+    - content: "Lynette's RSA-PSS signature verifies. The upload contains no ML-DSA signature. What should the intake service do?"
+      choices:
+        - content: "Treat the absence as a request to use the legacy signature policy."
+          isCorrect: false
+          explanation: "Incorrect. An omitted signature can't change the requirements in the service's trusted configuration."
+        - content: "Accept it because the upload arrived over hybrid TLS."
+          isCorrect: false
+          explanation: "Incorrect. Transport protection doesn't establish who approved the report or supply the missing signature."
+        - content: "Reject the approval because both signatures are required."
+          isCorrect: true
+          explanation: "Correct. The trusted approval policy requires both signatures on the same report. A valid RSA-PSS signature alone doesn't satisfy it."
+    - content: "An archive stores two independent wraps of one DEK. One uses traditional protection and the other uses post-quantum protection. What determines whether the DEK can be recovered?"
+      choices:
+        - content: "Both wraps must be opened because they protect the same data."
+          isCorrect: false
+          explanation: "Incorrect. Joint recovery requires a single wrap that depends on both contributions. These wraps are independent."
+        - content: "Only the post-quantum wrap matters once it exists."
+          isCorrect: false
+          explanation: "Incorrect. The traditional wrap remains usable even when a post-quantum wrap exists."
+        - content: "Either wrap yields the DEK, so the weaker route can expose the report."
+          isCorrect: true
+          explanation: "Correct. Each independent wrap releases the entire data key. The weaker route can expose the report."
+    - content: "New reports use KEK version 2. A retained backup of S-104 still needs version 1. Contoso must recover the report and verify Lynette's approval in 20 years. Which plan meets both requirements?"
+      choices:
+        - content: "Keep the signed report and its historical evidence. Remove version 1 now because all new reports use version 2."
+          isCorrect: false
+          explanation: "Incorrect. New writes use version 2, but removing version 1 would make the retained backup unreadable."
+        - content: "Keep version 1 available for authorized recovery while needed. Test the restore and verify both signatures. Preserve the signed bytes, signatures, historical trust and status evidence, approval policy and trusted timestamps. Renew evidence before it weakens."
+          isCorrect: true
+          explanation: "Correct. This preserves both recovery and historical verification. Retain each required recovery key version and renew the evidence while it's reliable."
+        - content: "Keep version 1 and test decryption. Replace the historical evidence with a timestamp when the reviewer requests the report."
+          isCorrect: false
+          explanation: "Incorrect. Successful decryption recovers the bytes, but a timestamp obtained later can't prove when the original signatures existed."
+    - content: "The gateway now negotiates hybrid exchanges with all field clients. Its outbound connection to the intake service still uses X25519 alone. What should the project lead approve?"
+      choices:
+        - content: "Public status requests only, until the second connection also meets policy."
+          isCorrect: true
+          explanation: "Correct. The public status exception permits status requests, not report submissions. Both connections must meet the report policy."
+        - content: "Report submissions, because the public-facing connection is hybrid."
+          isCorrect: false
+          explanation: "Incorrect. The first connection ends at the gateway. It doesn't protect the separate connection to the intake service."
+        - content: "Report submissions, provided that both report signatures verify."
+          isCorrect: false
+          explanation: "Incorrect. The signatures establish approval, not confidentiality on the X25519-only connection."

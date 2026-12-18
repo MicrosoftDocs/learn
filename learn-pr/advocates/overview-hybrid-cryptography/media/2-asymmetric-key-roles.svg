@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="494" viewBox="0 0 960 494" role="img" aria-labelledby="asymmetric-roles-title" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="21" fill="#20364d">
+  <title id="asymmetric-roles-title">Diagram that shows how Lynette and Contoso use public and private keys for encryption, signature verification, and key agreement.</title>
+  <rect width="960" height="494" fill="#ffffff"/>
+  <g fill="#34669f" stroke="#244e7d" stroke-width="1.5">
+    <rect x="18" y="16" width="312" height="48"/>
+    <rect x="630" y="16" width="312" height="48"/>
+  </g>
+  <g text-anchor="middle" font-size="24" font-weight="700">
+    <text x="174" y="48" fill="#ffffff">Lynette's app</text>
+    <text x="480" y="48" fill="#1f497d">Three separate uses</text>
+    <text x="786" y="48" fill="#ffffff">Contoso</text>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="18" y="82" width="312" height="90" fill="#e5f0fd" stroke="#4978ad" stroke-width="1.6"/>
+    <text x="174" y="119" font-size="23" font-weight="700" fill="#1f497d">Contoso's public key</text>
+    <text x="174" y="150">Encrypt the AES key.</text>
+    <text x="480" y="111" font-size="22" font-weight="700">RSA encryption</text>
+    <path d="M331 127H616" stroke="#354e69" stroke-width="2.5"/>
+    <path d="M629 127L613 120L616 127L613 134Z" fill="#354e69"/>
+    <text x="480" y="158">Encrypted AES key</text>
+    <rect x="630" y="82" width="312" height="90" fill="#fff1cb" stroke="#ab7927" stroke-width="1.6"/>
+    <text x="786" y="119" font-size="23" font-weight="700" fill="#794b08">Contoso's private key</text>
+    <text x="786" y="150">Decrypt the AES key.</text>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="18" y="190" width="312" height="90" fill="#fff1cb" stroke="#ab7927" stroke-width="1.6"/>
+    <text x="174" y="227" font-size="23" font-weight="700" fill="#794b08">Lynette's private key</text>
+    <text x="174" y="258">Sign report S-104.</text>
+    <text x="480" y="219" font-size="22" font-weight="700">RSA-PSS signature</text>
+    <path d="M331 235H616" stroke="#354e69" stroke-width="2.5"/>
+    <path d="M629 235L613 228L616 235L613 242Z" fill="#354e69"/>
+    <text x="480" y="266">S-104 and its signature</text>
+    <rect x="630" y="190" width="312" height="90" fill="#e5f0fd" stroke="#4978ad" stroke-width="1.6"/>
+    <text x="786" y="227" font-size="23" font-weight="700" fill="#1f497d">Lynette's public key</text>
+    <text x="786" y="258">Verify the signature.</text>
+  </g>
+
+  <g text-anchor="middle">
+    <rect x="18" y="298" width="312" height="114" fill="#e0f2f7" stroke="#36808f" stroke-width="1.6"/>
+    <text x="174" y="330">App's private key and</text>
+    <text x="174" y="360">Contoso's public share</text>
+    <text x="174" y="394" font-weight="700" fill="#195d65">Derive the shared secret.</text>
+    <text x="480" y="339" font-size="22" font-weight="700">X25519 key agreement</text>
+    <path d="M344 355H616" stroke="#354e69" stroke-width="2.5"/>
+    <path d="M331 355L347 348L344 355L347 362Z M629 355L613 348L616 355L613 362Z" fill="#354e69"/>
+    <text x="480" y="386">Public shares only</text>
+    <rect x="630" y="298" width="312" height="114" fill="#e0f2f7" stroke="#36808f" stroke-width="1.6"/>
+    <text x="786" y="330">Contoso's private key and</text>
+    <text x="786" y="360">the app's public share</text>
+    <text x="786" y="394" font-weight="700" fill="#195d65">Derive the same secret.</text>
+  </g>
+
+  <path d="M18 429H942" stroke="#9eb4c9" stroke-width="1.5"/>
+  <!-- Modern Azure: web\00049-icon-service-App-Service-Certificates.svg -->
+  <g aria-hidden="true" transform="translate(57 439.5) scale(2.5)">
+    <defs>
+      <linearGradient id="asymmetric-roles-cert" x1="9" y1="13.51" x2="9" y2="0.76" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#f78d1e"/><stop offset="0.44" stop-color="#f8911e"/>
+        <stop offset="0.85" stop-color="#f99c1d"/><stop offset="1" stop-color="#faa21d"/>
+      </linearGradient>
+    </defs>
+    <rect y="0.76" width="18" height="12.75" rx="0.6" fill="url(#asymmetric-roles-cert)"/>
+    <rect x="1.05" y="1.88" width="15.9" height="10.5" rx="0.3" fill="#fff"/>
+    <path d="M14.94,9.34a.29.29,0,0,1-.28.29H8.16a.29.29,0,0,1,0-.58h6.5a.28.28,0,0,1,.28.29 M14.94,7.54a.29.29,0,0,1-.28.29H8.16a.29.29,0,0,1,0-.58h6.5a.28.28,0,0,1,.28.29 M14.94,4.93a.28.28,0,0,1-.28.29H3.77a.29.29,0,1,1,0-.58H14.66a.28.28,0,0,1,.28.29" fill="#d15900"/>
+    <path d="M5.13,12.69a2.52,2.52,0,0,1-3.37,0l-.21,4.19a.33.33,0,0,0,.57.25l1.3-1.32,1.31,1.33a.33.33,0,0,0,.57-.24Z" fill="#b31b1b"/>
+    <ellipse cx="3.48" cy="10.54" rx="3.01" ry="3.02" fill="#e62323"/>
+    <ellipse cx="3.48" cy="10.54" rx="2.29" ry="2.29" fill="#ffb34d"/>
+  </g>
+  <text x="119" y="470" font-size="22" font-weight="700" fill="#1f497d">Public keys can be shared.</text>
+  <!-- Modern Azure: identity\00321-icon-service-Security.svg -->
+  <g aria-hidden="true" transform="translate(510 437.25) scale(2.75)">
+    <defs>
+      <linearGradient id="asymmetric-roles-shield" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0078d4"/><stop offset="0.064" stop-color="#0a7cd7"/>
+        <stop offset="0.338" stop-color="#2e8ce1"/><stop offset="0.594" stop-color="#4897e9"/>
+        <stop offset="0.822" stop-color="#589eed"/><stop offset="1" stop-color="#5ea0ef"/>
+      </linearGradient>
+    </defs>
+    <path d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#asymmetric-roles-shield)"/>
+  </g>
+  <text x="573" y="470" font-size="22" font-weight="700" fill="#794b08">Private keys must stay secret.</text>
+</svg>

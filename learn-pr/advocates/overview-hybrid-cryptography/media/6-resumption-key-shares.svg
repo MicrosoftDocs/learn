@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="456" viewBox="0 0 960 456" role="img" aria-labelledby="resumption-shares-title" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="21" text-anchor="middle" fill="#20364d">
+  <title id="resumption-shares-title">For S-104, the resumed first hop requires a PSK, a fresh X25519MLKEM768 exchange, and a verified, complete handshake with the gateway. The gateway must check its connection to intake separately.</title>
+  <rect width="960" height="456" fill="#ffffff"/>
+
+  <rect x="252" y="16" width="456" height="68" fill="#e5f0fd" stroke="#4978ad" stroke-width="1.6"/>
+  <!-- Modern Azure: identity\00321-icon-service-Security.svg -->
+  <g aria-hidden="true" transform="translate(284 23) scale(3)">
+    <defs>
+      <linearGradient id="resumption-shield" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0078d4"/><stop offset="0.064" stop-color="#0a7cd7"/>
+        <stop offset="0.338" stop-color="#2e8ce1"/><stop offset="0.594" stop-color="#4897e9"/>
+        <stop offset="0.822" stop-color="#589eed"/><stop offset="1" stop-color="#5ea0ef"/>
+      </linearGradient>
+    </defs>
+    <path d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#resumption-shield)"/>
+  </g>
+  <text x="510" y="58" font-size="24" font-weight="700" fill="#1f497d">TLS resumption with a PSK</text>
+
+  <g aria-hidden="true" fill="#354e69">
+    <path d="M480 85V119 M166 119V104H794V119" fill="none" stroke="#354e69" stroke-width="2.5"/>
+    <circle cx="480" cy="104" r="4"/>
+    <path d="M166 131l-7-15 7 3 7-3Z M480 131l-7-15 7 3 7-3Z M794 131l-7-15 7 3 7-3Z"/>
+  </g>
+
+  <g fill="#ffffff" stroke="#4978ad" stroke-width="1.6">
+    <rect x="18" y="132" width="296" height="138"/>
+    <rect x="332" y="132" width="296" height="138"/>
+    <rect x="646" y="132" width="296" height="138"/>
+  </g>
+  <g fill="#34669f" stroke="#244e7d" stroke-width="1.6">
+    <rect x="18" y="132" width="296" height="46"/>
+    <rect x="332" y="132" width="296" height="46"/>
+    <rect x="646" y="132" width="296" height="46"/>
+  </g>
+  <g fill="#ffffff" font-weight="700" font-size="23">
+    <text x="166" y="163">No server key share</text>
+    <text x="480" y="163">X25519</text>
+    <text x="794" y="163">X25519MLKEM768</text>
+  </g>
+  <text x="166" y="207">No fresh exchange</text>
+  <text x="480" y="207">Fresh traditional input only</text>
+  <text x="794" y="207">Fresh hybrid exchange</text>
+
+  <g aria-hidden="true">
+    <g fill="#f5f7fa" stroke="#8194a9" stroke-width="1.5" stroke-dasharray="5 4">
+      <rect x="30" y="220" width="118" height="36"/>
+      <rect x="156" y="220" width="146" height="36"/>
+      <rect x="470" y="220" width="146" height="36"/>
+    </g>
+    <path d="M80 238h18 M220 238h18 M534 238h18" stroke="#607489" stroke-width="2.5"/>
+  </g>
+  <g fill="#e5f0fd" stroke="#4978ad" stroke-width="1.5">
+    <rect x="344" y="220" width="118" height="36"/>
+    <rect x="658" y="220" width="118" height="36"/>
+  </g>
+  <rect x="784" y="220" width="146" height="36" fill="#e0f2f7" stroke="#36808f" stroke-width="1.5"/>
+  <g font-size="20" font-weight="700" fill="#1f497d">
+    <text x="403" y="245">X25519</text>
+    <text x="717" y="245">X25519</text>
+    <text x="857" y="245" fill="#195d65">ML-KEM-768</text>
+  </g>
+
+  <g aria-hidden="true" fill="#354e69">
+    <path d="M166 271V290H480V271 M323 290V307 M794 271V307" fill="none" stroke="#354e69" stroke-width="2.5"/>
+    <circle cx="323" cy="290" r="4"/>
+    <path d="M323 319l-7-15 7 3 7-3Z M794 319l-7-15 7 3 7-3Z"/>
+  </g>
+
+  <!-- Modern Azure: general\10800-icon-service-File.svg -->
+  <defs>
+    <linearGradient id="resumption-paper" x1="9" y1="18" x2="9" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0078d4"/><stop offset="0.817" stop-color="#5ea0ef"/>
+    </linearGradient>
+    <g id="resumption-file">
+      <path d="M10.023.134H2.362A.605.605,0,0,0,1.757.74V17.26a.605.605,0,0,0,.605.606H15.638a.605.605,0,0,0,.6-.606V6.327a.605.605,0,0,0-.6-.606H11.232a.605.605,0,0,1-.6-.605V.74A.6.6,0,0,0,10.023.134Z" fill="#fff"/>
+      <path d="M9.743.908V5.057a1.524,1.524,0,0,0,1.52,1.523h4.18V17.092H2.557V.908H9.743M10.036,0H2.264A.614.614,0,0,0,1.65.615v16.77A.614.614,0,0,0,2.264,18H15.736a.614.614,0,0,0,.614-.615V6.286a.614.614,0,0,0-.614-.614H11.263a.614.614,0,0,1-.613-.615V.615A.614.614,0,0,0,10.036,0Z" fill="url(#resumption-paper)"/>
+      <path d="M16.116,5.794,10.438.134V4.746a1.041,1.041,0,0,0,1.035,1.048Z" fill="#0078d4"/>
+      <rect x="4" y="8.196" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef"/>
+      <rect x="4" y="10.599" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef"/>
+      <rect x="4" y="13.002" width="6.302" height="1.341" rx="0.603" fill="#5ea0ef"/>
+    </g>
+  </defs>
+  <rect x="18" y="320" width="610" height="120" fill="#fde9e0" stroke="#c56e4a" stroke-width="1.6"/>
+  <use xlink:href="#resumption-file" transform="translate(198 345) scale(2)" aria-hidden="true"/>
+  <text x="345" y="371" font-size="24" font-weight="700" fill="#903c26">Withhold S-104</text>
+  <text x="323" y="407">A previous hybrid exchange doesn't count.</text>
+
+  <rect x="646" y="320" width="296" height="120" fill="#e7f4dc" stroke="#609349" stroke-width="1.6"/>
+  <use xlink:href="#resumption-file" transform="translate(700 332) scale(2)" aria-hidden="true"/>
+  <text x="838" y="358" font-size="23" font-weight="700" fill="#305c32">First hop passes</text>
+  <text x="794" y="394">after you verify and</text>
+  <text x="794" y="424">complete the handshake.</text>
+</svg>

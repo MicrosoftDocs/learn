@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="366" viewBox="0 0 960 366" role="img" aria-labelledby="break-failure-title" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="21" fill="#20364d">
+  <title id="break-failure-title">Diagram that shows when to stop a failed ML-KEM exchange and how to respond if researchers later break ML-KEM.</title>
+  <rect width="960" height="366" fill="#ffffff"/>
+  <g fill="#34669f" stroke="#244e7d" stroke-width="1.5">
+    <rect x="18" y="16" width="444" height="48"/>
+    <rect x="498" y="16" width="444" height="48"/>
+  </g>
+  <g text-anchor="middle" font-size="25" font-weight="700" fill="#ffffff">
+    <text x="240" y="48">Operation failure</text>
+    <text x="720" y="48">Algorithm break</text>
+  </g>
+  <g fill="#e5f0fd" stroke="#4978ad" stroke-width="1.6">
+    <rect x="18" y="82" width="444" height="94"/>
+    <rect x="498" y="82" width="444" height="94"/>
+  </g>
+  <!-- Modern Azure: general\10805-icon-service-Gear.svg -->
+  <g aria-hidden="true" transform="translate(39 102) scale(3)">
+    <defs>
+      <linearGradient id="break-failure-gear" x1="9" y1="297.5" x2="9" y2="280.5" gradientTransform="translate(0 -280)" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#32bedd"/><stop offset="1" stop-color="#32d4f5"/>
+      </linearGradient>
+    </defs>
+    <path d="M17.5,9.9V8l-.3-.1-2.1-.7-.5-1.3,1.1-2.2L14.3,2.3l-.3.1-1.9,1-1.3-.5L9.9.5H8L7.9.8l-.7,2-1.3.6L3.7,2.3,2.3,3.7l.1.3,1,1.9L2.9,7.2.5,8.1V10l.3.1,2.1.7.5,1.3L2.3,14.3l1.4,1.4.3-.1,1.9-1,1.3.5.9,2.3H10l.1-.3.7-2.1,1.3-.5,2.2,1.1,1.4-1.4-.1-.2-1-1.9.5-1.3Z" fill="url(#break-failure-gear)"/>
+    <path d="M12.3,6.5l-.8.7a2.911,2.911,0,0,1-.3,4.2A2.906,2.906,0,0,1,7,11.1,2.91,2.91,0,0,1,7,7.2h.1l.6.5h.1V7.6l-.2-2c0-.1-.1-.1-.2-.1l-1.9.3a.1.1,0,0,0-.1.1h0l.6.5H6v.1H6a3.976,3.976,0,1,0,6.1,5.1A3.63,3.63,0,0,0,12.3,6.5Z" fill="#fff"/>
+  </g>
+  <text x="112" y="121">The gateway can't validate</text>
+  <text x="112" y="151">the client's ML-KEM key.</text>
+  <!-- Modern Azure: general\10834-icon-service-Search.svg -->
+  <g aria-hidden="true" transform="translate(519 102) scale(3)">
+    <defs>
+      <radialGradient id="break-failure-lens" cx="10.629" cy="7.175" r="6.675" gradientUnits="userSpaceOnUse">
+        <stop offset="0.225" stop-color="#32d4f5"/><stop offset="0.59" stop-color="#32d2f2"/>
+        <stop offset="0.825" stop-color="#32caea"/><stop offset="1" stop-color="#32bedd"/>
+      </radialGradient>
+    </defs>
+    <rect x="-0.375" y="12.598" width="9.73" height="2.216" rx="1.036" transform="translate(-8.376 7.19) rotate(-45)" fill="#198ab3"/>
+    <circle cx="10.629" cy="7.175" r="6.675" fill="url(#break-failure-lens)"/>
+    <circle cx="10.615" cy="7.056" r="5.243" fill="#fff"/>
+    <path d="M5.535,8.353S6.97,1.171,13.676,2.8a5.14,5.14,0,0,0-6.186.047A5.121,5.121,0,0,0,5.535,8.353Z" fill="#c3f1ff"/>
+  </g>
+  <text x="592" y="121">Researchers break ML-KEM</text>
+  <text x="592" y="151">after a successful handshake.</text>
+
+  <g fill="#354e69">
+    <path d="M240 177V210M720 177V197M604 210V197H836V210" fill="none" stroke="#354e69" stroke-width="2.5"/>
+    <circle cx="720" cy="197" r="4"/>
+    <path d="M240 223L233 207L240 210L247 207Z M604 223L597 207L604 210L611 207Z M836 223L829 207L836 210L843 207Z"/>
+  </g>
+  <g stroke-width="1.6">
+    <rect x="18" y="224" width="444" height="126" fill="#fde9e0" stroke="#c56e4a"/>
+    <rect x="498" y="224" width="212" height="126" fill="#fff1cb" stroke="#ab7927"/>
+    <rect x="730" y="224" width="212" height="126" fill="#e0f2f7" stroke="#36808f"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="240" y="267" font-size="25" font-weight="700" fill="#903c26">Stop the handshake</text>
+    <text x="240" y="301">Don't send S-104 or switch</text>
+    <text x="240" y="330">to X25519 alone.</text>
+    <text x="604" y="253" font-size="22" font-weight="700" fill="#704608">Past traffic</text>
+    <text x="604" y="284">Assess the risk.</text>
+    <text x="604" y="311">X25519 may still</text>
+    <text x="604" y="338">protect it.</text>
+    <text x="836" y="253" font-size="22" font-weight="700" fill="#195d65">New connections</text>
+    <text x="836" y="284">Use an approved</text>
+    <text x="836" y="311">replacement</text>
+    <text x="836" y="338">for ML-KEM.</text>
+  </g>
+</svg>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="412" viewBox="0 0 960 412" role="img" aria-labelledby="key-designs-title" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="21" fill="#20364d">
+  <title id="key-designs-title">Diagram that shows when to use traditional, PQ/T hybrid, or post-quantum key establishment and the trade-offs of each.</title>
+  <rect width="960" height="412" fill="#ffffff"/>
+  <g stroke="#244e7d" stroke-width="1.5" fill="#34669f">
+    <rect x="18" y="16" width="294" height="48"/>
+    <rect x="333" y="16" width="294" height="48"/>
+    <rect x="648" y="16" width="294" height="48"/>
+  </g>
+  <g text-anchor="middle" fill="#ffffff" font-weight="700" font-size="25">
+    <text x="165" y="48">Traditional only</text>
+    <text x="480" y="48">PQ/T hybrid</text>
+    <text x="795" y="48">PQC only</text>
+  </g>
+  <path d="M322.5 82V396M637.5 82V396" stroke="#c1d0df" stroke-width="1.5" fill="none"/>
+  <g stroke="#4978ad" stroke-width="1.6" fill="#e5f0fd">
+    <rect x="96" y="83" width="138" height="46"/>
+    <rect x="489" y="83" width="138" height="46"/>
+  </g>
+  <g stroke="#36808f" stroke-width="1.6" fill="#e0f2f7">
+    <rect x="333" y="83" width="138" height="46"/>
+    <rect x="726" y="83" width="138" height="46"/>
+  </g>
+  <g text-anchor="middle" font-weight="700" font-size="23">
+    <text x="165" y="114" fill="#1f497d">X25519</text>
+    <text x="402" y="114" fill="#195d65">ML-KEM</text>
+    <text x="558" y="114" fill="#1f497d">X25519</text>
+    <text x="795" y="114" fill="#195d65">ML-KEM</text>
+  </g>
+  <g fill="#354e69">
+    <path d="M165 130V163M402 130V147H558V130M480 147V163M795 130V163" stroke="#354e69" stroke-width="2.5" fill="none"/>
+    <circle cx="480" cy="147" r="4"/>
+    <path d="M165 175L158 160L165 163L172 160Z M480 175L473 160L480 163L487 160Z M795 175L788 160L795 163L802 160Z"/>
+  </g>
+  <!-- Modern Azure: intune\10332-icon-service-Devices.svg -->
+  <g aria-hidden="true" transform="translate(138 182) scale(3)">
+    <defs>
+      <linearGradient id="design-screen" x1="8.34" y1="11.96" x2="8.34" y2="1.86" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#d2ebff"/><stop offset="1" stop-color="#f0fffd"/>
+      </linearGradient>
+      <linearGradient id="design-device" x1="14.15" y1="20.41" x2="14.15" y2="2.34" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0078d4"/><stop offset="0.17" stop-color="#1c84dc"/><stop offset="0.38" stop-color="#3990e4"/>
+        <stop offset="0.59" stop-color="#4d99ea"/><stop offset="0.8" stop-color="#5a9eee"/><stop offset="1" stop-color="#5ea0ef"/>
+      </linearGradient>
+      <linearGradient id="design-phone" x1="14.15" y1="15.53" x2="14.15" y2="5.2" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#d2ebff"/><stop offset="1" stop-color="#f0fffd"/>
+      </linearGradient>
+    </defs>
+    <rect y="1.03" width="16.68" height="11.87" rx="0.6" fill="#0078d4"/>
+    <rect x="0.97" y="1.86" width="14.74" height="10.1" rx="0.3" opacity="0.9" fill="url(#design-screen)"/>
+    <rect x="10.3" y="4.12" width="7.7" height="12.85" rx="0.3" fill="url(#design-device)"/>
+    <rect x="13.27" y="4.55" width="1.77" height="0.24" rx="0.11" fill="#f2f2f2"/>
+    <rect x="11.03" y="5.2" width="6.25" height="10.33" rx="0.14" opacity="0.9" fill="url(#design-phone)"/>
+    <rect x="7.48" y="1.4" width="1.77" height="0.24" rx="0.11" fill="#f2f2f2"/>
+    <rect x="13.72" y="15.96" width="0.86" height="0.73" rx="0.2" fill="#f2f2f2"/>
+  </g>
+  <!-- Modern Azure: identity\00321-icon-service-Security.svg -->
+  <g aria-hidden="true" transform="translate(450.75 179.75) scale(3.25)">
+    <defs>
+      <linearGradient id="design-shield" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0078d4"/><stop offset="0.064" stop-color="#0a7cd7"/><stop offset="0.338" stop-color="#2e8ce1"/>
+        <stop offset="0.594" stop-color="#4897e9"/><stop offset="0.822" stop-color="#589eed"/><stop offset="1" stop-color="#5ea0ef"/>
+      </linearGradient>
+    </defs>
+    <path d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#design-shield)"/>
+  </g>
+  <!-- Modern Azure: web\00049-icon-service-App-Service-Certificates.svg -->
+  <g aria-hidden="true" transform="translate(768 182) scale(3)">
+    <defs>
+      <linearGradient id="design-approval" x1="9" y1="13.51" x2="9" y2="0.76" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#f78d1e"/><stop offset="0.44" stop-color="#f8911e"/>
+        <stop offset="0.85" stop-color="#f99c1d"/><stop offset="1" stop-color="#faa21d"/>
+      </linearGradient>
+    </defs>
+    <rect y="0.76" width="18" height="12.75" rx="0.6" fill="url(#design-approval)"/>
+    <rect x="1.05" y="1.88" width="15.9" height="10.5" rx="0.3" fill="#fff"/>
+    <path d="M14.94,9.34a.29.29,0,0,1-.28.29H8.16a.29.29,0,0,1,0-.58h6.5a.28.28,0,0,1,.28.29 M14.94,7.54a.29.29,0,0,1-.28.29H8.16a.29.29,0,0,1,0-.58h6.5a.28.28,0,0,1,.28.29 M14.94,4.93a.28.28,0,0,1-.28.29H3.77a.29.29,0,1,1,0-.58H14.66a.28.28,0,0,1,.28.29" fill="#d15900"/>
+    <path d="M5.13,12.69a2.52,2.52,0,0,1-3.37,0l-.21,4.19a.33.33,0,0,0,.57.25l1.3-1.32,1.31,1.33a.33.33,0,0,0,.57-.24Z" fill="#b31b1b"/>
+    <ellipse cx="3.48" cy="10.54" rx="3.01" ry="3.02" fill="#e62323"/>
+    <ellipse cx="3.48" cy="10.54" rx="2.29" ry="2.29" fill="#ffb34d"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="165" y="264">Older clients need brief</text>
+    <text x="165" y="292">access to low-risk data.</text>
+    <text x="480" y="264">One component can protect</text>
+    <text x="480" y="292">the secret if the other breaks.</text>
+    <text x="795" y="264">All peers support the</text>
+    <text x="795" y="292">approved PQC scheme.</text>
+  </g>
+  <g fill="#fff1cb" stroke="#ab7927" stroke-width="1.5">
+    <rect x="18" y="312" width="294" height="84"/>
+    <rect x="333" y="312" width="294" height="84"/>
+    <rect x="648" y="312" width="294" height="84"/>
+  </g>
+  <g text-anchor="middle" fill="#704608" font-weight="700" font-size="20">
+    <text x="165" y="347">No post-quantum</text>
+    <text x="165" y="375">protection.</text>
+    <text x="480" y="347">Both peers must handle</text>
+    <text x="480" y="375">more data and new errors.</text>
+    <text x="795" y="347">No traditional protection</text>
+    <text x="795" y="375">if ML-KEM breaks.</text>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+### YamlMime:Module
+uid: learn.devrel.overview-hybrid-cryptography
+metadata:
+  title: Overview of Hybrid Cryptography
+  description: Learn how traditional and post-quantum algorithms protect shared secrets and signed reports. Assess TLS connections and plan long-term archive protection.
+  ms.date: 12/15/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: module-standard-concept-based
+  ms.service: security
+  ai-usage: ai-assisted
+title: Overview of hybrid cryptography
+summary: |
+  In **post-quantum/traditional (PQ/T) hybrid cryptography**, at least one traditional and one post-quantum asymmetric algorithm contribute to the same cryptographic operation. This module covers two examples: establishing one shared secret and requiring both signatures for one report approval.
+
+  Someone can record encrypted traffic today and try to recover it later. In a well-designed hybrid exchange, a secure post-quantum contribution can still protect the recorded traffic if the traditional exchange becomes insecure.
+abstract: |
+  After completing this module, you'll be able to:
+
+  - Classify a design by the algorithms that contribute to each operation.
+  - Trace the two secrets into Transport Layer Security (TLS) key derivation.
+  - Explain what remains protected after a component breaks and when a failed operation must stop the exchange.
+  - Use full and resumed TLS handshake results to decide when a connection meets policy.
+  - Choose separate controls for transport, server identity, report approval and archive recovery.
+  - Prioritize migration and identify the evidence needed to retire a key or algorithm.
+prerequisites: |
+  You should be familiar with public keys, symmetric encryption, digital signatures, certificates and TLS. You don't need prior experience with post-quantum cryptography.
+
+  To run the optional C# examples, use a .NET 10 console application. The ML-KEM example also requires a supported cryptographic provider.
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+  - intermediate
+roles:
+  - developer
+  - security-engineer
+  - solution-architect
+products:
+  - dotnet
+subjects:
+  - security
+units:
+  - learn.devrel.overview-hybrid-cryptography.introduction
+  - learn.devrel.overview-hybrid-cryptography.hybrid-cryptographic-design
+  - learn.devrel.overview-hybrid-cryptography.compare-key-establishment-methods
+  - learn.devrel.overview-hybrid-cryptography.explain-hybrid-security-guarantee
+  - learn.devrel.overview-hybrid-cryptography.trace-hybrid-handshake
+  - learn.devrel.overview-hybrid-cryptography.identify-negotiated-protection
+  - learn.devrel.overview-hybrid-cryptography.evaluate-hybrid-signature-trust
+  - learn.devrel.overview-hybrid-cryptography.follow-report-beyond-transport
+  - learn.devrel.overview-hybrid-cryptography.choose-migration-policy
+  - learn.devrel.overview-hybrid-cryptography.knowledge-check
+  - learn.devrel.overview-hybrid-cryptography.summary
+badge:
+  uid: learn.devrel.overview-hybrid-cryptography.badge

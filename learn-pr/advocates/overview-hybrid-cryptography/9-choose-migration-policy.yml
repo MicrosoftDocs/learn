@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.overview-hybrid-cryptography.choose-migration-policy
+metadata:
+  title: "Choose a Migration Policy"
+  description: "Inventory cryptographic dependencies, set migration priorities and determine when an old recovery key can be retired."
+  ms.date: 12/15/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Choose a migration policy"
+durationInMinutes: 20
+content: |
+  [!include[](includes/9-choose-migration-policy.md)]

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="448" viewBox="0 0 960 448" role="img" aria-labelledby="rsa-modulus-title" font-family="Calibri, Segoe UI, Arial, sans-serif" fill="#20364d">
+  <title id="rsa-modulus-title">Diagram that shows how RSA multiplies the primes 17 and 23 to form the example modulus 391, shown as 17 rows of 23 dots.</title>
+  <rect width="960" height="448" fill="#ffffff"/>
+  <defs>
+    <!-- Modern Azure: identity\00321-icon-service-Security.svg -->
+    <linearGradient id="rsa-modulus-blue" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0078d4"/><stop offset="0.064" stop-color="#0a7cd7"/>
+      <stop offset="0.338" stop-color="#2e8ce1"/><stop offset="0.594" stop-color="#4897e9"/>
+      <stop offset="0.822" stop-color="#589eed"/><stop offset="1" stop-color="#5ea0ef"/>
+    </linearGradient>
+    <path id="rsa-modulus-shield" d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#rsa-modulus-blue)"/>
+    <g id="rsa-modulus-row">
+      <circle cx="0" cy="0" r="4.2" fill="#00736e"/>
+      <circle cx="12" cy="0" r="4"/><circle cx="24" cy="0" r="4"/>
+      <circle cx="36" cy="0" r="4"/><circle cx="48" cy="0" r="4"/>
+      <circle cx="60" cy="0" r="4"/><circle cx="72" cy="0" r="4"/>
+      <circle cx="84" cy="0" r="4"/><circle cx="96" cy="0" r="4"/>
+      <circle cx="108" cy="0" r="4"/><circle cx="120" cy="0" r="4"/>
+      <circle cx="132" cy="0" r="4"/><circle cx="144" cy="0" r="4"/>
+      <circle cx="156" cy="0" r="4"/><circle cx="168" cy="0" r="4"/>
+      <circle cx="180" cy="0" r="4"/><circle cx="192" cy="0" r="4"/>
+      <circle cx="204" cy="0" r="4"/><circle cx="216" cy="0" r="4"/>
+      <circle cx="228" cy="0" r="4"/><circle cx="240" cy="0" r="4"/>
+      <circle cx="252" cy="0" r="4"/><circle cx="264" cy="0" r="4"/>
+    </g>
+  </defs>
+  <g fill="#34669f" stroke="#244e7d" stroke-width="1.5">
+    <rect x="18" y="16" width="504" height="48"/>
+    <rect x="544" y="16" width="398" height="48"/>
+  </g>
+  <g text-anchor="middle" font-size="25" font-weight="700" fill="#ffffff">
+    <text x="270" y="48">How RSA forms the modulus</text>
+    <text x="743" y="48">A small factoring example</text>
+  </g>
+  <g fill="#fff1cb" stroke="#ab7927" stroke-width="1.6">
+    <rect x="18" y="86" width="240" height="100"/>
+    <rect x="282" y="86" width="240" height="100"/>
+  </g>
+  <g text-anchor="middle" font-size="22" font-weight="700" fill="#794b08">
+    <text x="138" y="120">First secret prime</text>
+    <text x="402" y="120">Second secret prime</text>
+  </g>
+  <g aria-hidden="true">
+    <use xlink:href="#rsa-modulus-shield" transform="translate(72 134) scale(2.2)"/>
+    <use xlink:href="#rsa-modulus-shield" transform="translate(336 134) scale(2.2)"/>
+  </g>
+  <g font-size="26" font-weight="700" fill="#794b08">
+    <text x="122" y="163">p = 17</text>
+    <text x="386" y="163">q = 23</text>
+  </g>
+  <path d="M138 187V213H402V187M270 213V236" stroke="#354e69" stroke-width="2.5" fill="none"/>
+  <circle cx="270" cy="213" r="4.5" fill="#354e69"/>
+  <path d="M270 249L263 233L270 236L277 233Z" fill="#354e69"/>
+  <rect x="60" y="250" width="420" height="88" fill="#e0f2f7" stroke="#36808f" stroke-width="1.65"/>
+  <g text-anchor="middle">
+    <text x="270" y="280" font-size="23" font-weight="700" fill="#195d65">Public modulus</text>
+    <text x="270" y="316" font-size="26" font-weight="700" fill="#00655f">n = 17 &#215; 23 = 391</text>
+    <text x="270" y="372" font-size="21">The public key includes n, not p or q.</text>
+  </g>
+
+  <g text-anchor="middle" font-weight="700" font-size="22">
+    <text x="772" y="98" fill="#125995">23 columns</text>
+    <text x="578" y="228" fill="#00655f">17</text>
+    <text x="578" y="256" fill="#00655f">rows</text>
+  </g>
+  <g fill="none" stroke-width="2">
+    <path d="M635 121V112H909V121" stroke="#125995"/>
+    <path d="M624 133H615V335H624" stroke="#00736e"/>
+  </g>
+  <g transform="translate(640 138)" fill="#7895b0" aria-hidden="true">
+    <use xlink:href="#rsa-modulus-row" y="0" fill="#1265ad"/>
+    <use xlink:href="#rsa-modulus-row" y="12"/>
+    <use xlink:href="#rsa-modulus-row" y="24"/>
+    <use xlink:href="#rsa-modulus-row" y="36"/>
+    <use xlink:href="#rsa-modulus-row" y="48"/>
+    <use xlink:href="#rsa-modulus-row" y="60"/>
+    <use xlink:href="#rsa-modulus-row" y="72"/>
+    <use xlink:href="#rsa-modulus-row" y="84"/>
+    <use xlink:href="#rsa-modulus-row" y="96"/>
+    <use xlink:href="#rsa-modulus-row" y="108"/>
+    <use xlink:href="#rsa-modulus-row" y="120"/>
+    <use xlink:href="#rsa-modulus-row" y="132"/>
+    <use xlink:href="#rsa-modulus-row" y="144"/>
+    <use xlink:href="#rsa-modulus-row" y="156"/>
+    <use xlink:href="#rsa-modulus-row" y="168"/>
+    <use xlink:href="#rsa-modulus-row" y="180"/>
+    <use xlink:href="#rsa-modulus-row" y="192"/>
+  </g>
+  <text x="743" y="372" text-anchor="middle" font-size="21">391 dots in 17 rows of 23.</text>
+  <path d="M18 399H942" stroke="#9eb4c9" stroke-width="1.5"/>
+  <text x="480" y="431" text-anchor="middle" font-size="22" font-weight="700" fill="#1f497d">At real RSA key sizes, finding the two primes from n is hard for classical computers.</text>
+</svg>

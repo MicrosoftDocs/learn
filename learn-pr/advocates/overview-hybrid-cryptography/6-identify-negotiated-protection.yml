@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.overview-hybrid-cryptography.identify-negotiated-protection
+metadata:
+  title: "Determine What a Connection Negotiated"
+  description: "Evaluate full and resumed TLS connections against a hybrid requirement and decide whether a report can travel as early data."
+  ms.date: 12/15/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Determine what a connection negotiated"
+durationInMinutes: 20
+content: |
+  [!include[](includes/6-identify-negotiated-protection.md)]

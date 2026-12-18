@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.overview-hybrid-cryptography.summary
+metadata:
+  title: "Summary"
+  description: "Review the protection required for each connection, report approval and archive recovery, and find the supporting specifications."
+  ms.date: 12/15/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Summary"
+durationInMinutes: 5
+content: |
+  [!include[](includes/11-summary.md)]

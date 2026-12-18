@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="254" viewBox="0 0 960 254" role="img" aria-labelledby="traditional-calc-title" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="21" fill="#20364d">
+  <title id="traditional-calc-title">Diagram that shows how two primes produce an RSA modulus and a private number times a base point gives a public curve point.</title>
+  <rect width="960" height="254" fill="#ffffff"/>
+  <defs>
+    <!-- Modern Azure: identity\00321-icon-service-Security.svg -->
+    <linearGradient id="traditional-calc-blue" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0078d4"/><stop offset="0.064" stop-color="#0a7cd7"/>
+      <stop offset="0.338" stop-color="#2e8ce1"/><stop offset="0.594" stop-color="#4897e9"/>
+      <stop offset="0.822" stop-color="#589eed"/><stop offset="1" stop-color="#5ea0ef"/>
+    </linearGradient>
+    <path id="traditional-calc-shield" d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#traditional-calc-blue)"/>
+  </defs>
+  <g fill="#34669f" stroke="#244e7d" stroke-width="1.6">
+    <rect x="18" y="16" width="168" height="82"/>
+    <rect x="18" y="116" width="168" height="82"/>
+  </g>
+  <g text-anchor="middle" fill="#ffffff" font-size="23" font-weight="700">
+    <text x="102" y="65">RSA</text>
+    <text x="102" y="165">Elliptic curve</text>
+  </g>
+  <g fill="#fff1cb" stroke="#ab7927" stroke-width="1.6">
+    <rect x="202" y="16" width="264" height="82"/>
+    <rect x="202" y="116" width="264" height="82"/>
+  </g>
+  <g aria-hidden="true">
+    <use xlink:href="#traditional-calc-shield" transform="translate(216 34.5) scale(2.5)"/>
+    <use xlink:href="#traditional-calc-shield" transform="translate(216 134.5) scale(2.5)"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="360" y="48" fill="#794b08" font-weight="700">Private primes</text>
+    <text x="360" y="79">p = 17, q = 23</text>
+    <text x="360" y="148" fill="#794b08" font-weight="700">Private number</text>
+    <text x="360" y="179">k = 11</text>
+  </g>
+  <g stroke="#354e69" stroke-width="2.5">
+    <path d="M467 70H679M467 170H679"/>
+  </g>
+  <path fill="#354e69" d="M691 70L675 63L678 70L675 77Z M691 170L675 163L678 170L675 177Z"/>
+  <g text-anchor="middle" font-weight="700" fill="#354e69">
+    <text x="579" y="53">Multiply p by q</text>
+    <text x="579" y="153">Add 11 copies of G</text>
+  </g>
+  <g fill="#e0f2f7" stroke="#36808f" stroke-width="1.6">
+    <rect x="692" y="16" width="250" height="82"/>
+    <rect x="692" y="116" width="250" height="82"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="817" y="48" fill="#195d65" font-weight="700">Public modulus</text>
+    <text x="817" y="79" font-size="23">n = 391</text>
+    <text x="817" y="148" fill="#195d65" font-weight="700">Public point</text>
+    <text x="817" y="179" font-size="23">Q = (13, 10)</text>
+    <text x="480" y="235" fill="#1f497d">Here, G = (5, 1) on the earlier example curve. X25519 uses a much larger curve.</text>
+  </g>
+</svg>
