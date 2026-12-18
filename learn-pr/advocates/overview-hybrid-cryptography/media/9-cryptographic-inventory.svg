@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="536" viewBox="0 0 960 536" role="img" aria-labelledby="inventory-title" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="21" text-anchor="middle" fill="#20364d">
+  <title id="inventory-title">Diagram that shows S-104's two TLS connections, the X25519-only link to intake, and the checks for approval and archive recovery.</title>
+  <rect width="960" height="536" fill="#ffffff"/>
+  <text x="480" y="42" font-size="27" font-weight="700" fill="#1f497d">Keep S-104 private, verifiable, and recoverable for 20 years</text>
+
+  <!-- Modern Azure: intune\10332-icon-service-Devices.svg -->
+  <g aria-hidden="true" transform="translate(98 112) scale(4) translate(-9 -9)">
+    <defs>
+    <linearGradient id="inv-10332-1" x1="8.34" y1="11.96" x2="8.34" y2="1.86" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#d2ebff" />
+    <stop offset="1" stop-color="#f0fffd" />
+    </linearGradient>
+    <linearGradient id="inv-10332-2" x1="14.15" y1="20.41" x2="14.15" y2="2.34" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#0078d4" />
+    <stop offset="0.17" stop-color="#1c84dc" />
+    <stop offset="0.38" stop-color="#3990e4" />
+    <stop offset="0.59" stop-color="#4d99ea" />
+    <stop offset="0.8" stop-color="#5a9eee" />
+    <stop offset="1" stop-color="#5ea0ef" />
+    </linearGradient>
+    <linearGradient id="inv-10332-3" x1="14.15" y1="15.53" x2="14.15" y2="5.2" href="#inv-10332-1" />
+    </defs>
+    <rect y="1.03" width="16.68" height="11.87" rx="0.6" fill="#0078d4" />
+    <rect x="0.97" y="1.86" width="14.74" height="10.1" rx="0.3" opacity="0.9" fill="url(#inv-10332-1)" />
+    <rect x="10.3" y="4.12" width="7.7" height="12.85" rx="0.3" fill="url(#inv-10332-2)" />
+    <rect x="13.27" y="4.55" width="1.77" height="0.24" rx="0.11" fill="#f2f2f2" />
+    <rect x="11.03" y="5.2" width="6.25" height="10.33" rx="0.14" opacity="0.9" fill="url(#inv-10332-3)" />
+    <rect x="7.48" y="1.4" width="1.77" height="0.24" rx="0.11" fill="#f2f2f2" />
+    <rect x="13.72" y="15.96" width="0.86" height="0.73" rx="0.2" fill="#f2f2f2" />
+  </g>
+  <!-- Modern Azure: networking\10076-icon-service-Application-Gateways.svg -->
+  <g aria-hidden="true" transform="translate(480 112) scale(4) translate(-9 -9)">
+    <defs>
+    <linearGradient id="inv-10076-1" x1="9" y1="19.25" x2="9" y2="-0.46" gradientTransform="translate(9 -3.73) rotate(45)" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#5e9624" />
+    <stop offset="0.55" stop-color="#6dad2a" />
+    <stop offset="1" stop-color="#76bc2d" />
+    </linearGradient>
+    <linearGradient id="inv-10076-2" x1="7.54" y1="6.44" x2="7.53" y2="5.18" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#ccc" />
+    <stop offset="0.12" stop-color="#d7d7d7" />
+    <stop offset="0.42" stop-color="#ebebeb" />
+    <stop offset="0.72" stop-color="#f8f8f8" />
+    <stop offset="1" stop-color="#fcfcfc" />
+    </linearGradient>
+    <linearGradient id="inv-10076-3" x1="9.36" y1="7.69" x2="9.36" y2="6.57" href="#inv-10076-2" />
+    </defs>
+    <rect x="2.82" y="2.82" width="12.35" height="12.35" rx="0.57" transform="translate(-3.73 9) rotate(-45)" fill="url(#inv-10076-1)" />
+    <g>
+    <path d="M10.89,10.51h2.84a.11.11,0,0,0,.1-.11V7.57a.1.1,0,0,0-.18-.07l-.78.78,0,.05a.1.1,0,0,1-.14,0L9.26,4.91a.1.1,0,0,0-.14,0l-.88.88a.11.11,0,0,0,0,.15l3.41,3.41a.11.11,0,0,1,0,.15l-.05.05-.78.78A.11.11,0,0,0,10.89,10.51Z" fill="#fff" />
+    <path d="M6.92,10.51H4.08A.11.11,0,0,1,4,10.4V7.57a.1.1,0,0,1,.17-.07l.79.78,0,.05a.1.1,0,0,0,.14,0L8.55,4.91a.1.1,0,0,1,.14,0l.88.88a.11.11,0,0,1,0,.15L6.16,9.35a.11.11,0,0,0,0,.15l0,.05.78.78A.11.11,0,0,1,6.92,10.51Z" fill="#fff" />
+    <path d="M6.82,13.07l2,2a.1.1,0,0,0,.14,0l2-2a.1.1,0,0,0-.07-.17H9.72a.11.11,0,0,1-.1-.1V8a.1.1,0,0,0-.1-.11H8.28A.11.11,0,0,0,8.17,8V12.8a.1.1,0,0,1-.1.1H6.89A.1.1,0,0,0,6.82,13.07Z" fill="#fff" />
+    </g>
+    <path id="inv-10076-4" d="M10.65,7.78A2.71,2.71,0,0,1,7.33,3.5l0,0a2.71,2.71,0,0,1,3.29,4.3" fill="#0078d4" />
+    <circle cx="7.53" cy="5.55" r="0.87" fill="url(#inv-10076-2)" />
+    <g>
+    <path d="M6.67,7l.19.3L7,7.5a5.94,5.94,0,0,1,.34-1.1.85.85,0,0,1-.45-.23A6.71,6.71,0,0,0,6.67,7Z" fill="#f2f2f2" opacity="0.55" />
+    <path d="M7.24,4.73A4,4,0,0,1,7,3.8a2.48,2.48,0,0,0-.34.46A3.51,3.51,0,0,0,6.86,5,1,1,0,0,1,7.24,4.73Z" fill="#f2f2f2" opacity="0.55" />
+    <path d="M8.17,6.14a.87.87,0,0,1-.48.26,4.62,4.62,0,0,0,.46.41,4.14,4.14,0,0,0,.65.39V7.13A.53.53,0,0,1,9,6.73,3.6,3.6,0,0,1,8.17,6.14Z" fill="#f2f2f2" opacity="0.55" />
+    <path d="M10.79,7.2a4.14,4.14,0,0,1-.87-.1v0a.55.55,0,0,1-.16.39,3.84,3.84,0,0,0,1.08.08,2.93,2.93,0,0,0,.37-.42Z" fill="#f2f2f2" opacity="0.55" />
+    </g>
+    <circle cx="9.36" cy="7.13" r="0.56" fill="url(#inv-10076-3)" />
+    <circle cx="10.64" cy="5.74" r="0.6" fill="#f2f2f2" />
+    <g>
+    <path d="M9.21,4.42A4.29,4.29,0,0,1,11.09,4a2.24,2.24,0,0,0-.47-.45,4.5,4.5,0,0,0-1.49.35c-.1,0-.19.11-.29.16h0a5.85,5.85,0,0,1-.63-.93l-.34.13a5.35,5.35,0,0,0,.65,1,3.92,3.92,0,0,0-.67.55.87.87,0,0,1,.43.35,3.29,3.29,0,0,1,.61-.48,9.16,9.16,0,0,0,1.17,1,.57.57,0,0,1,.2-.32A8.44,8.44,0,0,1,9.21,4.42Z" fill="#f2f2f2" opacity="0.55" />
+    <path d="M11.55,6.09h0l-.1,0h0l-.08,0h0l-.1-.06a.61.61,0,0,1-.2.3l.12.07h0l.11.06h0l.28.14h0a3.58,3.58,0,0,0,.09-.35Z" fill="#f2f2f2" opacity="0.55" />
+    </g>
+    <circle cx="7.53" cy="5.55" r="0.87" fill="#f2f2f2" />
+    <circle cx="9.36" cy="7.13" r="0.56" fill="#f2f2f2" />
+  </g>
+  <!-- Modern Azure: web\10035-icon-service-App-Services.svg -->
+  <g aria-hidden="true" transform="translate(862 112) scale(4) translate(-9 -9)">
+    <defs>
+    <radialGradient id="inv-10035-1" cx="13428.81" cy="3518.86" r="56.67" gradientTransform="translate(-2005.33 -518.83) scale(0.15)" gradientUnits="userSpaceOnUse">
+    <stop offset="0.18" stop-color="#5ea0ef" />
+    <stop offset="1" stop-color="#0078d4" />
+    </radialGradient>
+    <linearGradient id="inv-10035-2" x1="4.4" y1="11.48" x2="4.37" y2="7.53" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#ccc" />
+    <stop offset="1" stop-color="#fcfcfc" />
+    </linearGradient>
+    <linearGradient id="inv-10035-3" x1="10.13" y1="15.45" x2="10.13" y2="11.9" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#ccc" />
+    <stop offset="1" stop-color="#fcfcfc" />
+    </linearGradient>
+    <linearGradient id="inv-10035-4" x1="14.18" y1="11.15" x2="14.18" y2="7.38" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#ccc" />
+    <stop offset="1" stop-color="#fcfcfc" />
+    </linearGradient>
+    </defs>
+    <path id="inv-10035-5" d="M14.21,15.72A8.5,8.5,0,0,1,3.79,2.28l.09-.06a8.5,8.5,0,0,1,10.33,13.5" fill="url(#inv-10035-1)" />
+    <path d="M6.69,7.23A13,13,0,0,1,15.6,3.65a8.47,8.47,0,0,0-1.49-1.44,14.34,14.34,0,0,0-4.69,1.1A12.54,12.54,0,0,0,5.34,6.13,2.76,2.76,0,0,1,6.69,7.23Z" fill="#fff" opacity="0.6" />
+    <path d="M2.48,10.65a17.86,17.86,0,0,0-.83,2.62,7.82,7.82,0,0,0,.62.92c.18.23.35.44.55.65A17.94,17.94,0,0,1,3.9,11.37,2.76,2.76,0,0,1,2.48,10.65Z" fill="#fff" opacity="0.6" />
+    <path d="M3.46,6.11a12,12,0,0,1-.69-2.94,8.15,8.15,0,0,0-1.1,1.45A12.69,12.69,0,0,0,2.24,7,2.69,2.69,0,0,1,3.46,6.11Z" fill="#f2f2f2" opacity="0.55" />
+    <circle cx="4.38" cy="8.68" r="2.73" fill="url(#inv-10035-2)" />
+    <path d="M8.36,13.67A1.77,1.77,0,0,1,8.9,12.4a11.88,11.88,0,0,1-2.53-1.86,2.74,2.74,0,0,1-1.49.83,13.1,13.1,0,0,0,1.45,1.28A12.12,12.12,0,0,0,8.38,13.9,1.79,1.79,0,0,1,8.36,13.67Z" fill="#f2f2f2" opacity="0.55" />
+    <path d="M14.66,13.88a12,12,0,0,1-2.76-.32.41.41,0,0,1,0,.11,1.75,1.75,0,0,1-.51,1.24,13.69,13.69,0,0,0,3.42.24A8.21,8.21,0,0,0,16,13.81,11.5,11.5,0,0,1,14.66,13.88Z" fill="#f2f2f2" opacity="0.55" />
+    <circle cx="10.13" cy="13.67" r="1.78" fill="url(#inv-10035-3)" />
+    <path d="M12.32,8.93a1.83,1.83,0,0,1,.61-1A25.5,25.5,0,0,1,8.47,3.79a16.91,16.91,0,0,1-2-2.92,7.64,7.64,0,0,0-1.09.42A18.14,18.14,0,0,0,7.53,4.47,26.44,26.44,0,0,0,12.32,8.93Z" fill="#f2f2f2" opacity="0.7" />
+    <circle cx="14.18" cy="9.27" r="1.89" fill="url(#inv-10035-4)" />
+    <path d="M17.35,10.54,17,10.37l0,0-.3-.16-.06,0L16.38,10l-.07,0L16,9.8a1.76,1.76,0,0,1-.64.92c.12.08.25.15.38.22l.08.05.35.19,0,0,.86.45h0a8.63,8.63,0,0,0,.29-1.11Z" fill="#f2f2f2" opacity="0.55" />
+    <circle cx="4.38" cy="8.68" r="2.73" fill="url(#inv-10035-2)" />
+    <circle cx="10.13" cy="13.67" r="1.78" fill="url(#inv-10035-3)" />
+  </g>
+  <g font-weight="700" font-size="23" fill="#1f497d">
+    <text x="98" y="181">Field client</text>
+    <text x="480" y="181">Gateway</text>
+    <text x="862" y="181">Intake service</text>
+  </g>
+
+  <g fill="#1f497d">
+    <text x="289" y="94">TLS connection 1</text>
+    <path d="M150 112H414" stroke="#34669f" stroke-width="3"/>
+    <path d="M430 112l-19-8 4 8-4 8Z" fill="#34669f"/>
+    <text x="289" y="149" font-size="23" font-weight="700">Hybrid or X25519</text>
+  </g>
+  <g fill="#903c26">
+    <text x="671" y="94">TLS connection 2</text>
+    <path d="M530 112H796" stroke="#ac502d" stroke-width="3"/>
+    <path d="M812 112l-19-8 4 8-4 8Z" fill="#ac502d"/>
+    <text x="671" y="149" font-size="23" font-weight="700">X25519 only</text>
+  </g>
+
+  <rect x="18" y="206" width="452" height="120" fill="#e5f0fd" stroke="#4978ad" stroke-width="1.6"/>
+  <text x="244" y="240" font-size="24" font-weight="700" fill="#1f497d">1. Client to gateway</text>
+  <text x="244" y="274">Record the group, RSA authentication,</text>
+  <text x="244" y="306">handshake completion, and send time.</text>
+
+  <rect x="490" y="206" width="452" height="120" fill="#fde9e0" stroke="#c56e4a" stroke-width="1.6"/>
+  <text x="716" y="240" font-size="24" font-weight="700" fill="#903c26">2. Gateway to intake service</text>
+  <text x="716" y="274">Record a separate TLS result for</text>
+  <text x="716" y="306">the intake service's name.</text>
+
+  <rect x="18" y="344" width="452" height="176" fill="#e0f2f7" stroke="#36808f" stroke-width="1.6"/>
+  <!-- Modern Azure: general\10800-icon-service-File.svg -->
+  <g aria-hidden="true" transform="translate(125 378) scale(2.5) translate(-9 -9)">
+    <defs>
+    <linearGradient id="inv-10800-1" x1="9" y1="18" x2="9" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#0078d4" />
+    <stop offset="0.817" stop-color="#5ea0ef" />
+    </linearGradient>
+    </defs>
+    <g id="inv-10800-2">
+    <g>
+    <g>
+    <path d="M10.023.134H2.362A.605.605,0,0,0,1.757.74V17.26a.605.605,0,0,0,.605.606H15.638a.605.605,0,0,0,.6-.606V6.327a.605.605,0,0,0-.6-.606H11.232a.605.605,0,0,1-.6-.605V.74A.6.6,0,0,0,10.023.134Z" fill="#fff" />
+    <path d="M9.743.908V5.057a1.524,1.524,0,0,0,1.52,1.523h4.18V17.092H2.557V.908H9.743M10.036,0H2.264A.614.614,0,0,0,1.65.615v16.77A.614.614,0,0,0,2.264,18H15.736a.614.614,0,0,0,.614-.615V6.286a.614.614,0,0,0-.614-.614H11.263a.614.614,0,0,1-.613-.615V.615A.614.614,0,0,0,10.036,0Z" fill="url(#inv-10800-1)" />
+    <path d="M16.116,5.794,10.438.134V4.746a1.041,1.041,0,0,0,1.035,1.048Z" fill="#0078d4" />
+    </g>
+    <rect x="4" y="8.196" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef" />
+    <rect x="4" y="10.599" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef" />
+    <rect x="4" y="13.002" width="6.302" height="1.341" rx="0.603" fill="#5ea0ef" />
+    </g>
+    </g>
+  </g>
+  <text x="272" y="386" font-size="24" font-weight="700" fill="#195d65">3. Report approval</text>
+  <text x="244" y="429" font-weight="700">RSA-PSS + ML-DSA on updated clients</text>
+  <text x="244" y="466">Verify both signatures for the same</text>
+  <text x="244" y="498">signer, revision, and purpose.</text>
+
+  <rect x="490" y="344" width="452" height="176" fill="#e0f2f7" stroke="#36808f" stroke-width="1.6"/>
+  <!-- Modern Azure: storage\10086-icon-service-Storage-Accounts.svg -->
+  <g aria-hidden="true" transform="translate(568 378) scale(2.8) translate(-9 -9)">
+    <defs>
+    <linearGradient id="inv-10086-1" x1="9" y1="15.83" x2="9" y2="5.79" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#b3b3b3" />
+    <stop offset="0.26" stop-color="#c1c1c1" />
+    <stop offset="1" stop-color="#e6e6e6" />
+    </linearGradient>
+    </defs>
+    <path d="M.5,5.79h17a0,0,0,0,1,0,0v9.48a.57.57,0,0,1-.57.57H1.07a.57.57,0,0,1-.57-.57V5.79A0,0,0,0,1,.5,5.79Z" fill="url(#inv-10086-1)" />
+    <path d="M1.07,2.17H16.93a.57.57,0,0,1,.57.57V5.79a0,0,0,0,1,0,0H.5a0,0,0,0,1,0,0V2.73A.57.57,0,0,1,1.07,2.17Z" fill="#37c2b1" />
+    <path d="M2.81,6.89H15.18a.27.27,0,0,1,.26.27v1.4a.27.27,0,0,1-.26.27H2.81a.27.27,0,0,1-.26-.27V7.16A.27.27,0,0,1,2.81,6.89Z" fill="#fff" />
+    <path d="M2.82,9.68H15.19a.27.27,0,0,1,.26.27v1.41a.27.27,0,0,1-.26.27H2.82a.27.27,0,0,1-.26-.27V10A.27.27,0,0,1,2.82,9.68Z" fill="#37c2b1" />
+    <path d="M2.82,12.5H15.19a.27.27,0,0,1,.26.27v1.41a.27.27,0,0,1-.26.27H2.82a.27.27,0,0,1-.26-.27V12.77A.27.27,0,0,1,2.82,12.5Z" fill="#258277" />
+  </g>
+  <text x="745" y="386" font-size="24" font-weight="700" fill="#195d65">4. Archive and backups</text>
+  <text x="716" y="429" font-weight="700">A managed KEK wraps the DEK.</text>
+  <text x="716" y="466">Keep wrap metadata, restore a copy,</text>
+  <text x="716" y="498">and review the signatures.</text>
+</svg>

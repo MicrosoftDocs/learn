@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.overview-hybrid-cryptography.trace-hybrid-handshake
+metadata:
+  title: "Trace a Hybrid TLS 1.3 Handshake"
+  description: "Follow the two contributions in a hybrid TLS 1.3 handshake from the initial offer through key derivation and server authentication."
+  ms.date: 12/15/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Trace a hybrid TLS 1.3 handshake"
+durationInMinutes: 25
+content: |
+  [!include[](includes/5-trace-hybrid-handshake.md)]

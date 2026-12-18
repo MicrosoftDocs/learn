@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.overview-hybrid-cryptography.explain-hybrid-security-guarantee
+metadata:
+  title: "Explain the Hybrid Security Guarantee"
+  description: "Determine what protects a recorded session if a component breaks and when a failed operation must stop the exchange."
+  ms.date: 12/15/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Explain the hybrid security guarantee"
+durationInMinutes: 20
+content: |
+  [!include[](includes/4-explain-hybrid-security-guarantee.md)]
