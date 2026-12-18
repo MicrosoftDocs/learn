@@ -1,4 +1,4 @@
-Azure provides three main options to enhance availability for IaaS deployments:
+Azure provides several options to enhance availability for IaaS deployments. This unit focuses on three:
 
 - Availability Sets
 
@@ -6,11 +6,11 @@ Azure provides three main options to enhance availability for IaaS deployments:
 
 - Azure Site Recovery
 
-Availability sets and availability zones protect the virtual machine (VM) at the infrastructure level. Azure Site Recovery replicates VM disks and can use application-consistent recovery points for supported workloads.
+Availability sets and availability zones protect the virtual machine (VM) at the infrastructure level. Azure Site Recovery replicates VM disks and can use application-consistent recovery points for supported workloads. Another infrastructure availability option is [Virtual Machine Scale Sets with flexible orchestration](/azure/virtual-machines/availability-set-overview). These infrastructure features don't replace SQL Server-level replication and failover.
 
 ## Availability sets
 
-Availability sets provide uptime against Azure-related maintenance and single points of failure in a single data center. This was one of the first availability features introduced into the Azure platform, and effectively it can be thought of as anti-affinity rules for your VMs. This means if you had two SQL Server VMs in an availability set or log shipping pair, they would be guaranteed to never run on the same physical server.
+Availability sets reduce the risk of correlated failures during Azure maintenance or hardware outages by distributing VMs across fault domains and update domains. They aren't an unconditional anti-affinity guarantee. Under some deployment conditions, two VMs in the same availability set can share a fault domain. Check the actual fault-domain placement of your SQL Server VMs.
 
 :::image type="content" source="../media/module-77-high-availability-final-01.png" alt-text="Fault Domains and Update Domains":::
 
@@ -24,9 +24,9 @@ Availability sets aren't the only way to separate IaaS VMs. Azure also provides 
 
 ## Availability zones
 
-Availability zones account for data center-level failure in Azure. Each Azure region consists of many data centers with low latency network connections between them. When you deploy VM resources in a region that supports Availability Zones, you have the option to deploy those resources into Zone 1, 2, or 3. An availability zone is a logical grouping of one or more physically separate data centers within an Azure region, with independent power, cooling, and networking.
+Availability zones account for data center-level failure in Azure. Each Azure region consists of many data centers with low latency network connections between them. Regions that support availability zones have at least three zones, and some have more. The zones available for a VM depend on the region and VM size. An availability zone is a logical grouping of one or more physically separate data centers within an Azure region, with independent power, cooling, and networking.
 
-Zone numbers are logical representations. For example, if two Azure subscribers both deploy a VM into Zone 1 in their own subscriptions, that doesn't mean those VMs exist in the same physical Azure data center. Additionally, because of the distance there can be some extra latency introduced into zonal deployments. You should test the latency between your VMs to ensure that the latency meets performance targets. In most cases round-trip latency will be less than 1 millisecond, which supports synchronous data movement in features like availability groups. You can also deploy Azure SQL Database into Availability Zones.
+Zone numbers are logical representations. For example, if two Azure subscribers both deploy a VM into Zone 1 in their own subscriptions, that doesn't mean those VMs exist in the same physical Azure data center. Cross-zone deployment can introduce additional latency. Test latency and synchronous-replication performance between your VMs against the workload's requirements rather than assuming submillisecond round trips. You can also deploy Azure SQL Database into Availability Zones.
 
 ## Azure Site Recovery
 

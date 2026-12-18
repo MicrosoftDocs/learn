@@ -33,13 +33,13 @@ For more information about how to configure link feature for Azure SQL Managed I
 
 Instance pools provide a cost-efficient way to migrate smaller SQL Server instances to the cloud. Instead of consolidating smaller databases into a larger managed instance, which requires extra governance and security planning, instance pools allow you to pre-provision resources based on your total migration needs and requirements.
 
-The instance pool feature offers a fast deployment time of up to 10 minutes, making it ideal for scenarios where deployment duration is crucial. Additionally, all instances in a pool share the same virtual machine, and the total IP allocation is independent of the number of instances deployed.
+Deploying a managed instance into an existing pool can take up to 10 minutes, whereas initial pool deployment can take up to 4.5 hours. All instances in a pool share the same virtual machine. Plan the subnet's IP address capacity based on the maximum number of instances you intend to deploy.
 
 To learn how to deploy an instance pool for SQL Managed Instance, see [Deploy Azure SQL Managed Instance to an instance pool ](/azure/azure-sql/managed-instance/instance-pools-configure?azure-portal=true).
 
 ### High availability and Disaster recovery
 
-Azure SQL Managed Instance, as a PaaS service, inherently provides high availability. A standalone SQL Managed Instance offers a 99.99% Service Level Agreement (SLA), ensuring a maximum of 52.60 minutes of downtime per year. The architecture mirrors that of Azure SQL Database: the General Purpose tier uses storage replication for availability, while the Business Critical tier employs multiple replicas for enhanced resilience.
+Azure SQL Managed Instance, as a PaaS service, inherently provides high availability. A SQL managed instance without zone redundancy has a 99.99% availability Service Level Agreement (SLA), subject to the [SLA terms](https://azure.microsoft.com/support/legal/sla/azure-sql-sql-managed-instance/). The SLA provides service credits when availability falls below the applicable service level, not a guaranteed annual downtime limit. The architecture mirrors that of Azure SQL Database: the General Purpose tier uses storage replication for availability, while the Business Critical tier employs multiple replicas for enhanced resilience.
 
 Azure SQL Managed Instance offers failover groups for disaster recovery, replicating all user databases from a primary managed instance to one secondary instance in a different Azure region. The secondary instance doesn't have to be in the paired region, although paired regions are recommended. Instance-level objects, such as logins and SQL Agent jobs, must be synchronized separately.
 

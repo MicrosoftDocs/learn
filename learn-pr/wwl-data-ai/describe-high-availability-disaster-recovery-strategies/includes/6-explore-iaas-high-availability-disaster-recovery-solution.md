@@ -20,7 +20,7 @@ Why is this architecture worth considering?
 
 ## Single Region High Availability Example 2 – Always On Failover Cluster Instance
 
-Until AGs were introduced, FCIs were the most popular way to implement SQL Server high availability. FCIs, however, were designed when physical deployments were dominant. In a virtualized world, FCIs don't provide many of the same protections in the way they would on physical hardware because it's rare for a VM to have a problem. FCIs were designed to protect against things like network card failure or disk failure, both of which would likely not happen in Azure.
+FCIs provide instance-level high availability on Azure VMs as well as on physical servers. They can fail over the SQL Server instance when a node or service fails, while retaining the instance name and instance-level objects. Their protection depends on the cluster and shared-storage design. An FCI alone doesn't create an independent second copy of its shared data.
 
 Having said that, FCIs do have a place in Azure. They work, and as long as you have the right expectations about what is and isn't provided, an FCI is a perfectly acceptable solution. The following image shows a high-level view of what an FCI deployment looks like when using Storage Spaces Direct.
 
@@ -48,7 +48,7 @@ Why is this architecture worth considering?
 
 - This architecture is a proven solution; it's no different than having two data centers today in an AG topology.
 
-- This architecture works with Standard and Enterprise editions of SQL Server.
+- The illustrated four-replica AG requires Enterprise Edition. Standard Edition supports a basic AG with two replicas and one database.
 
 - AGs naturally provide redundancy with extra copies of data.
 
@@ -56,9 +56,9 @@ Why is this architecture worth considering?
 
 ## Disaster Recovery Example 2 –Distributed availability group
 
-A distributed AG is an Enterprise Edition only feature introduced in SQL Server 2016. It's different than a traditional AG. Instead of having one underlying WSFC where all of nodes contain replicas participating in one AG as described in the previous example, a distributed AG is made up of multiple AGs. The primary replica containing the read/write database is known as the global primary. The primary of the second AG is known as a forwarder and keeps the secondary replica of that AG in sync. In essence, this is an AG of AGs.
+A distributed AG was introduced in SQL Server 2016. SQL Server-to-SQL Server distributed AGs require Enterprise Edition. Specific Azure-connected scenarios, such as the Managed Instance link, also support Standard Edition on supported SQL Server versions. See [Distributed availability groups](/sql/database-engine/availability-groups/windows/distributed-availability-groups) for version and scenario requirements. Instead of having one underlying WSFC where all nodes contain replicas participating in one AG, a distributed AG is made up of multiple AGs. The primary replica containing the read/write database is known as the global primary. The primary of the second AG is known as a forwarder and keeps the secondary replica of that AG in sync. In essence, this is an AG of AGs.
 
-This architecture makes it easier to deal with things like quorum since each cluster would maintain its own quorum, meaning it also has its own witness. A distributed AG would work whether you're using Azure for all resources, or if you're using a hybrid architecture.
+Each underlying cluster maintains its own quorum configuration. Configure a witness when required by that cluster's quorum design, rather than assuming every cluster must have one. A distributed AG can work with all resources in Azure or in a hybrid architecture.
 
 The following image shows an example distributed AG configuration. There are two WSFCs. Imagine each is in a different Azure region or one is on premises and the other is in Azure. Each WSFC has an AG with two replicas. The global primary in AG 1 is keeping the secondary of replica of AG 1 synchronized as well as the forwarder, which also is the primary of AG 2. That replica keeps the secondary replica of AG 2 synchronized.
 
