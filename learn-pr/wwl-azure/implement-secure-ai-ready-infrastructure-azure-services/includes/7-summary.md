@@ -11,7 +11,7 @@ The exercises distinguish a Foundry account and project from a hub-based managed
 
 - **Choose managed identities over API keys** for Azure OpenAI Service authentication where supported, avoiding application-managed API keys
 - **Configure private connectivity and public access restrictions** on the services that require private-only access, with routing and DNS validated for permitted callers
-- **Enable Microsoft Defender scanning** on Azure Container Registry, gaining automated vulnerability detection across all base images and dependencies
+- **Enable Microsoft Defender scanning** on Azure Container Registry for supported images and packages, and enforce release criteria separately from vulnerability detection
 - **Use supported hub settings** as a shared baseline for hub-based projects, while configuring connected-resource controls separately
 - **Select a model deployment type** that matches the approved processing boundary and review storage and logging locations independently
 

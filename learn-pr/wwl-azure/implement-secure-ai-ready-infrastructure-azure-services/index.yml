@@ -32,7 +32,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-azure/implement-secure-ai-ready-infrastructure-azure-services/index.yml
   title: "Implement Secure AI-ready Infrastructure with Azure Services"
   description: "Design AI infrastructure with hub-based project security settings, explicitly configured service controls, deployment-aware data residency, and container image protection."
-  ms.date: 10/22/2026
+  ms.date: 12/18/2026
   author: wwlpublish
   ms.author: robbarefoot
   ms.topic: module

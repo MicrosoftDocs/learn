@@ -4,7 +4,7 @@ title: "Implement Azure governance scopes for AI resources"
 metadata:
   title: "Implement Azure Governance Scopes for AI Resources"
   description: "Learn how to use Azure's scope hierarchy to organize AI resources, enforce policies, and streamline cost management for your infrastructure."
-  ms.date: 02/09/2026
+  ms.date: 12/18/2026
   author: wwlpublish
   ms.author: lumac
   ms.topic: unit
