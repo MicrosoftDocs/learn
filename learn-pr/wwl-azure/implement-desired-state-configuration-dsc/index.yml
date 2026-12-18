@@ -26,8 +26,8 @@ metadata:
   gs-solution.area: "Cloud & AI Platforms"
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-azure/implement-desired-state-configuration-dsc/index.yml
   title: Implement Desired State Configuration (DSC)
-  description: "Learn to implement Desired State Configuration (DSC) with Azure Automation, including configuration drift management, DSC configurations, Linux automation, and hybrid management strategies."
-  ms.date: 11/11/2025
+  description: "Explore Windows PowerShell Desired State Configuration (DSC), configuration drift, Azure Automation State Configuration, and current Linux configuration management options."
+  ms.date: 12/17/2026
   author: petender
   ms.author: petender
   ms.topic: module
@@ -37,21 +37,21 @@ metadata:
   ms.subservice: desired-state-config
   ai-usage: ai-assisted
 title: Implement Desired State Configuration (DSC)
-summary: This module describes Desired State Configuration (DSC) and its components for implementation with Azure Automation. Learn to manage configuration drift, create DSC configurations, implement DSC for Linux environments, and plan for hybrid management scenarios.
+summary: Learn how Windows PowerShell DSC configurations, resources, and the Local Configuration Manager help manage configuration drift. Explore Azure Automation State Configuration and its retirement timeline, and distinguish current Linux and hybrid configuration management options.
 abstract: |
   By the end of this module, you're able to:
 
   -   Understand and manage configuration drift in your infrastructure.
 
-  -   Implement Desired State Configuration (DSC) with PowerShell.
+  -   Describe Windows PowerShell DSC configurations, resources, and the LCM.
 
-  -   Describe Azure Automation State Configuration and its components.
+  -   Describe Azure Automation State Configuration and its retirement timeline.
 
-  -   Create and manage DSC configuration files.
+  -   Describe the structure of Windows PowerShell DSC configuration files.
 
-  -   Implement DSC and Linux automation on Azure.
+  -   Evaluate Linux configuration options after the retirement of legacy DSC for Linux.
 
-  -   Plan for hybrid management with DSC.
+  -   Identify configuration management considerations for Azure and hybrid machines.
 prerequisites: |
   -   Understanding of Azure Automation and automation accounts.
 

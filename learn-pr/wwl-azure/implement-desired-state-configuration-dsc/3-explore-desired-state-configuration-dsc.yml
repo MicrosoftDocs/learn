@@ -3,8 +3,8 @@ uid: learn.wwl.implement-desired-state-configuration-dsc.explore-desired-state-c
 title: Explore Desired State Configuration (DSC)
 metadata:
   title: Explore Desired State Configuration (DSC)
-  description: "Explore DSC components including configurations, resources, and Local Configuration Manager (LCM), plus push and pull deployment modes."
-  ms.date: 12/02/2026
+  description: "Explore Windows PowerShell DSC configurations, resources, the Local Configuration Manager, and push and pull modes, and distinguish modern Microsoft DSC."
+  ms.date: 12/17/2026
   author: petender
   ms.author: petender
   ms.topic: unit
