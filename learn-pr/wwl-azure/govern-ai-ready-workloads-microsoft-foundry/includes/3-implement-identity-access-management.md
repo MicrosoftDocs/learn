@@ -1,6 +1,6 @@
 ## Identity management for AI operations
 
-You might be wondering how to control access to AI resources when traditional network boundaries don't apply. Cloud-based AI services like Azure OpenAI accept requests from anywhere on the internet, making identity verification your primary security control. Microsoft Foundry integrates with Microsoft Entra ID to ensure every access request—whether from a data scientist's laptop or an automated pipeline—passes through authentication and authorization checks before reaching AI resources.
+Cloud-based AI services like Azure OpenAI support network restrictions and private endpoints. Identity verification remains essential alongside these network controls. Microsoft Foundry integrates with Microsoft Entra ID to ensure every access request—whether from a data scientist's laptop or an automated pipeline—passes through authentication and authorization checks before reaching AI resources.
 
 
 This integration delivers three critical capabilities that traditional API key management can’t match:
@@ -22,7 +22,7 @@ Unlike traditional permission models that require line-by-line configuration, th
 
 Consider what happens when an AI application needs to call Azure OpenAI without embedding credentials in code. Traditional approaches store API keys in configuration files, creating security risks when developers accidentally commit those files to source control repositories. Microsoft Foundry solves this problem through managed identities—Azure-assigned identities that authenticate services without requiring credential management.
 
-When you enable a managed identity for an Azure Function that calls Azure OpenAI, Azure handles the entire authentication lifecycle automatically. The function requests a token from Entra ID using its managed identity, receives a time-limited access token, and presents that token to Azure OpenAI. The AI service validates the token and checks whether the managed identity has appropriate RBAC permissions before processing the request. This approach eliminates credential leakage risks entirely, because no secrets ever exist in code or configuration. At the same time, rotation happens automatically—managed identity tokens expire after one hour, forcing regular reauthentication that limits the blast radius of any potential token compromise.
+When you enable a managed identity for an Azure Function that calls Azure OpenAI, Azure handles the entire authentication lifecycle automatically. The function requests a token from Entra ID using its managed identity, receives a time-limited access token, and presents that token to Azure OpenAI. The AI service validates the token and checks whether the managed identity has appropriate RBAC permissions before processing the request. This approach eliminates credential leakage risks entirely, because no secrets ever exist in code or configuration. Managed identity access tokens expire, and applications can use Azure Identity libraries to acquire and refresh them automatically.
 
 :::image type="content" source="../media/managed-identity-token-flow-azure-services.png" alt-text="Diagram illustrating managed identity token flow between Azure services and Azure OpenAI without credential storage.":::
 
