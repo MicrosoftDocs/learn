@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="368" viewBox="0 0 960 368" role="img" aria-labelledby="record-protection-title" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="21" fill="#20364d">
+  <title id="record-protection-title">Diagram that shows how the app and gateway use the same traffic key and derive a unique nonce for each TLS record.</title>
+  <rect width="960" height="368" fill="#ffffff"/>
+  <g fill="#34669f" stroke="#244e7d" stroke-width="1.5">
+    <rect x="18" y="16" width="320" height="48"/>
+    <rect x="622" y="16" width="320" height="48"/>
+  </g>
+  <g text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">
+    <text x="178" y="48">Lynette's app</text>
+    <text x="782" y="48">Contoso's gateway</text>
+  </g>
+  <rect x="18" y="76" width="320" height="84" fill="#e5f0fd" stroke="#4978ad" stroke-width="1.6"/>
+  <rect x="622" y="76" width="320" height="84" fill="#e0f2f7" stroke="#36808f" stroke-width="1.6"/>
+  <g text-anchor="middle">
+    <text x="178" y="110">Encrypt with the traffic key</text>
+    <text x="178" y="141">and the record's nonce.</text>
+    <text x="782" y="110">Decrypt with the same</text>
+    <text x="782" y="141">traffic key and nonce.</text>
+  </g>
+  <!-- Modern Azure: identity\00321-icon-service-Security.svg -->
+  <g aria-hidden="true" transform="translate(450.75 24) scale(3.25)">
+    <defs>
+      <linearGradient id="record-protection-shield" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0078d4"/><stop offset="0.064" stop-color="#0a7cd7"/>
+        <stop offset="0.338" stop-color="#2e8ce1"/><stop offset="0.594" stop-color="#4897e9"/>
+        <stop offset="0.822" stop-color="#589eed"/><stop offset="1" stop-color="#5ea0ef"/>
+      </linearGradient>
+    </defs>
+    <path d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#record-protection-shield)"/>
+  </g>
+  <text x="480" y="107" text-anchor="middle" font-size="22" font-weight="700" fill="#1f497d">Encrypted TLS record</text>
+  <path d="M339 125H608" stroke="#354e69" stroke-width="2.5"/>
+  <path d="M621 125L604 118L608 125L604 132Z" fill="#354e69"/>
+
+  <path d="M18 181H942" stroke="#9eb4c9" stroke-width="1.5"/>
+  <text x="480" y="216" text-anchor="middle" font-size="23" font-weight="700" fill="#1f497d">Both peers calculate the nonce locally for each record.</text>
+  <g stroke="#4978ad" stroke-width="1.6" fill="#e5f0fd">
+    <rect x="18" y="236" width="294" height="48"/>
+    <rect x="333" y="236" width="294" height="48"/>
+    <rect x="648" y="236" width="294" height="48"/>
+  </g>
+  <g text-anchor="middle" font-size="20">
+    <text x="165" y="267">IV with sequence number 0</text>
+    <text x="480" y="267">IV with sequence number 1</text>
+    <text x="795" y="267">IV with sequence number 2</text>
+  </g>
+  <path d="M165 285V298M480 285V298M795 285V298" fill="none" stroke="#354e69" stroke-width="2.5"/>
+  <path d="M165 310L158 295L165 298L172 295Z M480 310L473 295L480 298L487 295Z M795 310L788 295L795 298L802 295Z" fill="#354e69"/>
+  <g fill="#e7f4dc" stroke="#609349" stroke-width="1.6">
+    <rect x="18" y="311" width="294" height="41"/>
+    <rect x="333" y="311" width="294" height="41"/>
+    <rect x="648" y="311" width="294" height="41"/>
+  </g>
+  <g text-anchor="middle" font-size="22" font-weight="700" fill="#305c32">
+    <text x="165" y="339">Nonce A</text>
+    <text x="480" y="339">Nonce B</text>
+    <text x="795" y="339">Nonce C</text>
+  </g>
+</svg>

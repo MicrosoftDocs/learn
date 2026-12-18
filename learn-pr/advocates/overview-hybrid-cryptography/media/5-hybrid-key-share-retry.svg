@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="544" viewBox="0 0 960 544" role="img" aria-labelledby="hybrid-retry-title" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="21" fill="#20364d" text-anchor="middle">
+  <title id="hybrid-retry-title">The gateway requests the missing X25519MLKEM768 share. In the second ClientHello, Lynette's app replaces the X25519 entry with one hybrid entry.</title>
+  <rect width="960" height="544" fill="#ffffff"/>
+  <g fill="#34669f" stroke="#244e7d" stroke-width="1.5">
+    <rect x="18" y="16" width="248" height="50"/>
+    <rect x="694" y="16" width="248" height="50"/>
+  </g>
+  <g font-weight="700" font-size="24">
+    <text x="142" y="49" fill="#ffffff">Lynette's app</text>
+    <text x="480" y="49" fill="#1f497d">One TLS 1.3 connection</text>
+    <text x="818" y="49" fill="#ffffff">Contoso's gateway</text>
+  </g>
+  <rect x="18" y="169" width="924" height="186" fill="#fff8e6" stroke="#c99c44" stroke-width="1.5"/>
+  <path d="M142 67V451M818 67V451" fill="none" stroke="#667d94" stroke-width="1.8" stroke-dasharray="7 5"/>
+
+  <text x="480" y="101" font-size="24" font-weight="700" fill="#1f497d">1. ClientHello</text>
+  <text x="480" y="131" font-size="20">Offers X25519 and X25519MLKEM768. Sends only the X25519 share.</text>
+  <path d="M143 149H805" stroke="#125995" stroke-width="2.5"/>
+  <path d="M818 149L801 142L805 149L801 156Z" fill="#125995"/>
+
+  <!-- Modern Azure: general\10006-icon-service-Recent.svg -->
+  <g aria-hidden="true" transform="translate(53 205) scale(3)">
+    <defs>
+      <radialGradient id="retry-clock" cx="-7.55" cy="17.42" r="9" gradientTransform="translate(16.02 -7.37) scale(0.94)" gradientUnits="userSpaceOnUse">
+        <stop offset="0.18" stop-color="#5ea0ef"/><stop offset="0.56" stop-color="#5c9fee"/>
+        <stop offset="0.69" stop-color="#559ced"/><stop offset="0.78" stop-color="#4a97e9"/>
+        <stop offset="0.86" stop-color="#3990e4"/><stop offset="0.93" stop-color="#2387de"/>
+        <stop offset="0.99" stop-color="#087bd6"/><stop offset="1" stop-color="#0078d4"/>
+      </radialGradient>
+      <radialGradient id="retry-clock-center" cx="-7.17" cy="18.5" r="1.26" gradientTransform="translate(15.68 -8.34) scale(0.94)" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#7f7f7f"/><stop offset="1" stop-color="#5e5e5e"/>
+      </radialGradient>
+    </defs>
+    <circle cx="8.88" cy="9.09" r="8.5" fill="url(#retry-clock)"/>
+    <circle cx="8.92" cy="9.09" r="7.4" fill="#fff"/>
+    <g fill="#7a7a7a">
+      <rect x="12.31" y="4.84" width="1.27" height="0.41" transform="translate(0.22 10.63) rotate(-45)"/>
+      <rect x="13.93" y="8.88" width="1.27" height="0.41"/>
+      <rect x="12.68" y="12.42" width="0.41" height="1.27" transform="translate(-5.46 12.94) rotate(-45)"/>
+      <rect x="8.71" y="14.08" width="0.41" height="1.27"/>
+      <rect x="4.64" y="4.37" width="0.41" height="1.27" transform="translate(-2.12 4.89) rotate(-45)"/>
+      <rect x="4.27" y="12.89" width="1.27" height="0.41" transform="translate(-7.82 7.3) rotate(-45)"/>
+      <rect x="2.55" y="8.88" width="1.27" height="0.41"/>
+      <rect x="8.4" y="2.83" width="1.14" height="6.52" rx="0.52"/>
+      <rect x="9.92" y="8.65" width="1.14" height="4.08" rx="0.52" transform="translate(25.47 10.82) rotate(135)"/>
+    </g>
+    <circle cx="8.92" cy="9.08" r="1.2" fill="url(#retry-clock-center)"/>
+  </g>
+  <g font-weight="700" font-size="19" fill="#704608">
+    <text x="80" y="287">One extra</text>
+    <text x="80" y="314">round trip</text>
+  </g>
+  <text x="480" y="201" fill="#704608" font-size="24" font-weight="700">2. HelloRetryRequest</text>
+  <text x="480" y="231">Requests the missing X25519MLKEM768 share.</text>
+  <path d="M817 249H155" stroke="#885610" stroke-width="2.5"/>
+  <path d="M142 249L159 242L155 249L159 256Z" fill="#885610"/>
+
+  <text x="480" y="289" fill="#704608" font-size="24" font-weight="700">3. Second ClientHello</text>
+  <text x="480" y="319">One hybrid entry: ML-KEM key + X25519 share</text>
+  <path d="M143 337H805" stroke="#885610" stroke-width="2.5"/>
+  <path d="M818 337L801 330L805 337L801 344Z" fill="#885610"/>
+  <!-- Modern Azure: identity\00321-icon-service-Security.svg -->
+  <g aria-hidden="true" transform="translate(851 203) scale(3.22)">
+    <defs>
+      <linearGradient id="retry-shield" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0078d4"/><stop offset="0.064" stop-color="#0a7cd7"/>
+        <stop offset="0.338" stop-color="#2e8ce1"/><stop offset="0.594" stop-color="#4897e9"/>
+        <stop offset="0.822" stop-color="#589eed"/><stop offset="1" stop-color="#5ea0ef"/>
+      </linearGradient>
+    </defs>
+    <path d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#retry-shield)"/>
+  </g>
+  <g font-weight="700" font-size="19" fill="#704608">
+    <text x="880" y="287">Same</text>
+    <text x="880" y="314">policy</text>
+  </g>
+
+  <text x="480" y="388" fill="#1f497d" font-size="24" font-weight="700">4. ServerHello</text>
+  <text x="480" y="418">Selects X25519MLKEM768. The handshake continues.</text>
+  <path d="M817 436H155" stroke="#125995" stroke-width="2.5"/>
+  <path d="M142 436L159 429L155 436L159 443Z" fill="#125995"/>
+
+  <rect x="18" y="464" width="924" height="64" fill="#e0f2f7" stroke="#36808f" stroke-width="1.6"/>
+  <text x="480" y="489" fill="#195d65" font-size="22" font-weight="700">Before sending S-104</text>
+  <text x="480" y="516">Confirm the hybrid group, verify the gateway's identity, and complete the handshake.</text>
+</svg>

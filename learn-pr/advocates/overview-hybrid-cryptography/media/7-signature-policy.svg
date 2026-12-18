@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="610" viewBox="0 0 960 610" font-family="Calibri, Segoe UI, Arial, sans-serif" role="img" aria-labelledby="signature-policy-t signature-policy-d">
+  <title id="signature-policy-t">One approval requires two trusted signatures</title>
+  <desc id="signature-policy-d">The policy fixes the signer and approval context. Verify both RSA-PSS and ML-DSA over the same signed representation. Reject or withhold approval if either requirement is unmet.</desc>
+  <rect width="960" height="610" fill="#ffffff"/>
+  <text x="480" y="41" text-anchor="middle" font-size="31" font-weight="700" fill="#1f497d">One approval requires two trusted signatures</text>
+  <path d="M211 66h538v92c-188.29999999999998 -35 -349.7 35 -538 0Z" transform="translate(2.6 3.4)" fill="#1e3555" opacity=".14"/>
+  <path class="stencil" d="M211 66h538v92c-188.29999999999998 -35 -349.7 35 -538 0Z" stroke-width="1.65" stroke="#4978ad" fill="#e5f0fd"/>
+  <!-- Modern Azure: general\10800-icon-service-File.svg -->
+  <g class="symbol" aria-hidden="true" transform="translate(257 109) scale(3.055556) translate(-9 -9)"><defs><linearGradient id="signature-policy-file-1-1" x1="9" y1="18" x2="9" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.817" stop-color="#5ea0ef" /></linearGradient></defs><g id="signature-policy-file-1-2"><g><g><path d="M10.023.134H2.362A.605.605,0,0,0,1.757.74V17.26a.605.605,0,0,0,.605.606H15.638a.605.605,0,0,0,.6-.606V6.327a.605.605,0,0,0-.6-.606H11.232a.605.605,0,0,1-.6-.605V.74A.6.6,0,0,0,10.023.134Z" fill="#fff" /><path d="M9.743.908V5.057a1.524,1.524,0,0,0,1.52,1.523h4.18V17.092H2.557V.908H9.743M10.036,0H2.264A.614.614,0,0,0,1.65.615v16.77A.614.614,0,0,0,2.264,18H15.736a.614.614,0,0,0,.614-.615V6.286a.614.614,0,0,0-.614-.614H11.263a.614.614,0,0,1-.613-.615V.615A.614.614,0,0,0,10.036,0Z" fill="url(#signature-policy-file-1-1)" /><path d="M16.116,5.794,10.438.134V4.746a1.041,1.041,0,0,0,1.035,1.048Z" fill="#0078d4" /></g><rect x="4" y="8.196" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef" /><rect x="4" y="10.599" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef" /><rect x="4" y="13.002" width="6.302" height="1.341" rx="0.603" fill="#5ea0ef" /></g></g></g>
+  <text x="506" y="101" text-anchor="middle" font-size="24" font-weight="700" fill="#1f497d">1. Identify the signed report</text>
+  <text x="506" y="131" text-anchor="middle" font-size="21" font-weight="400" fill="#20364d">S-104, revision 3, final approval by Lynette</text>
+  <line class="edge" x1="480" y1="159" x2="480" y2="195" stroke="#354e69" stroke-width="2.1"/>
+  <line class="edge" x1="246" y1="195" x2="714" y2="195" stroke="#354e69" stroke-width="2.1"/>
+  <circle cx="480" cy="195" r="3.8" fill="#354e69"/>
+  <line class="edge" x1="246" y1="195" x2="246" y2="214" stroke="#354e69" stroke-width="2.1"/>
+  <path class="tip" d="M246 223L240.7 211L246 214L251.3 211Z" fill="#354e69"/>
+  <line class="edge" x1="714" y1="195" x2="714" y2="214" stroke="#354e69" stroke-width="2.1"/>
+  <path class="tip" d="M714 223L708.7 211L714 214L719.3 211Z" fill="#354e69"/>
+  <path d="M38 224h416v116h-416Z" transform="translate(2.6 3.4)" fill="#1e3555" opacity=".14"/>
+  <path class="stencil" d="M38 224h416v116h-416Z" stroke-width="1.65" stroke="#4978ad" fill="#e5f0fd"/>
+  <text x="246" y="260" text-anchor="middle" font-size="24" font-weight="700" fill="#1f497d">2a. Verify RSA-PSS</text>
+  <text x="246" y="290" text-anchor="middle" font-size="21" font-weight="400" fill="#20364d">Validate Lynette’s traditional key.</text>
+  <text x="246" y="320" text-anchor="middle" font-size="21" font-weight="400" fill="#20364d">Check the signature on these bytes.</text>
+  <path d="M506 224h416v116h-416Z" transform="translate(2.6 3.4)" fill="#1e3555" opacity=".14"/>
+  <path class="stencil" d="M506 224h416v116h-416Z" stroke-width="1.65" stroke="#36808f" fill="#e0f2f7"/>
+  <text x="714" y="260" text-anchor="middle" font-size="24" font-weight="700" fill="#1f497d">2b. Verify ML-DSA</text>
+  <text x="714" y="290" text-anchor="middle" font-size="21" font-weight="400" fill="#20364d">Validate Lynette’s post-quantum key.</text>
+  <text x="714" y="320" text-anchor="middle" font-size="21" font-weight="400" fill="#20364d">Check the same signed bytes.</text>
+  <line class="edge" x1="246" y1="341" x2="246" y2="367" stroke="#354e69" stroke-width="2.1"/>
+  <line class="edge" x1="714" y1="341" x2="714" y2="367" stroke="#354e69" stroke-width="2.1"/>
+  <line class="edge" x1="246" y1="367" x2="714" y2="367" stroke="#354e69" stroke-width="2.1"/>
+  <circle cx="480" cy="367" r="3.8" fill="#354e69"/>
+  <line class="edge" x1="480" y1="367" x2="480" y2="379" stroke="#354e69" stroke-width="2.1"/>
+  <path class="tip" d="M480 388L474.7 376L480 379L485.3 376Z" fill="#354e69"/>
+  <path d="M480 389L672 468L480 547L288 468Z" transform="translate(2.6 3.4)" fill="#1e3555" opacity=".14"/>
+  <path class="stencil" d="M480 389L672 468L480 547L288 468Z" stroke-width="1.65" stroke="#ab7927" fill="#fff1cb"/>
+  <text x="480" y="460" text-anchor="middle" font-size="21" font-weight="700" fill="#20364d">3. Both valid for</text>
+  <text x="480" y="488" text-anchor="middle" font-size="21" font-weight="700" fill="#20364d">the authorized signer?</text>
+  <line class="edge" x1="287" y1="468" x2="231" y2="468" stroke="#354e69" stroke-width="2.1"/>
+  <path class="tip" d="M222 468L234 462.7L231 468L234 473.3Z" fill="#354e69"/>
+  <line class="edge" x1="673" y1="468" x2="729" y2="468" stroke="#354e69" stroke-width="2.1"/>
+  <path class="tip" d="M738 468L726 473.3L729 468L726 462.7Z" fill="#354e69"/>
+  <text x="255" y="452" text-anchor="middle" font-size="21" font-weight="700" fill="#903c26">No</text>
+  <text x="705" y="452" text-anchor="middle" font-size="21" font-weight="700" fill="#376236">Yes</text>
+  <path d="M53 439h139a29 29 0 0 1 0 58H53a29 29 0 0 1 0 -58Z" transform="translate(2.6 3.4)" fill="#1e3555" opacity=".14"/>
+  <path class="stencil" d="M53 439h139a29 29 0 0 1 0 58H53a29 29 0 0 1 0 -58Z" stroke-width="1.65" stroke="#c56e4a" fill="#fde9e0"/>
+  <text x="122.5" y="476" text-anchor="middle" font-size="23" font-weight="700" fill="#903c26">Do not approve</text>
+  <path d="M768 439h139a29 29 0 0 1 0 58H768a29 29 0 0 1 0 -58Z" transform="translate(2.6 3.4)" fill="#1e3555" opacity=".14"/>
+  <path class="stencil" d="M768 439h139a29 29 0 0 1 0 58H768a29 29 0 0 1 0 -58Z" stroke-width="1.65" stroke="#609349" fill="#e7f4dc"/>
+  <text x="837.5" y="476" text-anchor="middle" font-size="23" font-weight="700" fill="#376236">Approve</text>
+  <text x="480" y="587" text-anchor="middle" font-size="22" font-weight="700" fill="#1f497d">A missing, invalid, or unsupported signature prevents approval.</text>
+</svg>
