@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.github.design-business-processes-agentic-workflows.choose-workflow-pattern
+title: Choose a workflow pattern
+metadata:
+  title: Choose a workflow pattern
+  description: Learn how to choose a workflow pattern.
+  ms.date: 10/27/2026
+  author: v-chukslord1
+  ms.author: v-ochukoo
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/5-choose-workflow-pattern.md)]
