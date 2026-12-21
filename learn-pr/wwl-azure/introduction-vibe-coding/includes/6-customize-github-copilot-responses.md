@@ -160,6 +160,21 @@ Define instructions as text or reference external files:
 - **Use targeted application**: Leverage `applyTo` property for file-specific instructions.
 - **Reference efficiently**: Reference custom instructions in prompt files to avoid duplication.
 
+## Carry prototype knowledge between sessions
+
+Custom instructions describe how your team wants work done. **Copilot Memory** complements them by carrying learned repository facts and your own workflow preferences into later sessions. It's generally available on paid Copilot plans, subject to account settings, repository access, and organization policies; it isn't required for this module.
+
+As a prototype evolves, distinguish shared project knowledge from personal preferences:
+
+- After verifying how the prototype loads sample data, ask Copilot to remember that repository fact with references to the loader and its callers. A later session replacing sample data with an API can use that context while checking the current implementation.
+- For your own workflow, say: "Across my repositories, remember that I prefer to review the proposed prototype changes before implementation." This preference applies to you, not other contributors, and doesn't configure tool permissions.
+
+In VS Code, use a Copilot harness session and ensure `chat.copilot.memory.enabled` is enabled. Your personal Copilot settings and any organization policies must also permit Memory. Review or delete user preferences in your [personal Memory settings](https://github.com/settings/copilot/memory). Eligible contributors with write access can review and delete repository facts under **Settings** > **Copilot** > **Memory**.
+
+Keep credentials, sensitive information, and temporary prototype task status out of memory.
+
+Use memory for learned context, not for team requirements. When a learned convention becomes a team requirement, put it in reviewed project documentation or custom instructions. Memories can be outdated, and they don't replace the product requirements or the prompt-review-test loop. For more information, see [Use memory with agents in VS Code](https://code.visualstudio.com/docs/agents/run/memory).
+
 ## Prompt files
 
 Prompt files are reusable, standalone task prompts stored as `.prompt.md` files. Unlike custom instructions — which describe *how* GitHub Copilot should respond — prompt files describe *what* should be done for a specific task. You run them on demand rather than having them automatically apply to every request.

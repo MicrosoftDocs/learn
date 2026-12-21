@@ -88,6 +88,8 @@ One of the key advantages of vibe coding is its ability to support and sustain d
 
 **Reduced context switching**: Instead of constantly switching between documentation, stack overflow searches, and code writing, you maintain a continuous conversation with your AI assistant. This keeps you focused on problem-solving rather than implementation details.
 
+Model selection can also interrupt this loop. If **Copilot Fusion** is available in your Chat view's model picker, it can choose models for each prompt while you stay focused on the prototype. For example, **Fusion Standard** suits a small navigation change, while **Fusion High** is an option when replacing sample data with an API affects several components and warrants additional model-assisted critique. You still supply the requirements and review the result. Choose the effort level deliberately: extra model calls can slow short iterations and consume more AI credits. See [About GitHub Copilot Fusion](https://docs.github.com/copilot/concepts/models/copilot-fusion).
+
 **Immediate feedback**: The rapid prompt-suggestion-review cycle provides instant validation of your ideas, helping you stay engaged and motivated throughout the development process.
 
 **Natural language interface**: By expressing your intentions in plain language rather than wrestling with syntax or API details, you can maintain focus on the creative aspects of software design.

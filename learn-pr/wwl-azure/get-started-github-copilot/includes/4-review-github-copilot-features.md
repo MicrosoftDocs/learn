@@ -10,7 +10,10 @@ The following GitHub Copilot features are released and supported as general avai
 
 Autocomplete-style suggestions from GitHub Copilot in supported IDEs (Visual Studio Code, Visual Studio, JetBrains IDEs, Azure Data Studio, Xcode, Vim/Neovim, and Eclipse).
 
-If you use Visual Studio Code, you can also use next edit suggestions, which will predict the location of the next edit you're likely to make and suggest a completion for it.
+In supported IDEs, next edit suggestions predict where you're likely to make your next edit and suggest a change.
+
+> [!NOTE]
+> To check availability and preview status for your IDE, see the [Copilot feature matrix](https://docs.github.com/en/copilot/reference/copilot-feature-matrix#features-by-ide).
 
 ### GitHub Copilot Chat
 
@@ -32,7 +35,7 @@ AI-generated code review suggestions to help you write better code.
 
 ### Copilot in the cloud
 
-An autonomous AI agent that makes code changes for you. Assign an issue to Copilot or start a task from Copilot in GitHub. Copilot works in the cloud and opens a pull request for you to review. This feature is available in GitHub Copilot Pro, GitHub Copilot Pro+, GitHub Copilot Business, and GitHub Copilot Enterprise plans.
+A cloud experience for chatting with Copilot and starting code changes in the same conversation on GitHub.com and GitHub Mobile. Assigning an issue to Copilot opens a draft pull request; in an interactive session, you can ask Copilot to create a pull request. The cloud experience is available on paid GitHub Copilot plans.
 
 ### GitHub Copilot in the CLI
 
@@ -50,9 +53,9 @@ GitHub Copilot Extensions are a type of GitHub App that integrates the power of 
 
 Enhance GitHub Copilot responses by providing contextual details on your preferences, tools, and requirements.
 
-### GitHub Copilot Memory (public preview)
+### GitHub Copilot Memory
 
-GitHub Copilot can deduce and store useful information about a repository, which GitHub Copilot cloud agent and GitHub Copilot code review can use to improve the quality of their output when working in that repository.
+GitHub Copilot can deduce and store useful information about a repository. Copilot in the cloud and Copilot code review can use these repository memories to improve the relevance of their work. Memory can also remember your personal preferences across supported sessions and clients. It's available on paid Copilot plans; whether it's used depends on your plan settings, repository access, and the Copilot experience you're using.
 
 ### GitHub Copilot Spaces
 

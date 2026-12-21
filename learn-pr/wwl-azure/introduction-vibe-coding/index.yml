@@ -23,7 +23,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-azure/introduction-vibe-coding/index.yml
   title: Introduction to Vibe Coding
   description: "This module examines the vibe coding approach to app development and how to implement a vibe coding process to create and refine an app using GitHub Copilot Agent."
-  ms.date: 04/16/2026
+  ms.date: 11/25/2026
   author: wwlpublish
   ms.author: buzahid
   ms.topic: module-intro-to-product
