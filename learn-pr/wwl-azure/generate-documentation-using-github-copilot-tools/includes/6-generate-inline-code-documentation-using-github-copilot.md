@@ -92,7 +92,7 @@ The Chat view in Agent mode can be used to generate inline code documentation fo
     For example, you can enter the following prompt:
 
     ```plaintext
-    Create inline code documentation for all C# class files in the specified context. Document the class, properties, and methods. Do not add documentation to JSON, markdown, or other file types. Do not document UnitTest project files in the Test folder. Ensure that the solution builds without errors after the documentation is added.
+    Create inline code documentation for all class files in the specified context. Document the class, properties, and methods. Do not add documentation to JSON, markdown, or other file types. Do not document UnitTest project files in the Test folder. Ensure that the solution builds without errors after the documentation is added.
     ```
 
 1. The agent displays status messages in the Chat view as it completes the requested tasks.

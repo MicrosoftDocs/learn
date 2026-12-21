@@ -16,6 +16,7 @@ With GitHub Mobile you can:
 - Schedule your push notifications for specific custom hours.
 - Secure your GitHub.com account with two-factor authentication.
 - Verify your sign in attempts on unrecognized devices.
+- Start a Copilot session from the **Copilot** tab with a paid GitHub Copilot plan. Use voice input when available or attach an image or file to describe your task.
 - Perform lightweight GitHub tasks when you're away from your desktop.
 
 ## GitHub Desktop

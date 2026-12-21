@@ -54,20 +54,19 @@ There are separate API operations for each of these steps, including working wit
 
 This means agent actions are fully aligned with GitHub’s standard development model.
 
-## Using GitHub Actions as the execution layer
+## Using GitHub Actions to run agent workflows
 
-Agents don't execute tasks directly on your machine. Instead, GitHub provides execution environments through workflows powered by GitHub Actions.
+GitHub provides execution environments for agents through workflows powered by GitHub Actions.
+Copilot sessions can also run on your own computer or in a cloud sandbox, depending on the client and environment you choose. This section focuses on workflow-based execution through GitHub Actions.
 
 A workflow is a YAML-defined process that runs jobs in response to events.
 
-Agents rely on these workflows to:
+Agents can use these workflows to:
 
 - Run tests
 - Validate changes
 - Execute automation tasks
 - Deploy applications
-
-Copilot in the cloud operates in a GitHub Actions-powered environment, which means workflows form the foundation of agent execution.
 
 ## Traditional workflows vs agentic workflows
 
@@ -159,7 +158,7 @@ This flow ensures that all agent activity is:
 
 - Scoped to a repository
 - Controlled by permissions
-- Executed through workflows
+- Executed in the session's environment
 - Visible and reviewable
 
 ## Key takeaway

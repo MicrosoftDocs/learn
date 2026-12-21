@@ -5,7 +5,7 @@ GitHub Copilot can be used to refactor code in your codebase. You can use the Ch
 - **Agent**: Use the Agent to start an agentic coding workflow. You can use the Agent to run commands, execute code, or perform other tasks in your workspace.
 
 > [!IMPORTANT]
-> When you use the Agent, GitHub Copilot may make multiple premium requests to complete a single task. Premium requests can be used by user-initiated prompts and follow-up actions GitHub Copilot takes on your behalf. The total premium requests used depends on the complexity of the task, the number of steps involved, and the model selected.
+> Refactoring with Copilot Chat consumes GitHub AI Credits based on the model and the input, output, and cached tokens processed. Agent mode can make multiple model calls within one task. Monitor usage when refactoring across many files or iterating on a complex change.
 
 ## Use Ask to refactor code
 
@@ -86,8 +86,7 @@ You can use the Agent when you want to automate the process of refactoring code.
 
 With the Agent, you can use natural language to specify a high-level task, and let GitHub Copilot autonomously reason about the request, plan the work needed, and apply the changes to your codebase. The Agent uses a combination of code editing and tool invocation to accomplish the task you specified. As it processes your request, it monitors the outcome of edits and tools, and iterates to resolve any issues that arise.
 
-> [!IMPORTANT]
-> When you use the Agent, GitHub Copilot may make multiple premium requests to complete a single task. Premium requests can be used by user-initiated prompts and follow-up actions GitHub Copilot takes on your behalf. The total premium requests used depends on the complexity of the task, the number of steps involved, and the model selected.
+The LINQ refactoring example below requires preserving behavior, not just shortening the code. For a change that spans the repository classes, **Copilot Fusion** with **Fusion High**, when available in the model picker, can add model-assisted critique to the proposed refactoring. Ask Copilot to compare how the original and refactored methods handle empty results, null values, and ordering, and to run the relevant existing tests. Fusion may use multiple models, with additional time and AI credit costs. Its critique doesn't replace regression tests or the separate Copilot code review feature. Also inspect the complete diff: discarding a draft doesn't automatically undo edits it already made. See [About GitHub Copilot Fusion](https://docs.github.com/copilot/concepts/models/copilot-fusion).
 
 1. Open the Chat view and select Agent.
 
@@ -109,6 +108,8 @@ With the Agent, you can use natural language to specify a high-level task, and l
 
     Before GitHub Copilot runs a terminal command or a tool that isn't built in, it requests confirmation to continue. Confirmation is required because tools might run locally on your machine and perform actions that modify files or data.
 
+    If you carry this refactoring workflow into a JetBrains IDE, generally available **local sandboxes** provide an additional execution boundary. Developer or organization policies restrict Copilot-initiated tools and commands, including filesystem, network, credential, and other system access. A sandbox keeps execution on your machine; it isn't a cloud environment. Review the restrictions before running the repository's test commands, and investigate a blocked dependency or credential access rather than broadly disabling protections. Sandbox restrictions and tool approvals are separate controls. See [GitHub Copilot in JetBrains Universe releases](https://github.blog/changelog/2026-10-28-github-copilot-in-jetbrains-universe-releases/).
+
 1. GitHub Copilot detects issues and problems in code edits and terminal commands and will iterate and perform actions to resolve them.
 
     > [!IMPORTANT]
@@ -120,6 +121,8 @@ With the Agent, you can use natural language to specify a high-level task, and l
 
     The Agent should resolve issues on its own, but you should still test the code to ensure it works as expected.
 
+    If this refactoring exposes an important behavior that a regression test now protects, **Copilot Memory** can help a later session avoid rediscovering it. With Memory enabled on a paid plan and write access to the repository, ask: "Remember for this repository the behavior this regression test protects, why it matters to the LINQ refactoring, and the test and implementation that support it." Store the verified invariant, not a temporary note that the task is complete. A later refactoring must still check the current code and run the test; memory isn't proof that behavior remains unchanged. Keep required review checks in source-controlled instructions. See [About GitHub Copilot Memory](https://docs.github.com/copilot/concepts/prompting-and-context/copilot-memory).
+
     You can revert edits made by the Agent using the **Undo** button in the Chat view. You can also use the **Revert** option in the editor to revert changes made by the Agent.
 
 ## When to choose the Agent over Plan
@@ -130,7 +133,7 @@ Consider the following criteria to choose between Plan and Agent:
 - Task complexity: The Agent is better suited for complex tasks that require both code edits and the invocation of tools or terminal commands.
 - Duration: The Agent uses multiple steps to process a request, so it might take longer to generate a response. For example, to determine the relevant context and files to edit, determine the plan of action, and more.
 - Self-healing: The Agent evaluates the outcome of the generated edits and might iterate multiple times to resolve intermediate issues.
-- Request quota: When you're using the Agent mode, depending on the complexity of the task, one prompt might result in many requests to the backend.
+- AI credit usage: Agent mode can make multiple model calls within one task. Longer conversations, larger context, and additional iterations can consume more tokens and AI credits.
 
 ## Summary
 

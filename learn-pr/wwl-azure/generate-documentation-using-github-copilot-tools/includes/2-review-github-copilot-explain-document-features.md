@@ -16,13 +16,16 @@ The following GitHub Copilot features can be used to analyze and explain code:
 
 The following GitHub Copilot features can be used to generate inline code documentation:
 
-- Ask mode: Use the Ask agent mode to suggest inline code documentation for a code file, class, or method. Review the suggested inline documentation in the Chat view. Request updates as needed in the chat conversation. Once you're satisfied with the proposed documentation, you can insert the suggested documentation into the corresponding code file.
+- **Ask mode:** Use Ask mode to request inline code documentation for a code file, class, or method. Review the suggested documentation in the Chat view, request updates as needed, and insert the proposed documentation into the corresponding code file.
 
-- Plan mode: Use the Plan mode to create a detailed implementation plan for your documentation tasks. The Plan mode can be used to analyze the codebase, identify documentation requirements, and produce a step-by-step plan. Once the plan is approved, you can hand it off to Agent mode for execution.
+- **Agent mode – Interactive:** Use Interactive mode to collaborate with Copilot step by step when generating inline code documentation. Review proposed changes, provide additional instructions, and guide the agent through the documentation task.
 
-- Agent mode: Use the Agent mode to autonomously generate inline code documentation for specified code projects, files, classes, or methods. Have the agent perform other tasks during or after the documentation process. Accept or reject the updates when the agent has completed the assigned tasks.
+- **Agent mode – Plan:** Use Plan mode to have Copilot analyze the codebase, identify documentation requirements, and create a step-by-step implementation plan. Review the plan before proceeding with its execution.
 
-- Inline chat - Use an inline chat session to work directly in the code editor. The inline chat is useful when you want to document specific code (classes, methods, or code blocks) without leaving the editor. You can provide specific instructions in the prompt Updates are displayed in the code editor and can be accepted or rejected.
+- **Agent mode – Autopilot:** Use Autopilot mode to let Copilot work autonomously within the configured permissions to generate or update inline code documentation. Review the resulting changes when the task is complete.
+
+- **Inline Chat:** Use Inline Chat to work directly in the code editor without switching to the Chat view. Select the relevant code, provide instructions to generate or improve its documentation, and review the suggested changes in the editor. Accept or reject the proposed changes.
+
 
 ## Generate project documentation using GitHub Copilot
 
@@ -32,10 +35,10 @@ The following GitHub Copilot features can be used to generate project documentat
 
 - Chat view in Plan agent mode: Create a detailed implementation plan for project documentation, then hand off to agent mode for execution.
 
-- Chat view in Agent mode: Generate a collection of project documentation files: create/update the README.md, create/update the UsageExamples.md, and create/update the ChangeLog.md. Include links between the documentation files, cross-reference classes and methods, and ensure consistency across docs.
+- Chat view in Agent mode: Generate a collection of project documentation files: create/update the `README.md`, create/update the `UsageExamples.md`, and create/update the `ChangeLog.md`. Include links between the documentation files, cross-reference classes and methods, and ensure consistency across docs.
 
 > [!IMPORTANT]
-> When you use the Chat view in agent mode, each prompt you enter counts as one premium request, multiplied by the model's multiplier. GitHub Copilot may take several follow-up actions to complete your task, but these follow-up actions don't count toward your premium request usage. Only the prompts you enter are billed. The total premium requests used depends on how many prompts you enter and the model selected. The Free Plan for GitHub Copilot gets 50 premium requests per month. Check plan descriptions for more details about premium request limits for each GitHub Copilot subscription.
+> Copilot Chat uses GitHub AI Credits based on the model's rates for input, output, and cached tokens. Agent mode can make multiple model calls within one task, so usage includes more than the prompts you enter. Monthly included allowances depend on your plan; Copilot Business and Copilot Enterprise share included credits across the organization or enterprise. Review your usage and spending controls before starting a large documentation task. See [usage-based billing for individuals](https://docs.github.com/copilot/concepts/billing-and-usage/individuals/billing) and [usage-based billing for organizations and enterprises](https://docs.github.com/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing).
 
 ## Summary
 

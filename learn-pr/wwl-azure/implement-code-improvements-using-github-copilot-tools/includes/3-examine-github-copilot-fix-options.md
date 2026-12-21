@@ -46,7 +46,7 @@ Alternatively, you can:
 1. Follow GitHub Copilot's suggestions to fix the test.
 
 > [!NOTE]
-> The Agent monitors the test output when running tests, and automatically attempts to fix and rerun failing tests. Using the Agent to monitor test output can help you quickly identify and resolve issues in your code. However, when you use the Agent, GitHub Copilot may make multiple premium requests to complete a single task. Premium requests can be used by user-initiated prompts and follow-up actions GitHub Copilot takes on your behalf. The total premium requests used depends on the complexity of the task, the number of steps involved, and the model selected.
+> The Agent monitors test output and can attempt to fix and rerun failing tests. This can help you identify and resolve issues in your code. Each additional model call can consume GitHub AI Credits based on the model and the input, output, and cached tokens processed. Monitor usage during repeated attempts, and review the proposed fixes before accepting them.
 
 ## Fix terminal errors
 

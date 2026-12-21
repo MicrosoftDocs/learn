@@ -108,6 +108,8 @@ Here are some common scenarios where NES is especially helpful:
 > [!NOTE]
 > Next edit suggestions predict the *most likely* next change based on your current edits. Always review each suggestion before accepting it, as the right fix for your specific scenario may differ.
 
+If you use the same rename or type-change workflow in a JetBrains IDE, NES is also generally available there, with improved context awareness and inline review and apply behavior. Use the GitHub Copilot plugin's controls rather than the VS Code setting shown above. Suggestions still need review: a predicted follow-up edit isn't a guarantee that every affected reference has been updated. See [GitHub Copilot in JetBrains Universe releases](https://github.blog/changelog/2026-10-28-github-copilot-in-jetbrains-universe-releases/).
+
 ## Summary
 
 Code line completions are a powerful feature of GitHub Copilot that can help you generate code quickly and efficiently. By using comments to describe the code you want to generate, you can create data structures, methods, and other code elements with minimal effort. Additionally, GitHub Copilot can generate code line completions based on the code you enter, allowing you to build complex applications with ease.

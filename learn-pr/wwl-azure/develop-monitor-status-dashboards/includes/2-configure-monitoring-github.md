@@ -43,7 +43,7 @@ GitHub's monitoring ecosystem spans **multiple integrated categories,** each pro
 - **Historical trend analysis:** Track progress over time with burndown, burnup, and velocity charts
 - **Custom analytics:** Create specialized visualizations for team-specific metrics and KPIs
 
-## GitHub Insights for Projects
+## GitHub insights for Projects
 
 **GitHub Projects Insights** provide powerful built-in analytics for tracking work items, visualizing progress, and understanding team velocity. These insights integrate seamlessly with issues, pull requests, and milestones, offering both real-time snapshots and historical trend analysis.
 
@@ -480,7 +480,10 @@ Beyond project insights, **GitHub Actions** provides built-in monitoring for CI/
 - **Job duration:** Execution time for each job within workflows
 - **Job dependencies:** Visualization of job parallelization and dependencies
 - **Job success rates:** Individual job reliability metrics
-- **Resource consumption:** Runner minutes used by each job (important for billing)
+- **Resource consumption:** GitHub Actions compute usage for workflow jobs
+
+> [!NOTE]
+> For billing details, see the [billing dashboard](https://docs.github.com/en/billing/how-tos/products/view-productlicense-use).
 
 **Accessing Actions analytics:**
 

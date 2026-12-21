@@ -10,65 +10,68 @@ When you write prompts for GitHub Copilot, consider the following guidelines to 
 
 - Consider breaking complex prompts into smaller, more manageable parts. Breaking down complex prompts helps the AI to understand your intent and provide more accurate responses. Subsequent prompts can build on the previous ones, allowing you to refine your request and get more specific answers. Working with the peer programmer is similar to working with a person. It's better to frame your conversation first, and then describe the specific details rather than sending everything in a single request that may be misinterpreted.
 
-## Use prompt keywords
+## Use prompt keywords and context references
 
-In addition to processing natural language text, GitHub Copilot Chat uses keywords to help you specify the context and intent of your prompts. Keywords are special words or phrases that have specific meanings in the context of GitHub Copilot Chat. By using keywords, you can help the AI understand what you're asking for and provide more relevant responses.
+GitHub Copilot Chat supports special syntax that helps you communicate your intent and provide relevant context when writing prompts.
 
-GitHub Copilot uses the following keywords to help you specify the context and intent of your prompts:
+In Visual Studio Code, you can use slash commands to invoke common workflows and context references to provide additional information to Copilot.
 
-- Chat participants: Chat participants are like experts in a specific field that help GitHub Copilot generate better responses. Chat participants are specified using the `@` symbol.
+The main prompt features include:
 
-- Slash commands: Slash commands help to describe the intent (the goal or objective) of your prompt. One of GitHub Copilot Chat's tasks when answering questions is to determine the intent, understanding what you want to do. Slash commands can help clarify your intent.
-
-- Chat variables: Chat variables provide domain-specific context. You can reference a chat variable in your chat prompt by using the `#` symbol. By using a chat variable, you can be more specific about the context that you include in your chat prompt.
-
-### Chat participants
-
-GitHub Copilot Chat provides better responses when it understands the context that you're interested in and can apply the best resources. You can help GitHub Copilot Chat generate better responses by adding a Chat participant to your prompts. Chat participants are like experts in a specific field that provide better responses. Chat participants are specified using the `@` symbol.
-
-Currently, GitHub Copilot Chat supports the following built-in chat participants:
-
-- `@vscode`: The `@vscode` participant knows about commands and features in the Visual Studio Code editor itself, and can help you use them.
-- `@terminal`: The `@terminal` participant can help with the integrated terminal shell and its contents.
-- `@github`: The `@github` participant can help get answers grounded in web search, code search, and your enterprise's knowledge bases.
-
-You can prefix your prompt with a specific chat participant to help GitHub Copilot generate a more relevant response.
+- **Slash commands:** Use `/` followed by a command to invoke a built-in workflow, plan a task, or run an installed agent skill.
+- **Context references:** Use `#` to reference files, folders, code symbols, tools, terminal output, and other information that Copilot can use when responding to your prompt.
 
 ### Slash commands
 
-Slash commands help GitHub Copilot Chat understand your intent when you ask a question. Are you learning about a code base (`/explain`), do you want help with fixing an issue (`/fix`), or are you creating test cases (`/tests`)? By letting GitHub Copilot Chat know what you're trying to do, it can tune its reply to your task and provide helpful commands, settings, and code snippets.
+Slash commands provide shortcuts for common tasks and workflows. To see the commands available in your environment, type `/` in the chat input field.
 
-Examples of built-in slash commands:
+Examples of slash commands available in the Copilot harness include:
 
-- `/clear`: Start a new chat session.
-- `/explain`: Explain how the selected code works.
-- `/fix`: Propose a fix for the selected code.
-- `/tests`: Generate unit tests for the selected code.
+- `/plan`: Research a task and create an implementation plan before making changes.
+- `/compact`: Summarize earlier conversation context to make room for additional work.
+- `/fork`: Create a separate conversation using the current conversation history to explore another approach.
+- `/automate`: Create a recurring automation from a task or idea in the Agents window.
+- `/<skill-name>`: Invoke an installed agent skill by its name.
 
-### Chat variables
+The available commands depend on your environment, installed skills, and configuration. Type `/` to see the commands available in your current session.
 
-Chat variables are used to specify context. You can reference a chat variable in your chat prompt by using the `#` symbol. For example, the `#selection` variable contains the text selection in the active editor.
+### Context references
 
-By using a chat variable, you can be more specific about the context that you include in your chat prompt. For example, the prompt "which sorting algorithm is used in `#selection`" focuses the chat request on the selected code snippet.
+Context references allow you to provide specific information that Copilot should consider when responding to your prompt.
 
-Chat participants, such as @vscode, can contribute chat variables that provide domain-specific context.
+In Visual Studio Code, type `#` in the chat input field to browse available context references. You can also select the Add Context (+) button to attach relevant information.
 
-Examples of built-in chat variables are:
+Common context references include:
 
-- `#selection`: the current selection in the active editor. The editor content is implicitly included in the Chat view context.
-- `#<file or folder name>`: type #, followed by a file or folder name, to add it as chat context.
-- `#codebase`: add relevant workspace content as context to your prompt.
-- `#terminalSelection`: the active terminal's selection.
-- `#terminalLastCommand`: the active terminal's last run command.
+- **Files:** Use `#` followed by a file name to include a specific file in your prompt.
+- **Folders:** Reference a folder to provide relevant project context.
+- **Code symbols:** Reference classes, functions, methods, or other code symbols.
+- **Code selections:** Use `#selection` to include the currently selected editor text in your prompt.
+- **Workspace search:** Use `#codebase` to ask Copilot to search your workspace for relevant code.
+- **Tools:** Reference available tools to perform operations such as searching files, retrieving terminal output, or accessing external resources.
 
-### What's the `#codebase`?
+For example, the prompt `Explain how authentication works in #auth.py` asks Copilot to consider the specified file when answering.
 
-- The `#codebase` keyword is a tool that performs a codebase search based on the user prompt and adds the relevant code as context to the chat prompt.
-- When you use the `#codebase` keyword, the language model remains in control and can combine `#codebase` with other tools for editing scenarios.
-- The `#codebase` keyword can be used in all chat modes (Ask, Agent, and Plan).
-- Examples: "`add a tooltip to this button, consistent with other button #codebase`", "`add unit tests and run them #codebase`"
+You can also use the Add Context (+) button to attach files, folders, symbols, images, GitHub issues, and pull requests where supported.
 
-GitHub recommends using `#codebase` in your chat prompts, as it provides more flexibility.
+### What's `#codebase`?
+
+The `#codebase` context reference asks Copilot to search across your workspace for code relevant to your prompt.
+
+Copilot uses workspace search and indexing to locate relevant implementation details. It does not automatically include the entire codebase in the model's context.
+
+For example, you can use prompts such as:
+
+- `#codebase Explain how authentication is implemented across this project.`
+- `#codebase Find the components responsible for handling user notifications.`
+- `#codebase Identify existing input validation implementations that can be reused.`
+
+The search results provide relevant code context that Copilot can use to answer questions, investigate implementation details, or plan code changes.
+
+> [!NOTE]
+> Available commands, tools, and context references depend on the selected agent harness, installed extensions, enabled MCP servers, and session configuration. Type `/` or `#` in the chat input to discover the options available in your environment.
+
+When you return to documentation work in a new session, **Copilot Memory** can reduce repeated instructions about your writing preferences. With this optional paid-plan feature enabled, you could say: "Across my repositories, remember that I prefer a short usage example before a detailed API explanation." This is a user preference, not a rule for every contributor. Keep the repository's agreed documentation standards in checked-in instructions. Memory doesn't retain all the source context from a previous chat: still attach the current implementation and verify that the explanation matches it. See [About GitHub Copilot Memory](https://docs.github.com/copilot/concepts/prompting-and-context/copilot-memory).
 
 ## Summary
 

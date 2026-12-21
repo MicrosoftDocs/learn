@@ -35,7 +35,7 @@ A similar progression appears across the platform:
 |---|---|
 | GitHub Copilot (chat and inline) | Responds to prompts. Suggests code, explains errors, and generates documentation. Single-turn or short multi-turn. |
 | GitHub Copilot agent mode | Reads your full codebase context, executes multi-step tasks, invokes tools (terminal, file system, tests), and iterates. Multi-turn with tool use. |
-| GitHub Copilot coding agent (cloud) | Receives assigned issues from your backlog, creates a pull request, and iterates on review comments. Asynchronous, repository-scoped. |
+| Copilot in the cloud | Works on issues that you assign to it, creates draft pull requests, and iterates on review comments. Asynchronous. |
 | Azure Copilot agents | Specialized agents in the Azure portal for deployment, migration, observability, optimization, resiliency, and troubleshooting of Azure workloads. |
 | Azure DevOps AI capabilities | AI-assisted work item summaries, pull request descriptions, pipeline authoring suggestions, and Boards content generation — integrated into daily workflow surfaces. |
 | MCP-enabled tooling | Extensions to any of the above through the Model Context Protocol. Gives agents access to additional tools (Azure CLI, ADO project context, Bicep analyzer) scoped by you. |

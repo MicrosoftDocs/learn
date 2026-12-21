@@ -15,11 +15,12 @@ To access the Chat view, you can select the **Toggle Chat** button (Copilot icon
 
 You can use the Chat view in Ask agent mode for a wide range of topics. For example:
 
-- Ask questions about coding and technology concepts ("`What is a linked list?`", "`top 10 popular web frameworks`")
-- Brainstorm ideas on how to best solve a coding problem ("`How to add auth to my project?`")
-- Explain a block of code ("`/explain #codebase`", "`What does this code do?`")
-- Propose code fixes ("`/fix #codebase`", "`This method gives a FileNotFoundException`")
-- Ask about VS Code settings ("`@vscode how do I disable the minimap?`")
+- Ask questions about programming and technology concepts ("What is a linked list?", "What are the 10 most popular web frameworks?")
+- Brainstorm approaches to solve coding problems ("What are some ways to add authentication to my project?")
+- Explain selected code using the Explain smart action, or ask Copilot directly ("Explain what this code does", "Explain how authentication works in #codebase").
+- Investigate and resolve coding problems ("This method throws a FileNotFoundException. Identify the cause and suggest a fix.")
+- Ask questions about Visual Studio Code features and settings ("How do I disable the minimap in VS Code?").
+
 
 ![Screenshot showing the Chat view asking about the Singleton pattern.](../media/explain-chat-view-slash-explain-singleton-pattern.png)
 
@@ -51,9 +52,9 @@ To access the inline chat, you can select **Open Inline Chat** from the GitHub C
 
 You can use the inline chat to inquire about general coding topics, but it's best suited for asking questions to the code in the active editor. For example:
 
-- Explain a block of code ("`/explain How are the parameters of the XYZ method used?`", "`/explain #selection`")
-- Examine an issue ("`/explain Why does this code throw an exception?`", "`/explain How can I fix this issue?`")
-- Ask questions about coding or technology concepts ("`/explain Can LINQ be used to improve readability?`")
+- **Explain a block of code** ("How are the parameters of the XYZ method used?", "Explain the code in #selection").
+- **Examine an issue** ("Why does this code throw an exception?", "What changes would resolve this issue?").
+- **Ask questions about coding or technology concepts** ("Can LINQ be used to improve code readability?", "What are the benefits of using LINQ?").
 
 ![Screenshot showing the inline chat asking about selected code.](../media/explain-inline-chat-explain-selected.png)
 

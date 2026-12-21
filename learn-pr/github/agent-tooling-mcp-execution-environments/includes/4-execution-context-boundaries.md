@@ -86,7 +86,7 @@ Agents don't work directly on the main branch.
 
 Instead, they:
 
-- Create a new branch from the branch ypu selected
+- Create a new branch from the branch you selected
 - Make changes within that branch
 - Open a pull request targeting a base branch
 
@@ -159,7 +159,7 @@ The agent works autonomously within the repository by creating branches, modifyi
 
 ## Workflow boundaries
 
-Execution happens inside workflows powered by GitHub Actions. Each workflow defines what triggers execution, what steps are performed, and what environment the code runs in. Workflows act as controlled execution containers. They ensure that tasks run in a clean environment, execution is repeatable, and logs and results are captured. Workflows are also how agent behavior is executed in CI environments.
+Copilot in the cloud works in a cloud sandbox or on GitHub Actions. Each workflow defines what triggers execution, what steps are performed, and what environment the code runs in. Workflows act as controlled execution containers. They ensure that tasks run in a clean environment, execution is repeatable, and logs and results are captured. Workflows are also how agent behavior is executed in CI environments.
 
 ## Permission boundaries
 

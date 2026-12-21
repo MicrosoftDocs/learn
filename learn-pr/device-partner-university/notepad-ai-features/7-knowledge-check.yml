@@ -1,0 +1,84 @@
+### YamlMime:ModuleUnit
+uid: learn.dpu.notepad-ai-features.knowledge-check
+title: Module assessment
+metadata:
+  title: Module Assessment
+  description: This content is part of the "Create and refine content with AI in Notepad on a Copilot+ PC" module.
+  ms.date: 12/21/2026
+  author: sheridan-connor
+  ms.author: v-csheridan
+  ms.topic: unit
+durationInMinutes: 5
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: "Which Notepad AI feature should you use to condense existing text into its most important information?"
+    choices:
+        - content: "Write"
+          isCorrect: false
+          explanation: "Incorrect. Write generates new content based on instructions or reference text."
+        - content: "Summarize"
+          isCorrect: true
+          explanation: "Correct. Summarize condenses existing text into its most important information.Correct. Summarize reduces existing text to its key information."
+        - content: "Review"
+          isCorrect: false
+          explanation: "Incorrect. Reviewing AI-generated content is an important part of the workflow, but Review isn't identified as an AI writing feature in Notepad."
+        - content: "Rewrite"
+          isCorrect: false
+          explanation: "Incorrect. Rewrite changes existing content, such as its length, tone, or clarity."
+  - content: "You want Notepad to create a concise project status update from a project summary. Which information should you include in your instructions to help produce a useful draft?"
+    choices:
+        - content: "Only the desired length of the update"
+          isCorrect: false
+          explanation: "Incorrect. Length can be part of the requirements, but providing only the desired length doesn't give the AI enough information about the intended result."
+        - content: "Only the source material and target audience"
+          isCorrect: false
+          explanation: "Incorrect. Source and audience provide useful context, but the module also recommends considering the task and requirements."
+        - content: "The task, audience, source, and requirements"
+          isCorrect: true
+          explanation: "Correct. The module identifies task, audience, source, and requirements as four types of input that can be especially helpful for workplace writing."
+        - content: "The task and preferred AI processing location"
+          isCorrect: false
+          explanation: "Incorrect. The module recommends specifying the task, audience, source, and requirements when giving Write useful instructions."
+  - content: "A stakeholder update is accurate but too lengthy. Which approach should you take when using Rewrite?"
+    choices:
+        - content: "Summarize the original meeting notes again and discard the update"
+          isCorrect: false
+          explanation: "Incorrect. The module explains that you don't need to start over when an accurate update needs refinement. Rewrite can transform the existing text."
+        - content: "Accept the shortest rewrite without comparing it with the original"
+          isCorrect: false
+          explanation: "Incorrect. The module warns not to choose a rewrite simply because it is shorter. You should compare it with the original and verify important information."
+        - content: "Remove upcoming milestones so the update is easier to scan"
+          isCorrect: false
+          explanation: "Incorrect. Upcoming milestones are important information for the stakeholder update and should be preserved when refining the content."
+        - content: "Make the content shorter while checking that important information remains"
+          isCorrect: true
+          explanation: "Correct. Rewrite can make accurate content shorter, but you should verify that important statuses, milestones, and open items remain visible."
+  - content: "A generated update says, \"Sales enablement materials are complete and ready for distribution.\" The source says the materials have been drafted and still require final legal review. What should you do?"
+    choices:
+        - content: "Keep the generated statement because it sounds plausible"
+          isCorrect: false
+          explanation: "Incorrect. A statement shouldn't be accepted simply because it sounds plausible. Important claims should be verified against the source."
+        - content: "Edit the statement so it reflects the pending legal review"
+          isCorrect: true
+          explanation: "Correct. The generated statement changes the project status. It should be edited to show that the materials are drafted and awaiting final legal review."
+        - content: "Remove all references to the sales enablement materials"
+          isCorrect: false
+          explanation: "Incorrect. The sales materials are relevant to the project status. The information should be corrected rather than removed."
+        - content: "Keep the statement because AI-generated content is ready to share"
+          isCorrect: false
+          explanation: "Incorrect. AI-generated content isn't automatically final content and should be reviewed against reliable source material before sharing."
+  - content: "Which statement best reflects the module's guidance for reviewing AI-generated workplace content before sharing it?"
+    choices:
+        - content: "Check only dates and deadlines because other details are unlikely to affect the message"
+          isCorrect: false
+          explanation: "Incorrect. Dates and deadlines are important, but project status, completed and incomplete work, action items, owners, quantities, and other figures can also materially affect the message."
+        - content: "Focus on whether the writing sounds polished rather than comparing it with the source"
+          isCorrect: false
+          explanation: "Incorrect. Polished language isn't a substitute for verification. Generated content should be checked against its source."
+        - content: "Verify important details, check for added or missing information, and confirm the content fits its audience and purpose"
+          isCorrect: true
+          explanation: "Correct. The module recommends verifying factual details, checking for unsupported or missing information, and evaluating whether the result serves its intended audience and purpose."
+        - content: "Assume details are accurate when they fit naturally into the generated draft"
+          isCorrect: false
+          explanation: "Incorrect. The module specifically warns not to assume a statement is correct simply because it fits naturally into a draft."

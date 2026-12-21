@@ -25,7 +25,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/aspnetcore/microservices-devops-aspnet-core/index.yml
   title: Deploy a Cloud-Native .NET Microservice Automatically with GitHub Actions and Azure Pipelines
   description: Use a GitHub Actions CI/CD pipeline to build a container image and deploy it to Azure Kubernetes Service (AKS).
-  ms.date: 07/14/2025
+  ms.date: 11/13/2026
   author: codemillmatt  
   ms.author: masoucou
   ms.topic: module

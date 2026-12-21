@@ -27,7 +27,7 @@ CodeQL supports both compiled and interpreted languages, and it can find vulnera
 
 The next section explains how to add the CodeQL workflow to your repository. You'll learn how to set up CodeQL using external tools in the *Enable code scanning with third party tools* unit.
 
-## Enable CodeQL in your repository with the Default Setup
+## Enable CodeQL in your repository with default setup
 
 If you have write permissions to a repository, you can set up or configure code scanning for that repository.
 
@@ -37,7 +37,7 @@ Follow these steps to set up code scanning using the CodeQL GitHub Actions workf
 
 2. Under your repository name, select **Security**.
 
-     :::image type="content" source="../media/2-security-tab-screenshot.png" alt-text="Screenshot of the security tab.":::
+     :::image type="content" source="../media/2-security-tab-screenshot.png" alt-text="Screenshot of the Security tab in a GitHub repository.":::
 
 3. Select **Set up code scanning**. If this option isn't available, ask an organization owner or repository administrator to enable GitHub Advanced Security.
 
@@ -55,8 +55,14 @@ Follow these steps to set up code scanning using the CodeQL GitHub Actions workf
 
 In the previous section, we enabled code scanning using the default setup, which runs code scans as a GitHub Action without needing to maintain a workflow file. The other option is **Advanced** setup, which generates the default workflow file you can edit for advanced configuration and more steps. We'll cover using the advanced setup for configuring code scanning in a later unit.
 
-Running code scanning with GitHub Actions affects your monthly billing minutes. If you want to use GitHub Actions beyond the storage or minutes included in your account, you'll be billed for more usage.
+Before enabling code scanning workflows, review your plan's included compute usage, storage allowances, and budgets to understand the potential GitHub Actions costs.
 
-## About Billing for Actions
+## GitHub Actions billing
 
-Code scanning uses GitHub Actions, and each run of a code-scanning workflow consumes minutes for GitHub Actions. GitHub Actions usage is free for both public repositories and self-hosted runners. For private repositories, each GitHub account receives a certain number of free minutes and storage, depending on the product used with the account. Spending limits control any usage beyond the included amounts. If you're a monthly billed customer, your account has a default spending limit of zero US dollars (USD), which prevents extra usage of minutes or storage for private repositories beyond the amounts included with your account. If you pay your account by invoice, your account will have an unlimited default spending limit. Minutes reset every month, while storage usage doesn't.
+When code scanning runs through GitHub Actions, eligible runner costs draw from the account's included compute usage. For private repositories, the GitHub plan provides included Actions storage and a monthly dollar-based compute allowance. The included amounts depend on the plan.
+
+Runner execution is still metered by time, and GitHub calculates costs at the applicable runner rates. Those costs draw from the same allowance as other eligible compute usage. Included compute usage resets at the start of each billing cycle, rather than resetting a fixed number of free minutes.
+
+Standard GitHub-hosted runners in public repositories remain free, and self-hosted runners don't incur GitHub Actions compute charges. Larger runners are billed even in public repositories; their costs can draw from included compute usage on GitHub Team and GitHub Enterprise Cloud.
+
+After the compute allowance is exhausted, additional billable usage is charged at the applicable rates, subject to the account's budgets and payment settings. Those settings can block additional billable usage. Storage has separate allowances and usage-based charges; it doesn't draw from the compute allowance. For current plan-specific included usage and billing details, see [GitHub Actions billing](https://docs.github.com/billing/concepts/product-billing/github-actions).

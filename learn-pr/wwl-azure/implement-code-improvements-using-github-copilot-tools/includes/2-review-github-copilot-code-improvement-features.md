@@ -17,7 +17,7 @@ The Chat view is a dedicated panel in Visual Studio Code that allows you to inte
 - Ask: Use Ask to answer questions about coding concepts, your codebase, or VS Code itself without making file changes.
 
 > [!IMPORTANT]
-> When you use the Agent, GitHub Copilot may make multiple premium requests to complete a single task. Premium requests can be used by user-initiated prompts and follow-up actions GitHub Copilot takes on your behalf. The total premium requests used will depend on the complexity of the task, the number of steps involved, and the model selected.
+> Copilot Chat uses GitHub AI Credits based on the model's rates for input, output, and cached tokens. Agent mode can make multiple model calls within one task, so usage includes more than the prompts you enter. Monthly included allowances depend on your plan; Copilot Business and Copilot Enterprise share included credits across the organization or enterprise. Review your usage and spending controls before starting a large code improvement task. See [usage-based billing for individuals](https://docs.github.com/copilot/concepts/billing-and-usage/individuals/billing) and [usage-based billing for organizations and enterprises](https://docs.github.com/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing).
 
 ### Inline chat
 

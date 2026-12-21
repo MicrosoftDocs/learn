@@ -77,9 +77,9 @@ quiz:
     - content: "Review selection works only in the Source Control view; Review changes works in the code editor."
       isCorrect: false
       explanation: "Incorrect. Review selection works in the code editor where you highlight code. Review changes is accessed from the Source Control view."
-    - content: "Review selection is a standard feature available to all GitHub Copilot subscribers; Review changes is a premium feature with a per-person monthly quota."
+    - content: "Review selection provides feedback on highlighted code; Review changes provides feedback on staged or unstaged changes."
       isCorrect: true
-      explanation: "Correct. Review selection is available to all GitHub Copilot subscribers as a standard feature. Review changes is a premium feature available on Pro, Pro+, Business, and Enterprise plans, with a per-person monthly quota."
+      explanation: "Correct. Review selection focuses on code you highlight in the editor. Review changes examines staged or unstaged changes from the Source Control view. Usage follows the applicable AI credits and spending controls, not a fixed per-person request quota."
   - content: "How does GitHub Copilot assist when a command fails to run in the terminal?"
     choices:
     - content: "It automatically reruns the command with corrected syntax and displays the new output."
