@@ -13,7 +13,7 @@ Now that you completed this module, you should be able to:
 
 - [Features of GitHub Copilot](https://github.com/features/copilot)
 - [GitHub Copilot: The Agent Awakens](https://github.blog/news-insights/product-news/github-copilot-the-agent-awakens)
-- [Introducing GitHub Copilot Agent Mode (preview)](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode)
+- [Build with AI in VS Code](https://code.visualstudio.com/docs/agents/overview)
 - [Developing in Visual Studio Code](https://code.visualstudio.com/docs)
 - [GitHub Copilot billing](https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing)
 

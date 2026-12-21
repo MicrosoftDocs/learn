@@ -4,9 +4,9 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: Check what you learned about GitHub Copilot code review, AI credits, and GitHub Actions compute usage.
-  ms.date: 08/24/2026
-  author: a-a-ron
-  ms.author: aastewar
+  ms.date: 11/27/2026
+  author: v-antonyvieira
+  ms.author: v-antvieira
   ms.topic: unit
   module_assessment: true
 durationInMinutes: 3
@@ -19,7 +19,7 @@ quiz:
     choices:
     - content: "To replace human reviewers and make all final merge decisions."
       isCorrect: false
-      explanation: "Copilot assists with code reviews, but human reviewers remain responsible for final judgment and approval."
+      explanation: "Copilot assists with code reviews, but human reviewers remain responsible for final judgment."
     - content: "To act as a collaborative reviewer that identifies issues, suggests improvements, and provides useful context."
       isCorrect: true
       explanation: "Copilot complements human reviewers by identifying potential issues, suggesting improvements, explaining code, and helping reviewers work more efficiently."
@@ -102,9 +102,9 @@ quiz:
       explanation: "Code completions don't consume AI credits."
   - content: "A team wants Copilot to review every pull request targeting its protected production branch. Which GitHub feature can the team use to automate this?"
     choices:
-    - content: "A branch ruleset configured to require a pull request review from Copilot."
+    - content: "A branch ruleset with the rule Automatically request Copilot code review."
       isCorrect: true
-      explanation: "Repository or organization rulesets can require Copilot reviews for pull requests targeting selected branches."
+      explanation: "Repository or organization rulesets with the Automatically request Copilot code review rule request Copilot reviews for pull requests targeting selected branches."
     - content: "A README file containing Copilot prompts."
       isCorrect: false
       explanation: "A README doesn't enforce automated reviews."

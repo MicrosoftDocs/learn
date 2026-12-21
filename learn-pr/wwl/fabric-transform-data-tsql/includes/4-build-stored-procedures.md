@@ -1,4 +1,4 @@
-Views are reusable, but they're limited to read-only `SELECT` statements. Choose stored procedures when you need to write data and want that logic to be repeatable and parameterized.
+The view gives reports a shared query definition, but it doesn't refresh stored results. A stored procedure can write those results to a table and repeat the same processing for a selected period.
 
 ## What stored procedures provide
 
@@ -7,11 +7,11 @@ A stored procedure is a named block of T-SQL that you save in the warehouse and 
 - **Write operations**: Stored procedures can contain `INSERT`, `UPDATE`, `DELETE`, and `CREATE TABLE` statements, so they can materialize transformation results into tables.
 - **Parameters**: You can pass values into a stored procedure to make it flexible. For example, a procedure that refreshes monthly data can accept a year and month as parameters, letting you refresh a specific period without changing the code.
 - **Multi-step logic**: A single procedure can contain multiple statements that run sequentially, letting you orchestrate complex transformations in a controlled order. You can delete old data, insert new data, and update metadata all within one procedure.
-- **Error handling**: Stored procedures support `TRY...CATCH` blocks, so you can handle errors gracefully and log issues without aborting the entire transformation process.
+- **Error handling**: Stored procedures support `TRY...CATCH` blocks so you can roll back failed work and report the failure to the caller. If a procedure suppresses an error, downstream tasks might continue as though the load succeeded.
 
 ## Create a stored procedure
 
-You create a stored procedure with the `CREATE PROCEDURE` statement. The following example creates a procedure that refreshes a monthly sales summary table for a specific period:
+You create a stored procedure with the `CREATE PROCEDURE` statement. The following example stores sales totals by calendar month and category in `gold.monthly_sales`. It uses the original view's grain, without subcategory. The year and month parameters select the calendar period to replace:
 
 ```sql
 CREATE PROCEDURE gold.usp_refresh_monthly_sales
@@ -19,43 +19,56 @@ CREATE PROCEDURE gold.usp_refresh_monthly_sales
     @month INT
 AS
 BEGIN
-    -- Remove existing data for the target period
-    DELETE FROM gold.monthly_sales
-    WHERE fiscal_year = @year AND fiscal_month = @month;
+    BEGIN TRY
+        BEGIN TRANSACTION;
 
-    -- Insert fresh aggregated data
-    INSERT INTO gold.monthly_sales
-        (fiscal_year, fiscal_month, category, total_sales, transaction_count)
-    SELECT
-        d.fiscal_year,
-        d.fiscal_month,
-        p.category,
-        SUM(f.sales_amount),
-        COUNT(*)
-    FROM fact.sales AS f
-    INNER JOIN dim.date AS d
-        ON f.date_key = d.date_key
-    INNER JOIN dim.product AS p
-        ON f.product_key = p.product_key
-    WHERE d.fiscal_year = @year AND d.fiscal_month = @month
-    GROUP BY d.fiscal_year, d.fiscal_month, p.category;
+        DELETE FROM gold.monthly_sales
+        WHERE order_year = @year AND order_month = @month;
+
+        INSERT INTO gold.monthly_sales
+            (order_year, order_month, category, total_sales, order_count)
+        SELECT
+            YEAR(o.order_date),
+            MONTH(o.order_date),
+            p.category,
+            SUM(o.amount),
+            COUNT(*)
+        FROM staging.orders AS o
+        INNER JOIN staging.products AS p
+            ON o.product_id = p.product_id
+        WHERE YEAR(o.order_date) = @year
+            AND MONTH(o.order_date) = @month
+            AND o.status = 'Completed'
+        GROUP BY YEAR(o.order_date), MONTH(o.order_date), p.category;
+
+        COMMIT TRANSACTION;
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0
+            ROLLBACK TRANSACTION;
+        THROW;
+    END CATCH;
 END;
 ```
 
-To run the procedure, use the `EXEC` statement with parameter values:
+The `EXEC` statement runs the procedure with the supplied parameter values. This call refreshes June 2024:
 
 ```sql
 EXEC gold.usp_refresh_monthly_sales @year = 2024, @month = 6;
 ```
 
-Each time you execute this procedure, it deletes the existing rows for the specified month and replaces them with freshly aggregated data. The parameters let you target a specific period without modifying the procedure itself.
+Each time you execute this procedure, it replaces the specified month's rows with freshly aggregated data. The transaction makes the delete and insert one unit of work: if the insert fails, rollback preserves the previously committed rows, and `THROW` reports the failure. Without that boundary, a failed insert can leave the month empty.
+
+The example assumes the target table already exists with the columns listed in the `INSERT`, and the procedure runs without an enclosing transaction. A procedure that participates in a larger transaction needs a clear owner for commit and rollback, so this transaction boundary doesn't fit every calling context. The source data for the selected period must also be complete: an atomic replacement can still publish an incomplete result.
+
+For stable source data, running the same period twice should produce the same totals without adding duplicate summary rows. Comparing those totals with the source and checking that other periods remain unchanged helps you assess whether the refresh affects only the intended data.
 
 > [!TIP]
-> Use a naming convention like `usp_` (user stored procedure) to distinguish your custom procedures from system procedures. This process makes it easier to identify and manage your transformation logic in the Explorer pane.
+> A naming convention like `usp_` (user stored procedure) can distinguish custom procedures from system procedures and make transformation logic easier to identify in the Explorer pane.
 
 ## Choose a loading pattern
 
-Depending on your data volume and refresh requirements, choose from these common patterns:
+Data volume and refresh requirements help determine which loading pattern fits the task:
 
 | Pattern | Description | When to use |
 |---|---|---|
@@ -65,30 +78,11 @@ Depending on your data volume and refresh requirements, choose from these common
 
 The **full refresh** pattern is the simplest: delete everything and reload. It works well for small to medium tables where the cost of a complete reload is acceptable.
 
-The **incremental load** pattern is more efficient for large tables. It typically relies on a watermark column (like a `modified_date` or row version) to identify rows that changed since the last run.
+A full rebuild isn't suitable for a dimension with generated surrogate keys when existing fact rows reference those keys. Recreating the dimension rows can assign new keys and break those references. An update pattern needs to preserve the keys and history that existing facts depend on.
 
-The **merge** pattern uses a `MERGE` statement to handle inserts and updates together in a single atomic operation:
+The **incremental load** pattern is more efficient when only a small portion of the source changes. It can use a source `modified_date` timestamp as a watermark to identify new or changed rows. Updating the saved watermark only after a successful load keeps a failed run's changes eligible for the next attempt.
 
-```sql
-CREATE PROCEDURE staging.usp_merge_customers
-AS
-BEGIN
-    MERGE dim.customer AS target
-    USING staging.customers AS source
-        ON target.customer_id = source.customer_id
-    WHEN MATCHED THEN
-        UPDATE SET
-            target.customer_name = source.customer_name,
-            target.segment = source.segment,
-            target.region = source.region
-    WHEN NOT MATCHED THEN
-        INSERT (customer_id, customer_name, segment, region)
-        VALUES (source.customer_id, source.customer_name,
-                source.segment, source.region);
-END;
-```
-
-This pattern is especially useful for dimension tables because a single execution handles both new records and updates to existing ones.
+The **merge** pattern uses a `MERGE` statement to handle inserts and updates together in a single atomic operation. It fits current-state updates when reports don't need earlier attribute values. Preserving historical versions requires additional logic, so the reporting requirement determines which pattern is appropriate.
 
 ## Run stored procedures from pipelines
 
@@ -97,4 +91,6 @@ You don't have to run stored procedures manually every time new data arrives. Da
 > [!NOTE]
 > A later module on data pipelines covers pipeline orchestration of stored procedures in more detail.
 
-By combining the techniques in this unit, you can build a complete transformation layer: stored procedures that read from staging tables, apply business logic, and write the results into clean, structured tables. In the next unit, you apply these patterns specifically to dimensional tables. Fact and dimension tables form the foundation of your analytical model.
+Stored procedures now make your writes repeatable and report failures explicitly. The remaining design decision is which fact and dimension records those writes create, and how they preserve the business meaning of a sale over time.
+
+*If a scheduled refresh deletes a month's rows and then fails during insertion, what should remain visible to consumers and what should the calling pipeline report?*

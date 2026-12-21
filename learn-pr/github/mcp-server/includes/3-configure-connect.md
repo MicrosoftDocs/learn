@@ -19,7 +19,7 @@ Now that you know what GitHub MCP Server can do, let's walk through how to set i
 1. From the list, select **HTTP (HTTP or Server-Sent Events)**.
 1. In the **Server URL** field, enter https://api.githubcopilot.com/mcp/, then press Enter.
 1. When prompted to enter a **Server ID**, you can press Enter to use the default or type a custom ID if you prefer.
-1. Choose where you would like to save your MCP Server configuration. You can add it to your user settings to use across all projects or to your workspace settings for the current project.
+1. Select where to save the configuration: **Global** makes the server available in all workspaces. **Workspace** saves it for the current project.
 1. A prompt will appear asking you to authorize with GitHub using OAuth. Select **Allow** and sign in to your GitHub account if prompted.
 
 After setup, GitHub MCP Server will be ready to use with your projects in VS Code. You can now start using AI-powered tools and workflows to automate tasks, manage issues, and analyze your code directly within your editor, helping you stay focused on your work while GitHub MCP Server handles the heavy lifting in the background.
@@ -54,15 +54,54 @@ In order to use Personal Access Token (PAT) for advanced control, you can follow
 1. Finally, restart the MCP server in VS Code and enter your PAT when prompted.
 1. The MCP server will now be configured to use the PAT for authorization.
 
-## Local MCP Server setup with Docker (Optional)
+## Local MCP server setup with Docker (optional)
 
 If your enterprise uses GitHub Enterprise Server with PAT restrictions, you can only access the API scopes allowed by your organization's policy. If all endpoints are restricted, the MCP Server won't be available, check with your admin if you're unsure.
 
-For local use, the MCP Server requires Docker and authentication with a Personal Access Token (PAT). OAuth isn't supported in this setup.
+For local use, the MCP Server requires Docker. You can sign in with OAuth on first use, or you can authenticate with a personal access token (PAT).
 
-1. First you need to confirm that Docker is installed and running on your system.
-1. Next, generate a PAT with the necessary scopes.
-1. Use the following configuration to run the server locally:   
+1. Confirm that Docker is installed and running on your system.
+1. Choose one of the following authentication options.
+
+### Sign in with OAuth
+
+On github.com, the official Docker image supports OAuth without a PAT or your own OAuth application. The server provides a sign-in link through VS Code on first use and keeps the token in memory only. Docker needs a fixed callback port published to your local machine so browser-based sign-in can complete.
+
+1. Add the following configuration to `.vscode/mcp.json`. It publishes callback port 8085 to your local machine's loopback interface only. Don't set `GITHUB_PERSONAL_ACCESS_TOKEN` for this option, because it takes precedence over OAuth.
+
+    ```json
+    {
+      "servers": {
+        "github": {
+          "command": "docker",
+          "args": [
+            "run",
+            "-i",
+            "--rm",
+            "-p",
+            "127.0.0.1:8085:8085",
+            "-e",
+            "GITHUB_OAUTH_CALLBACK_PORT",
+            "ghcr.io/github/github-mcp-server"
+          ],
+          "env": {
+            "GITHUB_OAUTH_CALLBACK_PORT": "8085"
+          }
+        }
+      }
+    }
+    ```
+
+1. Start or restart the MCP server in VS Code, request a task that uses one of its tools, and follow the sign-in link to authorize access in your browser.
+
+For the [Docker OAuth setup](https://github.com/github/github-mcp-server/blob/main/docs/oauth-login.md#running-in-docker), device-code fallback, and GitHub Enterprise Server requirements, see the local server OAuth guide. Hosts other than github.com require your own OAuth application.
+
+### Authenticate with a PAT
+
+If you prefer to use a PAT, the token takes precedence over OAuth.
+
+1. Generate a PAT with the necessary scopes.
+1. Use the following configuration to run the server locally:
 
     ```json
     {

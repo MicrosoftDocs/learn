@@ -22,10 +22,10 @@ metadata:
   gs-solution.area: "Cloud & AI Platforms"
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/github/code-reviews-pull-requests-github-copilot/index.yml
   title: Leveling Up Code Reviews and Pull Requests with GitHub Copilot
-  description: This module shows how GitHub Copilot supports code reviews with actionable suggestions, auto-fixes, and custom guidelines, and how Copilot code review consumes AI credits and contributes to GitHub Actions compute usage.
-  author: camihmerhar
-  ms.author: camhernandez
-  ms.date: 09/16/2025
+  description: This module shows how GitHub Copilot can support code reviews with suggestions and custom instructions, and explains AI credit and GitHub Actions compute usage.
+  author: v-antonyvieira
+  ms.author: v-antvieira
+  ms.date: 11/27/2026
   ms.update-cycle: 180-days
   ms.service: github
   ms.topic: module
@@ -42,7 +42,7 @@ abstract: |
   - Apply Copilot's suggestions responsibly, combining them with human judgment and testing.
 prerequisites: |
   - A GitHub account 
-  - GitHub Copilot enabled on your account (Copilot Pro, Copilot Pro+, Business, or Enterprise plan recommended for full code review features).
+  - Access to Copilot code review through a Copilot Student, Pro, Pro+, Max, Business, or Enterprise plan, or through an organization that has enabled reviews without a license for its repositories. IDE reviews require a license.
   - Basic familiarity with pull requests and code reviews-creating a PR, leaving comments, and merging changes.
 iconUrl: /training/achievements/generic-badge.svg
 levels:
