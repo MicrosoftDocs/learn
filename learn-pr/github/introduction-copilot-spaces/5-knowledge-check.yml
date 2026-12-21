@@ -4,9 +4,9 @@ title: Module assessment
 metadata:
   title: Module Assessment
   description: Test your knowledge of GitHub Copilot Spaces.
-  author: camihmerhar
-  ms.author: camhernandez
-  ms.date: 09/23/2025
+  author: v-antonyvieira
+  ms.author: v-antvieira
+  ms.date: 11/27/2026
   ms.topic: unit
 durationInMinutes: 4
 content: |
@@ -51,9 +51,9 @@ quiz:
     - content: "Uploading a local file (for example, a text document or spreadsheet)"
       isCorrect: false
       explanation: "Incorrect: Uploads are supported and can be used as context."
-    - content: "@-mentioning a Copilot extension so it can run in Space chat"
+    - content: "Starting a new chat without attaching the Space"
       isCorrect: true
-      explanation: "Correct: Mentions don't notify anyone, and extensions can't be invoked from Space chats."
+      explanation: "Correct: A chat that you start without the Space doesn't use the Space's sources as context."
   - content: "How do Spaces handle security and access to linked items?"
     choices:
     - content: "A Space grants temporary read access to all linked private repositories"
@@ -65,7 +65,7 @@ quiz:
     - content: "A Space creates a copy of private content that anyone with the link can access"
       isCorrect: false
       explanation: "Incorrect: Spaces don't copy or expose private content beyond entitlements."
-    - content: "A Space requires repo admins to approved list each viewer manually"
+    - content: "A Space requires repository admins to approve each viewer manually"
       isCorrect: false
       explanation: "Incorrect: Manual approved list in Spaces isn't required; permissions are inherited."
   - content: "You need branch-specific guidance or a historical snapshot in a Space. What should you do?"

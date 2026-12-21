@@ -25,8 +25,8 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/github/introduction-to-github-copilot/index.yml
   title: Introduction to GitHub Copilot
   description: GitHub Copilot is an AI-powered coding assistant that helps you write, understand, refactor, and maintain code directly from your editor and chat interface.
-  author: a-a-ron
-  ms.author: aastewar
+  author: v-antonyvieira
+  ms.author: v-antvieira
   ms.date: 11/27/2026
   ms.update-cycle: 180-days
   ms.service: github-copilot
@@ -39,7 +39,7 @@ abstract: |
   In this module, you will:
   - Learn how GitHub Copilot can help you code by offering code suggestions.
   - Learn about the various ways to trigger GitHub Copilot.
-  - Learn about the differences among GitHub Copilot Individual, Business, and Enterprise.
+  - Learn about the differences among the GitHub Copilot plans: Free, Pro, Pro+, Max, Business, and Enterprise.
   - Learn how to configure GitHub Copilot.
   - Troubleshoot GitHub Copilot.
 prerequisites: |

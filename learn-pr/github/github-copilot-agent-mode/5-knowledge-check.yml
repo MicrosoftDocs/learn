@@ -6,7 +6,7 @@ metadata:
   description: Evaluate your understanding of GitHub Copilot Agent Mode.
   author: a-a-ron
   ms.author: aastewar
-  ms.date: 03/17/2025
+  ms.date: 11/27/2026
   ms.update-cycle: 180-days
   ms.topic: unit
   ms.collection:
@@ -21,13 +21,13 @@ quiz:
       choices:
         - content: "It exclusively relies on user-provided step-by-step instructions to generate code."
           isCorrect: false
-          explanation: "Incorrect. Agent Mode autonomously analyzes and executes complex tasks without needing explicit step-by-step instructions."
-        - content: "It dynamically analyzes entire projects, autonomously performs multi-step tasks, and iteratively refines its outputs."
+          explanation: "Incorrect. Agent Mode can use a task description and available workspace context; clear requirements and review are still important."
+        - content: "It can use relevant project context and available tools to help with multi-step tasks."
           isCorrect: true
-          explanation: "Correct. GitHub Copilot Agent Mode goes beyond traditional assistants by autonomously managing comprehensive tasks and continuously improving its own solutions."
+          explanation: "Correct. Agent Mode can work across relevant project context and use available tools to help with multi-step tasks."
         - content: "It primarily suggests code snippets based on the immediate context of a single open file."
           isCorrect: false
-          explanation: "Incorrect. Agent Mode analyzes the broader context of the entire workspace, not just single-file context."
+          explanation: "Incorrect. Agent Mode can use relevant project context, but its context and actions depend on the task and available tools."
         - content: "It provides real-time inline suggestions but cannot autonomously refactor or execute code."
           isCorrect: false
           explanation: "Incorrect. Agent Mode can autonomously refactor and execute code across multiple files."
@@ -36,31 +36,31 @@ quiz:
       choices:
         - content: "It suggests initial solutions, then requires manual developer intervention to run tests and debug."
           isCorrect: false
-          explanation: "Incorrect. Agent Mode autonomously runs tests, identifies issues, and iterates without requiring manual debugging."
-        - content: "It automatically identifies issues through testing, autonomously corrects errors, and repeats the cycle to refine the solution."
+          explanation: "Incorrect. Agent Mode can use test output to revise suggestions, but developers should review and validate the changes."
+        - content: "It can use available test results to revise its suggestions, which the developer reviews and validates."
           isCorrect: true
-          explanation: "Correct. Agent Mode employs an iterative, autonomous process to diagnose and correct errors, continuously improving its solutions."
+          explanation: "Correct. Agent Mode can use available tool results to iterate, though this doesn't guarantee that errors will be found or fixed."
         - content: "It only generates code once per task and relies on manual review to make improvements."
           isCorrect: false
-          explanation: "Incorrect. Agent Mode autonomously iterates multiple times to refine and improve the code solutions."
+          explanation: "Incorrect. Agent Mode may iterate, but it doesn't necessarily do so for every task."
         - content: "It delegates all code improvements entirely to external testing frameworks and does not autonomously address failures."
           isCorrect: false
-          explanation: "Incorrect. Agent Mode internally diagnoses test failures and autonomously corrects issues without relying solely on external frameworks."
+          explanation: "Incorrect. Agent Mode can use test results to revise its suggestions, but developers should review changes and test the result."
 
-    - content: "You instruct GitHub Copilot Agent Mode to migrate a legacy JavaScript application to a modern framework. What actions would Agent Mode likely perform autonomously?"
+    - content: "You instruct GitHub Copilot Agent Mode to migrate a legacy JavaScript application to a modern framework. What actions might Agent Mode perform?"
       choices:
         - content: "Provide inline code completions only for individual files without modifying dependencies or project structure."
           isCorrect: false
-          explanation: "Incorrect. Agent Mode would autonomously modify dependencies, project structure, and files as needed for migration."
-        - content: "Identify relevant files, update dependencies, refactor existing code across multiple files, and iteratively verify changes by running tests."
+          explanation: "Incorrect. Agent Mode can suggest and apply broader changes when appropriate, but its actions depend on the task and available tools."
+        - content: "It may identify relevant files, propose dependency updates and refactoring, and run tests when the required tools and permissions are available."
           isCorrect: true
-          explanation: "Correct. Agent Mode autonomously handles comprehensive migration tasks, including dependencies, refactoring, and testing."
+          explanation: "Correct. Agent Mode can help with these multi-step tasks when the relevant tools and permissions are available; review the changes and run appropriate tests."
         - content: "Generate new documentation explaining why the migration should occur, but leave the actual code implementation to the developer."
           isCorrect: false
-          explanation: "Incorrect. Agent Mode actively performs code refactoring and migration tasks rather than focusing solely on documentation."
+          explanation: "Incorrect. Agent Mode can help implement code changes as well as documentation."
         - content: "Prompt the developer for manual inputs at each step of code modification without autonomously running any tests."
           isCorrect: false
-          explanation: "Incorrect. Agent Mode autonomously manages tasks without requiring frequent manual inputs, including running tests to validate code."
+          explanation: "Incorrect. Agent Mode can perform some steps with available tools, but developers may need to provide input and should validate the result."
 
     - content: "What is the role of project documentation files (such as README.md) when working with GitHub Copilot Agent Mode?"
       choices:
@@ -81,13 +81,13 @@ quiz:
       choices:
         - content: "It requires manual configuration after every code generation to be effective."
           isCorrect: false
-          explanation: "Incorrect. Agent Mode autonomously handles configurations based on existing project context."
+          explanation: "Incorrect. The need for configuration depends on the project and task."
         - content: "It may struggle with highly specialized domain knowledge or nuanced business logic that lacks clear patterns."
           isCorrect: true
-          explanation: "Correct. Agent Mode performs best with clear patterns and complete context and may struggle when domain-specific logic is unclear or undocumented."
+          explanation: "Correct. Agent Mode may struggle when specialized logic is unclear or undocumented, so provide context and review its work."
         - content: "It only supports generating code snippets and cannot autonomously refactor or run tests."
           isCorrect: false
-          explanation: "Incorrect. Agent Mode fully supports autonomous refactoring, test creation, and execution."
+          explanation: "Incorrect. Agent Mode can help with refactoring, test creation, and test execution when those tools are available."
         - content: "It cannot analyze project structure and dependencies, relying solely on explicit developer-provided context."
           isCorrect: false
-          explanation: "Incorrect. Agent Mode autonomously analyzes project structure and dependencies to perform tasks effectively."
+          explanation: "Incorrect. Agent Mode can use project context when it is available, but developers may need to supply additional information."

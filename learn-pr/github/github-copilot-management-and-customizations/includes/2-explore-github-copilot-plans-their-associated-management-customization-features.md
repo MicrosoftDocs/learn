@@ -4,16 +4,16 @@ Every developer and organization has specific needs. That's why GitHub Copilot h
 
 In this unit, you learn about:
 
-- The management policies and customization features for GitHub Copilot Free, Pro, Business, and Enterprise.
+- The management policies and customization features of the GitHub Copilot plans.
 - Key security and privacy factors to consider when you're selecting a plan.
 
 ## Management policy features
 
-| Feature | Free* & Pro | Business | Enterprise |
+| Feature | Individual plans* | Business | Enterprise |
 |----------|----------|----------|----------|
 | Public code filter    |     ✅     |      ✅    |     ✅     |
 | User management   |     ❌     |     ✅     |     ✅     |
-| Data excluded from training by default    |     ❌     |     ✅     |     ✅     |
+| Data excluded from training by default | Varies by plan. [Copilot Student, and teachers who receive Copilot Pro for free through GitHub Education, are excluded](https://docs.github.com/copilot/how-tos/manage-your-account/manage-policies#model-training-and-improvements). | ✅ | ✅ |
 | Enterprise-grade security    |     ❌     |     ✅     |     ✅     |
 | IP indemnity   |     ❌     |     ✅     |     ✅     |
 | Content exclusions    |     ❌     |     ✅     |     ✅     |
@@ -21,24 +21,25 @@ In this unit, you learn about:
 | Require GitHub Enterprise Cloud   |     ❌     |     ❌     |     ✅     |
 | Usage metrics    |    ❌      |     ✅     |      ✅    |
 
-*GitHub Copilot Free has usage limitations
+*Individual plans are Copilot Free, Copilot Student, Copilot Pro, Copilot Pro+, and Copilot Max. Copilot Free has usage limitations.
 
 ## Customization features
 
-| Feature | Free* & Pro | Business | Enterprise |
+| Feature | Individual plans* | Business | Enterprise |
 |----------|----------|----------|----------|
-| Tailor chat conversations to your private codebase    |     ❌       |      ❌      |     ✅     |
-| Unlimited integrations with Copilot Extensions (public beta)   |     ✅      |     ✅     |     ✅     |
-| Build a private extension for internal tooling (public beta)   |     ✅      |     ✅     |     ✅     |
-| Attach knowledge bases to chat for organizational context    |     ❌     |     ❌     |     ✅     |
+| Repository and personal custom instructions    |     ✅     |     ✅     |     ✅     |
+| Organization custom instructions    |     ❌     |     ✅     |     ✅     |
+| Prompt files    |     ✅     |     ✅     |     ✅     |
+| Model Context Protocol (MCP)    |     ✅     |     ✅     |     ✅     |
+| Copilot Spaces    |     ✅     |     ✅     |     ✅     |
 
-*GitHub Copilot Free has usage limitations
+*Individual plans are Copilot Free, Copilot Student, Copilot Pro, Copilot Pro+, and Copilot Max. Copilot Free has usage limitations.
 
 When you're selecting a GitHub Copilot pricing plan, you and your organization should consider these key factors:
 
-- **Data privacy and security**: The plans offer varying levels of data privacy and security measures. For instance, GitHub Copilot Business and Enterprise are the only plans that provide more robust privacy controls. These controls include the ability to exclude specific files from GitHub Copilot analysis, access detailed audit logs, and provide IP indemnity.
+- **Data privacy and security**: The plans offer varying levels of data privacy and security measures. For instance, GitHub Copilot Business and Enterprise provide more robust privacy controls. These controls include content exclusion, organization-wide policy management, and IP indemnity. Audit logs are part of Copilot Business, Copilot Enterprise, Copilot Pro+, and Copilot Max.
 - **Policy management**: The ability to manage Copilot policies at an organizational level is crucial. Business and Enterprise plans allow for comprehensive policy management, to help ensure that sensitive data is handled according to the organization's privacy policies.
-- **Data collection and retention**: Understanding how data is collected and retained is essential for compliance with data privacy regulations. Individual subscribers can choose whether GitHub collects and retains their prompts and Copilot suggestions.
+- **Data collection and retention**: Understanding how data is collected and retained is essential for compliance with data privacy regulations. Individual subscribers on Copilot Free, Copilot Pro, Copilot Pro+, and Copilot Max can choose whether GitHub uses their interaction data to train AI models. GitHub doesn't use Copilot Business or Copilot Enterprise data to train AI models.
 - **IP indemnity and data privacy**: For businesses and enterprises, IP indemnity and data privacy are critical to avoiding legal, security, and customer issues. Evaluating the need for these features can help determine the most suitable pricing plan for your business.
 
 > [!TIP]

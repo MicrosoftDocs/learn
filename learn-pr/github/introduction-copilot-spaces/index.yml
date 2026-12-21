@@ -24,9 +24,9 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/github/introduction-copilot-spaces/index.yml
   title: Introduction to Copilot Spaces
   description: Learn how to use GitHub Copilot Spaces to get context-aware, reliable answers, configure custom instructions, and optimize interactions for repositories, issues, and pull requests.
-  author: camihmerhar
-  ms.author: camhernandez
-  ms.date: 09/23/2025
+  author: v-antonyvieira
+  ms.author: v-antvieira
+  ms.date: 11/27/2026
   ms.update-cycle: 180-days
   ms.service: github
   ms.topic: module
@@ -37,8 +37,7 @@ abstract: |
   - Create, configure, and iterate on a Space with targeted context and custom instructions
   - Apply best practices for high-quality, grounded answers within model context limits
 prerequisites: |
-  - GitHub account with an active Copilot subscription
-  - Access to the Spaces feature in your environment (availability may vary)
+  - GitHub account with any Copilot plan, including Copilot Free
   - Basic familiarity with repositories, issues, and pull requests
 iconUrl: /training/achievements/generic-badge.svg
 levels:

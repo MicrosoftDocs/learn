@@ -12,18 +12,18 @@ At the end of this module, you can:
 
 ## References
 
-* [Preparing for the GitHub Copilot Certification Exam](https://github.com/orgs/community/discussions/144443)
+* [Preparing for the GitHub Copilot Certification Exam](/credentials/certifications/github-copilot/)
 * [Exploring GitHub Copilot Features](https://github.com/features/copilot)
 * [Researching GitHub Copilot's Impact on Developer Productivity and Happiness](https://github.blog/news-insights/research/research-quantifying-github-copilots-impact-on-developer-productivity-and-happiness/)
-* [Understanding GitHub Copilot](https://docs.github.com/en/copilot/about-github-copilot/what-is-github-copilot)
+* [About GitHub Copilot](https://docs.github.com/en/copilot/get-started/about-github-copilot)
 * [Setting up GitHub Copilot in Visual Studio Code](https://code.visualstudio.com/docs/setup/copilot)
-* [Installing GitHub Copilot in Visual Studio](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/install-copilot-extension?tool=visualstudio)
-* [Installing GitHub Copilot in JetBrains IDEs](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/install-copilot-extension?tool=jetbrains)
+* [Using GitHub Copilot with Visual Studio](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/get-ide-code-suggestions?tool=visualstudio)
+* [Using GitHub Copilot with JetBrains Integrated Development Environments (IDEs)](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/get-ide-code-suggestions?tool=jetbrains)
 * [Installing GitHub Copilot in Eclipse](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/install-copilot-extension?tool=eclipse)
 * [Installing GitHub Copilot for Xcode](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/install-copilot-extension?tool=xcode)
-* [Installing GitHub Copilot in Vim/Neovim](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/install-copilot-extension?tool=vimneovim)
-* [Viewing GitHub Copilot Logs in Your Environment](https://docs.github.com/copilot/troubleshooting-github-copilot/viewing-logs-for-github-copilot-in-your-environment)
-* [Subscribing to GitHub Copilot as an Individual User](https://docs.github.com/en/copilot/managing-copilot/managing-copilot-as-an-individual-subscriber/managing-your-copilot-subscription/subscribing-to-copilot-as-an-individual-user)
+* [Using GitHub Copilot with Vim/Neovim](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/get-ide-code-suggestions?tool=vimneovim)
+* [Viewing logs for GitHub Copilot in your environment](https://docs.github.com/en/copilot/how-tos/troubleshoot-copilot/view-logs)
+* [Getting started with a GitHub Copilot plan](https://docs.github.com/en/copilot/how-tos/manage-your-account/get-started-with-a-copilot-plan)
 
 ## Provide feedback
 

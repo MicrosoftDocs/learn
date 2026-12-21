@@ -12,9 +12,9 @@ How Copilot handles data from prompts in different situations, including secure 
 
 ## References
 
-- [Inside GitHub: Working with the Large Language Models (LLMs) behind GitHub Copilot - The GitHub Blog](https://github.blog/2023-05-17-inside-github-working-with-the-llms-behind-github-copilot/)
-- [How to use GitHub Copilot: Prompts, tips, and use cases - The GitHub Blog](https://github.blog/2023-06-20-how-to-write-better-prompts-for-github-copilot/)
-- [How GitHub copilot handles data](https://resources.github.com/learn/pathways/copilot/essentials/how-github-copilot-handles-data/)
+- [Inside GitHub: Working with the Large Language Models (LLMs) behind GitHub Copilot - The GitHub Blog](https://github.blog/engineering/inside-github-working-with-the-llms-behind-github-copilot/)
+- [How to write better prompts for GitHub Copilot - The GitHub Blog](https://github.blog/developer-skills/github/how-to-write-better-prompts-for-github-copilot/)
+- [GitHub Copilot Trust Center](https://copilot.github.trust.page)
 
 ## Provide feedback
 

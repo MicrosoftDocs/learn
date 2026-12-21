@@ -2,11 +2,11 @@
 uid: learn.advanced-github-copilot.exercise-setup
 title: Exercise - Set up GitHub Copilot to work with Visual Studio Code
 metadata:
-  title: Exercise - Use Visual Studio Code and GitHub Copilot suggestions to develop with Python
+  title: Exercise - Set up GitHub Copilot to work with Visual Studio Code
   description: Enable the GitHub Copilot service and install the extension in Visual Studio Code.
-  author: abrilurena
-  ms.author: orthomas
-  ms.date: 11/11/2026
+  author: v-antonyvieira
+  ms.author: v-antvieira
+  ms.date: 11/27/2026
   ms.update-cycle: 180-days
   ms.topic: unit
   ms.collection:

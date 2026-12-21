@@ -5,8 +5,8 @@ metadata:
   title: Module Assessment
   description: Evaluate your understanding of GitHub MCP Server.
   unitType: knowledge_check
-  author: camihmerhar
-  ms.author: camhernandez
+  author: v-antonyvieira
+  ms.author: v-antvieira
   ms.date: 08/25/2025
   ms.topic: unit
   module_assessment: true
@@ -64,9 +64,12 @@ quiz:
         - content: To avoid using personal access tokens for authentication.
           isCorrect: false
           explanation: Incorrect. Running a local MCP server doesn't remove the need for supported authentication.
-        - content: To access resources or APIs that enterprise policy restricts.
+        - content: To run the server on your own machine for more control over its configuration.
           isCorrect: true
-          explanation: Correct. A local MCP server can provide access to resources and APIs that enterprise policies restrict.
+          explanation: Correct. The local setup with Docker gives you more control. It still follows the API scopes that your organization's policy allows.
+        - content: To access resources or APIs that enterprise policy restricts.
+          isCorrect: false
+          explanation: Incorrect. A local MCP server can access only the API scopes that your organization's policy allows.
         - content: To enable only OAuth authentication.
           isCorrect: false
           explanation: Incorrect. A local MCP server isn't limited to OAuth authentication.

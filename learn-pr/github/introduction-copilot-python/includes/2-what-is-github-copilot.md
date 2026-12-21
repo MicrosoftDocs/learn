@@ -26,10 +26,10 @@ def read_products():
 Copilot can tell that something is a prompt or an instruction if you:
 
 - Type it as a comment in a code file with a file ending like .py or .js.
-- Type text in a markdown file and wait a few seconds for Copilot to return a response.
+- Type a comment in a Python file and wait for Copilot to show a suggestion. To get suggestions in Markdown files, set `markdown` to `true` in the `github.copilot.enable` setting.
 
 ## Accepting suggestions
 
 What you get back from Copilot is a *suggestion*, or text that shows itself as gray code, if you use black as your text color. To accept the suggestion, you need to press the <kbd>Tab</kbd> key.
 
-Copilot might suggest more than one thing. In this case, you can cycle between suggestions by using <kbd>Ctrl + Enter</kbd>, and select the most appropriate one.
+Copilot might suggest more than one thing. To see other suggestions, hover over the suggestion and use the next and previous controls on the toolbar, or press <kbd>Alt+]</kbd> (<kbd>Option+]</kbd> on a Mac).

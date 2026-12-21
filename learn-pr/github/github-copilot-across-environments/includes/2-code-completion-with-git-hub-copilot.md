@@ -24,7 +24,7 @@ GitHub Copilot provides robust support for a wide range of programming languages
 While these languages receive exceptional support, GitHub Copilot can assist with many other languages and frameworks as well.
 
 > [!TIP]
-> GitHub Copilot offers a free tier with **2,000 code completions per month and an allowance of AI credits**. To get started in Visual Studio Code, hover over the Copilot icon in the Status Bar, select **Use AI Features**, and follow the sign-in prompts. [Learn more](https://gh.io/copilot). Verified students can get [Copilot Student for free](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students). Verified teachers and maintainers of popular open-source projects may qualify for free Copilot Pro.
+> Copilot Free includes **2,000 completions per month and a monthly allowance of AI credits**. To get started, open Visual Studio Code, hover over the Copilot icon in the Status Bar, and then select **Use AI Features**. Sign in to your GitHub account in the browser window that opens. [Learn more](https://gh.io/copilot). Verified students get Copilot Student for free. Verified teachers and maintainers of popular open-source projects get Copilot Pro for free. For details, see [Access GitHub Copilot for free as a student](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students) and [Access Copilot Pro for free as a teacher or open source maintainer](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-teachers-and-os-maintainers).
 
 ## Auto suggestions
 
@@ -40,10 +40,10 @@ When you're working on a code block and GitHub Copilot offers a suggestion, you 
 
 Click the forward or backward arrow buttons in the control panel to see the next or previous suggestions. You can also use keyboard shortcuts to rapidly cycle through options:
 
-- macOS: Option (⌥) or Alt+] (next), Option (⌥) or Alt+[ (previous) 
+- macOS: Option+] (next), Option+[ (previous)
 - Windows or Linux: Alt+] (next), Alt+[ (previous)
 
-:::image type="content" source="../media/suggestions-pane.gif" alt-text="Screenrecord of suggestions pane.":::
+:::image type="content" source="../media/suggestions-pane.gif" alt-text="Animation of the GitHub Copilot suggestions pane showing code completion options.":::
 
 This rapid iteration through multiple code suggestions helps you maintain development momentum by letting you quickly compare approaches without interrupting your coding flow. Instead of starting from scratch or searching online for examples, you can evaluate different implementations within seconds, selecting the one that best fits your needs and coding style.
 

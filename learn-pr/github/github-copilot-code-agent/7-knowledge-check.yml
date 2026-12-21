@@ -4,9 +4,9 @@ title: Module assessment
 metadata:
   title: Module Assessment
   description: Evaluate your understanding of Copilot in the cloud.
-  author: camihmerhar
-  ms.author: camhernandez
-  ms.date: 09/16/2026
+  author: v-antonyvieira
+  ms.author: v-antvieira
+  ms.date: 11/27/2026
   ms.topic: unit
   module_assessment: true
 durationInMinutes: 5
@@ -27,13 +27,13 @@ quiz:
           explanation: "Incorrect. Agent mode works locally in an IDE session, while Copilot in the cloud runs on GitHub."
         - content: "A GitHub Actions workflow that runs your tests on every pull request."
           isCorrect: false
-          explanation: "Incorrect. Copilot in the cloud uses a GitHub Actions-powered environment, but it is an autonomous development assistant."
+          explanation: "Incorrect. Copilot in the cloud can run on GitHub Actions, but it is an autonomous development assistant."
 
     - content: "Which task is best suited for Copilot in the cloud?"
       choices:
         - content: "A coordinated change across several repositories at once."
           isCorrect: false
-          explanation: "Incorrect. The agent can only make changes in the same repository as the assigned issue or pull request."
+          explanation: "Incorrect. Well-scoped tasks get the best results. On GitHub Actions, a task can change only the repository that you specify."
         - content: "An undefined redesign with no expected outcome."
           isCorrect: false
           explanation: "Incorrect. Clear scope and expected outcomes help the agent complete and validate a task."
@@ -42,7 +42,7 @@ quiz:
           explanation: "Correct. The agent is best suited for well-scoped tasks such as bug fixes, small features, tests, and documentation updates."
         - content: "A change that must be pushed directly to the default branch."
           isCorrect: false
-          explanation: "Incorrect. The agent can push only to branches whose names begin with copilot/."
+          explanation: "Incorrect. The agent can push only to a single branch: a new copilot/ branch, or the branch of an existing pull request where someone mentions @copilot."
 
     - content: "Where can Copilot in the cloud push code?"
       choices:
@@ -54,10 +54,10 @@ quiz:
           explanation: "Incorrect. Required checks don't allow the agent to push to the default branch."
         - content: "To any repository in the organization."
           isCorrect: false
-          explanation: "Incorrect. The agent works in the repository where you assign the task and remains subject to repository controls."
-        - content: "Only to branches whose names begin with copilot/."
+          explanation: "Incorrect. The agent pushes only to a single branch and remains subject to repository controls."
+        - content: "Only to a single branch: a new copilot/ branch, or the branch of an existing pull request where someone mentions @copilot."
           isCorrect: true
-          explanation: "Correct. The agent can create and push only to branches whose names begin with copilot/."
+          explanation: "Correct. The agent pushes only to a single branch: a new copilot/ branch, or the branch of an existing pull request where someone mentions @copilot."
 
     - content: "How do you ask Copilot in the cloud to change its work on a pull request?"
       choices:
@@ -108,7 +108,7 @@ quiz:
       choices:
         - content: "Install extensions in the agent's IDE session."
           isCorrect: false
-          explanation: "Incorrect. Copilot in the cloud runs in a GitHub Actions-powered environment, not an IDE session."
+          explanation: "Incorrect. Copilot in the cloud runs in a cloud sandbox or on GitHub Actions, not an IDE session."
         - content: "Configure Model Context Protocol (MCP) servers in the repository."
           isCorrect: true
           explanation: "Correct. Repository administrators can configure MCP servers that provide external tools to the agent."

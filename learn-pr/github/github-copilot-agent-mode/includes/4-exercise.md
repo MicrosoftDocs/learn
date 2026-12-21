@@ -2,7 +2,7 @@
 
 ## Exercise overview
 
-Welcome to Mergington High School! In this hands-on skills session, you take on the role of a gym teacher developing **OctoFit Tracker**, a social fitness app designed to help students stay active and compete with their peers. Using **GitHub Copilot Agent Mode**, you'll rapidly build a functional prototype while learning best practices for AI-assisted development.  
+Welcome to Mergington High School! In this hands-on skills session, you build **OctoFit Tracker**, with activity tracking, team management, a competitive leaderboard, and personalized workout suggestions. Using **GitHub Copilot Agent Mode**, you'll rapidly build a functional prototype while learning best practices for AI-assisted development.  
 
 ### Workshop objectives
 
@@ -17,7 +17,6 @@ By the end of this workshop, you will:
 
 OctoFit Tracker includes:  
 
-- User profiles for students and gym teachers.  
 - Activity tracking to monitor fitness progress.  
 - Team creation and management for collaborative goals.  
 - Leaderboards to rank student performance.  
@@ -27,17 +26,20 @@ OctoFit Tracker includes:
 
 This exercise walks you through the following steps:  
 
-1. Set up a GitHub Codespace for development.  
-2. Install and configure GitHub Copilot.  
-3. Use Copilot Agent Mode to generate and refine key app components.  
-4. Implement fitness tracking, leaderboards, and user profiles with AI assistance.  
-5. Test and optimize AI-generated code.  
+1. Explain and preserve presentation, logic, and data-tier boundaries.
+2. Use failing tests and explicit contracts to bound Copilot's work.
+3. Implement and test Mongoose data models and representative seed data.
+4. Implement and test Express API behavior, including validation and error states.
+5. Implement and test React routes and API-driven user experiences.
+6. Verify the integrated system and review a multi-tier pull request before merging.
+
+The exercise takes 90 to 120 minutes, depending on your familiarity with GitHub Copilot.
 
 ## Get started  
 
 Click **Start the exercise on GitHub** to navigate to a template repository where you complete a series of coding challenges. Before beginning, follow these steps:  
 
-1. Select **Start course** or **Use this template** to create your own repository. We recommend using a public repository since private repositories consume Actions minutes. Wait about 20 seconds after setup, then refresh the page.  
+1. Select **Copy Exercise** to create your own repository. We recommend creating a public repository, as private repositories use your included GitHub Actions compute usage. After you make your own repository from the template, wait about 20 seconds and refresh.
 
 2. Follow the README instructions in the repository to complete the exercise.  
 
@@ -48,7 +50,7 @@ Once you completed the exercise, return to this module for:
 > * A summary of what you've learned  
 > * A badge for completing this module
 
->[!Note]
+>[!NOTE]
 > You don't need to modify any of the workflow files to complete this exercise. **Altering the contents in this workflow can break the exercise's ability to validate your actions, provide feedback, or grade the results**.
 
 > [!div class="nextstepaction"]

@@ -5,33 +5,33 @@ In this unit, we cover:
 - Debugging using GitHub Copilot Chat.
 - How to get code explanations using GitHub Copilot Chat.
 - Using slash commands to perform actions with GitHub Copilot.
-- Using custom GitHub Copilot agents to improve prompts.
+- Using an agent in Copilot Chat to scaffold a new project.
 
-To access Copilot in your Integrated Development Environment(IDE), click the chat icon on the left navbar.
+To open Copilot Chat in Visual Studio Code, select the **Chat** icon in the title bar, or press Ctrl+Alt+I (Windows or Linux) or Ctrl+Cmd+I (macOS).
 
-:::image type="content" source="../media/chat.png" lightbox="../media/chat.png" alt-text="Screenshot of Chat.":::
+:::image type="content" source="../media/chat.png" lightbox="../media/chat.png" alt-text="Screenshot of the empty Chat view in Visual Studio Code.":::
 
 GitHub Copilot Chat is beneficial in certain scenarios:
 
 - **Complex code generation**
   When you need to implement complex algorithms, data structures, or generate boilerplate code for specific design patterns, Copilot Chat can help streamline the process. It can help create intricate regular expressions, construct detailed SQL queries, or develop advanced data structures like a Bubble sort in Python. 
 
-  :::image type="content" source="../media/chat-code-generation.png" alt-text="Screenshot of chat code generation." lightbox="../media/chat-code-generation.png" :::
+  :::image type="content" source="../media/chat-code-generation.png" alt-text="Screenshot of the Chat view in Visual Studio Code with a bubble sort function that Copilot generated." lightbox="../media/chat-code-generation.png" :::
 
 - **Debugging assistance**
   If you encounter errors in your code, Copilot Chat can be valuable in analyzing error messages and suggesting potential fixes. It can help identify logical errors and provide step-by-step explanations of problematic sections of code. 
-  One way to achieve this result is by using Copilot inline-chat by highlighting the piece of code containing the error, right clicking and selecting Copilot, then inline-chat. 
+  One way to achieve this result is to use inline chat: select the code that contains the error, and then press Ctrl+I (Windows or Linux) or Cmd+I (macOS).
   
-  :::image type="content" source="../media/selection-code-chat-debugging.png" lightbox="../media/selection-code-chat-debugging.png" alt-text="Screenshot of selection code chat debugging.":::
+  :::image type="content" source="../media/selection-code-chat-debugging.png" lightbox="../media/selection-code-chat-debugging.png" alt-text="Screenshot of selected code in Visual Studio Code with inline chat open.":::
 
-  For example, you might ask, "I'm getting a `NullReferenceException` in this method. Can you help me debug it?"
+  For example, you might ask, "I'm getting a `NullReferenceException` in this method. Can you help me debug it?" Copilot shows the proposed change in the editor. Review it, and then select **Keep** to accept the change or **Undo** to discard it.
 
-  :::image type="content" source="../media/generating-code-chat-debugging.png" alt-text="Screenshot of generating code chat debugging.":::
+  :::image type="content" source="../media/generating-code-chat-debugging.png" alt-text="Screenshot of a code change that Copilot proposed in inline chat, with the Keep and Undo buttons.":::
   
 - **Code explanations**
   Copilot Chat can also be used to better understand complex code snippets. It can break down code into simpler terms, explain the purpose and functionality of unfamiliar code, and offer insights into best practices and potential optimizations. For example, you could ask: - "Can you explain how this async/await code works in Python?"
 
-  :::image type="content" source="../media/chat-code-explanations.png" lightbox="../media/chat-code-explanations.png" alt-text="Screenshot of chat code explanations.":::
+  :::image type="content" source="../media/chat-code-explanations.png" lightbox="../media/chat-code-explanations.png" alt-text="Screenshot of the Chat view in Visual Studio Code explaining async and await code in a Python file.":::
 
 
 ## How to improve GitHub Copilot Chat responses
@@ -41,44 +41,36 @@ You can significantly improve the quality and relevance of GitHub Copilot Chat's
 
 To enhance the accuracy and relevance of the responses provided by GitHub Copilot Chat, it’s important to properly scope your questions using references. Here’s how you can do that:
 
-- **File references:** You can specify a particular file in your question by adding a `#file:` before the file name. 
+- **File references:** You can reference a file in your question. Type `#` followed by the file name, and then select the file from the list. You can also select **Add Context** in the Chat view.
 
-  :::image type="content" source="../media/chat-scope-file-referencing-pick.png" lightbox="../media/chat-scope-file-referencing-pick.png" alt-text="Screenshot of chat scope file referencing pick.":::
+  :::image type="content" source="../media/chat-scope-file-referencing-pick.png" lightbox="../media/chat-scope-file-referencing-pick.png" alt-text="Screenshot of the chat input with #contr typed and the file controller.js selected in the list.":::
 
-  For example, if you’re working with a file named `controller.js`, you can use the #file command to select it and reference it directly in your question as `#file:controller.js`. This feature tells Copilot Chat to focus on the contents of that file when generating a response.
+  :::image type="content" source="../media/chat-add-context.png" lightbox="../media/chat-add-context.png" alt-text="Screenshot of the Add Context menu of the chat input in Visual Studio Code.":::
 
-  :::image type="content" source="../media/chat-scope-file-referencing.png" lightbox="../media/chat-scope-file-referencing.png" alt-text="Screenshot of chat scope file referencing.":::
+  For example, if you work with a file named `controller.js`, type `#controller.js`, and then select the file from the list. This feature tells Copilot Chat to focus on the contents of that file when generating a response. Attached files appear as chips in the chat input. The file that's open in the editor can also appear there automatically as context.
 
-- **Environment References**: You can use Copilot Chat alongside your terminal to get help based on command output. This allows Copilot to assist with debugging and provide suggestions based on what is happening in your terminal. For example, asking “@terminal how do I fix this error?” lets Copilot analyze the terminal output and suggest relevant solutions.
+  :::image type="content" source="../media/chat-scope-file-referencing.png" lightbox="../media/chat-scope-file-referencing.png" alt-text="Screenshot of the chat input with the file controller.js attached as context.":::
+
+- **Environment References**: You can use Copilot Chat alongside your terminal to get help based on command output. This allows Copilot to assist with debugging and provide suggestions based on what is happening in your terminal. For example, attach the terminal output to your prompt, and then ask “How do I fix this error?” Copilot analyzes the output and suggests relevant solutions.
 
 
 ### Slash commands
 
 Slash commands in GitHub Copilot Chat allow you to quickly specify the intent of your query. This can significantly improve the quality of the responses you receive by making your requests more focused. Here are some commonly used slash commands:
 
-- **/doc:** Adds comments to the specified or selected code. For example, you can type `/doc` followed by the code you want to document, and Copilot generates appropriate comments.
+- **/explain:** Provides explanations for selected code. This command is useful when you need to understand what a particular piece of code does. For example, `/explain` with `#controller.js` gives you a detailed explanation of that file.
 
-  :::image type="content" source="../media/doc-slash-commands.png" lightbox="../media/doc-slash-commands.png" alt-text="Screenshot of /doc slash commands.":::
-
-- **/explain:** Provides explanations for selected code. This command is useful when you need to understand what a particular piece of code does. For example, `/explain the #file:controller.js` gives you a detailed explanation of that file.
-
-  :::image type="content" source="../media/explain-slash-commands.png" lightbox="../media/explain-slash-commands.png" alt-text="Screenshot of /explain slash commands.":::
+  :::image type="content" source="../media/explain-slash-commands.png" lightbox="../media/explain-slash-commands.png" alt-text="Screenshot of the Chat view in Visual Studio Code with the response to /explain for the file controller.js.":::
 
 - **/fix:** Proposes fixes for problems in the selected code. If you're facing issues, you can highlight the problematic section and use `/fix` to receive suggestions for resolving the issue.
 
-  :::image type="content" source="../media/fix-slash-commands.png" lightbox="../media/fix-slash-commands.png" alt-text="Screenshot of /fix slash commands.":::
+  :::image type="content" source="../media/fix-slash-commands.png" lightbox="../media/fix-slash-commands.png" alt-text="Screenshot of Visual Studio Code with the fix that Copilot proposed for the selected code after /fix.":::
 
-- **/generate:** Helps in generating new code based on your requirements. For example, `/generate code to find the root of a number in client.js` creates a function to perform the task.
+- **/tests:** Automatically creates unit tests for the selected code. You can simply highlight the code and use `/tests using Mocha` to generate tests. Copilot might first ask a clarifying question, such as which code to test, before it writes the tests.
 
-  :::image type="content" source="../media/generate-slash-commands.png" lightbox="../media/generate-slash-commands.png" alt-text="Screenshot of /generate slash commands.":::
+  :::image type="content" source="../media/tests-slash-commands.png" lightbox="../media/tests-slash-commands.png" alt-text="Screenshot of Visual Studio Code with unit tests that Copilot generated after /tests using Mocha.":::
 
-- **/optimize:** Analyzes and suggests improvements to the running time or efficiency of the selected code. For instance, `/optimize the `calculate` method in controller.js` focuses on enhancing the performance of that specific method.
-
-  :::image type="content" source="../media/optimize-slash-commands.png" lightbox="../media/optimize-slash-commands.png" alt-text="Screenshot of /optimize slash commands.":::
-
-- **/tests:** Automatically creates unit tests for the selected code. You can simply highlight the code and use `/tests using Mocha` to generate tests.
-
-  :::image type="content" source="../media/tests-slash-commands.png" lightbox="../media/tests-slash-commands.png" alt-text="Screenshot of /tests slash commands.":::
+To see the commands available in your current chat session, type `/` in the chat input. If no command fits your task, describe it in your own words. For example, to add documentation comments, select the code, open inline chat, and ask Copilot to add documentation comments to the selection.
 
 ### Model selection and AI credits
 
@@ -97,35 +89,25 @@ GitHub Copilot Chat offers different AI models to optimize your development work
 For challenging problems, choose a model suited to deep reasoning. Consider AI credit usage when selecting models for different types of tasks.
 
 
-### Copilot agents
+### Scaffold a new project
 
-GitHub Copilot agents are custom tools that you can build and integrate with GitHub Copilot Chat to provide additional functionalities tailored to your specific needs. In addition to slash commands, you can use specific agents within Copilot Chat in your IDE to handle different tasks:
-
-You can also use the “/new” smart action to generate a completely new project from scratch based on your requirements. For example, you can prompt Copilot to create a new project with:
+You can also ask Copilot Chat to create a new project from scratch based on your requirements. Copilot Chat in VS Code runs in agent mode by default, so describe the project that you want in the Chat view. For example:
 
 ```text
-/new generate a new HTML file with pages and JavaScript for advanced calculations
+Create a new project with HTML pages and JavaScript for advanced calculations.
 ```
 
-Click on “Create Workspace” to proceed with code generation and just like that you have your new project with the code you requested.
+The agent creates the files in your workspace. Review the changes, and then keep or undo them.
 
-- **@terminal:** This agent is useful for command-line related questions. For example, you could ask it to find the largest file in a directory or explain the last command you ran.
-
-  :::image type="content" source="../media/terminal-agent-command.png" lightbox="../media/terminal-agent-command.png" alt-text="Screenshot of `@terminal` agent command.":::
-
-- **@vscode:** Use this agent to ask questions related to Visual Studio Code, such as how to debug or change settings within the IDE.
-
-  :::image type="content" source="../media/vscode-agent-command.png" lightbox="../media/vscode-agent-command.png" alt-text="Screenshot of `@vscode` agent command.":::
-
-  By effectively utilizing these tools and techniques, you can significantly improve the quality of responses you receive from GitHub Copilot Chat, making your coding experience more efficient and productive.
+By effectively utilizing these tools and techniques, you can significantly improve the quality of responses you receive from GitHub Copilot Chat, making your coding experience more efficient and productive.
 
 ### Sharing feedback on GitHub Copilot Chat
-Most IDEs with Copilot Chat integration have built-in feedback mechanisms. For example, in Visual Studio Code, you can find feedback options at the beginning of GitHub Copilot Chat's suggestions. Hover over a suggestion, and you should see "thumbs up" and "thumbs down" buttons. 
+Most IDEs with Copilot Chat integration have built-in feedback mechanisms. For example, in Visual Studio Code, buttons appear under a Copilot Chat response. In **Local** chat sessions, such as the ones that inline chat creates, these buttons include thumbs up and thumbs down. In the default **Copilot** chat session, a response might show only the **Copy** button.
 
-:::image type="content" source="../media/thumbs-up-helpful-buttons.png" alt-text="Screenshot of thumbs up helpful buttons.":::
+:::image type="content" source="../media/thumbs-up-helpful-buttons.png" alt-text="Screenshot of the buttons under a Copilot Chat response, with the thumbs up button highlighted.":::
 
 Click on the thumbs up to rate a suggestion as helpful. 
 
-:::image type="content" source="../media/thumbs-down-unhelpful.png" alt-text="Screenshot of thumbs down unhelpful.":::
+:::image type="content" source="../media/thumbs-down-unhelpful.png" alt-text="Screenshot of the buttons under a Copilot Chat response, with the thumbs down button highlighted.":::
 
 Click on thumbs down to rate an unhelpful one.

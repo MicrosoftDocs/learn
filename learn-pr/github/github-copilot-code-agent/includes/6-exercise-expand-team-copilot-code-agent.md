@@ -4,7 +4,7 @@ In this exercise, you will:
 - Assign an issue and understand your agent's progress.
 - Collaborate with your agent on code changes.
 - Customize and optimize your agent's workspace.
-- Prepare issues for better results.
+- Delegate and track multiple tasks in parallel.
 
 ## Getting started
 
