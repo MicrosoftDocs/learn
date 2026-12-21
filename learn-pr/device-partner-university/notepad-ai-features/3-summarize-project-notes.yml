@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.dpu.notepad-ai-features.summarize-project-notes
+title: Summarize project notes
+metadata:
+  title: Summarize Project Notes
+  description: This content is part of the "Create and refine content with AI in Notepad on a Copilot+ PC" module.
+  ms.date: 12/21/2026
+  author: sheridan-connor
+  ms.author: v-csheridan
+  ms.topic: unit
+durationInMinutes: 4
+content: |
+  [!include[](includes/3-summarize-project-notes.md)]
