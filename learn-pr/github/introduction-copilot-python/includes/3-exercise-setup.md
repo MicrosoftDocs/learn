@@ -1,4 +1,4 @@
-In this exercise, we create a new repository using the GitHub template for the Python personal portfolio frontend web application.
+In this exercise, we create a new repository using the GitHub template for the Python web API.
 
 ## How to set up GitHub Copilot
 
@@ -8,15 +8,14 @@ To use GitHub Copilot, you need to complete the following steps:
    - Create a GitHub account. Since Copilot is a GitHub service, you need a GitHub account to use it. If you don’t have an account, visit the [GitHub webpage](https://gh.io/) to create one for free.
 
 1. **Sign up and enable GitHub Copilot**:
-   - You can set up a GitHub Copilot Free account or sign-up for a subscription to GitHub Copilot Pro trial with a one-time 30-day trial. For learning purposes, the Copilot Free option with usage limits should be sufficient.
-   - It's important to be aware of the GitHub Copilot free trial conditions: if you choose the free trial offer for GitHub Copilot, a form of payment is requested at sign-up. Charges aren't applied until the trial is over, unless you cancel before the conclusion of the 30-day period.
+   - You can set up a GitHub Copilot Free account or subscribe to a paid plan. For learning purposes, the Copilot Free option with usage limits should be sufficient.
 
    > [!TIP]
-   > GitHub Copilot offers a free tier with **2,000 code completions per month and an allowance of AI credits**. To get started in Visual Studio Code, hover over the Copilot icon in the Status Bar, select **Use AI Features**, and follow the sign-in prompts. [Learn more](https://gh.io/copilot). Verified students can get [Copilot Student for free](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students). Verified teachers and maintainers of popular open-source projects may qualify for free Copilot Pro.
+   > GitHub Copilot offers a free tier with **2,000 code completions per month and an allowance of AI credits**. To get started in Visual Studio Code, hover over the Copilot icon in the Status Bar, select **Use AI Features**, and follow the sign-in prompts. [Learn more](https://gh.io/copilot). Verified students can get [Copilot Student for free](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students). Verified teachers and maintainers of popular open-source projects get Copilot Pro for free. For details, see [Access Copilot Pro for free as a teacher or open source maintainer](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-teachers-and-os-maintainers).
 
-1. **Install the Extension**:
-   - GitHub Copilot is available as an extension for major Integrated Development Environments (IDEs), including Visual Studio, Visual Studio Code, JetBrains IDEs, VIM, and XCode.
-   - To install, search for "GitHub Copilot" in your IDE's extension marketplace and follow the installation instructions. For example, in the VS Code marketplace, you can find GitHub Copilot, GitHub Copilot Chat, and GitHub Copilot for Azure as options to install.
+1. **Set up Copilot in your IDE**:
+   - GitHub Copilot is available as an extension for major Integrated Development Environments (IDEs), including Visual Studio, Visual Studio Code, JetBrains IDEs, Vim/Neovim, and Xcode.
+   - In Visual Studio Code, Copilot is built in. Sign in with your GitHub account. In other IDEs, install the GitHub Copilot extension.
 
 ## Environment setup
 
@@ -28,7 +27,7 @@ First you need to launch the Codespaces environment, which comes preconfigured w
 1. The remaining exercises in this project take place in the context of this development container.
 
 > [!IMPORTANT]
-> All GitHub accounts can use Codespaces for up to 60 hours free each month with two core instances. For more information, see [GitHub Codespaces monthly included storage and core hours](https://docs.github.com/billing/managing-billing-for-github-codespaces/about-billing-for-github-codespaces#monthly-included-storage-and-core-hours-for-personal-accounts).
+> Personal accounts on GitHub Free include 120 core hours of Codespaces usage each month, which equals 60 hours on a 2-core machine, and 15 GB-month of storage. GitHub Pro includes 180 core hours and 20 GB-month. Organization and enterprise accounts have no included usage. For more information, see [GitHub Codespaces monthly included storage and core hours](https://docs.github.com/billing/managing-billing-for-github-codespaces/about-billing-for-github-codespaces#monthly-included-storage-and-core-hours-for-personal-accounts).
 
 ### Python Web API
 

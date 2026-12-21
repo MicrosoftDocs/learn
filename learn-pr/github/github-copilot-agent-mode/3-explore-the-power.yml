@@ -3,10 +3,10 @@ uid: learn.github.github-copilot-agent-mode.explore-the-power
 title: Explore the power of autonomous development assistance
 metadata:
   title: Explore the power of autonomous development assistance
-  description: GitHub Copilot Agent Mode is an autonomous AI coding assistant that dynamically analyzes entire projects, manages complex coding tasks, iteratively improves solutions, and collaboratively streamlines software development workflows.
+  description: Explore how GitHub Copilot Agent Mode can help with multi-step coding tasks and why developers need to review and validate its changes.
   author: a-a-ron
   ms.author: aastewar
-  ms.date: 03/17/2025
+  ms.date: 11/27/2026
   ms.update-cycle: 180-days
   ms.topic: unit
   ms.collection:

@@ -4,9 +4,9 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: Review the differences in GitHub Copilot and Prompt engineering
-  author: bethanyjep
-  ms.author: bethanycheum
-  ms.date: 06/11/2025
+  author: v-antonyvieira
+  ms.author: v-antvieira
+  ms.date: 11/27/2026
   ms.update-cycle: 180-days
   ms.topic: unit
   ms.collection:
@@ -33,7 +33,7 @@ quiz:
     - content: "It's a free unrestricted AI tool that works independent of code editors."
       isCorrect: false
       explanation: "Incorrect. Copilot Free includes limited monthly code completions and an allowance of AI credits."
-    - content: "It provides several suggestions and chats per month directly in your IDE and on github.com."
+    - content: "It provides 2,000 completions per month and a monthly allowance of AI credits, in your IDE and on github.com."
       isCorrect: true
       explanation: "Correct. Copilot Free includes limited monthly code completions and AI credits, with model access through automatic selection."
     - content: "An option to enable slower responses, preserving your Copilot Pro quota."

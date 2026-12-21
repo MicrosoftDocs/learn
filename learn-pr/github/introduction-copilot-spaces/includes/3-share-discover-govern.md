@@ -9,7 +9,7 @@ In this unit, you’ll learn:
 
 ## Visibility and sharing
 
-Successful Spaces are easy to find, safe to share, and clearly "owned." When you create a Space, set visibility according to how broadly you intend others to use it. Depending on your environment, options may include keeping it under your personal ownership or making it visible to your organization.
+Successful Spaces are easy to find, safe to share, and clearly "owned." When you create a Space, set visibility according to how broadly you intend others to use it. When you share a Space, you choose a role for each person or team: Viewer, Editor, or Admin.
 
 Share the Space by link and, where available, rely on org-level browsing or catalogs to improve discoverability. Use a clear, purpose‑driven title, and a short description that states the scope ("one job per Space"), intended audience, and expected outputs so teammates immediately know when to use it.
 
@@ -19,13 +19,13 @@ Security follows GitHub's existing permissions. A Space doesn't grant new access
 
 ## Versioning and freshness
 
-Spaces stay fresh by referencing live GitHub sources. Linked files reflect the repository's default branch, and attached issues and pull requests evolve as they change, reducing the need to copy content into separate documents. If you need branch‑specific guidance or a historical snapshot, consider narrowing your references to the relevant files, adding a brief example in free text, or—if supported in your environment—attaching a text file that captures the exact content you want the Space to use. Keep the scope small so updates remain predictable and grounded.
+Spaces stay fresh by referencing live GitHub sources. Linked files reflect the repository's default branch, and attached issues and pull requests evolve as they change, reducing the need to copy content into separate documents. If you need branch‑specific guidance or a historical snapshot, consider narrowing your references to the relevant files, adding a brief example in free text, or attaching a text file that captures the exact content you want the Space to use. Keep the scope small so updates remain predictable and grounded.
 
 ## Governance
 
 Treat governance as lightweight but intentional. Assign an owner who maintains the Space, add a short "How to use this Space" note at the top of the instructions, and include 1–3 canonical examples that define "good" output. Establish naming conventions (for example, "ServiceName—Onboarding Helper") and review cadence (for example, at each release) to prune stale sources and keep instructions aligned with reality. When a Space grows beyond a single job, split it into smaller Spaces so discoverability stays high and answer quality remains consistent.
 
-Use this checklist when creating or updating a Space to keep it easy to find, safe to share, and reliably useful. Options (for example, org ownership, uploads) may vary by environment.
+Use this checklist when creating or updating a Space to keep it easy to find, safe to share, and reliably useful.
 
 Naming and Purpose
 
@@ -36,7 +36,7 @@ Naming and Purpose
 Ownership and Visibility
 
 - [ ] Set the correct owner (individual or organization, if available).
-- [ ] Select appropriate visibility (private, org‑visible, etc.).
+- [ ] Choose a role for each person or team that you share the Space with.
 - [ ] Verify access with a non‑owner who expected GitHub permissions (Spaces inherit repo/issue/PR permissions).
 - [ ] Share the URL and, where available, add collaborators.
 
@@ -44,7 +44,7 @@ Security and Privacy
 
 - [ ] Don't paste sensitive data into free‑text; prefer linking version‑controlled files where normal review/permissions apply.
 - [ ] Ensure all attached sources are suitable for the chosen visibility.
-- [ ] If uploads are supported, limit the text content you’re comfortable sharing.
+- [ ] Limit uploads to content you’re comfortable sharing.
 - [ ] Remove obsolete or confidential materials.
 
 Discoverability and Docs

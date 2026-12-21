@@ -1,13 +1,13 @@
 ### YamlMime:ModuleUnit
 uid: learn.github.copilot-spaces.skills-exercise
-title: Exercise - Democratize tribal knowledge using Copilot Spaces
+title: Exercise - Scale institutional knowledge using Copilot Spaces
 metadata:
-  title: Exercise - Democratize tribal knowledge using Copilot Spaces
+  title: Exercise - Scale institutional knowledge using Copilot Spaces
   description: This content is a part of the Introduction to Copilot Spaces.
-  author: camihmerhar
-  ms.author: camhernandez
-  ms.date: 09/23/2025
+  author: v-antonyvieira
+  ms.author: v-antvieira
+  ms.date: 11/27/2026
   ms.topic: unit
-durationInMinutes: 5
+durationInMinutes: 30
 content: |
   [!include[](includes/4-skills-exercise.md)]

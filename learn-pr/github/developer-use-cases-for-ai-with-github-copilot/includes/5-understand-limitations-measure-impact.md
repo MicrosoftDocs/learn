@@ -34,66 +34,61 @@ Understanding the productivity gains provided by GitHub Copilot is essential to 
 
 GitHub provides a REST API to access GitHub Copilot usage metrics for enterprise members, teams, and organization members. These metrics offer insights into daily usage of GitHub Copilot, including completions, chat interactions, and user engagement across different editors and languages.
 
-#### Get a summary of GitHub Copilot usage for enterprise members
+#### Get the usage metrics report for an enterprise
 
-**Endpoint:** `GET /enterprises/{enterprise}/GitHub Copilot/usage`
+**Endpoint:** `GET /enterprises/{enterprise}/copilot/metrics/reports/enterprise-28-day/latest`
 
-This endpoint provides a daily breakdown of aggregated usage metrics for GitHub Copilot completions and GitHub Copilot Chat across all users in an enterprise. It includes details on suggestions, acceptances, and active users, further broken down by editor and language.
-
-**Example request:**
-```bash
-curl -L \
-  -H "Accept: application/vnd.github+json" \
-  -H "Authorization: Bearer <YOUR-TOKEN>" \
-  https://api.github.com/enterprises/ENTERPRISE/GitHub Copilot/usage
-```
-
-**Response:**
-- **Status Code:** `200 OK`
-- **Body:** JSON array with daily metrics, including suggestions, acceptances, active users, and breakdown by editor and language.
-
-#### Get a summary of GitHub Copilot usage for an enterprise team
-
-**Endpoint:** `GET /enterprises/{enterprise}/team/{team_slug}/GitHub Copilot/usage`
-
-This endpoint provides a daily breakdown of aggregated usage metrics for GitHub Copilot completions and GitHub Copilot Chat within a specific enterprise team.
+This endpoint returns download links for the latest 28-day GitHub Copilot usage metrics report for an enterprise. To get the report for one day, use `GET /enterprises/{enterprise}/copilot/metrics/reports/enterprise-1-day?day=YYYY-MM-DD`, replacing `YYYY-MM-DD` with the reporting date.
 
 **Example request:**
 ```bash
 curl -L \
   -H "Accept: application/vnd.github+json" \
   -H "Authorization: Bearer <YOUR-TOKEN>" \
-  https://api.github.com/enterprises/ENTERPRISE/team/TEAM_SLUG/GitHub Copilot/usage
+  https://api.github.com/enterprises/ENTERPRISE/copilot/metrics/reports/enterprise-28-day/latest
 ```
 
 **Response:**
 - **Status Code:** `200 OK`
-- **Body:** JSON array with daily metrics for the team, including suggestions, acceptances, active users, and breakdown by editor and language.
+- **Body:** `download_links` (links to the report files), `report_start_day`, and `report_end_day`. The report files contain the metrics.
 
-#### Get a summary of GitHub Copilot usage for organization members
+#### Get usage metrics reports for users and teams in an enterprise
 
-**Endpoint:** `GET /orgs/{org}/GitHub Copilot/usage`
+**Endpoints:**
+- `GET /enterprises/{enterprise}/copilot/metrics/reports/users-28-day/latest`
+- `GET /enterprises/{enterprise}/copilot/metrics/reports/users-1-day?day=YYYY-MM-DD`
+- `GET /enterprises/{enterprise}/copilot/metrics/reports/user-teams-1-day?day=YYYY-MM-DD`
 
-This endpoint provides a daily breakdown of aggregated usage metrics for GitHub Copilot completions and GitHub Copilot Chat across an organization.
+The users reports provide user-level usage metrics for the enterprise. The user-teams report contains team membership data for a specific day. To compute team-level usage metrics, join each day's users report with the user-teams report for the same day, and then aggregate the results. Team membership can change, so don't join the 28-day users report with a single day's membership. Replace `YYYY-MM-DD` with the reporting date.
+
+**Response:**
+- **Status Code:** `200 OK`
+- **Body:** `download_links` (links to the report files), plus `report_start_day` and `report_end_day` for the users report, or `report_day` for the user-teams report.
+
+#### Get the usage metrics report for an organization
+
+**Endpoint:** `GET /orgs/{org}/copilot/metrics/reports/organization-28-day/latest`
+
+This endpoint returns download links for the latest 28-day GitHub Copilot usage metrics report for an organization. To get the report for one day, use `GET /orgs/{org}/copilot/metrics/reports/organization-1-day?day=YYYY-MM-DD`, replacing `YYYY-MM-DD` with the reporting date.
 
 **Example request:**
 ```bash
 curl -L \
   -H "Accept: application/vnd.github+json" \
   -H "Authorization: Bearer <YOUR-TOKEN>" \
-  https://api.github.com/orgs/ORG/GitHub Copilot/usage
+  https://api.github.com/orgs/ORG/copilot/metrics/reports/organization-28-day/latest
 ```
 
 **Response:**
 - **Status Code:** `200 OK`
-- **Body:** JSON array with daily metrics for the organization, including suggestions, acceptances, active users, and breakdown by editor and language.
+- **Body:** `download_links` (links to the report files), `report_start_day`, and `report_end_day`. The report files contain the metrics.
 
 
 ### Implementing a measurement framework
 
 To systematically assess GitHub Copilot’s impact, consider the following framework, using the GitHub Copilot usage metric API at each stage:
 
-1. **Evaluation:** During the initial phase of adopting GitHub Copilot, focus on leading indicators such as developer satisfaction and task completion rates. Use the API to collect metrics like Average Daily Active Users, Total Acceptance Rate, and Lines of Code Accepted.
+1. **Evaluation:** During the initial phase of adopting GitHub Copilot, focus on leading indicators such as developer satisfaction and task completion rates. Use the usage metrics dashboard or the Copilot usage metrics API to follow metrics such as IDE daily active users, code completions acceptance rate, and lines of code changed with AI.
 
 2. **Adoption:** As GitHub Copilot becomes more integrated into your team’s workflow, continue to monitor productivity metrics and enablement indicators. The API can provide insights into user engagement and identify areas where further training may be needed.
 

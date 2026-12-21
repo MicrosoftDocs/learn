@@ -31,7 +31,9 @@ The following advanced practices, based on the 4 Ss, refine and enhance your eng
 
 Building on the 'Single' and 'Specific' principles, always aim for explicitness in your prompts. For instance, a prompt like "Write a Python function to filter and return even numbers from a given list" is both single-focused and specific.
 
-:::image type="content" source="../media/2-python-prompt.png" alt-text="Screenshot of a Copilot chat with a Python prompt.":::
+When you enter a prompt like this in inline chat, Copilot shows the generated code in the editor. Review it, and then select **Keep** to accept the code or **Undo** to discard it.
+
+:::image type="content" source="../media/2-python-prompt.png" alt-text="Screenshot of Visual Studio Code with Python code that Copilot generated from a prompt, and the Keep button highlighted.":::
 
 ### Provide enough context with details
 

@@ -10,9 +10,9 @@ Now that you've finished this module, you should be able to:
 
 Here are some links to more information on the topics we discussed in this module.
 
-- [Using the GitHub MCP Server](https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp/use-the-github-mcp-server)
+- [Using the GitHub MCP Server in your IDE](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/use-the-github-mcp-server)
 
-- [GitHub MCP Server is now available in public preview](https://github.blog/changelog/2025-04-04-github-mcp-server-public-preview/)
+- [Remote GitHub MCP Server is now generally available](https://github.blog/changelog/2025-09-04-remote-github-mcp-server-is-now-generally-available/)
 
 - [Introduction - Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro)
 

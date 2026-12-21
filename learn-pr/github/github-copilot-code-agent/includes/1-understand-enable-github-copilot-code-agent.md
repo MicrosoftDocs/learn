@@ -14,7 +14,7 @@ When you run Copilot in the cloud, it works as an autonomous development assista
 
 ### Availability and plans
 
-- **Plans:** Available on Copilot Pro, Copilot Pro+, Copilot Business, Copilot Enterprise.
+- **Plans:** Available on all paid Copilot plans.
 - **Repositories:** Works in all GitHub-hosted repositories except those owned by managed user accounts or where the agent is explicitly disabled.
 
 ### What Copilot in the cloud does
@@ -30,7 +30,7 @@ Copilot in the cloud can take on a wide range of development tasks:
 You can delegate work to the agent in two primary ways:
 
 - **Assign an issue** to Copilot - on GitHub.com, GitHub Mobile, or via API/CLI.
-- **Ask Copilot to make code changes** - from the Agents panel on GitHub, Copilot in GitHub, your IDE or other agentic tool with MCP support, or Raycast on macOS.
+- **Ask Copilot to make code changes** - from GitHub.com, GitHub Mobile, the Copilot CLI, the Copilot app, your IDE, a conversation in Slack or Microsoft Teams, another agentic tool with MCP support, or Raycast on macOS. You can pick up the same session wherever you work next.
 
 When the agent finishes, it requests your review. You can mention @copilot in a pull-request comment to ask it to iterate on its work.
 
@@ -51,8 +51,10 @@ This creates transparency and collaboration opportunities-your teammates can see
 
 It's important to distinguish Copilot in the cloud, which this module covers, from the agent mode feature in Visual Studio and Visual Studio Code:
 
-- **Copilot in the cloud:** Runs autonomously in a GitHub Actions-powered environment to complete development tasks you assign through issues or Copilot in GitHub.
+- **Copilot in the cloud:** Runs autonomously in a cloud sandbox or on GitHub Actions to complete development tasks you assign through issues or Copilot in GitHub.
 - **Agent mode (Copilot Edits):** Performs autonomous local edits directly in your IDE session.
+
+A cloud sandbox is the default environment for a Copilot in the cloud session. GitHub hosts the sandbox, so the session stays off your local machine. When you assign an issue to Copilot or mention @copilot in a pull request, the session runs on GitHub Actions. The `copilot-setup-steps.yml` file customizes sessions that run on GitHub Actions, and it has no effect on a session in a cloud sandbox.
 
 ### Enabling Copilot in the cloud
 
@@ -61,14 +63,13 @@ Before assigning tasks to Copilot, ensure the agent is enabled:
 - **Organization-owned repositories:** Availability is managed by organization or enterprise administrators.
 - **Personal repositories:** Configure availability in your account settings.
 
-**Usage costs: GitHub Actions compute usage and AI credits**
+**Usage costs: compute usage and AI credits**
 Copilot in the cloud uses two main resources:
 
-- **GitHub Actions compute usage** for the ephemeral build/test environment where the agent works.
+- **Compute usage** for the environment where the agent works. Cloud sandboxes and GitHub-hosted runners both draw from your plan's included GitHub Actions compute usage, and each one has its own rate. For each plan's amount, see [Product usage included with each plan](https://docs.github.com/en/billing/reference/product-usage-included).
 - **AI credits** for the AI models that power its work. Included AI credits vary by plan; Copilot access has no included allowance. The cost depends on the model and the number of tokens it uses.
 
-> [!NOTE]
-> For usage allowances and costs, see [GitHub Copilot billing and usage](https://docs.github.com/en/copilot/concepts/billing-and-usage).
+For usage allowances and costs, see [GitHub Copilot billing and usage](https://docs.github.com/en/copilot/concepts/billing-and-usage).
 
 > [!TIP]
 > Cost depends on the model you choose. Save the more capable models for tasks where they add value, like multi-file edits, test generation, and broader diffs that need deeper reasoning.

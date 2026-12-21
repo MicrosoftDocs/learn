@@ -8,7 +8,7 @@ Inline suggestions are the most immediate form of assistance in Copilot. As you 
 
 The suggestions that Copilot offers appear as grayed-out text ahead of your cursor.
 
-- To accept a suggestion, select the `Tab` key or the `>` (right arrow) key.
+- To accept a suggestion, select the `Tab` key. To accept only the next word, select `Ctrl+Right arrow` (Windows or Linux) or `Cmd+Right arrow` (Mac).
 - To reject a suggestion, keep typing or select the `Esc` key.
 
 Inline suggestions are especially useful when you're working on repetitive tasks or you need quick boilerplate code.
@@ -62,20 +62,29 @@ Inline chat enables context-specific conversations with Copilot directly within 
 1. Place your cursor where you want assistance.
 1. Use the keyboard shortcut `Ctrl+I` (Windows or Linux) or `Cmd+I` (Mac) to open inline chat.
 1. Ask questions or request changes specific to that code location.
+1. Review the change that Copilot shows in the editor, and then select **Keep** to accept it or **Undo** to discard it.
 
-Inline chat helps you focus on a specific section of your code and receive targeted advice. For example:
+Inline chat helps you focus on a specific section of your code and receive targeted advice. In inline chat, describe what you want in natural language. For example:
 
 ```python
 # Select the function, open inline chat, and enter: Explain what this function does
 def calculate_average(numbers):
 ```
 
-In the Chat view, you can also use slash commands, which are shortcuts for common actions. Type `/` in the chat input to see the commands and installed skills that are available to you. Available commands vary by IDE, app, and session type. For example, the GitHub Copilot app includes:
+### Slash commands
 
-- `/review`: Reviews changes in the current session.
-- `/fork`: Forks the current session at the latest turn, with an optional follow-up prompt.
-- `/clear`: Clears the current transcript and starts fresh in the same session.
-- `/skills`: Manages skills for enhanced capabilities.
+Slash commands are shortcuts that allow you to quickly perform actions in Copilot. These commands provide a convenient way to interact with Copilot without needing to navigate through menus.
+
+To see the commands available in your session, type `/` in the chat input. Available commands vary by IDE, app, and session type. Here are some common slash commands in the VS Code Chat view:
+
+- `/plan` - Researches a task and proposes a plan before making changes.
+- `/compact` - Summarizes earlier conversation context to free up space in the context window.
+- `/clear` - Archives the current chat and starts a new one.
+- `/fork` - Copies the conversation and its history so you can explore another approach.
+
+Installed skills also appear in the list, and you can run a skill by typing `/` followed by its name.
+
+Other surfaces offer their own commands. For example, the GitHub Copilot app includes `/review` to review changes in the current session and `/skills` to manage skills.
 
 ## Comments to code
 
@@ -101,8 +110,8 @@ This approach is beneficial for drafting code quickly, especially when your task
 
 For complex code snippets, Copilot can offer multiple alternatives.
 
-1. When Copilot offers a suggestion, look for the light bulb icon.
-1. Select the icon or use `Alt+]` (Windows/Linux) or `Option+]` (Mac) to cycle through alternatives.
+1. When Copilot offers a suggestion, hover over it to see the toolbar.
+1. Use the next and previous controls on the toolbar, or use `Alt+]` (Windows/Linux) or `Option+]` (Mac), to cycle through alternatives.
 
 Multiple suggestions help you explore different coding approaches and select the most appropriate one.
 

@@ -14,7 +14,7 @@ GitHub Copilot supports multiple models from providers such as OpenAI, Anthropic
 
 GitHub Copilot is available in many places where you work. On paid plans, you can start a cloud session on one surface and continue it on another:
 
-- **IDEs:** VS Code, Visual Studio, the JetBrains suite, Eclipse, Xcode, and Neovim
+- **IDEs:** VS Code, Visual Studio, the JetBrains suite, Eclipse, Xcode, and Vim/Neovim
 - **GitHub.com:** Chat, code changes, pull request summaries, and code review
 - **Terminal:** GitHub Copilot CLI
 - **Desktop:** The GitHub Copilot app, which you can use to direct multiple agent sessions in parallel and work with issues and pull requests in one place
@@ -49,13 +49,13 @@ When you open a pull request, Copilot can automatically generate a summary descr
 
 Copilot can assist in code review workflows by suggesting potential issues to look at, describing changes, pointing out edge cases, and proposing improvements for reviewers. This helps speed up review cycles and reduce manual overhead.
 
-### Copilot for the CLI
+### GitHub Copilot CLI
 
-Next to the editor and pull requests, the terminal is the place where developers spend the most time. However, even the most proficient developers need to scroll through many pages to remember the precise syntax of many commands. The GitHub Copilot command-line interface (CLI) allow you:
+Next to the editor and pull requests, the terminal is the place where developers spend the most time. However, even the most proficient developers need to scroll through many pages to remember the precise syntax of many commands. GitHub Copilot CLI gives you an AI agent in your terminal. You can use it to:
 
-- ask for command suggestions, code snippets
-- generate shell scripts
-- understand output or errors
+- answer questions about your code
+- write and debug code
+- interact with GitHub.com, for example to create a pull request
 - generate and improve projects from the CLI
 
 ### Copilot Spaces
@@ -91,13 +91,12 @@ GitHub Copilot is available in several plans, each offering different capabiliti
 
 GitHub Copilot Free allows individual developers to use GitHub Copilot at no cost. To get started in Visual Studio Code, hover over the Copilot icon in the Status Bar, select **Use AI Features**, and follow the sign-in prompts.
 
-The Copilot Free plan includes limited monthly usage for code completions and chat, along with access to supported AI models. 
+The Copilot Free plan includes 2,000 completions per month and a monthly allowance of AI credits. Copilot Free selects the model for you with auto model selection.
 
 **Key features:**
 
 - Code completions in supported editors
-- Limited monthly completions and chat
-- Access to advanced AI models
+- 2,000 completions per month and a monthly allowance of AI credits
 
 ### GitHub Copilot Pro
 GitHub Copilot Pro is designed for individual developers who want enhanced capabilities beyond the Free plan. 
@@ -105,9 +104,9 @@ GitHub Copilot Pro is designed for individual developers who want enhanced capab
 **Key features:**
 
 - Higher usage limits compared to the Free plan
-- Priority access to the latest AI models
+- Access to a selection of models
 - Advanced code suggestions and explanations
-- Integration with supported IDEs (VS Code, Visual Studio, JetBrains, Eclipse, Xcode, Neovim)
+- Integration with supported IDEs (Visual Studio Code, Visual Studio, JetBrains IDEs, Eclipse, Xcode, and Vim/Neovim)
 - Automated test generation and code explanation features 
 
 ### **GitHub Copilot Pro+** 
@@ -116,11 +115,11 @@ GitHub Copilot Pro is designed for individual developers who want enhanced capab
 **Key features:** 
 - All Pro features
 - A higher monthly allowance of AI credits than Copilot Pro
-- Priority infrastructure access
+- Access to premium models
 
 ### GitHub Copilot Max
 
-GitHub Copilot Max includes everything in Copilot Pro+, plus the highest monthly allowance of AI credits available for individuals. It's suited for sustained, high-volume AI power users.
+GitHub Copilot Max includes everything in Copilot Pro+, plus the highest monthly allowance of AI credits for an individual plan and priority access to premium models. It's suited for sustained, high-volume AI power users.
 
 **Key features:**
 
@@ -148,15 +147,9 @@ GitHub Copilot Enterprise is designed for large organizations and enterprises th
 **Key features:**
 
 - All Business features
-- Personalized code suggestions based on internal/private code
-- Integration with GitHub Enterprise Cloud
-- AI-powered search and documentation generation across your codebase
-- Enhanced pull request support with AI-powered tags and summaries
-- Organization-wide customization and fine-tuning of Copilot models
-- Deep integration with GitHub for chat and codebase exploration.
+- More AI credits per user (3,900 a month, compared with 1,900 for Copilot Business)
+- Priority access to premium models and to new models and features
 
-GitHub Copilot Enterprise includes everything in GitHub Copilot Business, plus a layer of personalization for organizations. It provides integration into GitHub as a chat interface, so developers can converse about their codebase. It also provides action buttons throughout the platform.
-
-GitHub Copilot Enterprise can index an organization's codebase for a deeper understanding and for suggestions that are more tailored. It offers access to GitHub Copilot customization to fine-tune private models for code completion.
+GitHub Copilot Enterprise includes everything in GitHub Copilot Business, plus more AI credits per user and priority access to new models and features.
 
 In the next unit, you'll learn about how to get started with GitHub Copilot and some common configurations.

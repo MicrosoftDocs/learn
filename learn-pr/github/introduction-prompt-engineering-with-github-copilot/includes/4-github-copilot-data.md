@@ -1,18 +1,18 @@
 In this unit, we'll cover how GitHub Copilot handles data for different environments, features and configurations.
 
 ## Data handling for GitHub Copilot code suggestions
-GitHub Copilot in the code editor does not retain any prompts like code or other context used for the purposes of providing suggestions to train the foundational models. It discards the prompts once a suggestion is returned. 
+How long GitHub keeps prompts and suggestions from code completions in the code editor depends on your Copilot plan and settings. For current retention details, see the [GitHub Copilot Trust Center](https://copilot.github.trust.page).
 
-GitHub Copilot Individual subscribers can opt-out of sharing their prompts with GitHub which will otherwise be used to finetune GitHub’s foundational model.
+GitHub can use interaction data from Copilot Free, Copilot Pro, Copilot Pro+, and Copilot Max to train AI models, unless you disable **Allow GitHub to use my data for AI model training** in your Copilot settings. GitHub doesn't use Copilot Business or Copilot Enterprise data to train AI models.
 
 ## Data handling for GitHub Copilot chat
 GitHub Copilot Chat operates as an interactive platform, allowing developers to engage in conversational interactions with the AI assistant to receive coding assistance. Here are the steps that it carries out which might be distinct from other features like code completion:
 
 - **Formatting**: Copilot meticulously formats the generated response for optimal presentation within the chat interface. It highlights code snippets to improve readability and may include options for direct integration into your code. Copilot showcases the formatted response in the Copilot Chat window within the IDE, allowing you to easily review and interact with the provided information.
 - **User engagement**: You can actively engage with the response by asking follow-up questions, requesting clarifications, or providing additional input. The chat interface maintains a conversation history to facilitate contextual understanding in subsequent interactions.
-- **Data retention**: For Copilot Chat in the code editor and Copilot CLI, GitHub doesn't keep prompts and suggestions by default. For Copilot in GitHub and Copilot in GitHub Mobile, it keeps them for up to 28 days by default.
+- **Data retention**: How long GitHub keeps chat inputs and outputs depends on your Copilot plan, your settings, and where you use Copilot, such as the code editor, Copilot CLI, or GitHub.com.
 > [!NOTE]
-> These are the default settings for Copilot Business and Copilot Enterprise. For details, see the [GitHub Copilot Trust Center](https://copilot.github.trust.page).
+> Retention periods can change. For current details, see the [GitHub Copilot Trust Center](https://copilot.github.trust.page).
 
 
 ## Prompt types supported by GitHub Copilot Chat
@@ -33,8 +33,6 @@ Copilot Chat's ability to process diverse input types enhances its utility as a 
 :::image type="content" source="../media/4-copilot-data-limited-context-window.png" alt-text="Illustration of GitHub Copilot context window.":::
 
 While GitHub Copilot Chat excels at understanding and responding to prompts, it's essential to acknowledge the limitation of context windows. This refers to the amount of surrounding code and text the model can process simultaneously to generate suggestions.
-GitHub Copilot's context window typically ranges from approximately 200-500 lines of code or up to a few thousand tokens. This limitation can vary depending on the specific implementation and version of Copilot being used.
-
-Copilot Chat currently operates with a context window of 4k tokens, providing a broader scope for understanding and responding to user queries compared to the standard Copilot.
+Each model has its own context window, and the sizes change as models change.
 
 Despite these advancements, you should be mindful of context window limitations when crafting prompts. Breaking down complex problems into smaller, more focused queries or providing relevant code snippets can significantly enhance the model's ability to provide accurate and helpful responses.
