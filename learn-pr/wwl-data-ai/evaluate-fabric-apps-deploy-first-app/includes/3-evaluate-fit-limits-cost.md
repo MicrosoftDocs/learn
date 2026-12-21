@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=503a9ba8-f945-462f-9572-5b8f72d72711]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 Before you create a project, evaluate whether Fabric Apps fits the Adventure Works dashboard scenario. This unit shows how to compare strengths, limits, licensing, and capacity cost before you commit to a design.
 
 ## Match the scenario to the platform
@@ -66,3 +77,5 @@ When a check fails, note which one. You use that note in the final exercise to r
 ## Next step
 
 In the next exercise, you confirm that your environment is ready, scaffold the Adventure Works dashboard app, and identify its key files. You then run and deploy the app to test these assumptions against a Fabric-hosted backend.
+
+::: zone-end

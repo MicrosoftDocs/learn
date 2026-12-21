@@ -17,7 +17,7 @@ To see a list of feature available for Data API builder, see [Feature availabili
 
 ## Use Data API Builder
 
-To get started with Azure Data API Builder, ensure you have an Azure subscription, the [.NET 10 SDK](/dotnet/core/install/), and the [Azure Developer CLI](/azure/developer/azure-developer-cli/overview?azure-portal=true).
+To get started with Azure Data API Builder locally, ensure you have the [.NET 10 SDK](/dotnet/core/install/) installed. For deployment to Azure, you need an Azure subscription.
 
 1. **Install the DAB CLI:** Install the `Microsoft.DataApiBuilder` NuGet package as a global .NET tool.
 

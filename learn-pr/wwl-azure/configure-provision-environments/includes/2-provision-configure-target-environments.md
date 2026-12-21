@@ -1,6 +1,6 @@
 Release pipelines deploy software to target environments, extending beyond application deployment to include supporting infrastructure components.
 
-Continuous Delivery requires Infrastructure as Code (IaC) integration and automated infrastructure provisioning within release pipelines.
+Infrastructure as Code (IaC) supports Continuous Delivery by making infrastructure provisioning and configuration repeatable. A release pipeline can provision resources when needed or deploy an application to an existing environment; infrastructure doesn't need to be recreated for every release.
 
 Infrastructure deployment considerations include understanding target environment types:
 
@@ -18,11 +18,11 @@ On-premises deployments typically target existing hardware and operating systems
 
 Virtual machine management (Hyper-V or VMware) may require start/stop operations during deployment processes.
 
-Server management scripts must be maintained in source control and delivered through build artifacts to ensure version control and repeatability.
+Keep server management scripts in source control for versioning and repeatability. A Classic release pipeline can consume a selected version directly from a repository or use scripts packaged with build artifacts; a separate build isn't required for every configuration change.
 
 Release pipeline tasks execute server management scripts for operational control during deployments.
 
-Server configuration management utilizes technologies like PowerShell Desired State Configuration (DSC) to maintain consistent server states. DSC ensures configuration drift detection and automatic remediation to desired state specifications.
+Server configuration management can use technologies like Windows PowerShell Desired State Configuration (DSC) to maintain consistent server states. Its Local Configuration Manager (LCM) uses `ApplyAndMonitor` by default to report configuration drift. Automatic reapplication of the desired configuration requires `ApplyAndAutoCorrect`; remediation isn't enabled by default.
 
 PowerShell DSC integration follows standard pipeline task patterns for seamless automation workflows.
 
@@ -46,13 +46,13 @@ Platform as a Service (PaaS) abstracts infrastructure management from applicatio
 
 Azure Web Apps exemplify PaaS capabilities by providing fully managed web hosting environments. Developers focus exclusively on application code while the platform handles infrastructure concerns.
 
-PaaS deployment requires templates that instruct cloud platforms to create application hosting resources. Functions as a Service (FaaS) and serverless technologies follow similar patterns.
+PaaS hosting resources can be provisioned with templates or reused across application deployments. Functions as a Service (FaaS) and serverless technologies follow similar patterns.
 
 Azure Functions exemplify serverless deployment where application code is deployed while the platform manages all infrastructure concerns. Resource provisioning templates define hosting environments for application deployment.
 
 Azure Resource Manager templates, Azure CLI, and command-line tools provide infrastructure definition capabilities.
 
-Infrastructure definitions must be maintained in script files alongside application code in source control systems.
+Keep infrastructure definitions in version control, either alongside application code or in a separate repository. Prefer declarative definitions, such as ARM templates or Bicep files, where appropriate; use scripts for operations that require them.
 
 ## Clusters
 
@@ -76,7 +76,7 @@ Authentication methods include service principals, managed identities, and certi
 
 ## Summary
 
-Infrastructure provisioning and configuration must be integrated into release pipelines and maintained within source control repositories regardless of hosting technology selection.
+Use version-controlled infrastructure definitions and configuration scripts to make environment changes repeatable. Integrate provisioning into release pipelines when needed, while allowing application deployments to reuse existing target environments.
 
 Infrastructure as Code principles enable automated environment creation and support Continuous Delivery practices through declarative infrastructure definitions and on-demand resource provisioning capabilities.
 

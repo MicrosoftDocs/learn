@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=0fec30af-4acc-4006-b63c-17c734f81efa]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you write owner-only permissions for a lab entity and test them with a single signed-in user. A lab-only create rule lets you create a record owned by a made-up user. You then confirm that the server hides that record and refuses to change it.
 
 > [!WARNING]
@@ -108,3 +119,5 @@ Work through the log from top to bottom.
 ## Explain the result
 
 The app can create a record owned by `someone-else` only because the lab-only create rule has no policy. The read rule is what keeps that record hidden, and the `exclude` option keeps `internalNote` out of every read, including your own record. A real app would never ship the unconstrained create rule, because it lets any signed-in user write rows that belong to someone else. You remove the lab-only entity when you clean up resources at the end of the module.
+
+::: zone-end

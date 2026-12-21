@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1048" height="170" viewBox="0 0 1048 170" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif" fill="#172535">
+  <title id="title">Diagram that shows the responder returning a signed status of good, revoked, or unknown to the payroll laptop.</title>
+  <rect width="1048" height="170" fill="#ffffff"/>
+  <defs>
+    <marker id="request-head" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#405b70"/></marker>
+    <marker id="reply-head" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#126c65"/></marker>
+    <!-- CnE_Enterprise: Laptop.svg and Server (generic).svg. -->
+    <symbol id="laptop" viewBox="160 140 480 330">
+      <path fill="#2A3282" d="M579.7,383.7c0-189.7,0-189.7,0-189.7c0-9.4-8.6-24.9-18.9-24.9c-23.2,0-328.7,0-328.7,0c-10.3,0-20.6,15.5-20.6,24.9c0,189.7,0,189.7,0,189.7c-36.9,39.5-35.2,39.5-35.2,39.5c0,11.2,10.3,19.7,23.2,19.7c394,0,394,0,394,0c12.9,0,23.2-9.4,23.2-19.7L579.7,383.7L579.7,383.7L579.7,383.7z M426.9,426.6c-68.7,0-68.7,0-68.7,0c-3.4,0-6.9-1.7-6.9-3.4c7.7-12.9,7.7-12.9,7.7-12.9c0-1.7,2.6-2.6,6-2.6c54.9,0,54.9,0,54.9,0c2.6,0,5.2,0.9,5.2,2.6c8.6,12.9,8.6,12.9,8.6,12.9C433.8,425.7,430.3,426.6,426.9,426.6L426.9,426.6z M563.4,382.8c-338.2,0-335.6,0-335.6,0c0-187.1,0-187.1,0-187.1c0-4.3,4.3-10.3,9.4-10.3c319.3,0,317.6,0,317.6,0c5.2,0,8.6,6,8.6,10.3V382.8L563.4,382.8L563.4,382.8L563.4,382.8z"/>
+    </symbol>
+    <symbol id="server" viewBox="27 15 36 50">
+      <path fill="#2A3282" d="M52.6,19.1h-16c-1.1,0-2,0.9-2,2v39h20v-39C54.6,20,53.7,19.1,52.6,19.1z M51.6,56.1h-14v-2h14V56.1z M51.6,52.1h-14v-2h14V52.1z M51.6,27.1h-14v-2h14V27.1z"/>
+    </symbol>
+  </defs>
+  <g id="client" class="node">
+    <rect x="20" y="24" width="292" height="122" rx="9" fill="#eff8f5" stroke="#56877c" stroke-width="1.6"/>
+    <use xlink:href="#laptop" x="37" y="35" width="45" height="38" aria-hidden="true"/>
+    <text x="94" y="62" font-size="21" font-weight="600">Payroll laptop</text>
+    <text x="40" y="101" font-size="17">App checks server name, dates,</text>
+    <text x="40" y="127" font-size="17">and chain of trust.</text>
+  </g>
+  <g id="responder" class="node">
+    <rect x="754" y="24" width="274" height="122" rx="9" fill="#fff8ed" stroke="#a78954" stroke-width="1.6"/>
+    <use xlink:href="#server" x="770" y="58" width="42" height="48" aria-hidden="true"/>
+    <text x="824" y="77" font-size="21" font-weight="600">Online Responder</text>
+    <text x="824" y="106" font-size="17">AD CS role service</text>
+  </g>
+  <g id="request">
+    <text x="533" y="44" text-anchor="middle" font-size="17">Has the pilot CA revoked this certificate?</text>
+    <line x1="314" y1="58" x2="750" y2="58" stroke="#405b70" stroke-width="2.2" marker-end="url(#request-head)"/>
+  </g>
+  <g id="reply">
+    <text x="533" y="96" text-anchor="middle" font-size="17" font-weight="600">Signed status: good, revoked, or unknown</text>
+    <line x1="752" y1="110" x2="316" y2="110" stroke="#126c65" stroke-width="2.2" marker-end="url(#reply-head)"/>
+    <text x="533" y="140" text-anchor="middle" font-size="16">Good means no recorded revocation.</text>
+  </g>
+</svg>

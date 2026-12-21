@@ -3,8 +3,8 @@ uid: learn.wwl.implement-desired-state-configuration-dsc.introduction
 title: Introduction
 metadata:
   title: Introduction
-  description: "Introduction to Desired State Configuration (DSC), configuration drift management, and Azure Automation State Configuration."
-  ms.date: 12/02/2026
+  description: "Introduce configuration drift, Windows PowerShell DSC, Azure Automation State Configuration retirement, and current Linux configuration options."
+  ms.date: 12/17/2026
   author: petender
   ms.author: petender
   ms.topic: unit

@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-online-responder.configure-issuer-revocation
+metadata:
+  title: "Bind the Revocation Configuration to the Issuer"
+  description: "Select the pilot issuing CA, configure automatic enrollment, and inspect the responder's signing certificate and revocation provider."
+  ms.date: 12/11/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Bind the revocation configuration to the issuer"
+durationInMinutes: 7
+content: |
+  [!include[](includes/3-configure-issuer-revocation.md)]

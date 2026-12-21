@@ -24,7 +24,7 @@ To recap, in this module, we covered:
 
 For more information on Responsible AI, check out these resources:
 
-- [Microsoft Responsible AI Transparency Report](https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/Responsible-AI-Transparency-Report-2024.pdf)
+- [Microsoft Responsible AI Transparency Report](https://www.microsoft.com/corporate-responsibility/responsible-ai-transparency-report)
 - [Responsible AI at Microsoft](https://www.microsoft.com/ai/responsible-ai)
 
 ## Provide feedback

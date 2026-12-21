@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="356" viewBox="0 0 960 356" role="img" aria-labelledby="hybrid-meanings-title" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="21" fill="#20364d">
+  <title id="hybrid-meanings-title">Diagram that shows ML-KEM and X25519 establishing one shared secret, while RSA protects an AES key and AES encrypts S-104.</title>
+  <rect width="960" height="356" fill="#ffffff"/>
+  <g fill="#34669f" stroke="#244e7d" stroke-width="1.5">
+    <rect x="18" y="16" width="444" height="48"/>
+    <rect x="498" y="16" width="444" height="48"/>
+  </g>
+  <g text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">
+    <text x="240" y="48">Post-quantum/traditional hybrid</text>
+    <text x="720" y="48">Conventional hybrid encryption</text>
+  </g>
+  <path d="M480 80V338" stroke="#b3c6d8" stroke-width="1.5"/>
+
+  <g text-anchor="middle">
+    <text x="240" y="100" font-size="23" font-weight="700" fill="#1f497d">One shared task</text>
+    <rect x="18" y="118" width="210" height="76" fill="#e0f2f7" stroke="#36808f" stroke-width="1.6"/>
+    <text x="123" y="149" font-size="23" font-weight="700" fill="#195d65">ML-KEM</text>
+    <text x="123" y="179">Post-quantum</text>
+    <rect x="252" y="118" width="210" height="76" fill="#e5f0fd" stroke="#4978ad" stroke-width="1.6"/>
+    <text x="357" y="149" font-size="23" font-weight="700" fill="#1f497d">X25519</text>
+    <text x="357" y="179">Traditional</text>
+  </g>
+  <path d="M123 195V215H357V195M240 215V233" fill="none" stroke="#354e69" stroke-width="2.5"/>
+  <circle cx="240" cy="215" r="4" fill="#354e69"/>
+  <path d="M240 245L233 230L240 233L247 230Z" fill="#354e69"/>
+  <rect x="65" y="246" width="350" height="92" fill="#e7f4dc" stroke="#609349" stroke-width="1.6"/>
+  <!-- Modern Azure: identity\00321-icon-service-Security.svg -->
+  <g aria-hidden="true" transform="translate(217.5 251) scale(2.5)">
+    <defs>
+      <linearGradient id="meanings-shield" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0078d4"/><stop offset="0.064" stop-color="#0a7cd7"/>
+        <stop offset="0.338" stop-color="#2e8ce1"/><stop offset="0.594" stop-color="#4897e9"/>
+        <stop offset="0.822" stop-color="#589eed"/><stop offset="1" stop-color="#5ea0ef"/>
+      </linearGradient>
+    </defs>
+    <path d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#meanings-shield)"/>
+  </g>
+  <text x="240" y="323" text-anchor="middle" font-weight="700" fill="#305c32">Establish a shared secret</text>
+
+  <g text-anchor="middle">
+    <text x="720" y="100" font-size="23" font-weight="700" fill="#1f497d">Two distinct tasks</text>
+    <rect x="498" y="118" width="210" height="76" fill="#e5f0fd" stroke="#4978ad" stroke-width="1.6"/>
+    <text x="603" y="149" font-size="23" font-weight="700" fill="#1f497d">RSA</text>
+    <text x="603" y="179">Asymmetric</text>
+    <rect x="732" y="118" width="210" height="76" fill="#fff1cb" stroke="#ab7927" stroke-width="1.6"/>
+    <text x="837" y="149" font-size="23" font-weight="700" fill="#794b08">AES</text>
+    <text x="837" y="179">Symmetric</text>
+  </g>
+  <path d="M603 195V233M837 195V233" fill="none" stroke="#354e69" stroke-width="2.5"/>
+  <path d="M603 245L596 230L603 233L610 230Z M837 245L830 230L837 233L844 230Z" fill="#354e69"/>
+  <g fill="#e7f4dc" stroke="#609349" stroke-width="1.6">
+    <rect x="498" y="246" width="210" height="92"/>
+    <rect x="732" y="246" width="210" height="92"/>
+  </g>
+  <!-- Modern Azure: menu\00787-icon-service-Keys.svg -->
+  <g aria-hidden="true" transform="translate(580.5 251) scale(2.5)">
+    <defs>
+      <linearGradient id="meanings-cloud" x1="9" y1="8.112" x2="9" y2="19.5" gradientTransform="matrix(1,0,0,-1,0,20)" gradientUnits="userSpaceOnUse">
+        <stop offset="0.251" stop-color="#32bedd"/><stop offset="0.83" stop-color="#50e6ff"/>
+      </linearGradient>
+      <linearGradient id="meanings-key" x1="-120.971" y1="1279.27" x2="-120.971" y2="1293.115" gradientTransform="matrix(0.707,0.707,0.707,-0.707,-815.395,1004.27)" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0078d4"/><stop offset="0.142" stop-color="#077bd6"/>
+        <stop offset="0.345" stop-color="#1a83db"/><stop offset="0.584" stop-color="#3990e4"/><stop offset="0.82" stop-color="#5ea0ef"/>
+      </linearGradient>
+    </defs>
+    <path d="M17.026,8.314A3.612,3.612,0,0,0,13.9,4.845,4.548,4.548,0,0,0,9.214.5,4.665,4.665,0,0,0,4.755,3.543,4.3,4.3,0,0,0,.974,7.681a4.37,4.37,0,0,0,4.521,4.2h7.714a.715.715,0,0,0,.2,0A3.647,3.647,0,0,0,17.026,8.314Z" fill="url(#meanings-cloud)"/>
+    <path d="M12.3,10.954a1.6,1.6,0,0,0,1.6-1.6h0V5.478A1.57,1.57,0,0,0,12.335,3.9H8.429A1.6,1.6,0,0,0,6.842,5.5v3.22A.464.464,0,0,1,6.708,9L3.7,12.042a.537.537,0,0,0-.161.384v1.462a.357.357,0,0,0,.348.366H6.173a.205.205,0,0,0,.205-.205V13.46a.232.232,0,0,1,.232-.232h.606a.205.205,0,0,0,.206-.205V12.39a.222.222,0,0,1,.222-.223h.607a.205.205,0,0,0,.214-.2v-.847l.152-.161Zm.339-5.8a.911.911,0,1,1-.024-.023Z" fill="url(#meanings-key)"/>
+    <path d="M15.171,14.2a1.587,1.587,0,0,0,1.588-1.587h0V8.733a1.588,1.588,0,0,0-1.588-1.587H11.3a1.6,1.6,0,0,0-1.6,1.6v3.229a.424.424,0,0,1-.134.312L6.565,15.288a.543.543,0,0,0-.151.384v1.471a.356.356,0,0,0,.356.357H9.045a.205.205,0,0,0,.205-.2v-.607a.223.223,0,0,1,.223-.223h.606a.2.2,0,0,0,.205-.2v-.615a.223.223,0,0,1,.223-.223h.607a.205.205,0,0,0,.205-.205v-.865l.16-.152Zm.33-5.788a.9.9,0,1,1-1.275,0A.9.9,0,0,1,15.5,8.412Z" fill="#50e6ff"/>
+    <path d="M7.083,15.734h0a.2.2,0,0,0,.205.187.2.2,0,0,0,.134-.062l2.47-2.4a.22.22,0,0,0,.062-.187h0a.2.2,0,0,0-.33-.089l-2.479,2.4A.248.248,0,0,0,7.083,15.734Z" fill="#fff"/>
+    <rect x="13.048" y="8.334" width="0.535" height="4.521" rx="0.241" transform="translate(-3.591 12.519) rotate(-45)" fill="#fff"/>
+    <rect x="12.436" y="8.948" width="0.535" height="4.521" rx="0.241" transform="translate(-4.205 12.265) rotate(-45)" fill="#fff"/>
+  </g>
+  <!-- Modern Azure: general\10800-icon-service-File.svg -->
+  <g aria-hidden="true" transform="translate(816.75 253.25) scale(2.25)">
+    <defs>
+      <linearGradient id="meanings-file" x1="9" y1="18" x2="9" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0078d4"/><stop offset="0.817" stop-color="#5ea0ef"/>
+      </linearGradient>
+    </defs>
+    <path d="M10.023.134H2.362A.605.605,0,0,0,1.757.74V17.26a.605.605,0,0,0,.605.606H15.638a.605.605,0,0,0,.6-.606V6.327a.605.605,0,0,0-.6-.606H11.232a.605.605,0,0,1-.6-.605V.74A.6.6,0,0,0,10.023.134Z" fill="#fff"/>
+    <path d="M9.743.908V5.057a1.524,1.524,0,0,0,1.52,1.523h4.18V17.092H2.557V.908H9.743M10.036,0H2.264A.614.614,0,0,0,1.65.615v16.77A.614.614,0,0,0,2.264,18H15.736a.614.614,0,0,0,.614-.615V6.286a.614.614,0,0,0-.614-.614H11.263a.614.614,0,0,1-.613-.615V.615A.614.614,0,0,0,10.036,0Z" fill="url(#meanings-file)"/>
+    <path d="M16.116,5.794,10.438.134V4.746a1.041,1.041,0,0,0,1.035,1.048Z" fill="#0078d4"/>
+    <rect x="4" y="8.196" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef"/>
+    <rect x="4" y="10.599" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef"/>
+    <rect x="4" y="13.002" width="6.302" height="1.341" rx="0.603" fill="#5ea0ef"/>
+  </g>
+  <g text-anchor="middle" font-size="20" font-weight="700" fill="#305c32">
+    <text x="603" y="323">Protect the AES key</text>
+    <text x="837" y="323">Encrypt S-104</text>
+  </g>
+</svg>

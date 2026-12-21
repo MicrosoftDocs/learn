@@ -1,17 +1,14 @@
-In this module, you built a decision framework for choosing between the three primary analytical data stores in Microsoft Fabric:
+The retail organization needed to support exploration, coordinated sales updates, and sensor-event investigation without forcing every team into the same processing pattern. Starting with those requirements makes the storage recommendation explainable.
 
-- **Lakehouse** for mixed data formats, Spark-based engineering, and data science workloads with dual access through Spark and a read-only SQL analytics endpoint.
-- **Warehouse** for SQL-first teams building dimensional models with full T-SQL DML support, multi-table ACID transactions, and strict schema governance.
-- **Eventhouse** for streaming and time-series data with KQL-powered real-time dashboards, IoT telemetry, and log analysis.
+Mixed files and Python transformations point to a lakehouse. Coordinated T-SQL writes across analytical tables point to a warehouse. Event and time-series queries point to an eventhouse. SQL reads alone don't require a new warehouse, and shared access doesn't remove permission, retention, or capacity decisions.
 
-These stores aren't mutually exclusive—many Fabric solutions use multiple stores together, connected through OneLake shortcuts and cross-database queries. Your data store choice also affects AI readiness, so metadata quality is as important as data quality when preparing for AI.
+The result is a set of choices tied to business needs rather than a collection of products. Teams can reuse suitable data through supported shortcuts and cross-database queries, while validating the assumptions that matter for each workload. Eventhouse OneLake availability requires explicit configuration, warehouse key constraints don't enforce data quality, and a separate data item doesn't guarantee compute isolation.
 
-You also learned that Fabric includes SQL database in Fabric and Cosmos DB in Fabric for operational purposes such as OLTP workloads, application backends, and low-latency NoSQL access. These workloads serve different needs than the analytical data stores covered in this module.
-
-By evaluating data format, query language, write patterns, team skills, and workload type, you can make informed recommendations that set the foundation for a well-architected analytics solution.
+You can now recommend a store, explain why the alternatives are less suitable, and identify which changed requirement would make you reconsider. Apply that reasoning before provisioning additional stores or copying data.
 
 ## Further reading
 
 - [Microsoft Fabric decision guide: choose a data store](/fabric/fundamentals/decision-guide-data-store)
-- [Choose between Warehouse and Lakehouse](/fabric/fundamentals/decision-guide-lakehouse-warehouse)
+- [Lakehouse overview](/fabric/data-engineering/lakehouse-overview)
+- [Data warehouse overview](/fabric/data-warehouse/)
 - [Eventhouse overview](/fabric/real-time-intelligence/eventhouse)

@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=d87a8253-f594-4a6a-99a6-c37b34771596]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you set up the Adventure Works Cycles issue tracker and build its first list screen with a typed query. You run the app against a backend hosted in your own Fabric workspace and reuse the project for the rest of the module.
 
 ## Prerequisites
@@ -215,3 +226,5 @@ A trial capacity allows only a few SQL databases, so reuse one app for the whole
 - Why filter on `status` in `where` and not in the component?
 
 Returned dates are typed `Date | string`, so you convert them explicitly. Filtering on the server returns only the rows you need, but it doesn't replace permissions, which the server enforces separately.
+
+::: zone-end

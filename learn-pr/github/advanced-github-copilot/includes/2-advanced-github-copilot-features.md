@@ -29,7 +29,7 @@ Available commands depend on the session type, editor version, and installed cus
 For example, `/plan` researches a task and proposes an implementation plan. In the Python web API project that you work with later in this module, a planning request might look like this:
 
 ```text
-/plan Add GET /regions/{region} to return the city names in weather.json. Preserve the existing endpoints and identify the tests needed to verify the change.
+/plan Add GET /countries/{country} to return the city names in weather.json. Preserve the existing endpoints and identify the tests needed to verify the change.
 ```
 
 Review the plan before you implement it. When Copilot presents a **Review Plan** card, select **Open Full Plan** to inspect the proposed files, changes, and tests. Some sessions show **Open Plan** or **Plan summary** instead. Check that the plan preserves the existing endpoints and includes a way to verify the change.

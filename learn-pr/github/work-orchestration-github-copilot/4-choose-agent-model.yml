@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.github.work-orchestration-github-copilot.choose-agent-model
+title: Choose the agent and model
+metadata:
+  title: Choose the agent and model
+  description: Choose the agent and model for a GitHub Copilot session.
+  ms.date: 10/27/2026
+  author: v-chukslord1
+  ms.author: v-ochukoo
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/4-choose-agent-model.md)]

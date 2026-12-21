@@ -1,4 +1,4 @@
-After you train your model, the next step is deployment. To deploy your model effectively, you need to use MLflow.
+After you train your model, the next step is deployment. To serve a custom model with Mosaic AI Model Serving, package it as an MLflow model and register it.
 
 MLflow helps you manage the entire process, from logging parameters and metrics to packaging and sharing your model.
 
@@ -25,7 +25,7 @@ Custom Python models are the models you train using libraries like scikit-learn,
 
 After training, you log your trained model in the MLflow format and register the MLflow assets in the Unity Catalog or workspace registry.
 
-Once registered, you can create and query model serving **endpoints**, ensuring your models are ready for real-time predictions by integrating the endpoint in your solutions.
+After registration, create a serving endpoint and configure it to serve a specific model version. Then query the endpoint for real-time predictions.
 
 > [!Tip]
 > Learn more about how to [deploy and query a custom model](/azure/databricks/machine-learning/model-serving/model-serving-intro?azure-portal=true).

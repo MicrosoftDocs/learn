@@ -1,0 +1,46 @@
+### YamlMime:Module
+uid: learn.wwl.defend-artex-attacks-microsoft-perception
+metadata:
+  title: Defend against ARTEX-enabled attacks with Microsoft Perception
+  description: Prepare for ARTEX-enabled attacks with Microsoft Perception, assess suspicious identity and cloud activity, and choose evidence-based defensive actions.
+  ms.date: 12/15/2026
+  author: wwlpublish
+  ms.author: jdetwiler
+  ms.topic: module
+  ms.service: defender-xdr
+  ai-usage: ai-generated
+title: Defend against ARTEX-enabled attacks with Microsoft Perception
+summary: Prepare for ARTEX-enabled attacks with Microsoft Perception, then assess suspicious application access using supplied evidence. Compare preparation and response playbooks, use Protect against a threat before a breach, and evaluate detection proposals and containment decisions in a synthetic investigation.
+abstract: |
+  After completing this module, you can:
+  - Distinguish ARTEX's acceleration of established techniques from evidence of a particular campaign or confirmed impact.
+  - Interpret a supplied identity and cloud event sequence to identify suspicious access and gaps in evidence.
+  - Select a Microsoft Perception playbook for preparation or response, and use Protect against a threat to plan pre-breach exposure reduction and detection coverage.
+  - Evaluate Perception findings against supplied evidence, coverage limits, and human approval requirements.
+  - Prioritize containment and credential remediation, and identify the owner and evidence needed to verify recovery.
+prerequisites: |
+  - Familiarity with security incidents and investigation evidence.
+  - Familiarity with Microsoft Entra application identities and Azure resource permissions.
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+- intermediate
+roles:
+- security-operations-analyst
+- security-engineer
+products:
+- defender-xdr
+- entra-id
+subjects:
+- threat-protection
+- cloud-security
+units:
+- learn.wwl.defend-artex-attacks-microsoft-perception.introduction
+- learn.wwl.defend-artex-attacks-microsoft-perception.recognize-attack-patterns
+- learn.wwl.defend-artex-attacks-microsoft-perception.interpret-evidence
+- learn.wwl.defend-artex-attacks-microsoft-perception.choose-perception-workflow
+- learn.wwl.defend-artex-attacks-microsoft-perception.exercise-decide-next-action
+- learn.wwl.defend-artex-attacks-microsoft-perception.verify-containment-recovery
+- learn.wwl.defend-artex-attacks-microsoft-perception.knowledge-check
+- learn.wwl.defend-artex-attacks-microsoft-perception.summary
+badge:
+  uid: learn.wwl.defend-artex-attacks-microsoft-perception.badge

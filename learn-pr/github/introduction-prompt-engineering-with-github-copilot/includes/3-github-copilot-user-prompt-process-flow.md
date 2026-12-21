@@ -24,7 +24,7 @@ Simultaneously, Copilot collects context details:
 These steps translate the user's high-level request into a concrete coding task.
 
 ### 2. Proxy filter 
-Once the context is gathered and the prompt is built, it passes securely to a proxy server hosted in a GitHub-owned Microsoft Azure tenant. The proxy filters traffic, blocking attempts to hack the prompt or manipulate the system into revealing details about how the model generates code suggestions.
+Once Copilot gathers the context and builds the prompt, it passes securely to a proxy server in GitHub's Azure tenant or at another model provider. The proxy filters traffic, blocking attempts to hack the prompt or manipulate the system into revealing details about how the model generates code suggestions.
 
 ### 3. Toxicity filtering
 
@@ -38,7 +38,7 @@ Copilot incorporates content filtering mechanisms before proceeding with intent 
 Finally, the filtered and analyzed prompt is passed to LLM Models, which generate appropriate code suggestions. These suggestions are based on Copilot’s understanding of the prompt and the surrounding context, ensuring that the generated code is relevant, functional, and aligned with project-specific requirements.
 
 
-## Outbound Flow: 
+## Outbound flow
 
 :::image type="content" source="../media/3-github-copilot-outbound-flow.png" alt-text="Illustration of GitHub Copilot outbound flow.":::
 
@@ -52,9 +52,8 @@ If any part of the response fails these checks, it is either truncated or discar
 
 Only responses that pass all filters are delivered to the user. Copilot then initiates a feedback loop based on your actions to achieve the following:
 
-- Grow its knowledge from accepted suggestions.
 - Learn and improve through modifications and rejections of its suggestions.
 
 ### 7. Repeat for subsequent prompts
 
-The process is repeated as you provide more prompts, with Copilot continuously handling user requests, understanding their intent, and generating code in response. Over time, Copilot applies the cumulative feedback and interaction data, including context details, to improve its understanding of user intent and refine its code generation capabilities.
+The process is repeated as you provide more prompts, with Copilot continuously handling user requests, understanding their intent, and generating code in response. On Copilot Free, Copilot Pro, Copilot Pro+, and Copilot Max, GitHub can use interaction data to train and improve AI models, unless you opt out. GitHub doesn't use Copilot Business or Copilot Enterprise data to train AI models.

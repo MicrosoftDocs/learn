@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="384" viewBox="0 0 960 384" role="img" aria-labelledby="key-interfaces-title" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="21" fill="#20364d">
+  <title id="key-interfaces-title">Diagram that shows one composite TLS group, two separate IKEv2 exchanges, and why X25519 alone isn't hybrid.</title>
+  <rect width="960" height="384" fill="#ffffff"/>
+  <g fill="#34669f" stroke="#244e7d" stroke-width="1.5">
+    <rect x="18" y="16" width="444" height="48"/>
+    <rect x="498" y="16" width="444" height="48"/>
+  </g>
+  <g text-anchor="middle" font-size="25" font-weight="700" fill="#ffffff">
+    <text x="240" y="48">Composite: TLS 1.3</text>
+    <text x="720" y="48">Non-composite: IKEv2</text>
+  </g>
+
+  <g text-anchor="middle">
+    <text x="240" y="99" font-weight="700" fill="#1f497d">One group: X25519MLKEM768</text>
+    <rect x="36" y="116" width="204" height="74" fill="#e0f2f7"/>
+    <rect x="240" y="116" width="204" height="74" fill="#e5f0fd"/>
+    <path d="M36 116H444V190H36Z M240 116V190" stroke="#476986" stroke-width="1.8" fill="none"/>
+    <text x="138" y="147" font-size="23" font-weight="700" fill="#195d65">ML-KEM-768</text>
+    <text x="138" y="175">Post-quantum</text>
+    <text x="342" y="147" font-size="23" font-weight="700" fill="#1f497d">X25519</text>
+    <text x="342" y="175">Traditional</text>
+    <text x="240" y="222">Each peer sends one share with both parts.</text>
+  </g>
+
+  <path d="M480 80V230" stroke="#b3c6d8" stroke-width="1.5"/>
+  <g text-anchor="middle">
+    <text x="720" y="99" font-weight="700" fill="#1f497d">Two exchanges in sequence</text>
+    <rect x="508" y="116" width="182" height="74" fill="#e5f0fd" stroke="#4978ad" stroke-width="1.6"/>
+    <text x="599" y="147" font-size="22" font-weight="700" fill="#1f497d">1. Traditional</text>
+    <text x="599" y="175">exchange</text>
+    <path d="M691 153H737" stroke="#354e69" stroke-width="2.5"/>
+    <path d="M749 153L733 146L737 153L733 160Z" fill="#354e69"/>
+    <rect x="750" y="116" width="182" height="74" fill="#e0f2f7" stroke="#36808f" stroke-width="1.6"/>
+    <text x="841" y="147" font-size="21" font-weight="700" fill="#195d65">2. Post-quantum</text>
+    <text x="841" y="175">exchange</text>
+    <text x="720" y="222">Both peers follow the agreed order.</text>
+  </g>
+
+  <rect x="18" y="245" width="924" height="58" fill="#e7f4dc" stroke="#609349" stroke-width="1.6"/>
+  <!-- Modern Azure: identity\00321-icon-service-Security.svg -->
+  <g aria-hidden="true" transform="translate(34 251.5) scale(2.5)">
+    <defs>
+      <linearGradient id="key-interfaces-shield" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0078d4"/><stop offset="0.064" stop-color="#0a7cd7"/>
+        <stop offset="0.338" stop-color="#2e8ce1"/><stop offset="0.594" stop-color="#4897e9"/>
+        <stop offset="0.822" stop-color="#589eed"/><stop offset="1" stop-color="#5ea0ef"/>
+      </linearGradient>
+    </defs>
+    <path d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#key-interfaces-shield)"/>
+  </g>
+  <text x="95" y="282" font-size="22" fill="#305c32"><tspan font-weight="700">PQ/T hybrid:</tspan> Both examples combine the two results to derive one shared secret.</text>
+
+  <rect x="18" y="317" width="924" height="52" fill="#fff1cb" stroke="#ab7927" stroke-width="1.6"/>
+  <!-- Modern Azure: intune\10332-icon-service-Devices.svg -->
+  <g aria-hidden="true" transform="translate(36.25 322.75) scale(2.25)">
+    <defs>
+      <linearGradient id="key-interfaces-screen" x1="8.34" y1="11.96" x2="8.34" y2="1.86" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#d2ebff"/><stop offset="1" stop-color="#f0fffd"/>
+      </linearGradient>
+      <linearGradient id="key-interfaces-device" x1="14.15" y1="20.41" x2="14.15" y2="2.34" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0078d4"/><stop offset="0.17" stop-color="#1c84dc"/>
+        <stop offset="0.38" stop-color="#3990e4"/><stop offset="0.59" stop-color="#4d99ea"/>
+        <stop offset="0.8" stop-color="#5a9eee"/><stop offset="1" stop-color="#5ea0ef"/>
+      </linearGradient>
+      <linearGradient id="key-interfaces-phone" x1="14.15" y1="15.53" x2="14.15" y2="5.2" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#d2ebff"/><stop offset="1" stop-color="#f0fffd"/>
+      </linearGradient>
+    </defs>
+    <rect y="1.03" width="16.68" height="11.87" rx="0.6" fill="#0078d4"/>
+    <rect x="0.97" y="1.86" width="14.74" height="10.1" rx="0.3" opacity="0.9" fill="url(#key-interfaces-screen)"/>
+    <rect x="10.3" y="4.12" width="7.7" height="12.85" rx="0.3" fill="url(#key-interfaces-device)"/>
+    <rect x="13.27" y="4.55" width="1.77" height="0.24" rx="0.11" fill="#f2f2f2"/>
+    <rect x="11.03" y="5.2" width="6.25" height="10.33" rx="0.14" opacity="0.9" fill="url(#key-interfaces-phone)"/>
+    <rect x="7.48" y="1.4" width="1.77" height="0.24" rx="0.11" fill="#f2f2f2"/>
+    <rect x="13.72" y="15.96" width="0.86" height="0.73" rx="0.2" fill="#f2f2f2"/>
+  </g>
+  <text x="95" y="351" font-size="22" fill="#704608"><tspan font-weight="700">X25519 alone:</tspan> A separate TLS group, if policy allows. It provides no PQ/T protection.</text>
+</svg>

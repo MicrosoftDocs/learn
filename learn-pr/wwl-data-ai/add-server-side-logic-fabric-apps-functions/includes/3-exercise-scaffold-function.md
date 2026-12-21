@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=79cfc14b-648d-487e-a92b-5312160ef5b2]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you confirm that Functions work in your workspace before you design around them, scaffold the Functions package, and run a function locally.
 
 ## Prerequisites
@@ -189,3 +200,5 @@ Run `npm run dev` from the project root. It starts the Functions host and fronte
 Before invoking the greeting, wait for the initial type-generation pass. Inspect `packages/functions/src/types.ts` and confirm that `AppFunctionsSchema` lists `greet`, with an input containing `name: string` and an output of `string`. If it still lists only `helloWorld`, the schema is stale. Keep the root development session running and check its generation output. Don't edit `types.ts`, deploy just to regenerate it, or cast the client to bypass a missing function.
 
 In another terminal at the project root, run `npm run validate:functions` and `npm run typecheck` after generation completes. The first checks that registered handlers match the generated schema. The second checks that the frontend uses that schema correctly.
+
+::: zone-end

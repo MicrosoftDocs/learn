@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.quantum.explain-foundations-quantum-computing.introduction
+title: Introduction
+metadata:
+  title: Introduction
+  description: Explore quantum computing concepts and distinguish today's experiments from potential applications.
+  author: GraemeMalcolm
+  ms.author: gmalc
+  ms.date: 11/01/2026
+  ms.topic: unit
+  ai-usage: ai-assisted
+  zone_pivot_groups: video-or-text
+durationInMinutes: 1
+content: |
+  [!include[](includes/1-introduction.md)]

@@ -18,6 +18,9 @@ An AI agent is an AI-powered assistant that can help complete a task or achieve 
 
 You can think of an agent as an AI assistant that helps move work forward toward a specific goal.
 
+> [!NOTE]
+> Different AI tools organize their capabilities in different ways. In Microsoft Copilot, agents, skills, and connectors are found under **Plugins**. A plugin is an installable package; an agent helps carry out work toward a goal. A skill is a reusable set of instructions that Copilot can apply to a task.
+
 > [!TIP]
 > While a chat interaction often focuses on a single request and response, an agent can help coordinate multiple activities as part of a larger process.
 
@@ -83,7 +86,7 @@ Now Jo needs to prepare materials for an executive review of the Contoso website
 
 **Define the goal** 🎯
 
-Jo asks the Researcher agent:
+Jo opens Researcher and asks:
 
 > Prepare a draft presentation for an executive review of the Contoso website redesign project. Summarize project status, identify risks, and recommend next steps.
 
@@ -118,9 +121,9 @@ Instead of manually gathering and organizing information across multiple tasks, 
 
 AI agents extend the capabilities of AI by helping coordinate tasks that involve multiple steps. Rather than responding to a single request, an agent can gather information, analyze findings, create content, and support progress toward a specific goal.
 
-As demonstrated in Jo's proposal scenario, agents can help reduce manual effort and support complex workflows. However, people remain responsible for reviewing outputs, applying judgment, and making decisions. Agents help move work forward, but human oversight remains an important part of the process.
+As demonstrated in Jo's executive review scenario, agents can help reduce manual effort and support complex workflows. However, people remain responsible for reviewing outputs, applying judgment, and making decisions. Agents help move work forward, but human oversight remains an important part of the process.
 
-Next, let's look at how to use AI responsibly and with confidence.
+Next, let's explore how to use AI responsibly and with confidence.
 
 ::: zone-end
 

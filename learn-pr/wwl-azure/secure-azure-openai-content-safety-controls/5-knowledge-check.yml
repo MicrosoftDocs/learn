@@ -4,7 +4,7 @@ title: "Module assessment"
 metadata:
   title: "Knowledge check"
   description: "Knowledge check"
-  ms.date: 02/04/2026
+  ms.date: 12/18/2026
   author: wwlpublish
   ms.author: lumac
   ms.topic: unit
@@ -15,12 +15,12 @@ quiz:
   questions:
   - content: "Your financial services company deploys an Azure OpenAI chatbot for customer inquiries about investment products. Regulatory requirements prohibit any content that could be construed as discriminatory based on protected characteristics. During testing, the chatbot occasionally generates responses with subtle bias when discussing demographic investment patterns. Which content safety configuration best addresses this compliance requirement?"
     choices:
-    - content: "Set the hate and fairness threshold to level 0 to block any detected bias, accepting higher false positive rates to ensure regulatory compliance"
+    - content: "Configure hate and fairness filtering to block low-, medium-, and high-severity content, and validate the results with representative prompts"
       isCorrect: true
-      explanation: "Setting hate and fairness to level 0 provides the strictest blocking appropriate for regulated industries where even subtle bias creates compliance risk. While this may produce more false positives, the regulatory requirement to prevent discriminatory content takes priority over minimizing over-blocking. Option 2's level 4 threshold might allow subtle bias that violates regulations, and block lists alone can't catch nuanced discriminatory patterns. Option 3's default filters lack the strictness required for high-compliance scenarios like financial services."
-    - content: "Set the hate and fairness threshold to level 4 to balance compliance with functionality, and create a custom block list containing specific discriminatory terms identified by the legal team"
+      explanation: "Blocking low-, medium-, and high-severity content is the strictest category-filter configuration. Representative testing is still necessary because classifiers can miss bias or flag legitimate content; filtering alone doesn't guarantee regulatory compliance."
+    - content: "Configure hate and fairness filtering to block only high-severity content, and add specific discriminatory terms to a custom blocklist"
       isCorrect: false
-      explanation: "Option 2's level 4 threshold might allow subtle bias that violates regulations, and block lists alone can't catch nuanced discriminatory patterns."
+      explanation: "Blocking only high-severity content leaves lower-severity detections unblocked, and a term list can't detect every nuanced discriminatory pattern."
     - content: "Rely on default Microsoft-managed filters without custom configuration, since they provide baseline protection sufficient for most applications"
       isCorrect: false
       explanation: "Option 3's default filters lack the strictness required for high-compliance scenarios like financial services."
@@ -29,12 +29,12 @@ quiz:
     - content: "Disable content filtering entirely for the education deployment since medical students need access to clinical content without restrictions"
       isCorrect: false
       explanation: "Option 1 eliminates all protection and violates responsible AI principles."
-    - content: "Increase the violence threshold to level 5 or 6 to allow clinical descriptions while still blocking graphic nonmedical content, and add medical terminology to a custom allow list"
+    - content: "Configure violence filtering to block only high-severity content, retain other protections, and test representative clinical prompts before rollout"
       isCorrect: true
-      explanation: "Increasing the violence threshold to level 5 or 6 allows clinical medical content while still providing some protection against truly harmful material. This approach acknowledges that medical education requires exposure to content that would be inappropriate in other contexts, while maintaining guardrails against extreme content."
-    - content: "Maintain default violence thresholds at level 2 but create a custom content filter that excludes violence detection while keeping other categories active"
+      explanation: "A less restrictive violence setting can reduce false positives for clinical material. Testing is necessary because category severity doesn't reliably distinguish medical from nonmedical content."
+    - content: "Keep the default medium-and-high violence blocking configuration and add clinical terms to a custom blocklist to reduce false positives"
       isCorrect: false
-      explanation: "Option 3's approach of disabling specific category detection isn't supported—you configure thresholds per category but can't completely disable detection for one category while keeping others."
+      explanation: "Adding clinical terms to a blocklist introduces more blocking; it doesn't exempt clinical content or address the reported false positives."
   - content: "Your retail company's customer service chatbot must never mention competitor brand names in responses, even when customers explicitly ask for comparisons. Your security team also wants to prevent internal project code names from appearing in any customer-facing communications. Which content safety mechanism most efficiently enforces both requirements?"
     choices:
     - content: "Create two separate custom block lists: one containing competitor brand names maintained by marketing, and one containing internal code names maintained by security, then associate both block lists with the customer service deployment"

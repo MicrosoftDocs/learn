@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.github.design-business-processes-agentic-workflows.map-business-process
+title: Map the business process
+metadata:
+  title: Map the business process
+  description: Learn how to map the business process.
+  ms.date: 10/27/2026
+  author: v-chukslord1
+  ms.author: v-ochukoo
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/3-map-business-process.md)]

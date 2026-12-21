@@ -1,6 +1,6 @@
 ## Learning objectives 
 
-By the end of this module, you’ll be able to:
+By the end of this unit, you'll be able to:
 
 - Describe what the GitHub Copilot app is and explain its benefits
 - Differentiate the GitHub Copilot app from Copilot in VS Code, Copilot CLI, and Copilot on GitHub.com
@@ -61,11 +61,12 @@ The GitHub Copilot app addresses these challenges by:
 
 ### Agent sessions (workspaces)
 
-At the core of the experience are **agent sessions**, also called workspaces:
+At the core of the experience are **agent sessions**:
 
-- Each session is tied to a branch or pull request  
-- Sessions are isolated using Git worktrees  
-- Multiple sessions can run in parallel without interfering  
+- Agent sessions work on a branch associated with the selected repository.
+- Cloud sessions run in a secure cloud sandbox by default.
+- Git worktrees isolate local sessions.
+- Multiple sessions can run in parallel; the degree of isolation depends on the workspace you choose.
 
 This allows developers to orchestrate multiple streams of work simultaneously.  
 
@@ -127,7 +128,7 @@ The GitHub Copilot app supports voice dictation, allowing you to speak prompts i
 
 Voice dictation converts your speech into text and inserts the transcription directly into the prompt box, where you can review, edit, and submit it to Copilot. This can be useful when capturing ideas quickly, describing implementation requirements, or working hands-free.
 
-### Configuring Voice dictation
+### Configuring voice dictation
 
 Before using voice dictation:
 
@@ -137,7 +138,7 @@ Before using voice dictation:
 4. Grant microphone permissions in your operating system.
 5. Download the local transcription model.
 
-### Using Voice Dictation
+### Using voice dictation
 
 Once configured:
 
@@ -148,7 +149,7 @@ Once configured:
 5. Submit the prompt to Copilot.
 
 
-### Key Benefits
+### Key benefits
 - Faster prompt creation enables capturing ideas and instructions without typing.
 - Speech is transcribed using a local model installed on your device.
 

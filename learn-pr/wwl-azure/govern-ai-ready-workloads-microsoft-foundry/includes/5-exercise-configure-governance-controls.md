@@ -67,35 +67,27 @@ Your company is building a global analytics platform that integrates conversatio
 15 minutes
 ### Background information
 Quotas and limits in Microsoft Foundry are inherently tied to model deployments, so understanding deployment options is essential to identifying the most suitable approach to optimizing utilization and billing of Microsoft Foundry services. In particular, Microsoft Foundry offers the following deployment options depending on the type of models and resources you want to provision:
-- Standard deployment in Microsoft Foundry resources
-- Deployment to serverless API endpoints
-- Deployment to managed computes
+- **Serverless API**, including standard and provisioned deployment types
+- **Managed compute**
+- **Foundry Local on Azure Local (preview)** for eligible models on customer-managed infrastructure
 
-### Standard deployment in Microsoft Foundry resources
-Microsoft Foundry resources represent the preferred deployment option in Microsoft Foundry. It offers the widest range of capabilities, including regional, data zone, or global processing, and it offers standard and provisioned throughput (PTU) options. All flagship models in Microsoft Foundry support this deployment option. You can use it in combination with:
+### Serverless API
+Serverless API is the preferred deployment option in Microsoft Foundry. It offers the widest range of capabilities, including regional, data zone, or global processing, and it offers standard and provisioned throughput (PTU) options. All flagship models in Microsoft Foundry support this deployment option. You can use it in combination with:
 - Microsoft Foundry resources
 - Azure OpenAI resources
 - Azure AI hub, when connected to a Microsoft Foundry resource
 
-As part of deployments, you set token utilization rate limits, up to a global limit determined by quotas. Quotas can be assigned to your subscription on a per-region, per-model basis in units of Tokens-per-Minute (TPM). When you onboard a subscription to Azure OpenAI, you receive default quota for most available models. Then, you assign TPM to each deployment as it is created, and the available quota for that model will be reduced by that amount. You can continue to create deployments and assign them TPM until you reach your quota limit. Once that happens, you can only create new deployments of that model by reducing the TPM assigned to other deployments of the same model (thus freeing TPM for use), or by requesting and being approved for a model quota increase in the desired region.
+As part of deployments, you set token utilization rate limits, up to a limit determined by quotas. For models using regional quota, quotas are assigned to your subscription on a per-region, per-model, per-deployment-type basis in units of Tokens-per-Minute (TPM). When you onboard a subscription to Azure OpenAI, you receive default quota for most available models. Then, you assign TPM to each deployment as it is created, and the available quota in the applicable pool is reduced by that amount. You can continue to create deployments and assign them TPM until you reach your quota limit. Once that happens, you can free quota by reducing the TPM assigned to other deployments sharing that pool, or request a quota increase for the applicable scope.
 
 When a deployment is created, the assigned TPM will directly map to the tokens-per-minute rate limit enforced on its inferencing requests. A Requests-Per-Minute (RPM) rate limit will also be enforced. 
 
-Tokens per minute (TPM) and requests per minute (RPM) limits are defined per region, per subscription, and per model or deployment type, including standard, batch, and provisioned. The highest level of quota restrictions is scoped at the Azure subscription level. 
+Quota scope depends on the model and deployment type. Models using regional quota have separate regional allocations. For models onboarded to subscription-level quota management, deployments of the same model and version share a Global Standard pool across regions or a Data Zone Standard pool within each data zone. Check the **Scope** column on the Foundry **Quota** page for the applicable scope.
 
 #### Azure OpenAI quotas and limits
 There are also default quotas and limits that apply to Azure OpenAI, which define, for example, maximum number of Azure OpenAI resources per subscription and per region, maximum standard deployments per resource, or maximum fine-tuned model deployments. 
 
-### Serverless API endpoints
-This deployment option is available only when using Azure AI hub resources. It allows you to create dedicated endpoints to host a model, accessible through an API. It's limited to a subset of Microsoft Foundry Models and it supports only regional deployments.
-
-### Managed computes
-This deployment option is also available only when using Azure AI hub resources. It allows you to create a dedicated endpoint to host the model in a dedicated compute. You need to have sufficient compute quota in your subscription to host the model and you're billed per compute uptime. Managed compute deployment is required for model collections that include:
-- Hugging Face
-- NVIDIA inference microservices (NIMs)
-- Industry models (Saifr, Rockwell, Bayer, Terence, Sight Machine, Page AI, SDAIA)
-- Databricks
-- Custom models
+### Managed compute
+Managed compute hosts models on dedicated GPU capacity through a Foundry resource and project, without requiring an AI hub. You need sufficient accelerator quota through the Foundry quota process, and billing is hourly per accelerator family. Managed compute supports open-source, partner, industry, and custom models. Available deployment options depend on the selected model.
 
 ### Scenario
 Your company is developing a global analytics platform that integrates conversational agents, batch summarization pipelines, and specialized models for tasks such as financial forecasting and scientific research. To balance performance with cost efficiency, your company decides to explore quota limits available for different deployment types.

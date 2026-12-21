@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=3c481f56-759d-4003-9f92-9bc3683afa73]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 Managers at Adventure Works Cycles also need to report, edit, and remove issues. This unit explains how the typed client changes records, what those operations return, and how an app communicates write errors through illustrative code examples.
 
 ## The four mutations
@@ -82,3 +93,5 @@ A coding agent can also generate create and edit controls. Generated code follow
 ## Next step
 
 In the next exercise, you configure file storage, upload and manage photos of defective parts, and connect a photo to an issue.
+
+::: zone-end

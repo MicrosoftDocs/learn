@@ -26,7 +26,7 @@ These enhancements reduce the need for hard-coded secrets and manual credential 
 
 ## Enable modern protocols
 
-[Network protocols](/sql/database-engine/configure-windows/enable-or-disable-a-server-network-protocol) in SQL Server 2025 introduces support for TDS 8.0 and TLS 1.3 in client tools and drivers. These protocols provide stronger encryption, improved handshake performance, and better compatibility with modern security infrastructure.
+SQL Server 2025 expands [TDS 8.0 and TLS 1.3 support](/sql/relational-databases/security/networking/tds-8#sql-server-2025-support) to additional tools and features, including SQL Server Agent, `sqlcmd`, and `bcp`. These protocols provide stronger encryption, improved handshake performance, and better compatibility with modern security infrastructure.
 
 ## Monitor security and compliance
 

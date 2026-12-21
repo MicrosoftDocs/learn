@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.defend-artex-attacks-microsoft-perception.interpret-evidence
+title: Interpret identity and cloud evidence
+metadata:
+  title: Interpret identity and cloud evidence
+  description: Interpret a synthetic identity and cloud event sequence to distinguish confirmed activity from unknown secret access and identify missing evidence.
+  ms.date: 12/09/2026
+  author: wwlpublish
+  ms.author: jdetwiler
+  ms.topic: unit
+  ai-usage: ai-generated
+durationInMinutes: 5
+content: |
+  [!include[](includes/3-interpret-evidence.md)]

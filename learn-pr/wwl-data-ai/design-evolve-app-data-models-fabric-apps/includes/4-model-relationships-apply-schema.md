@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=efb2ef8e-8a2e-4d74-8cce-0143dc2b475a]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 The Adventure Works Cycles issue tracker needs more than one entity, because each issue belongs to a store. This unit shows how to relate entities, register them, and apply the result to the database.
 
 ## Model one-to-many relationships
@@ -93,3 +104,5 @@ A deployment that reports success doesn't guarantee that you can read a new enti
 ## Next step
 
 In the next exercise, you add the `Store` entity, relate issues to stores, apply the schema, and display seeded records.
+
+::: zone-end

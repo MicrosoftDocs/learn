@@ -9,7 +9,7 @@ Try to look at the system as a whole instead of focusing on individual parts. No
 
 Contoso Manufacturing built a Java Spring-based microservices app that helps them keep an eye on and fine-tune their manufacturing processes. Right now, the development and operations team is working on moving the app from their on-premises setup over to Azure.
 
-The Azure-hosted app will be built on Azure Spring Apps, Azure Database for MySQL, and Azure IoT Hub. Contoso has an Azure ExpressRoute connection to Azure.
+The team selects [Azure Container Apps](/azure/container-apps/java-overview) to host the containerized Java Spring microservices, alongside Azure Database for MySQL and Azure IoT Hub. Contoso has an Azure ExpressRoute connection to Azure.
 
 ## Design the workload effectively
 
@@ -23,15 +23,15 @@ Rightsizing your resources means that you can handle changes in demand without o
 
 - Right now, Contoso is fully managing the on-premises app environment, and it's putting a lot of pressure on the team. They're handling everything from setting up and maintaining servers, networks, and storage to configuring and updating the Java Spring service runtime and all its dependencies.
 
-- The team is looking forward to migrating to a PaaS model by using Azure Spring Apps, which will allow the team to focus more of their energy on making sure their application delivers the intended business value and less time on managing the infrastructure.
+- The team plans to use Azure Container Apps to reduce infrastructure management and focus on the application's business functionality. The team remains responsible for its application code, dependencies, and container images.
 - This application plays a big role in Contoso's business and has strict performance requirements. So, as part of the migration, the team needs to be sure that the technology choices they make will support those requirements.
 
 *Applying the approach and outcomes*
 
-- After the team compares the different plans, they opt for the Azure Spring Apps Standard plan, which provides a fully managed service for Spring Boot apps and is optimized for production traffic. With support for up to 500 instances per application, the Standard plan gives them plenty of compute capacity to cover their highest expected usage.
+- After comparing the [Azure Container Apps plans](/azure/container-apps/plans), the team selects the Consumption plan for its variable workload. They size the CPU and memory allocated to each replica and estimate how many replicas each microservice needs to meet peak demand. They check service quotas and plan to validate these estimates with load tests.
 
-- The service can be set up to scale out when demand goes up and scale back in when that extra compute capacity isn't needed.
-- The team looked at the Enterprise plan too, since it can scale up to 1,000 instances per application. But they decided that kind of capacity isn't necessary right now. They also feel confident that they don't need the level of support or the extra features that come with the Enterprise plan at this stage.
+- The team configures [scaling rules](/azure/container-apps/scale-app) and minimum and maximum replica counts for each microservice. These rules add replicas as demand increases and remove them as demand falls, within the configured limits.
+- The team also evaluates Dedicated workload profiles for compute isolation and more predictable costs under sustained load. Their initial estimates don't justify dedicated compute, so they start with Consumption and revisit the choice after performance testing.
 
 ## Forecast capacity needs properly
 
@@ -49,7 +49,7 @@ Taking this approach helps you use your resources more efficiently and meet dema
 
 - To handle the higher demand during changeovers, the team starts by pinpointing the flows that manage that part of the process. They document what kind of performance those flows need and estimate how much traffic they'll get by using data from the on-premises version of the application. With that information in hand, they move on to estimating how much compute capacity the microservices in those flows will need.
 
-- Autoscaling is set up for these components so that extra resources are ready to go before the switch period starts, and then scaled back after those tasks are done.
+- For predictable changeover periods, the team raises the minimum replica count in advance so that capacity is ready before demand increases. After the changeover, they restore the usual minimum and let demand-based scaling rules adjust the replica count.
 - The team plans to fine-tune the autoscaling settings before rolling the application out to production, based on how it actually performs in the new environment.
 
 ## Proof of concept deployment
@@ -62,12 +62,12 @@ A POC is a great way to check if your design can actually meet the performance t
 
 - While the application is still in development, the team is running extensive load and performance tests by using device simulators. They're using what they learn from those tests to fine-tune the autoscaling setup.
 
-- One thing that might affect how well autoscaling works is the potential network latency between the Azure Spring Apps environment and the IoT devices on the manufacturing floor. Those devices connect to Azure through ExpressRoute. The team suspects that latency could be higher in Azure compared to the on-premises setup. They also think latency might vary depending on the time of day or where the devices are located.
+- One thing that might affect how well autoscaling works is the potential network latency between the Azure Container Apps environment and the IoT devices on the manufacturing floor. Those devices connect to Azure through ExpressRoute. The team suspects that latency could be higher in Azure compared to the on-premises setup. They also think latency might vary depending on the time of day or where the devices are located.
 - If latency goes up, it'll probably affect how many transactions each microservice instance can handle.
 
 *Applying the approach and outcomes*
 
-- To test their assumptions and gather metrics to fine-tune the setup, the team decides to roll out a POC in Azure. They build a test Azure Spring Apps environment that communicates with IoT devices spread across the manufacturing floor. These devices are connected to the on-premises network and registered with IoT Hub. Throughout the day, the test app randomly pings the devices and logs how long it takes to get a response.
+- To test their assumptions and gather metrics to fine-tune the setup, the team decides to roll out a POC in Azure. They build a test Azure Container Apps environment that communicates with IoT devices spread across the manufacturing floor. These devices are connected to the on-premises network and registered with IoT Hub. Throughout the day, the test app randomly pings the devices and logs how long it takes to get a response.
 
 - The data collected during this POC, along with the results from the load testing, will give the team a much clearer picture of how much compute capacity they'll actually need for the initial production launch.
 - Based on the learnings from the POC, the team is also working on ways to improve their load test cases by making them better reflect real-world response times.

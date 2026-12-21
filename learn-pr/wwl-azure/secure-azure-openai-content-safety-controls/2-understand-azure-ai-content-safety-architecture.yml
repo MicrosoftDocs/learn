@@ -4,7 +4,7 @@ title: "Understand Azure AI content safety architecture"
 metadata:
   title: "Understand Azure AI Content Safety Architecture"
   description: "Learn how Azure AI Content Safety protects applications by analyzing prompts and responses in real-time to block harmful content effectively."
-  ms.date: 02/04/2026
+  ms.date: 12/18/2026
   author: wwlpublish
   ms.author: lumac
   ms.topic: unit

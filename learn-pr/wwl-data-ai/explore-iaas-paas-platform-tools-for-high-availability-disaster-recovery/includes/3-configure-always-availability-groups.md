@@ -26,7 +26,7 @@ The probe port is set on the IP address(es) associated with the listener with th
 Get-ClusterResource IPAddressResourceNameForListener | Set-ClusterParameter ProbePort PortNumber
 ```
 
-Adding the probe port will require a stop and start of the IP address of the listener, which will also temporarily cause the AG to be brought offline, so it's best to get this configured before deploying in production.
+To apply the probe configuration, take the listener IP resource offline and online and perform an AG failover as described in the [load balancer configuration procedure](/azure/azure-sql/virtual-machines/windows/availability-group-vnn-azure-load-balancer-configure#configure-a-cluster-probe). These operations interrupt client connections, so configure the probe before production use or during a planned maintenance window.
 
 If you deploy the replicas to multiple subnets within the same virtual network, the listener doesn't need an Azure load balancer or its probe configuration. See the [multi-subnet availability group tutorial](/azure/azure-sql/virtual-machines/windows/availability-group-manually-configure-tutorial-multi-subnet).
 

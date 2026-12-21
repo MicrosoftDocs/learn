@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=d5360ea8-cd91-4144-80b7-b5810c78946d]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 The Adventure Works Cycles app needs two kinds of data: shared inventory levels from the warehouse and sales figures from the semantic model. Before you add anything to the project, you decide which connector fits each source and which identity runs each query.
 
 ## Connectors reach existing Fabric data
@@ -52,3 +63,5 @@ The CLI rejects an identity that the type doesn't allow before it writes anythin
 ## Discovery permissions differ from runtime identity
 
 Schema discovery during `connector add` runs under your developer identity, so you need SQL endpoint permissions on the source. Runtime queries then use the configured `auth.type`. For a semantic model, direct CLI invocation calls Power BI under your identity and needs Read and Build permissions on the model.
+
+::: zone-end

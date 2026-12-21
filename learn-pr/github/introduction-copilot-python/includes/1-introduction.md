@@ -1,6 +1,6 @@
 GitHub Copilot is an AI coding partner that provides autocomplete suggestions while you code. You get suggestions from Copilot by typing code or describing it in natural language.
 
-Copilot analyses your file and related files, offering suggestions in your text editor. It uses OpenAI Codex, a new AI system developed by OpenAI, to help derive context from written code and comments, and then suggests new lines or entire functions.
+Copilot analyses your file and related files, offering suggestions in your text editor. It uses AI models to derive context from written code and comments, and then suggests new lines or entire functions.
 
 GitHub Codespaces is a hosted developer environment operating in the cloud that can be run with Visual Studio Code. You can customize the development experience for any development project on GitHub, preinstalling dependencies, libraries, and even Visual Studio Code extensions and settings.
 
@@ -12,7 +12,7 @@ In this module, you learn how you can use GitHub Copilot to modify a project by 
 
 By the conclusion of this module, you have:
 
-- Configured a GitHub repository in Codespaces and installed the GitHub Copilot extension.
+- Configured a GitHub repository in Codespaces and set up GitHub Copilot.
 - Crafted prompts to generate suggestions from GitHub Copilot.
 - Learned how to apply GitHub Copilot to improve your Python projects.
 

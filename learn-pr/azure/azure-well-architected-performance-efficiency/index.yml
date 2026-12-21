@@ -24,7 +24,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/azure/azure-well-architected-performance-efficiency/index.yml
   title: 'Microsoft Azure Well-Architected Framework - Performance Efficiency'
   description: Learn how to optimize your workload to meet performance requirements while balancing costs, reliability, and security.
-  ms.date: 05/28/2025
+  ms.date: 12/17/2026
   author: Rob-Barefoot
   ms.author: robbarefoot
   ms.topic: module

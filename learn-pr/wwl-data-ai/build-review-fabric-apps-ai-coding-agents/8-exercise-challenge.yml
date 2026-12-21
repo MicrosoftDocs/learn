@@ -2,9 +2,10 @@
 uid: learn.wwl.build-review-fabric-apps-ai-coding-agents.exercise-challenge
 title: Exercise - Direct and verify a follow-up change
 metadata:
+  zone_pivot_groups: video-or-text
   title: Exercise - direct and verify a follow-up change
   description: "Direct a small follow-up UI change with a new prompt, review and verify it independently, remove lab-only entities, and clean up."
-  ms.date: 11/20/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit

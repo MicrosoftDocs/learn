@@ -10,9 +10,9 @@ With this knowledge, you can select the right fit for your organization's needs.
 ## Resources
 
 - [GitHub Trust Center](https://github.com/trust-center)
-- [Establishing trust in using GitHub Copilot](https://resources.github.com/learn/pathways/copilot/essentials/establishing-trust-in-using-github-copilot/?mc_cid=9f7c20e8cd&mc_eid=UNIQID)
+- [GitHub Copilot Trust Center](https://copilot.github.trust.page)
 - [How to responsibly adopt GitHub Copilot with the GitHub Copilot Trust Center](https://github.blog/news-insights/policy-news-and-insights/how-to-responsibly-adopt-github-copilot-with-the-github-copilot-trust-center/)
-- [Excluding content from GitHub Copilot](https://docs.github.com/en/copilot/managing-copilot/managing-github-copilot-in-your-organization/setting-policies-for-copilot-in-your-organization/excluding-content-from-github-copilot#checking-settings-changes-in-your-ide)
+- [Excluding content from GitHub Copilot](https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot#propagate-content-exclusion-changes-to-your-ide)
 
 ## Provide feedback
 

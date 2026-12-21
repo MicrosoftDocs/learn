@@ -1,4 +1,4 @@
-Copilot in the cloud runs inside a secure, ephemeral GitHub Actions environment. With a few configuration steps you can preseed this environment to improve reliability and speed, extend the agent's capabilities with external tools through the Model Context Protocol (MCP), and apply best practices to test and validate the agent's output before merging.
+Copilot in the cloud runs in a secure environment: a cloud sandbox by default, or GitHub Actions for some sessions. The customizations in this unit that use `copilot-setup-steps.yml` apply to sessions on GitHub Actions. With a few configuration steps, you can preseed the Actions environment to improve reliability and speed, extend the agent's capabilities with external tools through the Model Context Protocol (MCP), and apply best practices to test and validate the agent's output before merging.
 
 By the end of this unit, you will be able to:
 
@@ -33,9 +33,9 @@ jobs:
       contents: read
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v6
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "20"
           cache: "npm"
@@ -43,14 +43,14 @@ jobs:
         run: npm ci
 ```
 
-Allowed configuration keys for the `copilot-setup-steps` job: `steps, permissions, runs-on, container, services, snapshot, timeout-minutes` (≤ 59). Any `actions/checkout` fetch-depth is overridden to allow safe rollback. The setup workflow runs standalone (so you can validate it) and then automatically before the agent starts.
+Allowed configuration keys for the `copilot-setup-steps` job: `steps, permissions, runs-on, services, snapshot, timeout-minutes` (≤ 59). Any `actions/checkout` fetch-depth is overridden to allow safe rollback. The setup workflow runs standalone (so you can validate it) and then automatically before the agent starts.
 
 **Larger GitHub-hosted runners**
 
 1. Add a larger GitHub-hosted runner.
 2. In `copilot-setup-steps.yml`, set `runs-on` to the runner label or group (for example, `ubuntu-4-core`).
 
-Only Ubuntu x64 runners are supported; self-hosted runners aren't supported.
+On GitHub Actions, the agent supports Ubuntu x64 and Windows 64-bit runners. You can use GitHub-hosted or self-hosted runners. macOS runners aren't supported.
 
 **Git LFS**
 
@@ -63,7 +63,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
         with:
           lfs: true
 ```
@@ -86,7 +86,7 @@ MCP is an open standard for connecting LLMs to tools and data. The agent can use
 
 **Repository configuration** 
 
-Admins can declare MCP servers via a JSON configuration in the repo. Once configured, the agent autonomously uses the available tools-no per-use approval prompts. See [Configure MCP servers for your repository](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers).
+Admins can declare MCP servers via a JSON configuration in the repository. Copilot cloud agent can use configured MCP tools without asking for per-use approval, so allow only the tools the agent needs. Other tool requests may follow the session's autonomy and approval settings. See [Configure MCP servers for your repository](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers).
 
 **Best practices**
 
@@ -100,7 +100,7 @@ You remain accountable for quality and security:
 
 - Run CI (tests, linters, scanning) on every agent PR; these checks won't run until you click Approve and run workflows.
 - Manually inspect high-impact or sensitive areas.
-- Ask the agent to generate tests (e.g., "Add Jest unit tests for all functions in `src/utils/` following repo style"). Copilot in the cloud consumes AI credits for model interactions, and running its build and test environment counts toward GitHub Actions compute usage.
+- Ask the agent to generate tests (e.g., "Add Jest unit tests for all functions in `src/utils/` following repo style"). Copilot in the cloud consumes AI credits for model interactions. For sessions that run on GitHub Actions, the build and test environment uses GitHub Actions compute; cloud sandbox sessions use a separate environment.
 - Enforce rulesets so agent PRs must pass tests + scanning + linting before merge.
 - Label agent PRs (e.g., `agent-refactor, agent-tests`) to monitor, triage, and revert if needed.
 - Iterate instructions in .github/copilot-instructions.md when you see repeated mistakes.

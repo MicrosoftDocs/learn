@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="362" viewBox="0 0 960 362" role="img" aria-labelledby="conventional-title" font-family="Calibri, Segoe UI, Arial, sans-serif" fill="#20364d">
+  <title id="conventional-title">Diagram that shows RSA protecting the AES key and AES using that same key to encrypt report S-104.</title>
+  <rect width="960" height="362" fill="#ffffff"/>
+  <defs>
+    <!-- Modern Azure: identity\00321-icon-service-Security.svg -->
+    <linearGradient id="conventional-shield" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0078d4"/><stop offset="0.064" stop-color="#0a7cd7"/>
+      <stop offset="0.338" stop-color="#2e8ce1"/><stop offset="0.594" stop-color="#4897e9"/>
+      <stop offset="0.822" stop-color="#589eed"/><stop offset="1" stop-color="#5ea0ef"/>
+    </linearGradient>
+    <path id="conventional-icon" d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#conventional-shield)"/>
+    <!-- Modern Azure: general\10800-icon-service-File.svg -->
+    <linearGradient id="conventional-file" x1="9" y1="18" x2="9" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0078d4"/><stop offset="0.817" stop-color="#5ea0ef"/>
+    </linearGradient>
+  </defs>
+  <g fill="#34669f" stroke="#244e7d" stroke-width="1.5">
+    <rect x="18" y="16" width="444" height="48"/>
+    <rect x="498" y="16" width="444" height="48"/>
+  </g>
+  <g text-anchor="middle" font-size="25" font-weight="700" fill="#ffffff">
+    <text x="240" y="48">RSA protects the key</text>
+    <text x="720" y="48">AES encrypts the report</text>
+  </g>
+  <g stroke-width="1.6">
+    <rect x="18" y="86" width="264" height="88" fill="#e5f0fd" stroke="#4978ad"/>
+    <rect x="330" y="86" width="300" height="88" fill="#fff1cb" stroke="#ab7927"/>
+    <rect x="678" y="86" width="264" height="88" fill="#e0f2f7" stroke="#36808f"/>
+  </g>
+  <g text-anchor="middle" font-size="23" font-weight="700" fill="#1f497d">
+    <text x="150" y="122">Recipient's</text>
+    <text x="150" y="153">RSA public key</text>
+    <text x="480" y="122" fill="#794b08">AES key</text>
+    <text x="480" y="153" font-size="21" font-weight="400" fill="#20364d">One symmetric key</text>
+    <text x="839" y="122" fill="#195d65">Report S-104</text>
+    <text x="839" y="153" font-size="21" font-weight="400" fill="#20364d">Plaintext</text>
+  </g>
+  <g aria-hidden="true" transform="translate(698 103) scale(3)">
+    <path d="M10.023.134H2.362A.605.605,0,0,0,1.757.74V17.26a.605.605,0,0,0,.605.606H15.638a.605.605,0,0,0,.6-.606V6.327a.605.605,0,0,0-.6-.606H11.232a.605.605,0,0,1-.6-.605V.74A.6.6,0,0,0,10.023.134Z" fill="#fff"/>
+    <path d="M9.743.908V5.057a1.524,1.524,0,0,0,1.52,1.523h4.18V17.092H2.557V.908H9.743M10.036,0H2.264A.614.614,0,0,0,1.65.615v16.77A.614.614,0,0,0,2.264,18H15.736a.614.614,0,0,0,.614-.615V6.286a.614.614,0,0,0-.614-.614H11.263a.614.614,0,0,1-.613-.615V.615A.614.614,0,0,0,10.036,0Z" fill="url(#conventional-file)"/>
+    <path d="M16.116,5.794,10.438.134V4.746a1.041,1.041,0,0,0,1.035,1.048Z" fill="#0078d4"/>
+    <rect x="4" y="8.196" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef"/>
+    <rect x="4" y="10.599" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef"/>
+    <rect x="4" y="13.002" width="6.302" height="1.341" rx="0.603" fill="#5ea0ef"/>
+  </g>
+  <g fill="#354e69">
+    <path d="M150 175V200H381V175M240 200V220M579 175V200H810V175M720 200V220" fill="none" stroke="#354e69" stroke-width="2.5"/>
+    <circle cx="240" cy="200" r="4.5"/><circle cx="720" cy="200" r="4.5"/>
+    <path d="M240 232L233 216L240 219L247 216Z M720 232L713 216L720 219L727 216Z"/>
+  </g>
+  <g fill="#e7f4dc" stroke="#609349" stroke-width="1.6">
+    <rect x="68" y="233" width="344" height="68"/>
+    <rect x="548" y="233" width="344" height="68"/>
+  </g>
+  <g aria-hidden="true">
+    <use xlink:href="#conventional-icon" transform="translate(86 240) scale(3)"/>
+    <use xlink:href="#conventional-icon" transform="translate(566 240) scale(3)"/>
+  </g>
+  <g text-anchor="middle" font-size="25" font-weight="700" fill="#305c32">
+    <text x="268" y="276">Encrypted AES key</text>
+    <text x="748" y="276">Encrypted S-104</text>
+  </g>
+  <path d="M18 319H942" stroke="#9eb4c9" stroke-width="1.5"/>
+  <text x="480" y="349" text-anchor="middle" font-size="22" font-weight="700" fill="#1f497d">This is conventional hybrid encryption, not PQ/T key establishment.</text>
+</svg>

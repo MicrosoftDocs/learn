@@ -19,7 +19,7 @@ By the end of this module, you'll be able to:
 ## Prerequisites
 
 - A GitHub account 
-- GitHub Copilot enabled on your account (Copilot Pro, Copilot Pro+, Business, or Enterprise plan recommended for full code review features).
+- Access to Copilot code review through a Copilot Student, Pro, Pro+, Max, Business, or Enterprise plan, or through an organization that has enabled reviews without a license for its repositories. IDE reviews require a license.
 - Basic familiarity with pull requests and code reviews-creating a PR, leaving comments, and merging changes.
 
-A development environment such as Visual Studio Code or JetBrains IDEs (optional but recommended) if you plan to use Copilot reviews locally before opening pull requests.
+A development environment such as Visual Studio Code, Visual Studio, Xcode, or JetBrains IDEs (optional but recommended) if you plan to use Copilot reviews locally before opening pull requests.

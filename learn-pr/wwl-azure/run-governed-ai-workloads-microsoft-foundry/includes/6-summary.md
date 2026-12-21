@@ -2,13 +2,13 @@ You've successfully implemented Microsoft Foundry governance policies for Contos
 
 ## What you accomplished
 
-You configured a hierarchical policy structure that balances universal security requirements with business unit flexibility. The base security policy ensures every AI workload uses managed identities and deploys to compliant regions, regardless of who requests it or which environment it targets. Business unit policies add budget enforcement and approval workflows tailored to each division's risk profile—Clinical Research gets experimental freedom with autoapproval, while Patient Services requires VP review for production deployments. The compliance scanner continuously monitors all resources, detecting configuration drift and automatically remediating violations within minutes rather than waiting for manual audits.
+You configured a hierarchical policy structure that balances universal security requirements with business unit flexibility. The base security policy ensures every AI workload uses managed identities and deploys to compliant regions, regardless of who requests it or which environment it targets. Your organization configures business-unit deployment workflows to check budget allocations and route approvals according to each division's risk profile. In this scenario, Clinical Research uses autoapproval for eligible experiments, while Patient Services requires VP review for production deployments. The Compliance view brings together applicable policy results and security recommendations. Investigate findings and remediate them through the responsible service or a supported, separately configured remediation mechanism.
 
 ## Key takeaways
 
 - **Policy inheritance creates maintainable governance**: Define security requirements once at the organization level and let business units add contextual controls without duplicating rules.
 - **Preventive enforcement beats reactive auditing**: Microsoft Foundry blocks noncompliant requests during provisioning rather than discovering violations weeks later through compliance scans.
 - **Environment-specific approval thresholds accelerate innovation**: Development teams get self-service access under reasonable cost limits while production deployments receive appropriate stakeholder review.
-- **Auto-remediation closes compliance gaps automatically**: The compliance scanner doesn't just report drift—it restores compliant configurations without manual intervention, reducing administrative overhead by an estimated 75%.
+- **Remediation requires appropriate configuration**: Use supported Azure Policy remediation tasks or separately configured automation to correct applicable violations.
 
 

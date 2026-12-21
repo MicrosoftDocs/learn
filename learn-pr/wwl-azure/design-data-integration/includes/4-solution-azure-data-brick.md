@@ -6,23 +6,25 @@
 
 Azure Databricks is entirely based on Apache Spark, and it's a great tool for users who are already familiar with the open-source cluster-computing framework. Databricks is designed specifically for big data processing. Data scientists can take advantage of the built-in core API for core languages like SQL, Java, Python, R, and Scala.
 
-Azure Databricks has a Control plane and a Compute plane:
+Azure Databricks has a control plane and a compute plane:
 
-- **Control Plane**: Hosts Databricks jobs, notebooks with query results, and the cluster manager. The Control plane also has the web application, security access control lists (ACLs), and user sessions. Microsoft manages these components in collaboration with Azure Databricks.
-  
-- **Compute Plane**: Contains all the Azure Databricks runtime clusters that are hosted within the workspace. All data processing and storage exists within the client subscription. 
+- **Control plane**: Contains the backend services and web application that Azure Databricks manages.
 
-Azure Databricks offers three environments for developing data intensive applications.
+- **Compute plane**: Processes your data. Classic compute resources run in your Azure subscription. Serverless compute resources run in a Databricks-managed serverless compute plane, not in your Azure subscription.
+
+Workspace storage is separate from compute. Classic workspaces have a workspace storage account in your Azure subscription. Serverless workspaces use Databricks-managed default storage. You can also connect to your own cloud storage for data assets. For more information, see [Azure Databricks architecture](/azure/databricks/getting-started/high-level-architecture).
+
+Azure Databricks provides SQL analytics, data engineering, data science, and machine learning capabilities within a unified platform. You access these capabilities and collaborate through [workspaces](/azure/databricks/getting-started/concepts#accounts-and-workspaces).
 
 - **Databricks SQL**: Azure Databricks SQL provides an easy-to-use platform for analysts who want to run SQL queries on their data lake. You can create multiple visualization types to explore query results from different perspectives, and build and share dashboards.
   
-- **Databricks Data Science & Engineering**: Azure Databricks Data Science & Engineering lets data teams work together in an interactive workspace. Data is brought into Azure through batch or real-time tools like Azure Data Factory, Kafka, Event Hubs, or IoT Hub. Data is stored in Azure Blob Storage or Data Lake Storage. Databricks reads data from these sources and uses Spark to generate insights.
+- **Data engineering and data science**: Data teams work together in an interactive workspace. Data is brought into Azure through batch or real-time tools like Azure Data Factory, Kafka, Event Hubs, or IoT Hub. Data is stored in Azure Blob Storage or Data Lake Storage. Databricks reads data from these sources and uses Spark to generate insights.
   
-- **Databricks Machine Learning**: Azure Databricks Machine Learning is an integrated end-to-end machine learning environment. It incorporates managed services for experiment tracking, model training, feature development and management, and feature and model serving.
+- **Machine learning**: Azure Databricks provides tools for experiment tracking, model training, feature development and management, and feature and model serving within the platform.
 
 #### Business scenario
 
-Let's analyze a scenario for Tailwind Traders in the heavy machinery manufacturing division. Tailwind Traders is using Azure cloud services for their big data needs. They're working with both batch data and streaming data. The division employs data engineers, data scientists, and data analysts who collaborate to produce quick insightful reporting for many stakeholders. To fulfill the big data requirements, you plan to recommend Azure Databricks and implement the Data Science and Engineering environment.
+Let's analyze a scenario for Tailwind Traders in the heavy machinery manufacturing division. Tailwind Traders is using Azure cloud services for their big data needs. They're working with both batch data and streaming data. The division employs data engineers, data scientists, and data analysts who collaborate to produce quick insightful reporting for many stakeholders. To fulfill the big data requirements, you plan to recommend Azure Databricks and use a workspace for the team's data engineering and data science workloads.
 
 Let's review why Azure Databricks can be the right choice to meet these requirements.
 
@@ -30,7 +32,7 @@ Let's review why Azure Databricks can be the right choice to meet these requirem
 
 -	Supports collaboration and handles both structured and streaming data.
   
--	Integrates with real-time tools like Kafka and Flume.
+-	Supports streaming ingestion from Apache Kafka through Structured Streaming.
   
 -	Lets users work with Python, Scala, or R.
   
@@ -38,7 +40,7 @@ Let's review why Azure Databricks can be the right choice to meet these requirem
   
 -	Works with Power BI for fast insights.
   
--	Data Science and Engineering fits the scenario's batch and streaming processing needs. Databricks SQL can complement it for reporting, while machine learning isn't an explicit requirement.
+-	Data engineering and data science capabilities fit the scenario's batch and streaming processing needs. Databricks SQL can complement them for reporting, while machine learning isn't an explicit requirement.
 
 
 ### Things to consider when using Azure Databricks

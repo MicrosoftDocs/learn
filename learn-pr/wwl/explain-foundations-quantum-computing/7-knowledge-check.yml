@@ -1,0 +1,73 @@
+### YamlMime:ModuleUnit
+uid: learn.quantum.explain-foundations-quantum-computing.knowledge-check
+title: Module assessment
+metadata:
+  title: Module assessment
+  description: Check your understanding of quantum simulation, quantized measurement, interference, entanglement, the Q# hardware workflow, and fault-tolerant application requirements.
+  author: GraemeMalcolm
+  ms.author: gmalc
+  ms.date: 11/01/2026
+  ms.topic: unit
+  ai-usage: ai-assisted
+  module_assessment: true
+  ai_generated_module_assessment: false
+durationInMinutes: 5
+content: |
+  Choose the best answer for each question.
+quiz:
+  questions:
+  - content: "Why do some molecular simulations motivate research into quantum computing?"
+    choices:
+    - content: "A full amplitude-based description can require an amplitude for each possible measurement pattern, making some exact classical simulations impractical."
+      isCorrect: true
+      explanation: "The example needs 2, 4, and 8 amplitudes for 1, 2, and 3 qubits. Each added qubit doubles the list. A quantum computer physically holds the state, and a suitable algorithm might estimate a useful property. Simpler state descriptions and classical approximations remain useful."
+    - content: "Classical computers cannot simulate systems that follow quantum physics, even approximately."
+      isCorrect: false
+      explanation: "Classical molecular simulations already provide useful results. Difficulty depends on the model, state structure, and required accuracy, not just whether the system follows quantum physics."
+    - content: "A quantum computer reveals every molecular configuration in a single measurement."
+      isCorrect: false
+      explanation: "Measurement doesn't reveal the full quantum state. A useful algorithm produces an answer to a specific question, such as an estimate of a molecule's energy."
+  - content: "In the spin experiment, an electron is measured vertically and gives 'up.' It is then measured horizontally. What can a final ideal vertical measurement produce?"
+    choices:
+    - content: "Always 'up,' because the first vertical measurement fixed a value that later measurements only read."
+      isCorrect: false
+      explanation: "Repeating the vertical measurement immediately would give 'up' again. The intervening horizontal measurement changes the state, so it doesn't preserve that certainty."
+    - content: "One result, either 'up' or 'down,' each with 50% probability, because the horizontal measurement changed the state."
+      isCorrect: true
+      explanation: "Spin measurement gives one of two allowed results, not a continuous range. After either horizontal result, a vertical measurement gives 'up' or 'down' with equal probability. This illustrates both quantization and measurement disturbance; a standard qubit measurement similarly returns one classical 0 or 1."
+    - content: "Any value between 'up' and 'down,' because the electron's spin can point at an intermediate angle."
+      isCorrect: false
+      explanation: "The Stern-Gerlach experiment showed two distinct outcomes instead of the continuous smear predicted by classical physics. Changing the measurement direction doesn't create intermediate measurement values."
+  - content: "A qubit starts in state 0. You apply H twice without measuring between the gates, then make an ideal standard measurement. What happens?"
+    choices:
+    - content: "The result is 0 or 1 with equal probability because each H chooses a random bit."
+      isCorrect: false
+      explanation: "H transforms the quantum state. It doesn't choose a classical bit. One H followed by measurement gives equal probabilities, but a second H before measurement changes the experiment."
+    - content: "The result is always 1 because applying H twice flips the qubit in the same way as X."
+      isCorrect: false
+      explanation: "X flips state 0 to state 1, but two uninterrupted H gates restore the original state. The amplitudes for result 1 cancel rather than producing a flip."
+    - content: "The result is always 0 because the second H restores the starting state through interference."
+      isCorrect: true
+      explanation: "Contributions to outcome 1 cancel, while contributions to 0 reinforce. Inserting a measurement between the H gates would instead give equal probabilities for the final 0 and 1."
+  - content: "A quantum program prepares two qubits in 00, applies H to the first, then CNOT with the first as control and the second as target, and measures both. Which description correctly connects the trapped-ion hardware workflow and ideal standard-measurement results?"
+    choices:
+    - content: "Classical controls apply device-specific operations, including interactions between the ions; readout returns 00 or 11, each with 50% probability."
+      isCorrect: true
+      explanation: "The provider translates gates and maps qubits onto the device. Classical controls implement the physical operations. CNOT leaves the 00 part unchanged and changes 10 to 11, producing one joint Bell-pair state. Readout returns classical bits, not amplitudes."
+    - content: "Readout first reveals every amplitude, which controls the gates, and the program receives the complete joint quantum state."
+      isCorrect: false
+      explanation: "Gates act before the final measurement. Physical readout produces classical measurement results, not a direct display of the full state. A simulator can display amplitudes because it stores them as classical numbers."
+    - content: "The program runs directly on the qubits without classical control; readout gives 00, 01, 10, or 11 with equal probability because each qubit's result is random."
+      isCorrect: false
+      explanation: "Classical computers compile, control, and interpret the experiment. Each Bell-pair qubit gives a random result, but the results aren't independent: only 00 and 11 occur in this measurement basis. Matching results alone wouldn't prove entanglement; the module also compares these with classical correlations."
+  - content: "A team proposes a quantum application that needs a long, error-corrected computation. What should they assess before claiming a practical advantage over classical computing?"
+    choices:
+    - content: "Compare the physical-qubit count directly with the program's logical-qubit requirement, treating each physical qubit as one protected logical qubit."
+      isCorrect: false
+      explanation: "A logical qubit encodes information across multiple physical qubits and uses error correction. The required overhead depends on error rates and the code. A high physical-qubit count alone doesn't establish reliable computational capacity."
+    - content: "Assess logical-qubit capacity, error correction, and runtime against the algorithm's requirements, and compare total cost with the best relevant classical method."
+      isCorrect: true
+      explanation: "Practical advantage needs a suitable algorithm, reliable hardware, and a fair comparison. The QDK resource estimator helps estimate physical-qubit needs and runtime under hardware assumptions. For example, practical RSA factoring with Shor requires a large fault-tolerant system, not just a small simulation or many physical qubits."
+    - content: "Compare only the number of algorithm checks, assuming that fewer checks guarantee faster runtime regardless of data preparation and error-correction costs."
+      isCorrect: false
+      explanation: "Grover's algorithm reduces the number of checks, but that doesn't automatically speed up the entire application. Data preparation, implementing checks as gates, error correction, and hardware execution all contribute to total cost."

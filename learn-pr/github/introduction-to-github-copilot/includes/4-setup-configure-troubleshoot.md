@@ -45,7 +45,7 @@ You can also configure inline suggestions for specific languages by using the `g
 
 ## Troubleshoot GitHub Copilot in VS Code
 
-In VS Code, the log files are useful for diagnosing connection problems. The GitHub Copilot extension stores the log files in the standard log location for VS Code extensions. You can find the log files by opening the command palette and then entering either **Developer: Open Log File** or **Developer: Open Extensions Logs Folder**.
+In VS Code, the log files are useful for diagnosing connection problems. GitHub Copilot stores its log files in the standard log location for VS Code extensions. You can find the log files by opening the command palette and then entering either **Developer: Open Log File** or **Developer: Open Extension Logs Folder**.
 
 In rare cases, errors might not be logged in the regular locations. If you encounter errors and nothing is in the logs, you might try to view the logs from the process that's running VS Code and the extension. This process enables you to view the Electron logs. You can find these logs by selecting **Help** > **Toggle Developer Tools** in VS Code.
 
@@ -55,6 +55,6 @@ Network restrictions, firewalls, or your proxy might cause problems when you're 
 
     - For Mac, use `Shift+Command+P`.
     - For Windows or Linux, use `Ctrl+Shift+P`.
-1. Enter **Diagnostics**, and then select **GitHub Copilot: Collect Diagnostics** from the list.
+1. Enter **Diagnostics**, and then select **Developer: Chat Diagnostics** from the list.
 
 For more information on how to troubleshoot in other environments, check out the "References" section at the end of this module.

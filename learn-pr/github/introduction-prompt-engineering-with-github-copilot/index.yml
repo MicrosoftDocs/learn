@@ -24,9 +24,9 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/github/introduction-prompt-engineering-with-github-copilot/index.yml
   title: Introduction to prompt engineering with GitHub Copilot
   description: This module highlights the basic core principles of prompt engineering and explains the best practices to create prompts quickly and effectively in GitHub Copilot. Learn the strategies that transform comments into precise code, identify the steps within GitHub Copilot's prompt processing flow, and gain an understanding of the important role that Large Language Models (LLMs) play in enhancing suggestion quality. Discover advanced techniques like role prompting and chat history management to accelerate development workflows and optimize resource usage.
-  author: a-a-ron
-  ms.author: aastewar
-  ms.date: 10/02/2024
+  author: v-antonyvieira
+  ms.author: v-antvieira
+  ms.date: 11/27/2026
   ms.update-cycle: 180-days
   ms.service: github-copilot
   ms.topic: module-intro-to-product
@@ -42,9 +42,8 @@ abstract: |
   - Gain insights into the underlying mechanism of how GitHub Copilot handles user prompts, from secure transmission to content filtering and context analysis, optimizing for efficient resource usage.
 prerequisites: |
   - Basic coding knowledge.
-  - GitHub Copilot Access: To use it, you can install the GitHub Copilot extension available to you in the following Integrated Development Environments (IDEs):
+  - GitHub Copilot access: Copilot is built into Visual Studio Code, so you don't install an extension there. You can also use Copilot in these Integrated Development Environments (IDEs):
     -	Visual Studio
-    - Visual Studio Code
     - Neovim
     - JetBrains IDEs (IntelliJ, PyCharm, WebStorm, etc.)
   - A GitHub account to connect your code editor to Copilot.

@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=fd43d152-1299-4a7d-aeb3-56156cecf5b8]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 The Adventure Works Cycles recall notice must be visible without sign-in, but issue reports must never be. This unit shows when anonymous access fits, which controls govern it, and how to prove that everything else stays denied.
 
 ## When anonymous access fits
@@ -55,3 +66,5 @@ A permission you haven't tested is an assumption. Test operations directly again
 You don't need a second user for these checks. They prove that row policies run on the server and that authentication is required.
 
 In the next exercise, you check hosting and anonymous access settings without enabling anonymous access, and you confirm that an unauthenticated request is denied.
+
+::: zone-end

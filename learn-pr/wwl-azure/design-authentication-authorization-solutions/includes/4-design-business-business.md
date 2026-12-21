@@ -26,7 +26,7 @@ Let's explore how the Microsoft Entra B2B features can support external users in
 
    1. The guest user receives the Tailwind Traders invitation via email. The first time the invite link is used, the user is asked for consent. The user must accept the permissions needed by Microsoft Entra B2B before they can gain access to Tailwind Traders. 
 
-   1. If you enabled multifactor authentication (MFA), the user provides the extra details for their account. When MFA is configured, the user must enter a verification code sent to their mobile device before they're granted access.
+   1. If multifactor authentication (MFA) is required, the guest user satisfies the MFA requirement using an authentication method permitted by your organization's policies.
 
    1. The guest user is then forwarded to the access panel page for Tailwind Traders. The page shows all the apps and services that you shared with that user. These apps and services can be cloud-based, or on-premises.
 

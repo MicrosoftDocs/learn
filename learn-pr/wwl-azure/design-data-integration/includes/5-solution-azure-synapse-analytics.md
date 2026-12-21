@@ -14,7 +14,7 @@ Azure Synapse Analytics implements a massively parallel processing (MPP) archite
 
 - You submit queries in the form of Transact-SQL statements, and Azure Synapse Analytics runs them.
 
-- Azure Synapse uses a technology named [PolyBase](/sql/relational-databases/polybase/polybase-guide?) that enables you to retrieve and query data from relational and nonrelational sources. You can save the data read in as SQL tables within the Azure Synapse service.
+- Dedicated SQL pools in Azure Synapse Analytics use PolyBase to query files in Azure Blob Storage or Azure Data Lake Storage through external tables. You can also load this data into internal tables in a dedicated SQL pool. For more information, see [Use external tables with Synapse SQL](/azure/synapse-analytics/sql/develop-tables-external-tables).
 
 #### Components of Azure Synapse Analytics
 
@@ -24,11 +24,11 @@ Azure Synapse Analytics is composed of the five elements:
 
 - **Azure Synapse SQL pool**: Choose between dedicated SQL pools for consistent performance and cost, or serverless SQL endpoints for flexible, on-demand workloads.
   
-- **Azure Synapse Spark pool**: Run Apache Spark clusters to process data using Python, Scala, SQL, or C#.
+- **Azure Synapse Spark pool**: Run Apache Spark clusters to process data using Python, Scala, or SQL.
   
 - **Azure Synapse Pipelines**: Use cloud-based ETL workflows to move and transform data at scale, combining multiple sources if needed.
   
-- **Azure Synapse Link**: Connect to Azure Cosmos DB for near real-time analytics on operational data.
+- **Azure Synapse Link for Azure Cosmos DB**: Enables near real-time analytics on operational data in Azure Cosmos DB, but this integration is no longer supported for new projects. For new projects, use [Azure Cosmos DB Mirroring in Microsoft Fabric](/fabric/mirroring/azure-cosmos-db).
   
 - **Azure Synapse Studio**: Work in a central web-based IDE to manage SQL and Spark pools, pipelines, and data links.
 
@@ -53,7 +53,7 @@ The following table compares storage solution criteria for using Azure Data Fact
 
 | Compare                                    | Azure Data Factory                                           | Azure Synapse Analytics                                      |
 | ------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| **Data sharing**                           | Data can be shared across different data factories           | Not supported                                                |
+| **Integration runtime sharing**            | Integration runtimes can be shared across different data factories | Integration runtime sharing isn't supported                  |
 | **Solution templates**                     | Solution templates are provided with the Azure Data Factory template gallery | Solution templates are provided in the Synapse Workspace Knowledge Center |
 | **Integration runtime cross region flows** | Cross region data flows are supported                        | Not supported                                                |
 | **Monitor data**                           | Data monitoring is integrated with Azure Monitor             | Diagnostic logs are available in Azure Monitor               |

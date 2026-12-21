@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=66d2d56c-2716-4bce-ba1e-bb7de112f97a]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 Signed-in managers at Adventure Works Cycles should see only their own reports, even if someone calls the API directly. This unit teaches you to express that rule on the data model, so the server enforces it on every request.
 
 ## Permissions live on the entity
@@ -79,3 +90,5 @@ Because the server enforces permissions, a denied request returns an error to yo
 > Never treat the UI as a security boundary. Protected static hosting controls who can load your frontend files. It doesn't replace authorization on the data API.
 
 In the next exercise, you write owner-only rules for a lab entity, create a record owned by someone else, and watch the server refuse to show or change it.
+
+::: zone-end

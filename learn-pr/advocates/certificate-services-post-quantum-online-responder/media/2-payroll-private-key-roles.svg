@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1040" height="203" viewBox="0 0 1040 203" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif" fill="#172535">
+  <title id="title">Diagram that shows why the release team, payroll server, and Online Responder each use a separate private key.</title>
+  <rect width="1040" height="203" fill="#ffffff"/>
+  <defs>
+    <!-- CnE_Enterprise: Key, permissions.svg -->
+    <symbol id="private-key" viewBox="303 141 186 332">
+      <path transform="translate(1.50075,-1.50075)" fill="#2A3282" d="M455.7,152.9H334.5c-11.1,0-20.5,9.4-20.5,20.5v84.5c0,11.1,9.4,19.6,21.3,19.6h23.9v151.1c0,19.6,12,33.3,29,33.3c15.4,0,27.3-12,29-28.2c4.3-0.9,7.7-0.9,7.7-0.9s0.9-15.4,0-20.5c-0.9-5.1,9.4-11.1,9.4-11.1s0.9-8.5,0-9.4c-9.4-4.3-14.5-8.5-17.1-12v-10.2c2.6-3.4,6-6,7.7-7.7c3.4-4.3,11.1-16.2,11.1-16.2s-8.5-12-11.1-14.5c-4.3-5.1-6.8-10.2-7.7-14.5v-7.7c2.6-17.1,22.2-31.6,22.2-31.6h-22.2l0,0h39.3c10.2,0,19.6-8.5,19.6-19.6v-84.5C475.3,162.2,466.8,152.9,455.7,152.9z M385.7,432.9c0,5.1-0.9,11.1-6.8,11.1c-6,0-6.8-6-6.8-11.1v-140c0-5.1,1.7-11.1,6.8-11.1s6.8,6,6.8,11.1V432.9z M395.1,204.1c-10.2,0-18.8-8.5-18.8-18.8c0-10.2,8.5-18.8,18.8-18.8c10.2,0,18.8,8.5,18.8,18.8C413.9,195.5,405.3,204.1,395.1,204.1z"/>
+    </symbol>
+  </defs>
+  <text x="20" y="33" font-size="25" font-weight="600">Three separate private keys</text>
+  <g id="publisher">
+    <rect x="20" y="54" width="320" height="129" rx="9" fill="#f2f7fc" stroke="#6589a9" stroke-width="1.6"/>
+    <use xlink:href="#private-key" x="36" y="73" width="38" height="46" aria-hidden="true"/>
+    <text x="85" y="91" font-size="21" font-weight="600">Payroll release team</text>
+    <text x="85" y="115" font-size="17">Code-signing key</text>
+    <text x="40" y="157" font-size="18">Signs payroll app updates.</text>
+  </g>
+  <g id="server">
+    <rect x="360" y="54" width="320" height="129" rx="9" fill="#eff8f5" stroke="#56877c" stroke-width="1.6"/>
+    <use xlink:href="#private-key" x="376" y="73" width="38" height="46" aria-hidden="true"/>
+    <text x="425" y="91" font-size="21" font-weight="600">Payroll server</text>
+    <text x="425" y="115" font-size="17">TLS key</text>
+    <text x="380" y="157" font-size="18">Proves its identity to the app.</text>
+  </g>
+  <g id="responder">
+    <rect x="700" y="54" width="320" height="129" rx="9" fill="#fff8ed" stroke="#a78954" stroke-width="1.6"/>
+    <use xlink:href="#private-key" x="716" y="73" width="38" height="46" aria-hidden="true"/>
+    <text x="765" y="91" font-size="21" font-weight="600">Online Responder</text>
+    <text x="765" y="115" font-size="17">OCSP signing key</text>
+    <text x="720" y="157" font-size="18">Signs certificate status responses.</text>
+  </g>
+</svg>

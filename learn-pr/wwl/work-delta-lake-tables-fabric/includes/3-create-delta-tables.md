@@ -1,20 +1,20 @@
-When you create a table in a Microsoft Fabric lakehouse, a delta table is defined in the metastore for the lakehouse and the data for the table is stored in the underlying Parquet files for the table.
+When you create a table in a Microsoft Fabric lakehouse, a Delta table is defined in the metastore for the lakehouse and the data for the table is stored in the underlying Parquet files for the table.
 
-With most interactive tools in the Microsoft Fabric environment, the details of mapping the table definition in the metastore to the underlying files are abstracted. However, when working with Apache Spark in a lakehouse, you have greater control of the creation and management of delta tables.
+With most interactive tools in the Microsoft Fabric environment, the details of mapping the table definition in the metastore to the underlying files are abstracted. However, when working with Apache Spark in a lakehouse, you have greater control of the creation and management of Delta tables.
 
-## Creating a delta table from a dataframe
+## Creating a Delta table from a dataframe
 
-One of the easiest ways to create a delta table in Spark is to save a dataframe in the *delta* format. For example, the following PySpark code loads a dataframe with data from an existing file, and then saves that dataframe as a delta table:
+One of the easiest ways to create a Delta table in Spark is to save a dataframe in the `delta` format. For example, the following PySpark code loads a dataframe with data from an existing file, and then saves that dataframe as a Delta table:
 
 ```python
 # Load a file into a dataframe
 df = spark.read.load('Files/mydata.csv', format='csv', header=True)
 
-# Save the dataframe as a delta table
+# Save the dataframe as a Delta table
 df.write.format("delta").saveAsTable("mytable")
 ```
 
-The code specifies that the table should be saved in delta format with a specified table name. The data for the table is saved in Parquet files (regardless of the format of the source file you loaded into the dataframe) in the **Tables** storage area in the lakehouse, along with a **_delta_log** folder containing the transaction logs for the table. The table is listed in the **Tables** folder for the lakehouse in the **Data explorer** pane.
+The code specifies that the table should be saved in Delta format with a specified table name. The data for the table is saved in Parquet files (regardless of the format of the source file you loaded into the dataframe) in the **Tables** storage area in the lakehouse, along with a `_delta_log` folder containing the transaction logs for the table. The table is listed in the **Tables** folder for the lakehouse in the **Data explorer** pane.
 
 ## *Managed* vs *external* tables
 
@@ -28,13 +28,22 @@ df.write.format("delta").saveAsTable("myexternaltable", path="Files/myexternalta
 
 In this example, the table definition is created in the metastore (so the table is listed in the **Tables** user interface for the lakehouse), but the Parquet data files and JSON log files for the table are stored in the **Files** storage location (and will be shown in the **Files** node in the **Lakehouse explorer** pane).
 
-You can also specify a fully qualified path for a storage location, like this:
+Deleting an external table from the lakehouse metastore <u>doesn't</u> delete the associated data files.
+
+### Reference data in OneLake
+
+When the Delta data already exists in another OneLake lakehouse, you can use a shortcut instead of copying the data or defining an external table over an Azure Data Lake Storage path. A OneLake shortcut points to the source data while making it available through your lakehouse.
+
+For example, suppose a shortcut named `shared_products` in the `dbo` schema points to a products table in another lakehouse. You can read it by using its local table name:
 
 ```python
-df.write.format("delta").saveAsTable("myexternaltable", path="abfss://my_store_url..../myexternaltable")
+shared_df = spark.read.table("dbo.shared_products")
 ```
 
-Deleting an external table from the lakehouse metastore <u>doesn't</u> delete the associated data files.
+The shortcut doesn't copy the source table. If you delete only the shortcut, the source data remains. This differs from deleting data through the shortcut, which can affect the source if you have write permission.
+
+> [!NOTE]
+> Schemas are enabled by default for lakehouses created in the Fabric portal. In schema-enabled lakehouses, external table metadata over Azure Data Lake Storage isn't directly supported. You can use OneLake shortcuts to reference those Delta tables instead. For more information, see [Lakehouse schemas](/fabric/data-engineering/lakehouse-schemas) and [OneLake shortcuts](/fabric/onelake/onelake-shortcuts).
 
 ## Creating table metadata
 
@@ -58,7 +67,7 @@ DeltaTable.create(spark) \
 
 ### Use Spark SQL
 
-You can also create delta tables by using the Spark SQL `CREATE TABLE` statement, as shown in this example:
+You can also create Delta tables by using the Spark SQL `CREATE TABLE` statement, as shown in this example:
 
 ```sql
 %%sql
@@ -83,20 +92,20 @@ USING DELTA
 LOCATION 'Files/mydata'
 ```
 
-When creating an external table, the schema of the table is determined by the Parquet files containing the data in the specified location. This approach can be useful when you want to create a table definition that references data that has already been saved in delta format, or based on a folder where you expect to ingest data in delta format.
+When you register an existing Delta table, its transaction log supplies the table schema and identifies its data files. The location must contain a valid Delta table, not just a collection of Parquet files.
 
-## Saving data in delta format
+## Saving data in Delta format
 
-So far you've seen how to save a dataframe as a delta table (creating both the table schema definition in the metastore and the data files in delta format) and how to create the table definition (which creates the table schema in the metastore without saving any data files). A third possibility is to save data in delta format without creating a table definition in the metastore. This approach can be useful when you want to persist the results of data transformations performed in Spark in a file format over which you can later "overlay" a table definition or process directly by using the delta lake API.
+So far you've seen how to save a dataframe as a Delta table (creating both the table schema definition in the metastore and the data files in Delta format) and how to create the table definition (which creates the table schema in the metastore without saving any data files). A third possibility is to save data in Delta format without creating a table definition in the metastore. This approach can be useful when you want to persist the results of data transformations performed in Spark in a file format over which you can later "overlay" a table definition or process directly by using the Delta Lake API.
 
-For example, the following PySpark code saves a dataframe to a new folder location in *delta* format:
+For example, the following PySpark code saves a dataframe to a new folder location in `delta` format:
 
 ```python
 delta_path = "Files/mydatatable"
 df.write.format("delta").save(delta_path)
 ```
 
-Delta files are saved in Parquet format in the specified path, and include a **_delta_log** folder containing transaction log files. Transaction logs record any changes in the data, such as updates made to external tables or through the delta lake API. 
+Delta files are saved in Parquet format in the specified path, and include a `_delta_log` folder containing transaction log files. Transaction logs record any changes in the data, such as updates made to external tables or through the Delta Lake API.
 
 You can replace the contents of an existing folder with the data in a dataframe by using the **overwrite** mode, as shown here:
 

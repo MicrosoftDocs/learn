@@ -10,7 +10,7 @@ Azure Policy enables you to define both individual policies and groups of relate
 
 Azure Policies can be set at each level, enabling you to set policies on a specific resource, resource group, subscription, and so on. Additionally, Azure Policies are inherited, so if you set a policy at a high level, it will automatically be applied to all of the groupings that fall within the parent. For example, if you set an Azure Policy on a resource group, all resources created within that resource group will automatically receive the same policy.
 
-Azure Policy comes with built-in policy and initiative definitions for Storage, Networking, Compute, Security Center, and Monitoring. For example, if you define a policy that allows only a certain size for the virtual machines (VMs) to be used in your environment, that policy is invoked when you create a new VM and whenever you resize existing VMs. Azure Policy also evaluates and monitors all current VMs in your environment, including VMs that were created before the policy was created.
+Azure Policy comes with built-in policy and initiative definitions for Storage, Networking, Compute, Microsoft Defender for Cloud, and Monitoring. For example, if you define a policy that allows only a certain size for the virtual machines (VMs) to be used in your environment, that policy is invoked when you create a new VM and whenever you resize existing VMs. Azure Policy also evaluates and monitors all current VMs in your environment, including VMs that were created before the policy was created.
 
 In some cases, Azure Policy can automatically remediate noncompliant resources and configurations. For example, you can require an `AppName` tag and have Azure Policy add it when missing. You still retain full control of your environment because resources can be marked as exceptions.
 
@@ -26,13 +26,11 @@ This helps teams move faster with AI assistance while keeping changes compliant 
 
 An Azure Policy initiative is a way of grouping related policies together. The initiative definition contains all of the policy definitions to help track your compliance state for a larger goal.
 
-For example, Azure Policy includes an initiative named Enable Monitoring in Azure Security Center. Its goal is to monitor all available security recommendations for all Azure resource types in Azure Security Center.
+For example, you could create an initiative named **Enable Monitoring in Microsoft Defender for Cloud** to group policies that monitor security recommendations for your Azure resources.
 
-Under this initiative, the following policy definitions are included:
+This initiative could include policy definitions with the following goals:
 
- -  **Monitor unencrypted SQL Database in Security Center** This policy monitors for unencrypted SQL databases and servers.
- -  **Monitor OS vulnerabilities in Security Center** This policy monitors servers that don't satisfy the configured OS vulnerability baseline.
- -  **Monitor missing Endpoint Protection in Security Center** This policy monitors for servers that don't have an installed endpoint protection agent.
-
-In fact, the Enable Monitoring in Azure Security Center initiative contains over 100 separate policy definitions.
+ -  Monitor unencrypted SQL databases and servers in Microsoft Defender for Cloud.
+ -  Monitor servers that don't satisfy the configured OS vulnerability baseline in Microsoft Defender for Cloud.
+ -  Monitor servers that lack endpoint protection in Microsoft Defender for Cloud.
 

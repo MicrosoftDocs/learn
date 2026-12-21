@@ -4,7 +4,7 @@ title: "Module assessment"
 metadata:
   title: "Knowledge check"
   description: "Knowledge check"
-  ms.date: 10/22/2026
+  ms.date: 12/18/2026
   author: wwlpublish
   ms.author: robbarefoot
   ms.topic: unit
@@ -37,10 +37,10 @@ quiz:
       explanation: "Private endpoints and DNS govern the network path to the service. They don't restrict where a Global Standard deployment processes inference requests."
   - content: "Your security team discovered a critical CVE in the TensorFlow library used by your fraud detection model container. Microsoft Defender for Containers identified the vulnerability, but your deployment pipeline still allows the vulnerable image to deploy to production. What configuration change prevents deployment of containers with critical vulnerabilities?"
     choices:
-    - content: "Implement Azure Policy with a custom policy definition that denies AKS pod deployments when the source container image has unresolved critical or high severity CVEs"
+    - content: "Add a release-pipeline gate that checks Defender findings for the image digest and blocks release when critical vulnerabilities remain or scan results are unavailable"
       isCorrect: true
-      explanation: "Azure Policy provides enforcement at deployment time by evaluating container image security scan results and denying deployments that violate policy rules. Custom policy definitions can query Defender's vulnerability assessments and block AKS deployments when critical CVEs exist."
-    - content: "Enable content trust on Azure Container Registry to require digital signatures, which automatically block images with security vulnerabilities from being pulled"
+      explanation: "A configured pipeline gate can enforce vulnerability criteria before deployment. Defender findings alone don't block release, and the gate must handle missing results rather than treating an unassessed image as safe."
+    - content: "Verify trusted image signatures with Notation before deployment, treating a valid publisher signature as proof that the image has no critical vulnerabilities"
       isCorrect: false
       explanation: "Incorrect. Content trust verifies publisher identity and image integrity, not vulnerability status—a signed image can still contain vulnerable libraries."
     - content: "Configure Microsoft Defender to automatically quarantine vulnerable images by moving them to a separate repository with restricted pull permissions"

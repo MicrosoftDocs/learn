@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=6a70902c-0944-494b-8173-4ceaa1f9d077]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this unit, you learn what sharing a Fabric app does and doesn't grant. Then you apply that knowledge in a challenge that has no step-by-step instructions. A one-user test can't prove another user's access, so you predict, justify, and verify what you can.
 
 ## Understand what sharing grants
@@ -48,3 +59,5 @@ Remove the app and sample resources created for this module. Deleting the app do
 1. In your development Fabric workspace, delete the `adventure-connectors` app item and any remaining child items created for the app.
 1. Delete the `AdventureWorksSales` semantic model and the `AdventureWorksConnectors` warehouse created during the source setup. If you used existing organizational sources instead, don't delete those shared items.
 1. Delete the local `adventure-connectors` project folder after closing any terminals or editor windows that use it.
+
+::: zone-end

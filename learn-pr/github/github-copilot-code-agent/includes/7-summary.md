@@ -1,17 +1,17 @@
-With Copilot in the cloud, you can hand off well-scoped, low- to medium-complexity changes-bug fixes, small features, refactors, tests, documentation-while preserving your GitHub-native workflow. You assign the task; the agent works in a secure, firewalled Actions environment, opens a draft PR, and you review, request changes with **@copilot**, and approve.
+With Copilot in the cloud, you can hand off well-scoped changes such as bug fixes, small features, tests, and documentation. Depending on how you start a task, Copilot works in a cloud sandbox or on GitHub Actions and may open a pull request for review. You can provide follow-up instructions and review the result.
 
-You control security, governance, and spend: branch protections, approval gates, included GitHub Actions compute usage, and AI credits. You can customize the build environment, leverage larger runners, enable LFS, and extend capabilities via MCP-all with clear logs and traceability. You're ready to pilot the coding agent in your organization: enable it on a repo, assign a small issue, watch the logs, iterate via PR comments, validate with CI, and measure the time you get back for higher-value work.
+You control security and governance with repository settings, permissions, and review requirements. Track AI credit usage and compute usage. Cloud sandboxes and GitHub-hosted runners both draw compute from your plan's included amount. You can customize Actions environments and extend capabilities with MCP tools. Before merging, review generated changes and validate them with appropriate tests and checks.
 
 Now that you've completed this module, you can:
 
 - Explain what Copilot in the cloud does, who can use it, and where it’s available.
-- Enable the agent at the org or repo level and understand preview terms.
+- Enable the agent at the organization or repository level.
 - Delegate work by assigning issues or asking Copilot to open a pull request.
 - Track progress via PR timelines and live session logs, and iterate with @copilot.
 - Apply the security model and built-in guardrails (branch limits, approvals, firewall).
 - Identify risks and mitigations (permissions, prompt-injection protections, attribution).
 - Recognize workflow and compatibility limits and plan tasks accordingly.
-- Customize the agent's environment with `copilot-setup-steps.yml`, env vars/secrets, larger runners, and LFS.
+- Customize the agent environment with environment variables and secrets, and configure GitHub Actions sessions with `copilot-setup-steps.yml`, larger runners, and LFS.
 - Extend capabilities with Model Context Protocol (MCP) servers (e.g., GitHub, Playwright).
 - Validate quality with CI, rulesets, and test generation, and manage AI credit usage.
 - Troubleshoot common issues (availability, approvals, logs, firewall, image limits).
@@ -19,14 +19,14 @@ Now that you've completed this module, you can:
 ## Learn more
 
 - [GitHub Copilot on GitHub.com](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github)
-- [Using GitHub Copilot to work on an issue](https://docs.github.com/copilot/how-tos/use-copilot-agents/coding-agent/create-a-pr#assigning-an-issue-to-copilot)
-- [Asking GitHub Copilot to create a pull request](https://docs.github.com/copilot/how-tos/use-copilot-agents/coding-agent/create-a-pr)
-- [Troubleshooting Copilot in the cloud](https://docs.github.com/copilot/how-tos/use-copilot-agents/coding-agent/troubleshoot-coding-agent)
+- [Using GitHub Copilot to work on an issue](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/start-copilot-sessions)
+- [Asking GitHub Copilot to create a pull request](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/start-copilot-sessions)
+- [Troubleshooting Copilot in the cloud](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/troubleshoot-cloud-agent)
 - [Configuring the development environment](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment)
 - [Customizing or disabling the firewall for GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall)
 - [Configuring MCP servers for your repository](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers)
-- [Best practices: Adding custom instructions to your repository](https://docs.github.com/copilot/tutorials/coding-agent/get-the-best-results#adding-custom-instructions-to-your-repository)
-- [Using GitHub Copilot code review](https://docs.github.com/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review)
+- [Best practices: Adding custom instructions to your repository](https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results#adding-custom-instructions-to-your-repository)
+- [Using GitHub Copilot code review](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review)
 - [Repository rulesets (branch protections & required reviews)](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets)
 - [GitHub Copilot licenses](https://docs.github.com/billing/concepts/product-billing/github-copilot-licenses)
 - [Included GitHub Actions compute usage](https://docs.github.com/en/billing/reference/product-usage-included)

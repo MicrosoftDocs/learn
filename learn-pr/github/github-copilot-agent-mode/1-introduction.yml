@@ -6,7 +6,7 @@ metadata:
   description: GitHub Copilot Agent Mode is an AI-powered coding assistant that autonomously manages complex, multi-step tasks within your codebase.
   author: a-a-ron
   ms.author: aastewar
-  ms.date: 03/17/2025
+  ms.date: 11/27/2026
   ms.update-cycle: 180-days
   ms.topic: unit
   ms.collection:

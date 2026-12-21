@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=c8b18412-2f0b-41fa-a910-a842af5bf6fa]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you review the sign-in setup in your Fabric Apps project, add sign-in and sign-out controls that show errors, and confirm that allowed redirect origins are scoped. You use the same project for the rest of the module.
 
 ## Prepare the project
@@ -103,3 +114,5 @@ The Universal App template already includes Fabric auth wiring and a configured 
 The sign-in call runs from the click handler because the popup flow can be blocked when it runs on page load or after an unrelated `await`. The auth provider catches sign-in failures and exposes them through `signInError`. The panel displays that message when it's rendered, while the existing auth gate handles the signed-out screen. Sign-out failures appear through the panel's own error state.
 
 The redirect list matters for a different reason. Each origin in `allowedRedirectUris` can receive a Fabric SSO handoff for your app, so an origin you don't own, or a wildcard, lets another site start a sign-in against your backend. After you deploy in a later exercise, `rayfin up` adds the deployed origin to this list. Review the list again then.
+
+::: zone-end

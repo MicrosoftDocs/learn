@@ -4,13 +4,13 @@ title: GitHub skills exercise
 metadata:
   title: GitHub skills exercise
   description: Apply your knowledge with a hands-on GitHub Skills exercise.
-  author: a-a-ron
-  ms.author: aastewar
-  ms.date: 03/17/2025
+  author: v-antonyvieira
+  ms.author: v-antvieira
+  ms.date: 11/27/2026
   ms.update-cycle: 180-days
   ms.topic: unit
   ms.collection:
     - ce-skilling-ai-copilot
-durationInMinutes: 28
+durationInMinutes: 120
 content: |
   [!include[](includes/4-exercise.md)]

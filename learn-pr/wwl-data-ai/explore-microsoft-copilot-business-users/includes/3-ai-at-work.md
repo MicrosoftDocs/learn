@@ -30,6 +30,8 @@ Whether you're planning a project, solving a problem, or developing a new propos
 
 Microsoft Copilot applies AI capabilities across Microsoft 365 to help people work with information, create content, and complete tasks more efficiently.
 
+Chat and Cowork share one Home and one navigation pane. Use Chat for asking questions and drafting content, and Cowork for handing off multistep work.
+
 > [!IMPORTANT]
 > Be sure to review AI-generated outputs and make sure they're accurate and appropriate for your work. AI can help you work more efficiently, but people remain responsible for reviewing information, making decisions, and guiding the work to completion.
 
@@ -45,7 +47,7 @@ Now, Jo needs to quickly get up to speed on the Contoso website redesign project
 
 **Catch up on recent activity** 📄
 
-Jo starts her day in Microsoft Copilot and asks it to summarize the emails, meetings, documents, and Teams conversations most relevant to the Contoso project.
+Jo starts her day from Home in Microsoft Copilot and uses Chat to ask for a summary of the emails, meetings, documents, and Teams conversations most relevant to the Contoso project.
 
 > Summarize the most important updates from the Contoso website redesign project. Focus on recent decisions, customer requests, risks, and action items.
 
@@ -92,6 +94,8 @@ Copilot identifies potential risks and summarizes the information in a format th
 **Prepare for the executive review** 🗂️
 
 Before meeting with stakeholders, Jo asks Copilot to create an executive review briefing that summarizes project status, customer priorities, risks, open questions, and recommended discussion topics.
+
+For multistep preparation, Jo can hand off the work to Cowork and review the results before using them.
 
 Copilot organizes the information into a concise briefing that helps Jo prepare for the discussion.
 

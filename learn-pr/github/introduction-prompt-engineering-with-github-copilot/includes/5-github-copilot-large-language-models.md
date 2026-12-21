@@ -35,7 +35,7 @@ Fine-tuning is a critical process that allows us to tailor pretrained large lang
 
 :::image type="content" source="../media/4-fine-tune-in-large-language-models-diagram.png" alt-text="Diagram that shows how fine-tuning is used in Large Language Models.":::
 
-Fine-tuning is essential to adapt LLMs for specific tasks, enhancing their performance. However, GitHub took it a step further by using the LoRA fine tuning method, which we discuss next.
+Fine-tuning is essential to adapt LLMs for specific tasks, enhancing their performance. LoRA fine-tuning is a more efficient way to adapt a model, which we discuss next.
 
 ### LoRA fine-tuning
 
@@ -51,4 +51,4 @@ What's great about LoRA:
 - It beats other adaptation methods like adapters and prefix-tuning.
 - It's like getting great results with fewer moving parts.
 
-In simple terms, LoRA fine-tuning is about working smarter, not harder, to make LLMs better for your specific coding requirements when using Copilot.
+In simple terms, LoRA fine-tuning is about working smarter, not harder, to adapt LLMs to specific tasks.

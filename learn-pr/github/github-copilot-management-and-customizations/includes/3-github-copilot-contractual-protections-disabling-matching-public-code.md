@@ -8,7 +8,7 @@ To help ensure that your organization remains compliant with legal requirements,
 
 To help ensure that your organization remains compliant with legal requirements, GitHub Copilot offers:
 
-- **IP indemnity**: The GitHub Copilot Business and Enterprise plans include IP indemnity, which provides legal protection against intellectual property claims related to the use of Copilot suggestions. With IP indemnity, if any suggestion from GitHub Copilot is challenged as infringing on third-party IP rights, GitHub assumes legal responsibility. For GitHub to assume legal responsibility, the **Matching public code** setting must be blocked.
+- **IP indemnity**: The GitHub Copilot Business and Enterprise plans include IP indemnity, which provides legal protection against intellectual property claims related to the use of Copilot suggestions. IP indemnity terms depend on your agreement. As of April 3, 2026, blocking suggestions that match public code is no longer required for coverage under the Microsoft Customer Copyright Commitment. For details, see [Customer Copyright Commitment required mitigations for GitHub Offerings](/azure/foundry/responsible-ai/openai/customer-copyright-commitment#required-mitigations-for-github-offerings) and [GitHub Generative AI Services Terms](https://github.com/customer-terms/github-generative-ai-services-terms).
 - **Data Protection Agreement (DPA)**: GitHub offers a DPA that outlines the measures taken to protect your data and ensure compliance with data privacy regulations. These agreements provide transparency and assurance that your data is handled securely and responsibly.
 - **GitHub Copilot Trust Center**: The GitHub Copilot Trust Center provides detailed information about how GitHub Copilot works, including security, privacy, compliance, and intellectual property safeguards. This resource helps organizations feel confident using GitHub Copilot while adhering to best practices and legal requirements.
 
@@ -20,34 +20,33 @@ GitHub Copilot can help minimize potential code overlap by identifying and filte
 
 | Scope | Who can manage | What it controls | Notes |
 |-------|----------------|----------------|-------|
-| **Organization (Business/Enterprise plans)** | Admins | Public Code filter for all members; required for IP indemnity | Organization admins can block suggestions matching public code for all members. This is required to activate Intellectual Property Indemnity. |
-| **Personal account (Free, Pro, Pro+) – individually paid** | Individual user | Toggle to Allow or Block suggestions matching public code | Users who purchase their own Copilot license can fully control this setting in their personal account under **Copilot → Features → Privacy**. |
-| **Personal account (Free, Pro, Pro+) – org-provided** | Individual user | Toggle to Allow or Block suggestions matching public code | If your seat is assigned by an organization, the toggle may be **locked** and will reflect the organization’s policy. |
+| **Organization (Business/Enterprise plans)** | Admins | Public code filter for all members | Organization admins can block suggestions matching public code for all members. This policy is optional. |
+| **Personal account on an individual plan (Free, Student, Pro, Pro+, or Max)** | Individual user | Toggle to Allow or Block suggestions matching public code | Users on an individual plan can manage this setting in their personal account under **Copilot → Features → Privacy**. |
+| **Seat that an organization assigns (Copilot Business or Copilot Enterprise)** | Organization or enterprise administrators | Policy that allows or blocks suggestions matching public code | You inherit the organization or enterprise policy and can't override it in your personal settings. |
 
 ### Managing the organizational public code filter
 
-For organizations on **Business or Enterprise plans**, admins can control whether Copilot blocks suggestions that match public code. This is important for compliance and to enable IP indemnity.
+For organizations on **Business or Enterprise plans**, admins can control whether Copilot blocks suggestions that match public code. This optional policy can help with compliance and code originality.
 
 **Steps for organization admins:**
 
-1. In the upper-right corner of GitHub, click your **profile picture**, then select **Your enterprises** or **Your organizations**.
-2. Next to the enterprise or organization you want to configure, click **Settings**.
-3. In the left sidebar, click **Copilot** under **Code, planning, and automation**.
-4. Click **Features**, then scroll to the **Privacy** section.
-5. Locate **Suggestions matching public code** and choose the desired option (e.g., **Block** to prevent matching suggestions across the organization).
-6. Click **Save** to apply the changes.
+1. In the upper-right corner of GitHub, select your **profile picture**, and then select **Organizations**.
+2. Next to the organization, select **Settings**.
+3. In the sidebar, under **Code, planning, and automation**, select **Copilot**, and then select **Policies**.
+4. Under **Duplicate Detection Filter**, find **Suggestions matching public code**.
+5. Select **Allowed** or **Blocked**.
 
 
 ### Managing public code suggestions for personal users
 
-If you are paying for your own Copilot license (Free, Pro, or Pro+), you can control suggestions matching public code directly in your account.
+If you have an individual Copilot plan (Free, Student, Pro, Pro+, or Max), you can control suggestions matching public code directly in your account.
 
 **Steps for personal license holders:**
 
 1. In the upper-right corner of GitHub, click your **profile picture**, then select **Settings**.
 2. In the left sidebar, click **Copilot** under **Code, planning, and automation**.
 3. Click **Features**, then scroll to the **Privacy** section.
-4. Locate **Suggestions matching public code** and toggle between **Allow** or **Block** according to your preference.
+4. Locate **Suggestions matching public code**, select the dropdown menu, and then select **Allow** or **Block**.
 5. Your choice will immediately affect the suggestions Copilot provides in your personal environment.
 
 Now let's explore managing content exclusion from an internal lens.

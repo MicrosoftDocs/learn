@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.overview-hybrid-cryptography.follow-report-beyond-transport
+metadata:
+  title: "Follow a Record Beyond TLS"
+  description: "Trace the report beyond the gateway, compare recovery paths for the data key and preserve evidence for long-term verification."
+  ms.date: 12/15/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Follow a record beyond TLS"
+durationInMinutes: 20
+content: |
+  [!include[](includes/8-follow-report-beyond-transport.md)]
