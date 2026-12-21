@@ -1,83 +1,237 @@
-The previous unit used Agent mode to generate tests from a single Chat view prompt. Larger testing tasks often need more structure: deciding what to test, scaffolding a test project, generating tests across several files, and running the resulting suite. The **Plan** agent and longer **Agent** sessions in the Chat view are designed for that level of work. Use the Plan agent to design a test strategy before any code is written, then hand the approved plan to the Agent for autonomous, multi-step implementation.
+The previous unit used Agent mode to generate tests from a single Chat view prompt. Larger testing tasks often require more structure, such as deciding what to test, creating a test project, generating tests across multiple files, and running the resulting test suite.
+
+GitHub Copilot provides a planning workflow and Agent mode to support these tasks. You can use the Plan agent to research the project and develop a test strategy, then hand the approved plan to an implementation agent. Alternatively, you can use Agent mode directly when the requirements are already clear.
+
+This unit focuses on coordinating multi-step testing tasks using the Plan and Agent workflows.
 
 ## Compare the Ask, Plan, and Agent agents
 
-The Chat view provides three built-in local agents. Each one is optimized for a different type of testing task.
+The Copilot harness provides three built-in agents, each designed for a different type of task.
 
 | Agent | Best for | Typical use in unit testing |
 |---|---|---|
-| **Ask** | Read-only analysis and Q&A about your code | Explore edge cases, framework choices, or example tests before writing any code. |
-| **Plan** | Structured, step-by-step implementation plans | Design a multi-file test strategy that you can review before implementation. |
-| **Agent** | Autonomous, multi-file coding workflows | Generate tests directly into a test project, run them, and iterate on failures. |
+| **Ask** | Read-only analysis and questions about your code | Explore edge cases, compare testing frameworks, and investigate existing tests. |
+| **Plan** | Researching tasks and creating implementation plans | Design a multi-file testing strategy that you can review before implementation. |
+| **Agent** | Implementing changes and validating results | Create test projects, generate tests, run test suites, and investigate failures. |
 
-Choose an agent by selecting it from the agent picker in the Chat view. You can switch agents at any time during a session.
+Select the appropriate agent from the agent picker. In the Copilot harness, you can start the planning workflow by entering `/plan` followed by your task description.
+
+Agent sessions also support different execution modes:
+
+- **Interactive:** Collaborate with Copilot as it performs the task. Review progress and provide additional instructions as needed.
+- **Plan:** Research the task and develop an implementation plan before making changes.
+- **Autopilot:** Allow Copilot to continue working across multiple steps without waiting for you to submit another prompt at every stage.
+
+The Plan agent and Plan session mode are related but distinct concepts. The Plan agent creates an implementation plan, while the Plan session mode determines how the session approaches the task.
 
 > [!IMPORTANT]
-> When you use the Chat view with the Agent, GitHub Copilot might make multiple premium requests to complete a single task. Premium requests are used by both user-initiated prompts and the follow-up actions the agent takes on your behalf. The total premium requests used depends on the complexity of the task, the number of steps, and the model you select.
+> GitHub Copilot usage is measured using AI Credits under the usage-based billing model. Credit consumption depends on token usage and the applicable model rates. Longer tasks involving project exploration, tool calls, test execution, and multiple iterations can consume more credits. Check your plan's allowance and usage before starting extensive workflows.
 
 ## Use the Plan agent to design a test strategy
 
-The Plan agent produces a detailed implementation plan before any code is written. The agent researches your task, asks clarifying questions, and proposes a step-by-step plan that you can review, refine, and hand off to the Agent.
+The Plan agent researches your project, identifies relevant files and dependencies, asks clarifying questions, and produces a structured implementation plan.
+
+For larger testing tasks, planning first helps you identify what needs to be tested, how the tests should be organized, and how to verify the results before implementation begins.
 
 To plan a set of unit tests:
 
-1. Open the file or files that contain the code you want to test.
+1. **Identify the code and requirements to test.**
 
-1. Open the Chat view and select **Plan** from the agent picker. Alternatively, type `/plan` followed by your task description.
+   Determine which classes, methods, or components require tests. Gather the relevant source files, existing test files, and requirements that describe the expected behavior.
 
-1. Enter a prompt that describes the tests you want to create. For example:
+2. **Open the Chat view and start a planning session.**
 
-    `I need unit tests for the methods in the Calculator class. Use xUnit. Include tests for success, failure, and boundary conditions. Place the new tests in the Calculator.Tests project.`
+   Select the **Copilot** Session Target and enter `/plan` followed by your task description.
 
-1. Answer any clarifying questions.
+3. **Describe the testing requirements.**
 
-    The Plan agent might ask about test framework preferences, naming conventions, or how to handle dependencies before drafting the plan.
+   For example:
 
-1. Review the proposed plan.
+   ```text
+   I need unit tests for the methods in the Calculator
+   class.
 
-    The plan typically includes a high-level summary, a breakdown of steps, verification steps for running the tests, and documented decisions. Iterate with the Plan agent until the plan reflects what you want to build.
+   Use xUnit and the existing test helpers. Base expected
+   results on the attached requirements and flag unclear
+   behavior.
 
-1. Hand off the plan for implementation.
+   Identify the existing test setup and record a baseline
+   test run.
 
-    When the plan is final, select the option to start implementation. You can implement the plan in the same chat session, or you can start a background or cloud session to work on the implementation autonomously. You can also open the plan in the editor for further review.
+   Propose a testing strategy covering success, failure,
+   and boundary cases.
 
-The Plan agent is especially useful when your testing task spans multiple files, requires new test classes or fixtures, or needs to align with team conventions that aren't already captured in instructions.
+   Organize the tests in Calculator.Tests without changing
+   application code.
+   ```
 
-## Use the Agent to automate test workflows
+   Use **Add Context** to attach the application files, an existing test file, and relevant requirements.
 
-The Agent automates multi-step tasks across your workspace. For unit testing, you can use the Agent to scaffold a test project, create test files, run the resulting tests, generate test reports, or fix issues that surface during a test run.
+4. **Answer any clarifying questions.**
 
-To use the Agent to create and run unit tests:
+   The Plan agent might ask about framework preferences, naming conventions, test data, dependencies, or expected behavior before completing its research.
 
-1. Open the file that contains the code you want to test.
+5. **Review the proposed plan.**
 
-1. Open the Chat view and select **Agent** from the agent picker.
+   When Copilot presents a **Review Plan** card, inspect the plan before approving implementation.
 
-1. Let the Agent determine the context.
+   Select **Open Full Plan** to view the complete plan in the Markdown editor. Depending on the session, the interface might instead display **Open Plan** or **Plan summary**.
 
-    When you use the Agent, GitHub Copilot automatically identifies the relevant files. You can also attach additional context with the **Add Context** button or by dragging files into the Chat view.
+   Review the proposed steps, affected files, testing requirements, and verification strategy. You can edit the plan or add comments to request changes.
 
-1. Optionally, select the **Tools** icon to choose the tools the Agent is allowed to use for the task.
+   For example, you might request the following refinement:
 
-    Useful tools for testing tasks include the file editing tools, the terminal tool for running `dotnet test`, and any extension-provided test tools.
+   ```text
+   Keep the existing test framework and helpers.
+   Do not modify application code.
+   Separate unit tests for success, failure, and
+   boundary conditions.
+   Include a baseline test run and a final regression
+   test run.
+   ```
 
-1. Enter a prompt that defines the task. For example:
+   Submit your feedback and review the revised plan before proceeding.
 
-    `Ensure that a suitable unit test project is prepared for the selected code file. Create a test file in the unit test project that includes unit tests for all methods in the selected file. Unit tests should be written in C# and use the xUnit framework. Run the tests to ensure expected results.`
+6. **Choose how to proceed with the approved plan.**
 
-1. Monitor the Agent as it works.
+   The plan-review card provides different actions depending on the session:
 
-    - Confirm or reject the tool invocations and terminal commands the Agent suggests. For example, you can confirm the command to run the tests or to generate a test report.
-    - Interrupt the Agent if you need to change the context, switch tools, or adjust the scope of the task.
+   - **Implement Plan:** Approve the plan and begin implementation in the current session.
+   - **Approve Plan Only:** Approve the plan without starting implementation.
+   - **Implement with Autopilot:** Continue implementation using Autopilot, where available.
+   - **Reject:** Decline the plan without starting implementation.
 
-1. Review the files the Agent created or updated, and then keep or discard the changes.
+   Plan approval does not automatically approve every tool action. Review any additional permission requests before allowing file changes or terminal commands.
 
-    Use follow-up prompts to refine specific tests if necessary.
+The Plan agent is particularly useful when your testing task involves multiple files, new test classes or fixtures, unfamiliar dependencies, or testing conventions that need to be established before implementation.
+
+## Use Agent mode to automate test workflows
+
+Agent mode can coordinate multi-step testing tasks across your workspace. It can inspect source files, create or update test files, execute terminal commands, run tests, and investigate failures.
+
+Unlike a planning workflow, Agent mode focuses on carrying out the requested work.
+
+To use Agent mode to create and run unit tests:
+
+1. **Open the Chat view and select Agent.**
+
+   Start a new session using the **Copilot** Session Target and select **Agent** from the agent picker.
+
+2. **Provide the task context.**
+
+   Use **Add Context** to attach the source files, relevant requirements, and representative test files.
+
+   You can also reference files and folders using `#` in your prompt. The Agent can search the workspace for additional information when necessary.
+
+3. **Choose an execution mode.**
+
+   Select the execution mode that matches the level of control you want:
+
+   - **Interactive:** Work with Copilot step by step, reviewing proposed actions and providing additional instructions.
+   - **Autopilot:** Allow Copilot to continue through the testing workflow with fewer interruptions.
+
+   You can use Interactive mode when you want to review the testing approach as it progresses. Autopilot is useful when the requirements are well defined and you want Copilot to complete several related steps independently.
+
+4. **Configure the available tools and permissions.**
+
+   Copilot agents can use tools to inspect files, edit code, execute terminal commands, and perform other operations.
+
+   To manage the tools available to the Copilot harness:
+
+   - Open the Chat view.
+   - Select **Open Customizations** in the title bar, or run **Chat: Open Customizations** from the Command Palette.
+   - Select the **Tools** tab.
+   - Enable or disable the tools that are appropriate for your workflow.
+
+   Useful capabilities for testing tasks include file editing, terminal execution, and tools provided by compatible testing extensions.
+
+   Tool availability and tool approval are separate. Enabling a tool allows the Agent to select it, but permission settings still determine whether an action requires approval.
+
+   For a testing exercise, start with **Manual permissions** so you can review actions that require confirmation.
+
+5. **Enter a prompt describing the testing task.**
+
+   For example:
+
+   ```text
+   Inspect the testing setup for the attached source file.
+
+   Reuse the existing testing framework and helpers. If
+   the project doesn't have a testing framework, propose
+   an xUnit test project and wait for approval.
+
+   Run the relevant existing tests as a baseline.
+
+   Add tests for the supplied requirements without changing
+   application code.
+
+   Run the tests and report the exact command, pass and
+   fail counts, and skipped tests.
+
+   Investigate failures before proposing separate fixes.
+   ```
+
+6. **Monitor the Agent as it works.**
+
+   Follow the Agent's progress and inspect its tool calls and results.
+
+   - Review file modifications and terminal commands.
+   - Allow or decline tool calls when approval is requested.
+   - Check the output of test execution.
+   - Provide additional instructions if the Agent needs clarification or takes an incorrect approach.
+
+   In Autopilot mode, Copilot continues working across multiple steps without waiting for another prompt at every turn. However, its actions remain subject to the configured permissions and sandbox restrictions.
+
+7. **Review the generated tests and implementation changes.**
+
+   Inspect the changed files and verify that the tests match the documented requirements.
+
+   Use follow-up prompts to refine the tests, add missing cases, or investigate failures.
+
+8. **Keep or undo the changes.**
+
+   Select **Keep** to retain tracked edits and clear their pending-review status, or **Undo** to revert them.
+
+   Agent changes are already saved to disk as they are made. Selecting Keep does not stage or commit the changes. Also inspect Source Control for changes made through terminal commands or other tools that aren't tracked by the editor's working set.
+
+9. **Run the relevant test suite again.**
+
+   Build the test project and execute the tests. Compare the results with the baseline to identify regressions and confirm that the new tests behave as expected.
+
+### Investigate recurring test failures with Copilot Automations
+
+The Agent workflow above runs in your current session. For repeated investigation after CI failures, an optional **Copilot Automation** can start a cloud-agent session with the failure context. Keep GitHub Actions responsible for executing the test suite and enforcing required checks; an automation's completion doesn't mean the tests passed.
+
+You can create and manage this cloud automation without leaving VS Code. In VS Code 1.144 or later, open the **Agents** window and select **Automations**. Ensure `chat.automations.enabled` and `chat.automations.cloud.enabled` are enabled, then choose **Run in the Cloud** when creating the automation. Review its prompt, repository, allowed tools, and triggers before saving. Cloud schedules and supported GitHub event triggers continue when VS Code is closed or your computer is off; local scheduled automations still need their execution host running. Settings don't grant access to an otherwise ineligible repository.
+
+In an eligible private or internal repository, a failure-reporting integration can call the automation's REST API trigger with the workflow-run URL and relevant output. This isn't a built-in workflow-failure trigger: your integration must detect the failure and invoke the API. Automations require write access, a supported paid Copilot plan, and policies that permit cloud agent and Automations.
+
+Use a narrow investigation prompt:
+
+```text
+Inspect the reported failure and the relevant xUnit tests.
+Distinguish an incorrect expectation, a setup problem, and a
+possible application defect. Report evidence for the diagnosis.
+Do not weaken assertions or change application code.
+```
+
+The expanded GitHub tools include retrying workflow runs. Enable that tool only if retries are appropriate for this task; don't repeatedly retry a deterministic failure. If output lives in an external test-reporting service, configure its MCP server in repository settings and select only the necessary retrieval tools. MCP access can extend beyond this repository.
+
+Set a per-run AI credit limit to bound investigation and a daily limit to prevent a busy failure-reporting integration from starting unlimited sessions. Period limits don't stop a run already in progress, and AI credit limits don't cap separate GitHub Actions compute charges.
+
+A companion evaluator can examine whether maintainers accepted the diagnoses or resulting fixes and propose better prompts, tools, or triggers. Review those proposals before applying them; never accept a change that treats removed assertions as a successful outcome. See [Copilot Automations](https://docs.github.com/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations).
+
+Select a run in the Automations history to inspect its session and results. Use **Open on GitHub** for trigger configuration that VS Code doesn't support. To stop recurring investigations, disable or delete the cloud automation; hiding the controls or closing VS Code doesn't stop it. See [Create and manage agent automations](https://code.visualstudio.com/docs/agents/run/automations).
 
 ## Decide when to use Plan, Agent, or both
 
-Use the following guidance to choose between the agents:
+Choose the workflow that best matches the complexity and clarity of your testing task.
 
-- **Use the Plan agent first** when the testing work involves ambiguity, multiple files, or team conventions that need to be confirmed. The plan becomes a contract you can review before any code is written.
-- **Use the Agent directly** when the task is well defined and you want GitHub Copilot to scaffold, generate, and run tests without an intermediate planning step.
-- **Use Plan and then hand off to Agent** when you want a reviewable plan plus autonomous implementation. This combination gives you the most control over scope while still automating the work.
+- **Use Ask first** when you need to understand existing code, identify edge cases, or explore testing approaches without modifying files.
+- **Use Plan first** when the task involves multiple files, uncertain requirements, new test infrastructure, or a testing strategy that needs review before implementation.
+- **Use Agent directly** when the testing requirements are clear and you want Copilot to create and execute the tests.
+- **Use Plan followed by Agent** when you want a reviewable implementation strategy followed by coordinated test generation and execution.
+
+For example, if you need to add unit tests for a well-defined method in an existing test project, Agent mode can handle the task directly. If you need to establish a testing framework, determine the appropriate test coverage, create multiple test classes, and validate a larger test suite, planning first provides a more structured approach.
+
+The combination of Plan and Agent gives you control over the scope and testing strategy while allowing Copilot to automate the implementation and verification work.

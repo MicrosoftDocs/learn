@@ -1,85 +1,109 @@
-After your test project contains a few test cases, GitHub Copilot can help you extend coverage and resolve failures without leaving Visual Studio Code. Ghost text suggestions add additional test cases inside the file you're editing, while the Test Explorer and the `/fixTestFailure` slash command help you diagnose and fix failing tests. Together, these features close the loop on the unit testing workflow that you started in the Chat view.
+After your test project contains a few test cases, GitHub Copilot can help you extend coverage and investigate failures without leaving Visual Studio Code. Inline suggestions provide code completions as you write, while Test Explorer and the Chat view give you ways to investigate failing tests and request changes. You can also ask an agent to run tests, inspect the output, and help fix problems across multiple files.
 
-## Extend test coverage with ghost text suggestions
+## Extend test coverage with inline suggestions
 
-Ghost text is the inline code completion that appears as you type in the editor. When a test file already contains a few test cases, GitHub Copilot uses the existing patterns to suggest similar test cases for additional scenarios. This is the fastest way to extend coverage once your initial tests are in place.
+Inline suggestions, also called ghost text, appear as dimmed code in the editor while you type. Copilot uses the code in your current and open files to suggest completions, including additional test cases that follow the patterns already in your test file.
 
-To extend a test file with ghost text:
+To extend a test file with inline suggestions:
 
 1. Open a test file that contains at least one or two complete test cases.
+2. Position the cursor where you want to add another test and press **Enter** to start a new line.
+3. Start typing a test method or add a descriptive comment, such as:
 
-1. Position the cursor at the end of the last test case and press **Enter** to start a new line.
+   ```csharp
+   // Test that ProcessOrder throws when the order total is negative.
+   ```
 
-1. Start typing a new test method or write a descriptive comment such as `// Test that ProcessOrder throws when the order total is negative`.
+4. Review the ghost text suggestion that appears. Copilot might suggest part of a line or a larger block of code.
+5. Press **Tab** to accept the suggestion, or press **Esc** to dismiss it.
+6. Review and refine the generated test. Run it to confirm that it checks the intended behavior.
 
-    GitHub Copilot displays a ghost text suggestion that completes the test method based on the surrounding code, the imports, and the existing test patterns.
+Inline suggestions work best when:
 
-1. Press **Tab** to accept the suggestion, or press **Esc** to dismiss it.
-
-1. Refine the accepted suggestion as needed. You can continue to type to extend the test, or you can trigger the next ghost text suggestion by pressing **Enter**.
-
-Ghost text works best when:
-
-- The test file already shows the pattern you want GitHub Copilot to follow (for example, Arrange-Act-Assert structure or a parameterized test attribute).
-- The method under test is referenced in the file through a `using` directive or an imported namespace.
-- Your comment clearly states the scenario you want to test.
+- The test file contains examples of the conventions you want Copilot to follow, such as Arrange-Act-Assert or parameterized tests.
+- The surrounding code provides useful context about the method and types being tested.
+- Your comments describe the expected behavior and the scenario to cover.
 
 > [!TIP]
-> Use ghost text to add edge cases to an existing test class quickly. For more substantial work, such as creating an entirely new test class, return to the Chat view and use the Ask, Plan, or Agent agents.
+> Use inline suggestions to add focused test cases to an existing test file. For larger tasks, such as creating a new test class or extending coverage across several files, use the Agent in the Chat view.
 
 ## Fix failing tests from Test Explorer
 
-When a test fails, Test Explorer provides a one-click entry point into GitHub Copilot.
+Visual Studio Code's Test Explorer provides a way to discover and run tests through language-specific testing extensions. When GitHub Copilot is available, you can also use the **Fix Test Failure** smart action to investigate a failing test.
 
-1. Run your tests from Test Explorer or from the green play button next to a test method.
+1. Run your tests from Test Explorer or use the play control next to a test in the editor.
+2. In Test Explorer, hover over a failing test.
+3. Select **Fix Test Failure** (sparkle icon).
 
-1. In Test Explorer, hover over a failing test.
+   Copilot starts an investigation using the failing test and its available failure context.
 
-1. Select the **Fix Test Failure** button (sparkle icon).
+4. Review the suggested changes. Determine whether the failure comes from test setup, an incorrect expectation, or a defect in the application code. Copilot might suggest changes to the test, the application code, or both.
+5. Check the proposed changes against the requirements. Don't accept a change simply because it makes the test pass.
+6. Rerun the failing test and the relevant test suite to verify the result.
 
-    GitHub Copilot opens a chat session, attaches the failing test and its output as context, and proposes a fix.
+The availability of this action depends on your VS Code version, GitHub Copilot setup, and testing extension. If it isn't available, you can use the Chat view instead.
 
-1. Review the proposed fix.
+## Investigate failing tests in the Chat view
 
-    The suggestion can update the application code, the test code, or both, depending on the cause of the failure.
+The Chat view is useful when you need to provide additional context, investigate several failures, or work with a testing extension that doesn't expose the **Fix Test Failure** action.
 
-1. Apply or discard the suggestion.
+1. Run the tests from Test Explorer or use the integrated terminal. For a .NET project, for example, run:
 
-    Use **Keep** to apply the suggested changes, or use **Undo** to discard them. Rerun the test to confirm the fix.
+   ```bash
+   dotnet test
+   ```
 
-## Fix failing tests with `/fixTestFailure`
+2. Copy the relevant failure message, stack trace, and test output.
+3. Open the Chat view and select **Agent** from the agent picker.
+4. Use **Add Context** to attach the failing test file, related application code, and any relevant requirements. Include the failure output in your message.
+5. Ask Copilot to investigate the failure. For example:
 
-You can also start the fix workflow from the Chat view, which is useful when you want to attach extra context or when you're working through several failing tests at once.
+   ```text
+   Diagnose this test failure using the attached files and output.
+   Explain the cause and propose a fix that preserves the expected behavior.
+   Do not weaken assertions or change expected values just to make
+   the test pass.
+   ```
 
-1. Open the Chat view.
+6. Review the explanation and proposed changes. Check whether the suggested fix addresses the underlying problem rather than hiding the failure.
+7. Rerun the failing test, followed by the relevant test suite, to check for regressions.
 
-1. Enter the `/fixTestFailure` slash command.
+## Use Agent to run tests and investigate failures
 
-1. Optionally, attach additional context such as related source files or recent terminal output.
+You can also ask the Agent to run tests as part of a larger development task. The Agent can use available tools, such as the integrated terminal, to execute test commands and inspect their output. Based on the results, it can investigate failures and propose changes.
 
-1. Follow GitHub Copilot's suggestions to fix the failing test, then rerun the test to confirm the fix.
-
-## Let the Agent monitor and fix failures automatically
-
-When you use the **Agent** to run tests, it monitors the test output, identifies failures, and automatically attempts to fix and rerun the tests. This is useful when you're scaffolding a new test project or making large changes that affect many tests at once.
-
-To use the Agent for automatic test maintenance:
+To use the Agent for test execution and failure investigation:
 
 1. Open the Chat view and select **Agent** from the agent picker.
+2. Provide a prompt that specifies the test command, the expected behavior, and how failures should be handled. For example:
 
-1. Provide a prompt that includes running the tests, such as: `Run the xUnit tests in the Calculator.Tests project. If any tests fail, propose and apply fixes, then rerun the tests until they pass.`
+   ```text
+   Run the xUnit tests in Calculator.Tests and report the command
+   and results.
 
-1. Confirm or reject the tool invocations and terminal commands the Agent suggests.
+   Compare the results with the baseline, if available. For each
+   failure, diagnose the cause against the requirements before
+   proposing a fix. Do not weaken assertions, skip tests, or change
+   expected values just to make the suite pass.
 
-1. Review the changes the Agent applied before accepting them.
+   Explain each proposed fix. After I approve a fix, apply it and
+   rerun the relevant tests.
+   ```
+
+3. Review the Agent's proposed tool calls and terminal commands. Depending on your permission settings, you might need to approve actions before they run.
+4. Inspect the test output and the Agent's explanation of any failures.
+5. Review the proposed code changes. Confirm that they preserve the intended test behavior before keeping them.
+6. Rerun the relevant tests and inspect the results.
+
+The Agent doesn't automatically monitor every test run or guarantee that it will fix every failure. Its ability to execute commands and make changes depends on the tools available in the session and your permission settings. Give it explicit instructions about when to run tests, what to investigate, and when to wait for your approval.
 
 ## Choose the right tool for the job
 
-Use the following guidance to decide which feature to use:
+Use the following guidance to choose the appropriate Copilot feature:
 
-- **Ghost text** is best when you want to add more test cases to an existing test file that already shows the pattern.
-- **Fix Test Failure in Test Explorer** is best when a single test fails and you want a fast, focused fix.
-- **`/fixTestFailure` in the Chat view** is best when you want to attach extra context or work through several failures.
-- **Agent-driven test runs** are best when you want GitHub Copilot to run tests, diagnose failures, and apply fixes across multiple files in one session.
+- **Inline suggestions** are useful for adding test cases to an existing file when you want to follow its established patterns.
+- **Fix Test Failure in Test Explorer** is useful for starting an investigation from an individual failing test when the action is available.
+- **Failure output in the Chat view** is useful when you need to provide additional context or investigate multiple failures.
+- **Agent-driven test runs** are useful for tasks that involve running test commands, inspecting results, and proposing changes across multiple files.
 
-Together, these tools complete the unit testing workflow. The Chat view, Plan agent, and Agent generate the initial tests; ghost text fills in additional coverage; and the fix-test-failure features keep the suite green as your code evolves.
+Together, these features support an iterative unit testing workflow. Use Ask or Plan to investigate requirements and design a test strategy, Agent to create and run tests, inline suggestions to extend coverage, and Test Explorer or the Chat view to investigate failures. Always review generated tests and proposed fixes against the expected behavior before relying on the results.

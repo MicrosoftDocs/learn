@@ -22,49 +22,72 @@ When you start a chat session, three choices shape how the AI responds:
 - **Agent**: determines the role or persona of the AI. Select an agent from the **agent picker** in the Chat view. The three built-in local agents are Ask, Plan, and Agent.
 - **Permission level**: controls how much autonomy the agent has for invoking tools and terminal commands. Options are **Default Approvals**, **Bypass Approvals**, and **Autopilot**.
 
-### Use the Ask agent to generate code
+### Use Ask mode to explore and generate code suggestions
 
-The Ask agent is designed to help you analyze your code and investigate the options for new features before suggesting code implementations. When using the Ask agent, GitHub Copilot acts as a conversational assistant that can provide answers to your questions and help you with coding problems or new features.
+Ask mode is designed to help you understand your code, investigate implementation options, and explore potential solutions before making changes. GitHub Copilot acts as a conversational assistant, answering coding questions, explaining programming concepts, and suggesting code implementations.
 
-1. Open the Chat view and select **Ask** from the agent picker.
+Unlike Agent mode, Ask mode does not autonomously modify project files or execute development tasks. Instead, it provides explanations, recommendations, and code snippets that you can review and use in your implementation.
 
-1. Add context to the chat.
+Use the following process to explore and generate code suggestions with Ask mode:
 
-    The Ask agent supports chat participants, slash commands, and chat variables. You can add `#codebase` to the chat to provide context along with files or folders.
+1. **Open the Chat view and select Ask.**
 
-1. Ask questions that help you evaluate the new feature that you want to implement.
+   Start a new chat session and select **Ask** from the agent picker.
 
-    For example, you might ask GitHub Copilot to help you understand how to implement a new feature or how to use a specific library.
+2. **Add relevant context to the chat.**
 
-    - How do I add a login page?
-    - What are the best practices for using React?
-    - How do I use the `@mui/material` library?
+   Provide Copilot with the information it needs to understand your project and requirements. You can use the **Add Context** button to attach relevant files, folders, and other available resources.
 
-1. Construct a prompt that describes the code feature that you want to implement.
+   You can also use context references in your prompts. For example, use `#codebase` to ask Copilot to search your workspace for relevant implementation details or reference a specific file using `#` followed by its name.
 
-    Your prompt should include a description of the code feature you want to implement. For example:
+   You can also open relevant files in the editor or select code to provide additional context.
 
-    ```plaintext
-    Create the code to obtain a book title. Prompt the user to "Enter a book title to search for". Read the user input and ensure the book title isn't null.
-    ```
+3. **Ask questions to explore the feature you want to implement.**
 
-1. Review the suggested code in the Chat view.
+   Use natural-language prompts to investigate implementation approaches, understand unfamiliar libraries, and evaluate possible solutions.
 
-    The response displayed in the Chat view should include a code snippet that you can use to implement the feature. You can enter more prompts to refine the code or ask for more details.
+   For example:
+   - How do I add a login page to this application?
+   - What are the best practices for implementing authentication in React?
+   - How do I use the `@mui/material` library to create a login form?
 
-1. To implement suggested code, you can hover the mouse pointer over the code snippet and then select between the **Apply**, **Insert**, and **Copy** options.
+4. **Describe the code feature you want Copilot to generate.**
+
+   Once you understand the implementation requirements, enter a prompt describing the code you need.
+
+   For example:
+
+   ```text
+   Create code to obtain a book title. Prompt the user with
+   "Enter a book title to search for". Read the user's input
+   and validate that the book title is not null or empty.
+   ```
+
+5. **Review the suggested code in the Chat view.**
+
+   Copilot generates a response that can include explanations, implementation recommendations, and code snippets.
+
+   Review the suggested implementation to ensure that it meets your requirements. You can submit follow-up prompts to request changes, ask for additional details, or explore alternative implementations.
+
+6. **Use the suggested code in your project.**
+
+   When Copilot provides a code block, use the available response actions to copy or insert the suggested code into your editor. The available actions depend on the response and the current editor context.
+
+   Review the code in the editor and make any necessary adjustments before using it in your application.
+
+   If you want Copilot to implement the feature directly, switch to Agent mode and provide the implementation requirements. Review the resulting changes before keeping them.
 
     - **Apply**: Applies the code suggestion to the current file in the editor.
     - **Insert**: Inserts the code suggestion at the current cursor position in the editor.
     - **Copy**: Copies the code suggestion to the clipboard.
 
-    ![Screenshot showing the Chat view with the Ask agent suggesting a code update.](../media/chat-view-ask-mode-create-may-2025.png)
-
-1. Continue to iterate and refine the new feature with more prompts if needed.
+7. Continue to iterate and refine the new feature with more prompts if needed.
 
 ### Use the Plan agent to plan before coding
 
 The Plan agent is designed to help you research and plan a task before writing any code. When you use the Plan agent, GitHub Copilot analyzes your codebase, asks clarifying questions, and creates a structured, step-by-step implementation plan. Once the plan is finalized, you can hand it off to an implementation agent.
+
+For the authentication example below, model choice can support the planning work without changing the Plan agent's role. If available, select **Copilot Fusion** in the model picker and consider **Fusion High** for a plan that spans login screens, server routes, and token validation. Fusion routes the prompt to suitable models and can use additional model calls to critique the draft. Ask the Plan agent to identify affected components and verification steps before implementation. Model-assisted critique doesn't establish that authentication is secure, and the additional calls can increase response time and AI credit usage. See [About GitHub Copilot Fusion](https://docs.github.com/copilot/concepts/models/copilot-fusion) for availability and effort-level details.
 
 1. Open the Chat view and select **Plan** from the agent picker.
 
@@ -94,12 +117,20 @@ The Plan agent is designed to help you research and plan a task before writing a
 
     You can choose to implement the plan in the same chat session, or start a background or cloud agent session to work on the implementation autonomously.
 
+    For an authentication change you want to continue from another device, start a **Cloud** session and provide the approved plan, repository, branch, and verification criteria. The connected cloud experience and resumable cloud sandboxes are generally available on paid plans, subject to access policies. You can start the cloud task on GitHub.com or GitHub Mobile and continue the same session in a supported client such as VS Code, Copilot CLI, or the Copilot app. Cloud tasks can also start from Slack or Teams.
+
+    The sandbox executes commands on GitHub-hosted infrastructure, not your computer, and preserves a snapshot when stopped so you can resume the work. Open the existing session to continue; starting another session creates a different task. Local uncommitted files, dependencies, and editor tools aren't automatically transferred. If the repository requires `copilot-setup-steps.yml`, a Windows environment, or self-hosted runners, use an **Actions** environment instead of assuming a cloud sandbox provides that setup.
+
+    VS Code's cloud-sandbox session integration is currently experimental. Where available, enable `chat.agentHost.cloudSandbox.enabled` and select **Cloud** in the **Agents** window. Review changes and test results in the connected session before creating or merging a pull request. See [Run agent sessions in the cloud](https://code.visualstudio.com/docs/agents/run/cloud-sandbox-sessions).
+
+    Cloud sandbox compute and memory costs draw from the same plan-specific, dollar-based included compute allowance as eligible GitHub Actions runner usage. Larger runners can draw from that pool on GitHub Team and GitHub Enterprise Cloud. The allowance resets each billing cycle; additional usage follows the account's rates, budgets, and payment settings. AI credits and snapshot-storage charges are separate. See [Billing for cloud and local sandboxes](https://docs.github.com/billing/concepts/product-billing/cloud-and-local-sandboxes).
+
 ### Use the Agent to generate code
 
 When you use GitHub Copilot in Agent mode, GitHub Copilot acts as an autonomous agent that can take actions on your behalf. You can ask GitHub Copilot to perform specific tasks, and it generates code based on your requests.
 
 > [!IMPORTANT]
-> When you use the Agent mode, GitHub Copilot may make multiple premium requests to complete a single task. Premium requests can be used by user-initiated prompts and follow-up actions GitHub Copilot takes on your behalf. The total premium requests used depends on the complexity of the task, the number of steps involved, and the model selected.
+> Copilot Chat uses GitHub AI Credits based on the model's rates for input, output, and cached tokens. Agent mode can make multiple model calls within one task, so usage includes more than the prompts you enter. Monthly included allowances depend on your plan; Copilot Business and Copilot Enterprise share included credits across the organization or enterprise. Review your usage and spending controls before starting a large coding task. See [usage-based billing for individuals](https://docs.github.com/copilot/concepts/billing-and-usage/individuals/billing) and [usage-based billing for organizations and enterprises](https://docs.github.com/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing).
 
 1. Open the Chat view and select **Agent** from the agent picker.
 
