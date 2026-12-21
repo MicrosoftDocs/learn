@@ -5,7 +5,7 @@ metadata:
   ai_generated_module_assessment: true
   title: Module assessment
   description: Check your knowledge.
-  ms.date: 10/08/2024
+  ms.date: 11/13/2026
   author: juliakm
   ms.author: jukullam
   ms.topic: unit
@@ -74,9 +74,9 @@ quiz:
     - content: "They provide additional CPU and memory resources for running resource-intensive jobs."
       isCorrect: true
       explanation: "Larger runners offer increased CPU and memory, allowing you to run workflows that require more resources than standard runners provide."
-    - content: "GitHub's larger runners are available at no additional cost beyond standard runners."
+    - content: "Larger runners never incur charges, even after included compute usage is exhausted."
       isCorrect: false
-      explanation: "Larger runners incur additional costs based on their usage, unlike standard runners which may be included in your plan."
+      explanation: "Larger-runner costs can draw from the monthly included compute usage for GitHub Team and GitHub Enterprise Cloud. After that shared amount is exhausted, additional usage is billed at the applicable rates."
     - content: "Larger runners come with completely different pre-installed tools compared to standard runners."
       isCorrect: false
       explanation: "These larger runners maintain compatibility with existing workflows by including the same preinstalled tools as standard `ubuntu-latest` runners."

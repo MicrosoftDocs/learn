@@ -3,8 +3,8 @@ uid: learn.github.manage-github-actions-enterprise.manage-leverage-reusable-acti
 title: Managing and leveraging reusable components in GitHub Actions
 metadata:
   title: Managing and leveraging reusable components in GitHub Actions
-  description: Learn how to structure, version, and maintain reusable workflows, custom actions, and scripts across your GitHub Enterprise environment for scalable automation.
-  ms.date: 04/15/2025
+  description: Learn how to structure, version, and maintain reusable workflows, custom actions, and scripts, and pin action dependencies with workflow lockfiles on GitHub Enterprise Cloud.
+  ms.date: 11/13/2026
   author: a-a-ron
   ms.author: aastewar
   ms.topic: unit

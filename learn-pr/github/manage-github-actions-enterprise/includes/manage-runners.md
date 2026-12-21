@@ -4,7 +4,7 @@ In this section, you explore the different tools and strategies available to you
 
 Two types of runners can execute GitHub Actions workflows: GitHub-hosted runners or self-hosted runners.
 
-> [!Note]
+> [!NOTE]
 > GitHub-hosted runners are only available for Enterprise Cloud. If you have an Enterprise Server instance, this section does not apply to you.
 
 GitHub-hosted runners offer a quicker and simpler way to run your workflows, while self-hosted runners are a highly configurable way to run workflows in your own custom environment. For example, if you need to use an IP address allowlist for your organization or a specialized hardware configuration for running your workflows, use a self-hosted runner.
@@ -16,7 +16,9 @@ The following table compares GitHub-hosted runners versus self-hosted runners. U
 | Receive automatic updates for the operating system, preinstalled packages and tools, and the self-hosted runner application. | Receive automatic updates for the self-hosted runner application only. You're responsible for updating the operating system and all other software.             |
 | GitHub managed and maintained.                                                                                        | Can use cloud services or local machines that you already pay for. Also are customizable to your hardware, operating system, software, and security requirements. |
 | Provide a clean instance for every job execution.                                                                            | Don't need to have a clean instance for every job execution.                                                                                                     |
-| Use free minutes on your GitHub plan, with per-minute rates applied after surpassing the free minutes.                       | Are free to use with GitHub Actions, but you're responsible for the cost of maintaining your runner machines.                                                   |
+| Eligible runner costs draw from the GitHub plan's monthly dollar-based included compute usage. After the allowance is exhausted, additional usage is billed at the applicable per-minute runner rates. | Are free to use with GitHub Actions, but you're responsible for the cost of maintaining your runner machines.                                                   |
+
+The included compute usage is shared with other eligible compute usage and resets at the start of each billing cycle. Runner execution is still metered by time; the allowance is expressed in dollars. Standard GitHub-hosted runners in public repositories remain free. Larger runners are billed even in public repositories, but their costs can draw from the included compute usage on GitHub Enterprise Cloud. Additional billable usage is subject to the account's budgets and payment settings. For current plan-specific allowances and rates, see [GitHub Actions billing](https://docs.github.com/billing/concepts/product-billing/github-actions).
 
 ## Manage runners for the enterprise
 
@@ -46,7 +48,7 @@ An **allowed IP list** is a security feature that restricts access to services o
 | Organizations must allow GitHub's published IP ranges, which change periodically.            | Admins can define specific IP addresses that are allowed to access the runners.          |
 | GitHub-hosted runners can be configured via GitHub’s security settings.                      | Self-hosted runners work well with firewalls, VPNs, or cloud security groups.            |
 
-### Configuring IP allowlists for internal applications to interact with GitHub-Hosted Runners
+### Configuring IP allowlists for internal applications to interact with GitHub-hosted runners
 
 To configure IP allowlists for internal applications and systems to interact with GitHub-hosted runners, you can refer to the following official GitHub documentation:
 
@@ -68,7 +70,7 @@ GitHub-hosted runners operate within specific IP address ranges. To ensure your 
 
 If maintaining an IP allowlist for GitHub-hosted runners is challenging due to frequent changes in IP ranges, consider setting up self-hosted runners within your network. This approach allows you to have more control over the runner environment and network configurations. However, using self-hosted runners requires more maintenance and infrastructure management.
 
-:::image type="content" source="../media/github-self-hosted-runners.png" alt-text="Screenshot of an empty runners screen.":::
+:::image type="content" source="../media/github-self-hosted-runners.png" alt-text="Screenshot of an empty runners page in GitHub Actions settings.":::
 
 #### 4. Regularly review and update allowlists
 
@@ -147,11 +149,11 @@ GitHub Actions supports two types of runners:
    - Recommended for **private repositories, enterprise workloads, and performance-intensive tasks**.  
 
 
-#### Choosing between GitHub-hosted and Self-hosted Runners  
+#### Choosing between GitHub-hosted and self-hosted runners
 
 Two types of runners can execute GitHub Actions workflows: GitHub-hosted runners or self-hosted runners.
 
-> [!Note]
+> [!NOTE]
 > GitHub-hosted runners are only available for Enterprise Cloud. If you have an Enterprise Server instance, this section does not apply to you.
 
 GitHub-hosted runners offer a quicker and simpler way to run your workflows, while self-hosted runners are a highly configurable way to run workflows in your own custom environment. For example, if you need to use an IP address allowlist for your organization or a specialized hardware configuration for running your workflows, use a self-hosted runner.
@@ -163,7 +165,7 @@ The following table compares GitHub-hosted runners versus self-hosted runners. U
 | Receive automatic updates for the operating system, preinstalled packages and tools, and the self-hosted runner application. | Receive automatic updates for the self-hosted runner application only. You're responsible for updating the operating system and all other software.             |
 | GitHub managed and maintained.                                                                                        | Can use cloud services or local machines that you already pay for. Also are customizable to your hardware, operating system, software, and security requirements. |
 | Provide a clean instance for every job execution.                                                                            | Don't need to have a clean instance for every job execution.                                                                                                     |
-| Use free minutes on your GitHub plan, with per-minute rates applied after surpassing the free minutes.                       | Are free to use with GitHub Actions, but you're responsible for the cost of maintaining your runner machines.                                                   |
+| Eligible runner costs draw from the GitHub plan's monthly dollar-based included compute usage. After the allowance is exhausted, additional usage is billed at the applicable per-minute runner rates. | Are free to use with GitHub Actions, but you're responsible for the cost of maintaining your runner machines.                                                   |
 
 
 #### Choosing the right operating system for runners
@@ -187,7 +189,7 @@ Example: `windows-latest`, `windows-2022`
 - Supports **Swift, Objective-C, and macOS applications**  
 Example: `macos-latest`, `macos-13`  
 
-#### Best practices for Selecting Runners
+#### Best practices for selecting runners
 
 - Use **GitHub-hosted runners** for general workflows and automation.  
 - Use **self-hosted runners** for **custom environments, large workloads, or security-sensitive applications**.  
@@ -195,7 +197,7 @@ Example: `macos-latest`, `macos-13`
 - Use **Windows or macOS runners** only when required for compatibility.  
 - **Regularly update and monitor self-hosted runners** to prevent security risks.  
 
-### Contrast GitHub-hosted and self-Hosted runners  
+### Contrast GitHub-hosted and self-hosted runners
 
 GitHub Actions supports two types of runners for executing workflows:  
 
@@ -204,7 +206,7 @@ GitHub Actions supports two types of runners for executing workflows:
 
 This section highlights the key differences between GitHub-hosted and self-hosted runners.
 
-#### Comparison: GitHub-hosted vs. Self-hosted runners
+#### Comparison: GitHub-hosted vs. self-hosted runners
 
 | Feature | GitHub-hosted runner | Self-hosted runner |
 |---------|----------------------|--------------------|
@@ -232,7 +234,7 @@ This section highlights the key differences between GitHub-hosted and self-hoste
 
 ##### 3. Performance & cost considerations
 
-- GitHub-hosted runners **provide a standard environment** but have **usage limits** (for example, free minutes per month for private repositories).  
+- GitHub-hosted runners **provide a standard environment**. Eligible costs in private repositories draw from the plan's **included compute usage**, with additional usage billed at the applicable per-minute rates after the allowance is exhausted.
 - Self-hosted runners **allow better performance tuning** (for example, running on high-end servers) but require **infrastructure and maintenance costs**.  
 
 ##### 4. Networking & access
@@ -246,11 +248,10 @@ This section highlights the key differences between GitHub-hosted and self-hoste
 
 - You need a **quick and easy setup** without infrastructure management.  
 - Your workflow **doesn’t require custom dependencies** beyond the preinstalled tools.  
-- You're working on an **open-source or public repository** with **free hosted runner minutes**.  
+- You're working on a **public repository** where **standard GitHub-hosted runners are free**.
 
 **Use Self-hosted runners if:**  
 
 - Your workflow requires **specific dependencies, configurations, or persistent states**.  
 - You need to **access private network resources** (for example, on-premises databases, internal services).  
 - You require **higher performance machines** for **large-scale CI/CD pipelines**.  
-

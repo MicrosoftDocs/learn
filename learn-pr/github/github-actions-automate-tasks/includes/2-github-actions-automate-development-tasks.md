@@ -35,7 +35,7 @@ The challenge is to do these tasks reliably, consistently, and in a sustainable 
 
 GitHub Actions are scripts that adhere to a yml data format. Each repository has an **Actions** tab that provides a quick and easy way to get started with setting up your first script. If you see a workflow that you think might be a great starting point, just select the **Configure** button to add the script and begin editing the source yml.
 
-:::image type="content" source="../media/github-actions-automate-development-tasks-01.png" alt-text="Screenshot of the *Actions tab* in GitHub Actions displaying a simple workflow and a button to set up this workflow.":::
+:::image type="content" source="../media/github-actions-automate-development-tasks-01.png" alt-text="Screenshot of the Actions tab in GitHub Actions displaying a simple workflow and a button to set up this workflow.":::
 
 However, beyond those GitHub Actions featured on the Actions tab, you can:
 
@@ -261,7 +261,9 @@ To control access to larger runners, you can configure repository or organizatio
 
 #### Cost management
 
-Larger runners incur extra costs based on their usage. To manage costs, consider the following suggestions:
+Larger runners are billed based on usage, including in public repositories. For billing accounts on GitHub Team and GitHub Enterprise Cloud, larger-runner costs can draw from the plan's monthly included compute usage. GitHub Team includes 18 USD per month, and GitHub Enterprise Cloud includes 300 USD per month. This included amount is shared with other eligible compute usage and resets at the start of each billing cycle. After the included amount is exhausted, additional larger-runner usage is billed at the applicable rates. For current plan-specific included usage amounts, see [Included compute usage and storage](https://docs.github.com/billing/concepts/product-billing/github-actions#included-compute-usage-and-storage).
+
+To manage costs, consider the following suggestions:
 
 - Use larger runners only for workflows that require high resources.
 - Reduce runtime by optimizing workflows.

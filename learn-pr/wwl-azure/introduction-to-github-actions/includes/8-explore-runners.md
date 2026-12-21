@@ -88,9 +88,11 @@ Unlike self-hosted runners, GitHub-hosted ones are set up automatically as part 
 
 GitHub manages updates and maintenance of GitHub-hosted runners, ensuring that they remain up-to-date with the latest software versions and security patches. The software tools included in the runners are updated weekly. Runner activities are monitoring and logged, facilitating tracking workflow executions and troubleshooting.
 
-### Licensing and Cost
+### Licensing and cost
 
-GitHub-hosted runners are included in the pricing for GitHub Actions, with usage-based billing for workflow minutes beyond the free tier. Users benefit from the automated and cost-efficient scaling, as GitHub automatically provisions and deallocates runners based on demand.
+GitHub plans include a monthly dollar-based compute allowance, called included compute usage, rather than a fixed allocation of workflow minutes. Runner execution is still metered by time; the included allowance is expressed in dollars. GitHub calculates eligible runner costs at the applicable rates and deducts them from this allowance. The allowance is shared with other eligible compute usage and resets at the start of each billing cycle. Standard GitHub-hosted runners in public repositories remain free and don't consume the allowance. Larger runners are billed even in public repositories, but their costs can draw from the included compute usage for GitHub Team and GitHub Enterprise Cloud.
+
+After the included amount is exhausted, additional usage follows the account's existing runner rates, budgets, and payment settings. A budget configured to stop usage can block further billable runs when its limit is reached. Additional billable usage is blocked after the allowance is exhausted if the account's payment settings don't permit paid usage. For plan-specific allowances and billing details, see [GitHub Actions billing](https://docs.github.com/billing/concepts/product-billing/github-actions).
 
 ## Self-hosted runners
 
@@ -133,8 +135,8 @@ Setting up a self-hosted runner involves these key steps:
 
 **Network requirements:**
 
-- Outbound HTTPS (443) access to GitHub.com
-- Outbound HTTPS (443) access to objects.githubusercontent.com
+- Outbound HTTPS (443) access to `github.com`
+- Outbound HTTPS (443) access to `objects.githubusercontent.com`
 - No inbound connections required
 
 ### Runner scopes and management
@@ -172,7 +174,7 @@ As the runner owner, you're responsible for:
 
 ### Cost considerations
 
-While self-hosted runners don't incur GitHub Actions minutes charges, consider these costs:
+While self-hosted runners don't incur GitHub Actions compute charges, consider these costs:
 
 - **Infrastructure**: Servers, cloud instances, or container orchestration
 - **Maintenance**: Time spent on updates, monitoring, and troubleshooting
