@@ -4,7 +4,7 @@ title: Transform data with T-SQL queries
 metadata:
   title: Transform Data with T-SQL Queries
   description: "Use T-SQL queries to filter, join, aggregate, and reshape data in a Microsoft Fabric warehouse."
-  ms.date: 04/02/2026
+  ms.date: 11/05/2026
   author: angierudduck
   ms.author: anrudduc
   ms.topic: unit

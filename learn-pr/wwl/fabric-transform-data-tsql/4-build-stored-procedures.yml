@@ -4,7 +4,7 @@ title: Build stored procedures
 metadata:
   title: Build Stored Procedures
   description: "Build stored procedures for repeatable and parameterized data processing in a Microsoft Fabric warehouse."
-  ms.date: 04/02/2026
+  ms.date: 11/05/2026
   author: angierudduck
   ms.author: anrudduc
   ms.topic: unit

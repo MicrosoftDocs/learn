@@ -1,15 +1,16 @@
-T-SQL is available in both Fabric warehouses and lakehouses. A warehouse provides full read-write T-SQL support — you can use `SELECT`, `INSERT`, `UPDATE`, `DELETE`, and `CREATE TABLE AS SELECT` (CTAS) statements to shape data directly. A lakehouse also exposes its Delta tables through a SQL analytics endpoint, which supports T-SQL for querying and analysis but is read-only. This module focuses on transforming data in a warehouse, where the read-write capability lets you build transformation logic that persists results.
+Before you transform warehouse data for analysis, you need to understand the source records and decide which changes the reports require. T-SQL queries let you inspect the data, perform transformations, and check the results.
 
 ## Query data in the warehouse
 
-You can run T-SQL queries in a Fabric warehouse by using the **SQL query editor** within the warehouse explorer. To open it, select **New SQL query** from the ribbon. The editor supports IntelliSense, syntax highlighting, and multiple query tabs, so you can write and iterate on complex queries without leaving the browser.
+A Fabric warehouse provides a SQL endpoint that lets you connect to its data and run T-SQL queries. You can explore the source records before deciding how to transform them. These queries help you understand what each row represents, which columns connect related tables, and whether values need cleaning or conversion.
 
-You can also connect to the warehouse from external tools like SQL Server Management Studio (SSMS) or Visual Studio Code with the MSSQL extension through the T-SQL connection string. This flexibility lets your team use whichever tool they're most comfortable with.
+The **SQL query editor** lets you write and run T-SQL queries in the Fabric portal and inspect the results. You can access it through **New SQL query** in the warehouse ribbon. The editor supports IntelliSense, syntax highlighting, and multiple query tabs.
 
-For users who prefer a no-code experience, the **Visual Query Editor** provides a drag-and-drop interface. You drag tables from the **Explorer** pane onto a canvas, then apply Power Query operations like merges, filters, and aggregations visually. The editor generates T-SQL behind the scenes, and you can switch to **View SQL** at any time to see the resulting query. You can also save the output as a new view or table directly from the visual editor.
+You can also connect to the warehouse's SQL endpoint from SQL Server Management Studio (SSMS) or Visual Studio Code with the MSSQL extension. These connections use the warehouse's **SQL connection string** and Microsoft Entra ID authentication. Specifying the warehouse as the target database ensures that queries run against the intended warehouse rather than the `master` database.
 
-> [!TIP]
-> The Visual Query Editor is a good option for quick data exploration or when building simple joins. For complex transformations that involve window functions, CTEs, or conditional logic, use the SQL query editor.
+For visual exploration, the **Visual query editor** lets you drag tables from the **Explorer** onto a canvas and build queries without writing SQL. The **View query** option shows the generated T-SQL, so you can see how the visual operations translate into a query.
+
+Once you understand the source records, you can decide which rows and columns the analytical results need. The SQL query editor provides a place to develop and test the filtering and shaping logic.
 
 ## Filter and shape data
 
@@ -40,7 +41,7 @@ SELECT
 FROM staging.orders;
 ```
 
-Commonly, you need to decide how to handle null values before the data moves to analytical tables. Use `ISNULL` to replace a null with a default, or `COALESCE` to pick the first non-null value from a list of columns:
+Null values can require different treatment depending on what they mean in the source data. `ISNULL` replaces a null with a specified value, while `COALESCE` returns the first non-null value from a list of expressions:
 
 ```sql
 SELECT
@@ -57,6 +58,8 @@ SELECT
     CONVERT(DECIMAL(10,2), amount_text) AS amount
 FROM staging.raw_orders;
 ```
+
+Conversions such as `CAST` fail when source text isn't a valid value of the target type. Queries that identify invalid dates and amounts can reveal records that would prevent a load from completing. Likewise, replacing a missing discount with zero applies a business rule: it's appropriate when a missing discount means no discount, but not when the value is unknown.
 
 These patterns form the building blocks for more complex transformations. Each query shapes the data one step closer to its final analytical form.
 
@@ -77,7 +80,11 @@ INNER JOIN staging.customers AS c
     ON o.customer_id = c.customer_id;
 ```
 
-To summarize data by groups, combine `GROUP BY` with aggregate functions. This pattern is the foundation of most analytical queries, which turns detailed transactions into summary metrics:
+An inner join excludes orders whose customer key has no match, which can understate sales totals. Unmatched orders might need correction or an explicit unknown-customer treatment, depending on the reporting requirement. Duplicate customer matches cause the opposite problem: they multiply order rows and inflate totals. Comparing join matches helps you determine whether the result preserves the intended sales records.
+
+You can combine `GROUP BY` with aggregate functions to summarize data by groups. The following query calculates completed order counts and sales totals by customer region and calendar year. Each row in `staging.orders` represents an order for one product, and `amount` holds `quantity * unit_price` before discounts. Each customer ID matches one row in `staging.customers`.
+
+The row grain, meaning what one row represents, determines what you count and sum:
 
 ```sql
 SELECT
@@ -88,19 +95,25 @@ SELECT
 FROM staging.orders AS o
 INNER JOIN staging.customers AS c
     ON o.customer_id = c.customer_id
+WHERE o.status = 'Completed'
 GROUP BY c.region, YEAR(o.order_date);
 ```
 
-Use the `HAVING` clause to filter aggregated results. Unlike `WHERE` (which filters individual rows before grouping), `HAVING` filters groups after aggregation. This distinction matters when you want to find groups that meet a threshold:
+If the source contains order lines instead, `COUNT(*)` counts lines, not orders. Understanding the source grain helps you choose a calculation and metric name that describe the result accurately.
+
+The `HAVING` clause filters aggregated results. Unlike `WHERE` (which filters individual rows before grouping), `HAVING` filters groups after aggregation. This distinction matters when you want to find groups that meet a threshold:
 
 ```sql
 SELECT
-    region,
-    YEAR(order_date) AS order_year,
-    SUM(amount) AS total_sales
-FROM staging.orders
-GROUP BY region, YEAR(order_date)
-HAVING SUM(amount) > 50000;
+    c.region,
+    YEAR(o.order_date) AS order_year,
+    SUM(o.amount) AS total_sales
+FROM staging.orders AS o
+INNER JOIN staging.customers AS c
+    ON o.customer_id = c.customer_id
+WHERE o.status = 'Completed'
+GROUP BY c.region, YEAR(o.order_date)
+HAVING SUM(o.amount) > 50000;
 ```
 
 ## Apply window functions
@@ -114,20 +127,24 @@ SELECT
     amount,
     ROW_NUMBER() OVER (
         PARTITION BY customer_id
-        ORDER BY order_date
+        ORDER BY order_date, order_id
     ) AS order_sequence,
     SUM(amount) OVER (
         PARTITION BY customer_id
-        ORDER BY order_date
+        ORDER BY order_date, order_id
+        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
     ) AS running_total,
     LAG(amount) OVER (
         PARTITION BY customer_id
-        ORDER BY order_date
+        ORDER BY order_date, order_id
     ) AS previous_order_amount
-FROM staging.orders;
+FROM staging.orders
+WHERE status = 'Completed';
 ```
 
-In this query, `ROW_NUMBER` assigns a sequential number within each customer's orders, which is useful for identifying the first or most recent order. `SUM ... OVER` computes a cumulative running total of sales amount per customer. `LAG` retrieves the previous row's value within the partition, enabling period-over-period change calculations without self-joins.
+In this query, `ROW_NUMBER` assigns a sequential number within each customer's orders, which is useful for identifying the first or most recent order. `SUM ... OVER` computes a cumulative running total of sales amount per customer. `LAG` retrieves the previous order's amount within that customer's partition.
+
+The example assumes `order_id` uniquely identifies an order. Adding it to the ordering makes results repeatable when two orders share a date. The explicit `ROWS` frame adds one ordered row at a time; it avoids treating all orders with the same date as one peer group in the running total. Ordering columns that identify a stable sequence make row-by-row calculations consistent across query runs.
 
 Other useful window functions include `RANK` (which handles ties differently from `ROW_NUMBER`), `DENSE_RANK`, and `LEAD` (which looks forward instead of backward).
 
@@ -142,21 +159,28 @@ WITH monthly_totals AS (
         MONTH(order_date) AS mo,
         SUM(amount) AS monthly_total
     FROM staging.orders
+    WHERE status = 'Completed'
     GROUP BY YEAR(order_date), MONTH(order_date)
 )
 SELECT
     yr,
     mo,
     monthly_total,
-    SUM(monthly_total) OVER (ORDER BY yr, mo) AS ytd_total
+    SUM(monthly_total) OVER (
+        PARTITION BY yr
+        ORDER BY mo
+        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+    ) AS ytd_total
 FROM monthly_totals;
 ```
 
-First, the CTE aggregates orders into monthly totals and then calculates a year-to-date running total. CTEs make your queries easier to debug and maintain, especially when a transformation involves multiple logical steps. You can chain multiple CTEs together by separating them with commas, building up the transformation layer by layer.
+First, the CTE aggregates orders into monthly totals and then the outer query calculates a year-to-date running total. `PARTITION BY yr` resets the total for each calendar year. For example, if December sales are 100 and the following January's sales are 20, January's YTD is 20, not 120. Without the year partition, the calculation carries the previous year's sales forward.
+
+CTEs make your queries easier to debug and maintain, especially when a transformation involves multiple logical steps. You can chain multiple CTEs together by separating them with commas, building up the transformation layer by layer. This example uses calendar years; a fiscal-year total needs the corresponding fiscal-year and period definitions.
 
 ## Persist results with CREATE TABLE AS SELECT
 
-When you have a transformation query that produces results you want to store, use `CREATE TABLE AS SELECT` (CTAS) to create a new table and populate it in a single statement:
+You can use `CREATE TABLE AS SELECT` (CTAS) when you want to store a transformation query's results in a new table. CTAS creates the table and populates it in a single statement:
 
 ```sql
 CREATE TABLE gold.regional_sales_summary
@@ -170,9 +194,12 @@ SELECT
 FROM staging.orders AS o
 INNER JOIN staging.customers AS c
     ON o.customer_id = c.customer_id
+WHERE o.status = 'Completed'
 GROUP BY c.region, YEAR(o.order_date), MONTH(o.order_date);
 ```
 
-CTAS is useful for one-time materializations. For example, creating a summary table during an initial data load. For recurring transformations, stored procedures (covered in a later unit) provide a better mechanism because they can be parameterized and scheduled.
+CTAS creates a new table containing the query results. It doesn't refresh an existing table, so rerunning this statement with the same table name fails while that table exists. This makes CTAS useful for an initial stored result. For recurring processing, a stored procedure can accept parameters and apply changes to an existing table. A pipeline can call that procedure on a schedule.
 
-You now have the core query techniques for transforming data in a Fabric warehouse. Next, you see how to make these queries reusable by saving them as views.
+Your query now defines how source records become analytical results. Comparing its row counts, totals, and date boundaries with the business requirement helps you judge whether the logic is ready to share as a reusable view.
+
+*If a join increases your sales total, which key and row-grain checks help you decide whether the increase is valid?*
