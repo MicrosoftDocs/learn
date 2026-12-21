@@ -10,20 +10,20 @@ The current functionality and availability of the two types of review is summari
 | Feature                        | Review selection                                                                 | Review changes                                                                                                                                         |
 |---------------------------------|---------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Available in**                | Visual Studio Code                                                              | Visual Studio Code and the GitHub website                                                                                                              |
-| **Premium/standard feature**    | Standard feature available to all GitHub Copilot subscribers                           | Premium feature. Available with the GitHub Copilot Pro, GitHub Copilot Pro+, GitHub Copilot Business, and GitHub Copilot Enterprise plans. Per-person monthly quota applies.       |
+| **Availability**                | Available through Copilot Chat, subject to your plan's usage limits               | Requires access to Copilot code review, depending on your plan and applicable organization policies                                                      |
 | **Description**                 | Initial review of a highlighted section of code with feedback and suggestions   | Deeper review of all changes                                                                                                                           |
 | **Language support**            | All                                                                             | C, C#, C++, Go, Java, JavaScript, Kotlin, Markdown, Python, Ruby, Swift, TypeScript.                   |
 | **Custom coding guidelines support** | No              | Yes                |
 
-## Code review monthly quota
+## Code review usage and billing
 
-The review changes type of GitHub Copilot code review is a premium feature with a per-person monthly quota. The quota is currently active.
+Copilot code review consumes GitHub AI Credits when it reviews a pull request or code in your IDE. Usage depends on the model and the input, output, and cached tokens processed, rather than a fixed charge per review. Agentic capabilities, such as gathering project context, also use GitHub Actions runners. Runner costs are separate from AI credits and follow GitHub Actions billing rules.
 
-When you assign GitHub Copilot as a reviewer for a pull request, one premium request is deducted from your monthly quota each time GitHub Copilot posts comments to the pull request.
+By default, automatic review usage is attributed to the pull request author. If another user manually requests a review, usage is attributed to that user. For pull requests authored by Copilot cloud agent, usage is attributed first to the human co-author; if that person can't be billed, the organization is billed. For pull requests authored by other bots, or reviews requested by a bot, the organization is billed directly.
 
-If a repository is configured to automatically request a code review from GitHub Copilot for all new pull requests, the premium request usage is applied to the quota of the pull request author. If a pull request is created by GitHub Actions or by a bot, the usage will apply to the user who triggered the workflow (if identifiable), or to a designated billing owner.
+For members with paid Copilot licenses, an organization or enterprise administrator can choose to bill the organization instead of the member's entitlement. This requires the **AI credits paid usage** policy. Administrators can also enable code review on GitHub.com for members without a plan that includes code review; their usage is billed directly to the organization or enterprise as paid additional usage. This access doesn't extend to IDE reviews.
 
-When you reach your monthly quota you will not be able to get a code review from GitHub Copilot until your quota resets - unless you upgrade your GitHub Copilot plan or enable more premium requests.
+Included allowances and spending controls depend on the plan and billing source. Copilot Business and Copilot Enterprise pool their included credits across the organization or enterprise. Additional usage depends on the applicable policies and budgets, and enforced limits can block further reviews. For current access, attribution, and billing details, see [GitHub Copilot code review](https://docs.github.com/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#code-review-usage-and-billing).
 
 > [!WARNING]
 > GitHub Copilot isn't guaranteed to spot all problems or issues in a pull request, and sometimes it makes mistakes. Always validate GitHub Copilot's feedback carefully, and supplement GitHub Copilot's feedback with a human review.
@@ -68,6 +68,34 @@ The **GitHub Copilot Code Review** feature provides a way to review all staged o
 1. If GitHub Copilot has any comments, they will be shown inline in your file(s), and in the Problems tab.
 
     Where possible, Copilot's feedback includes suggested code changes. Use **Apply and Go To Next** to accept a suggestion, or **Discard and Go to Next** to reject it. Applied changes aren't automatically committed.
+
+### Review a refactoring pull request before merging
+
+An editor review helps you inspect local changes, but it doesn't submit a pull request approval. After you push a refactoring branch and open a pull request on GitHub.com, you can request Copilot's review before merging. Copilot pull request approvals are generally available with Copilot Pro, Pro+, Max, Business, and Enterprise.
+
+1. In the pull request's **Reviewers** section, request a review from **Copilot**.
+2. Read the detailed comments and the approval assessment in the overview comment. The assessment indicates whether Copilot considers the pull request ready to approve, but the assessment alone doesn't satisfy required approvals.
+3. Check whether Copilot submitted an **Approve** review. Approvals are off by default. When administrators enable them, Copilot can submit an approving review that counts toward the repository's required-approval rule. Enterprise and organization policies govern availability, and repository administrators can restrict the file paths Copilot can approve.
+4. If you push new commits to address feedback, Copilot's existing approval is dismissed. Request a new review unless automatic review of new pushes is configured.
+
+For the LINQ refactoring in this module, still compare behavior before and after the change and check the regression test results. A Copilot approval doesn't establish that the refactoring preserves behavior, bypass required status checks, or merge the pull request. Follow your team's human-review requirements as well. See [Pull request approvals from Copilot](https://docs.github.com/copilot/how-tos/use-copilot-agents/use-code-review#pull-request-approvals-from-copilot).
+
+### Improve a recurring review from its outcomes
+
+If your team repeatedly checks the same refactoring constraints, an optional **Copilot Automation** can run a custom review prompt when a pull request is opened or marked ready for review. This is a configured cloud-agent task, not the built-in Copilot code review or its approval setting. Automations require an eligible private or internal repository, a supported paid plan, write access, and cloud-agent and Automations policies that permit them.
+
+For the LINQ example, scope the prompt to changes in the repository classes and ask it to report possible behavior changes with code references. Select tools for inspecting the pull request and posting comments, not merging it. The expanded GitHub tool set also supports updating comments, so the task can refine existing feedback rather than always posting a new comment.
+
+To improve this reviewer, use **Create with agent** to ask Copilot for a self-improving group:
+
+- A review automation examines matching pull requests and records its findings.
+- A weekly evaluator examines whether developers accepted or addressed that feedback and proposes refinements.
+
+If this reviewer is a team workflow, choose **Shared** for the reviewer and evaluator when that type is available. Repository contributors with write access can then maintain the prompts and tools together, rather than depending on the creator's personal automation. GitHub actions taken by these automations use Copilot's identity, and AI credits are billed to the repository owner. Organization-owned shared runs require the **Allow use of Copilot cloud agent billed to the organization** policy.
+
+For example, recurring rejection of comments about an intentional ordering behavior could prompt a proposal to clarify the review instructions. Accepted comments are useful signals, not proof that all other changes are correct.
+
+GitHub notifies you when an automation proposes changes to a prompt, tool selection, or trigger. Inspect and accept or dismiss the proposal before it's applied—especially a request for broader write tools or more frequent runs. Set AI credit limits for both the reviewer and evaluator; the evaluator also consumes usage. See [Copilot Automations: proposed improvements](https://docs.github.com/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations#proposed-improvements).
 
 ## Customize code review with coding guidelines
 
