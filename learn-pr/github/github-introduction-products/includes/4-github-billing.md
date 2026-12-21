@@ -45,10 +45,14 @@ AI-credit allowances, supported features, and pricing can change over time. For 
 
 GitHub Actions enable automation of workflows directly within repositories. Its pricing model varies based on repository visibility and account type:
 
-* **Public repositories** – GitHub Actions usage is **free** for public repositories, providing unlimited minutes on GitHub-hosted runners.
-* **Private repositories** – Each account receives some free minutes and storage for GitHub-hosted runners, depending on the account's plan. For example, GitHub Free for personal accounts includes 2,000 CI/CD minutes per month. Spending limits manage usage beyond the included amounts.
+* **Public repositories** – Standard GitHub-hosted runners are free.
+* **Private and internal repositories** – Eligible runner usage can draw from the plan's included GitHub Actions compute usage.
+* **Cloud sandboxes** – Compute and memory usage can draw from the same amount.
 
-It's important to monitor usage to avoid unexpected costs, especially for private repositories with high activity.
+> [!NOTE]
+> For current allowances and rates, see [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) and [cloud sandbox billing](https://docs.github.com/en/billing/concepts/product-billing/cloud-and-local-sandboxes).
+
+Monitor usage and use spending limits to manage costs beyond the included amounts.
 
 ## Pricing and support options for organizations
 
@@ -59,7 +63,7 @@ GitHub offers various plans tailored to organizational needs, each with distinct
 
   * Unlimited public/private repositories
   * Community support
-  * 2,000 CI/CD minutes per month
+  * Included GitHub Actions compute usage
 * **GitHub Team**
   **Features**:
 

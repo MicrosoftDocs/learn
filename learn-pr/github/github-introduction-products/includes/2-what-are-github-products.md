@@ -45,6 +45,8 @@ There are several free GitHub products, in addition to the paid ones:
 - GitHub Team
 - GitHub Enterprise
 
+The usage amounts that each plan includes can change. For current amounts, see [Product usage included with each plan](https://docs.github.com/en/billing/reference/product-usage-included).
+
 ### GitHub Free
 
 GitHub Free provides the basics for individuals and organizations. Anyone can sign up for the free version of GitHub.
@@ -62,7 +64,7 @@ With GitHub Free, a personal account includes:
 - 120 GitHub Codespaces core hours per month
 - 15-GB GitHub Codespaces storage per month
 - GitHub Actions:
-  - 2,000 minutes per month
+  - Included compute usage
   - Deployment protection rules for public repositories
 
 #### GitHub Free for organizations
@@ -80,7 +82,7 @@ GitHub Pro is similar to GitHub Free but comes with upgraded features. The plan 
 GitHub Pro accounts include all of the features of a GitHub Free account, plus the following advanced features:
 
 - GitHub Support via email
-- 3,000 GitHub Actions minutes per month
+- More included GitHub Actions compute usage than GitHub Free
 - 2-GB GitHub Packages storage
 - 180 GitHub Codespaces core hours per month
 - 20-GB GitHub Codespaces storage per month
@@ -96,12 +98,12 @@ GitHub Pro accounts include all of the features of a GitHub Free account, plus t
 
 ### GitHub Team
 
-GitHub Team is designed for organizations that need enhanced collaboration, security, and workflow management features beyond what’s available in GitHub Free for organizations. While it includes more generous usage limits (like additional GitHub Actions minutes and Packages storage), the real value lies in the advanced features that support teams working together efficiently and securely.
+GitHub Team is designed for organizations that need enhanced collaboration, security, and workflow management features beyond what’s available in GitHub Free for organizations. While it includes more generous usage limits, the real value lies in the advanced features that support teams working together efficiently and securely.
 
 Let's go over the extra features in GitHub Team that help with team collaboration:
 
 - GitHub Support via email
-- 3,000 GitHub Actions minutes per month
+- More included GitHub Actions compute usage than GitHub Free
 - 2-GB GitHub Packages storage
 - Advanced tools and insights in private repositories:
   - Required pull request reviewers
@@ -139,11 +141,9 @@ There are two different GitHub Enterprise options:
 
 The significant difference between GitHub Enterprise Server (GHES) and GitHub Enterprise Cloud is that GHES is a self-hosted solution that allows organizations to have full control over their infrastructure.
 
-The other difference between GHES and GitHub Enterprise Cloud is that GitHub Enterprise Cloud includes a dramatic increase in both GitHub Actions minutes and GitHub Packages storage.
-
 Here are the extra features of GitHub Enterprise Cloud:
 
-- 50,000 GitHub Actions minutes per month
+- More included GitHub Actions compute usage than GitHub Team
 - 50-GB GitHub Packages storage
 - A service level agreement for 99.9% monthly uptime
 - Option to centrally manage policy and billing for multiple GitHub.com organizations with an enterprise account
