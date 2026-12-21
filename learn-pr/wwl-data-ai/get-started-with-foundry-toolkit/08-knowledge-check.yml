@@ -1,0 +1,47 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.get-started-with-foundry-toolkit.knowledge-check
+title: Knowledge check
+metadata:
+  title: Knowledge check
+  description: Check your understanding of prompt-agent development with Foundry Toolkit.
+  ms.date: 12/15/2026
+  author: graememalcolm
+  ms.author: gmalc
+  ms.topic: unit
+durationInMinutes: 3
+content: |
+quiz:
+  questions:
+    - content: "You want to test a model's responses in Foundry Toolkit before creating an agent or writing application code. What should you do?"
+      choices:
+        - content: "Deploy a model and write code to submit a prompt to it"
+          isCorrect: false
+          explanation: "Incorrect. You don't need to write code to test a model in Foundry Toolkit; you can use the model chat playground instead."
+        - content: "Select your project in My Resources, deploy a model from the model catalog, and open it in the model chat playground"
+          isCorrect: true
+          explanation: "Correct. Foundry Toolkit lets you deploy a model to the selected project and test prompts interactively in the model chat playground before building an agent or application."
+        - content: "Select your project in My Resources and deploy a model to automatically create a configured prompt agent"
+          isCorrect: false
+          explanation: "Incorrect. A model deployment and a saved agent are separate resources. Deploying a model doesn't create an agent."
+    - content: "You're using Foundry Toolkit's Agent Builder to limit an agent to questions about expense claims. How should you configure and test this behavior?"
+      choices:
+        - content: "Edit Instructions, save the configuration, and test in-scope and unrelated questions in a fresh conversation"
+          isCorrect: true
+          explanation: "Correct. The Instructions field defines the agent's role, scope, and response guidelines. Save changes and use a fresh conversation to test behavior without earlier messages influencing the results."
+        - content: "Enter the scope in a model chat playground message and expect it to apply automatically to the saved agent"
+          isCorrect: false
+          explanation: "Incorrect. A message in the model chat playground doesn't configure the saved agent. Set the agent's scope in Agent Builder's Instructions field."
+        - content: "Change the model deployment in Agent Builder and leave Instructions empty"
+          isCorrect: false
+          explanation: "Incorrect. Selecting a model deployment determines which model generates responses; it doesn't define the agent's topic restrictions."
+    - content: "You've created a knowledge index from an expenses FAQ document. In Foundry Toolkit's Agent Builder, how should you enable your agent to look up expense-related information in that document?"
+      choices:
+        - content: "Add Web search in the Tool section to retrieve the document from your project's knowledge index"
+          isCorrect: false
+          explanation: "Incorrect. Web search retrieves information from the web. Use File search to retrieve passages from your knowledge index."
+        - content: "Add Code interpreter in the Tool section to automatically search all project documents"
+          isCorrect: false
+          explanation: "Incorrect. Code interpreter executes Python code for tasks such as calculations and charts; it doesn't automatically search your project's knowledge sources."
+        - content: "Add File search in the Tool section, attach the existing index, save, and test an expense-related lookup"
+          isCorrect: true
+          explanation: "Correct. File search connects the agent to the knowledge index. After saving, test a lookup and inspect the tool activity and final answer to verify that the agent retrieves and uses the relevant information."

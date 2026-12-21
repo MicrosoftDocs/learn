@@ -10,9 +10,9 @@ In this unit, you'll learn:
 
 ## How to use GitHub MCP Server with Copilot Chat
 
-1. Open Copilot Chat in Visual Studio Code and switch to Agent mode to activate the MCP Server tools.
+1. Open Copilot Chat in Visual Studio Code. Chat runs in agent mode by default, so the MCP Server tools are available. Use the **Agent mode** dropdown to choose how the agent works: **Interactive**, **Plan**, or **Autopilot**.
 
-1. Click on Select tools to view all the available MCP Server functionalities.
+1. Select **Configure Tools** to view all the available MCP Server tools.
 
 1. You can now try creating a new issue, summarizing a repository, or getting insights into your work using natural language prompts.
 
@@ -34,7 +34,7 @@ Agentic capabilities give Copilot the ability to:
 
 In other words, agent mode allows Copilot to handle tasks in a way that feels more autonomous, almost like having a teammate who understands the bigger picture rather than just following individual instructions.
 
-### How MCP makes Agent mode stronger
+### How MCP makes agent mode stronger
 
 On its own, agent mode is powerful. But when you add MCP servers, you give Copilot the ability to reach beyond the immediate coding environment. Through MCP, Copilot can:
 
@@ -44,7 +44,7 @@ On its own, agent mode is powerful. But when you add MCP servers, you give Copil
 
 This means Copilot isn't just reacting to a single prompt. Instead, it's working in a cycle: exploring, adapting, and refining until it produces the outcome you want.
 
-### Benefits of combining MCP with Agent Mode
+### Benefits of combining MCP with agent mode
 
 When you bring these two capabilities together, you unlock key advantages:
 

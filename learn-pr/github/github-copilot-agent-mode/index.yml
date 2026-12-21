@@ -19,10 +19,10 @@ metadata:
   gs-solution.area: "Cloud & AI Platforms"
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/github/github-copilot-agent-mode/index.yml
   title: Building Applications with GitHub Copilot Agent Mode
-  description: GitHub Copilot Agent Mode is an AI-powered coding assistant that works on its own to analyze your entire project, handle tricky coding tasks, improve solutions over time, and help make your software development process faster and more collaborative.
-  author: a-a-ron
-  ms.author: aastewar
-  ms.date: 03/17/2025
+  description: Learn how GitHub Copilot Agent Mode can use available workspace context and tools to help with multi-step development tasks, and why you should review its changes.
+  author: v-antonyvieira
+  ms.author: v-antvieira
+  ms.date: 11/27/2026
   ms.update-cycle: 180-days
   ms.service: github-copilot
   ms.topic: module
@@ -41,7 +41,6 @@ abstract: |
     - Develop new features
 prerequisites: |
   - A GitHub account and a fundamental understanding of GitHub Copilot
-  - Include any concepts or skills that help learners succeed
 iconUrl: /learn/achievements/generic-badge.svg
 levels:
 - intermediate

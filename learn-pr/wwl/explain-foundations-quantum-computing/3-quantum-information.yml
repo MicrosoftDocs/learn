@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.quantum.explain-foundations-quantum-computing.bits-and-qubits
+title: Compare bits and qubits
+metadata:
+  title: Compare bits and qubits
+  description: Compare bits and qubits, follow preparation and gates, and explain what measurement reveals.
+  author: GraemeMalcolm
+  ms.author: gmalc
+  ms.date: 11/01/2026
+  ms.topic: unit
+  ai-usage: ai-assisted
+  zone_pivot_groups: video-or-text
+durationInMinutes: 4
+content: |
+  [!include[](includes/3-quantum-information.md)]

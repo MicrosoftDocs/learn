@@ -14,7 +14,7 @@ This unit covers:
 Install via **Homebrew** on macOS and Linux:
 
 ```bash
-brew install copilot-cli
+brew install --cask copilot-cli
 ```
 
 Or use the **official install script**:
@@ -29,17 +29,21 @@ Launch Copilot CLI in **interactive mode**:
 copilot
 ```
 
-It displays see a welcome banner and a prompt:
+Copilot CLI displays a welcome banner and a prompt:
 
-:::image type="content" source="../media/copilot-cli-banner.png" alt-text="Screenshot of Copilot interactive mode banner.":::
+:::image type="content" source="../media/copilot-cli-banner.png" alt-text="Screenshot of Copilot CLI interactive mode after launch, with the welcome banner and the prompt.":::
 
-On first launch, Copilot asks whether you trust the files in the current folder. Copilot may read, modify, or execute files in this directory during the session, so only proceed in locations you trust. 
+On first launch, Copilot asks whether you trust the files in the current folder. Copilot may read, modify, or execute files in this directory during the session, so only proceed in locations you trust. Choose one of the options:
 
-:::image type="content" source="../media/copilot-cli-trust-files.png" alt-text="Screenshot of Copilot interactive specify directory.":::
+- **Yes**: Trust the folder for this session only.
+- **Yes, and remember this folder for future sessions**: Trust the folder now and in later sessions.
+- **No (Esc)**: End the session.
+
+:::image type="content" source="../media/copilot-cli-trust-files.png" alt-text="Screenshot of the Copilot CLI prompt that asks you to confirm folder trust, with three options.":::
 
 You can use the `@` to select a specific file you want to work with as context.
 
-:::image type="content" source="../media/copilot-cli-select-file.png" alt-text="Screenshot of selecting a file in copilot interactive mode.":::
+:::image type="content" source="../media/copilot-cli-select-file.png" alt-text="Screenshot of the file list that Copilot CLI shows after you type @.":::
 
 Inside an interactive session, you can:
 
@@ -49,8 +53,8 @@ Inside an interactive session, you can:
 For **one-shot prompts** without entering full interactive mode:
 
 ```bash
-copilot -i "explain brew install git"
-copilot -i "suggest find large files and delete them"
+copilot -p "explain brew install git"
+copilot -p "find large files and suggest how to delete them"
 ```
 
 ## Common slash commands
@@ -60,19 +64,16 @@ Slash commands are explicit session-control commands. Here are the most common o
 | Slash Command          | Description                                           |
 | ---------------------- | ----------------------------------------------------- |
 | `/help`                | Show available commands and options                   |
-| `/explain <command>`   | Ask Copilot to explain any shell command              |
-| `/suggest <task>`      | Ask Copilot to suggest a shell command for a task     |
-| `/revise`              | Revise the last suggestion based on your instructions |
 | `/feedback`            | Submit feedback on a response or suggestion           |
 | `/exit`                | Exit interactive mode                                 |
 | `/model <model>`       | Select which AI model to use                          |
-| `/theme [auto|dark|light]` | Change terminal theme                             |
+| `/theme [THEME]`       | View or set the color mode, such as `default`, `github`, `dim`, `high-contrast`, or `colorblind` |
 | `/skills`              | Manage skills for enhanced capabilities               |
 | `/mcp`                 | Manage MCP server configuration                        |
 | `/list-dirs`           | Show allowed directories for file operations          |
 | `/reset-allowed-tools` | Reset allowed tools list                              |
 
-> Slash commands cannot be replaced with natural language prompts. They are the only way to control session settings and configuration.
+> Slash commands control the session from inside interactive mode. You can also set options with command-line flags and configuration files.
 
 ## Example workflows
 
@@ -88,11 +89,14 @@ Copilot will provide a detailed explanation.
 
 ### 2. Suggest a command
 
+> [!CAUTION]
+> This command deletes real files. Review the suggested command carefully, and try it in a test folder first.
+
 ```text
 > Find and delete all .log files in my home folder
 ```
 
-Copilot generates a command suggestion, and prompt you to execute it if you're satisfied with its suggestions.
+Copilot generates a command suggestion and asks for your approval before it runs the command. Choose **Yes** to run it, or choose **No, and tell Copilot what to do differently (Esc)** to reject it and give new directions. Depending on the command, Copilot can also offer to remember the approval for the current location or session.
 
 :::image type="content" source="../media/copilot-cli-suggest-command.png" alt-text="Screenshot of Copilot CLI suggesting a command in interactive mode.":::
 
@@ -112,9 +116,9 @@ After a response or suggestion:
 ```text
 > /feedback
 ```
-:::image type="content" source="../media/copilot-cli-provide-feedback.png" alt-text="Screenshot of using the /feedack slash command in Copilot CLI interactive mode.":::
+:::image type="content" source="../media/copilot-cli-provide-feedback.png" alt-text="Screenshot of the options that Copilot CLI shows for the /feedback slash command.":::
 
-Copilot prompts you to choose the kind of feedback you want to send, then navigate you to the appropriate form to complete your feedback.
+Copilot shows a list of feedback options. For example, you can complete a private feedback survey, submit a bug report, or suggest a new feature. Choose an option, and then complete the form that opens.
 
 ### 5. Exit interactive mode
 
@@ -129,7 +133,7 @@ In Copilot CLI, configuration is handled via:
 1. **Slash commands** inside interactive mode
 
    * `/model` choose AI model
-   * `/theme` change terminal theme
+   * `/theme` view or set the color mode
    * `/skills` manage enhanced capabilities
    * `/reset-allowed-tools` reset tools
    * `/list-dirs` view allowed directories
@@ -240,7 +244,7 @@ You do not need to:
 * Maintain container environments
 
 > [!NOTE]
-> Organization or enterprise administrators must enable the Cloud Sandbox access policy before members can use cloud sandbox environments.
+> Cloud sandboxes don't have a separate access policy. If you get Copilot through an organization or enterprise, the **Copilot in the cloud** policy controls whether you can start sessions in a cloud sandbox. The policy is enabled by default.
 
 ### Local vs cloud sandboxing
 
@@ -268,7 +272,7 @@ Sandboxing provides an additional layer of security and flexibility, allowing yo
 ### Tips for effective use of Copilot CLI
 
 * Use **interactive mode (`copilot`)** for exploratory tasks.
-* Use **one-shot mode (`copilot -i`)** for quick answers.
+* Use **one-shot mode (`copilot -p`)** for quick answers.
 * **Natural language input works**—you don’t always need slash commands.
 * Always review commands before execution.
 * Combine Copilot CLI with GitHub CLI (`gh`) for repository and issue management.

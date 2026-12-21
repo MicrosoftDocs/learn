@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="236" viewBox="0 0 960 236" role="img" aria-labelledby="certificate-path-title" font-family="Calibri, Segoe UI, Arial, sans-serif">
+  <title id="certificate-path-title">Diagram that shows how Contoso traces Lynette's signature on S-104 through an issuing CA to a trusted root.</title>
+  <rect width="960" height="236" fill="#ffffff"/>
+  <g class="stencil" fill="#e5f0fd" stroke="#4978ad" stroke-width="1.65">
+    <rect x="18" y="18" width="156" height="128"/>
+    <rect x="274" y="18" width="156" height="128"/>
+  </g>
+  <g class="stencil" fill="#e0f2f7" stroke="#36808f" stroke-width="1.65">
+    <rect x="530" y="18" width="156" height="128"/>
+    <rect x="786" y="18" width="156" height="128"/>
+  </g>
+  <g class="symbol" aria-hidden="true" transform="translate(60 28) scale(4)">
+    <!-- Modern Azure: identity\00321-icon-service-Security.svg -->
+    <defs><linearGradient id="certificate-path-1-1" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.064" stop-color="#0a7cd7" /><stop offset="0.338" stop-color="#2e8ce1" /><stop offset="0.594" stop-color="#4897e9" /><stop offset="0.822" stop-color="#589eed" /><stop offset="1" stop-color="#5ea0ef" /></linearGradient></defs><path d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#certificate-path-1-1)" />
+  </g>
+  <g class="symbol" aria-hidden="true" transform="translate(320.5 32.5) scale(3.5)">
+    <!-- Modern Azure: web\00049-icon-service-App-Service-Certificates.svg -->
+    <defs><linearGradient id="certificate-path-2-1" x1="9" y1="13.51" x2="9" y2="0.76" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f78d1e" /><stop offset="0.44" stop-color="#f8911e" /><stop offset="0.85" stop-color="#f99c1d" /><stop offset="1" stop-color="#faa21d" /></linearGradient></defs><rect y="0.76" width="18" height="12.75" rx="0.6" fill="url(#certificate-path-2-1)" /><rect x="1.05" y="1.88" width="15.9" height="10.5" rx="0.3" fill="#fff" /><path id="certificate-path-2-2" d="M14.94,9.34a.29.29,0,0,1-.28.29H8.16a.29.29,0,0,1,0-.58h6.5a.28.28,0,0,1,.28.29" fill="#d15900" /><path id="certificate-path-2-3" d="M14.94,7.54a.29.29,0,0,1-.28.29H8.16a.29.29,0,0,1,0-.58h6.5a.28.28,0,0,1,.28.29" fill="#d15900" /><path id="certificate-path-2-4" d="M14.94,4.93a.28.28,0,0,1-.28.29H3.77a.29.29,0,1,1,0-.58H14.66a.28.28,0,0,1,.28.29" fill="#d15900" /><path id="certificate-path-2-5" d="M5.13,12.69a2.52,2.52,0,0,1-3.37,0l-.21,4.19a.33.33,0,0,0,.57.25l1.3-1.32,1.31,1.33a.33.33,0,0,0,.57-.24Z" fill="#b31b1b" /><ellipse id="certificate-path-2-6" cx="3.48" cy="10.54" rx="3.01" ry="3.02" fill="#e62323" /><ellipse id="certificate-path-2-7" cx="3.48" cy="10.54" rx="2.29" ry="2.29" fill="#ffb34d" />
+  </g>
+  <g class="symbol" aria-hidden="true" transform="translate(578.75 34.75) scale(3.25)">
+    <!-- Modern Azure: identity\10230-icon-service-Users.svg -->
+    <defs><linearGradient id="certificate-path-3-1" x1="9" y1="6.88" x2="9" y2="20.45" gradientUnits="userSpaceOnUse"><stop offset="0.22" stop-color="#32d4f5" /><stop offset="1" stop-color="#198ab3" /></linearGradient><linearGradient id="certificate-path-3-2" x1="8.61" y1="-0.4" x2="9.6" y2="11.92" gradientUnits="userSpaceOnUse"><stop offset="0.22" stop-color="#32d4f5" /><stop offset="1" stop-color="#198ab3" /></linearGradient></defs><path d="M15.72,18a1.45,1.45,0,0,0,1.45-1.45.47.47,0,0,0,0-.17C16.59,11.81,14,8.09,9,8.09S1.34,11.24.83,16.39A1.46,1.46,0,0,0,2.14,18H15.72Z" fill="url(#certificate-path-3-1)" /><path d="M9,9.17a4.59,4.59,0,0,1-2.48-.73L9,14.86l2.44-6.38A4.53,4.53,0,0,1,9,9.17Z" fill="#fff" opacity="0.8" /><circle cx="9.01" cy="4.58" r="4.58" fill="url(#certificate-path-3-2)" />
+  </g>
+  <g class="symbol" aria-hidden="true" transform="translate(833.4 33.4) scale(3.4)">
+    <!-- Modern Azure: general\10800-icon-service-File.svg -->
+    <defs><linearGradient id="certificate-path-4-1" x1="9" y1="18" x2="9" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.817" stop-color="#5ea0ef" /></linearGradient></defs><g id="certificate-path-4-2"><g><g><path d="M10.023.134H2.362A.605.605,0,0,0,1.757.74V17.26a.605.605,0,0,0,.605.606H15.638a.605.605,0,0,0,.6-.606V6.327a.605.605,0,0,0-.6-.606H11.232a.605.605,0,0,1-.6-.605V.74A.6.6,0,0,0,10.023.134Z" fill="#fff" /><path d="M9.743.908V5.057a1.524,1.524,0,0,0,1.52,1.523h4.18V17.092H2.557V.908H9.743M10.036,0H2.264A.614.614,0,0,0,1.65.615v16.77A.614.614,0,0,0,2.264,18H15.736a.614.614,0,0,0,.614-.615V6.286a.614.614,0,0,0-.614-.614H11.263a.614.614,0,0,1-.613-.615V.615A.614.614,0,0,0,10.036,0Z" fill="url(#certificate-path-4-1)" /><path d="M16.116,5.794,10.438.134V4.746a1.041,1.041,0,0,0,1.035,1.048Z" fill="#0078d4" /></g><rect x="4" y="8.196" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef" /><rect x="4" y="10.599" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef" /><rect x="4" y="13.002" width="6.302" height="1.341" rx="0.603" fill="#5ea0ef" /></g></g>
+  </g>
+  <g text-anchor="middle" font-size="24" font-weight="700" fill="#1f497d">
+    <text x="96" y="128">Root CA</text>
+    <text x="352" y="128">Issuing CA</text>
+    <text x="608" y="128">Lynette</text>
+    <text x="864" y="128">S-104</text>
+  </g>
+  <g text-anchor="middle" font-size="20" fill="#20364d">
+    <text x="224" y="69">Certifies</text>
+    <text x="480" y="69">Certifies</text>
+    <text x="736" y="69">Signs</text>
+  </g>
+  <g class="connectors" fill="#354e69">
+    <path d="M175 85.5H259L256 80L273 87L256 94L259 88.5H175Z"/>
+    <path d="M431 85.5H515L512 80L529 87L512 94L515 88.5H431Z"/>
+    <path d="M687 85.5H771L768 80L785 87L768 94L771 88.5H687Z"/>
+  </g>
+  <path d="M864 148V209H96V163" stroke="#216971" stroke-width="2.5" fill="none"/>
+  <path d="M96 148L88 166L96 163L104 166Z" fill="#216971"/>
+  <text x="480" y="190" text-anchor="middle" fill="#195d65" font-size="23" font-weight="700">Contoso checks the signatures back to its trusted root.</text>
+</svg>

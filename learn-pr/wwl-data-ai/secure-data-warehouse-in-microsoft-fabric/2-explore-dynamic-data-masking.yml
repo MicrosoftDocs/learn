@@ -4,10 +4,11 @@ title: Explore dynamic data masking
 metadata:
   title: Explore dynamic data masking
   description: "Learn how to use dynamic data masking to obscure sensitive column values in a Microsoft Fabric data warehouse."
-  ms.date: 06/11/2026
+  ms.date: 12/14/2026
   author: theresa-i
   ms.author: lumac
   ms.topic: unit
+  ai-usage: ai-assisted
 durationInMinutes: 5
 content: |
   [!include[](includes/2-explore-dynamic-data-masking.md)]

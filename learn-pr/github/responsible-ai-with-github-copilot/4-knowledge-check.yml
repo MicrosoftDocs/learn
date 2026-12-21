@@ -5,8 +5,8 @@ metadata:
   title: Module assessment
   description: This content is a part of the "Responsible AI with GitHub Copilot" module.
   ms.date: 09/13/2024
-  author: a-a-ron
-  ms.author: aastewar
+  author: v-antonyvieira
+  ms.author: v-antvieira
   ms.topic: unit
   module_assessment: true
 durationInMinutes: 3
@@ -78,7 +78,7 @@ quiz:
           explanation: "Incorrect. This is not the role of transparency in Microsoft's Responsible AI principles."
         - content: "To make AI systems' operations and decisions understandable and clear."
           isCorrect: true
-          explanation: "Correct! This is not the role of transparency in Microsoft's Responsible AI principles."
+          explanation: "Correct. Transparency means that people can understand how an AI system works and how it reaches its decisions."
         - content: "To hide the limitations of AI systems."
           isCorrect: false
           explanation: "Incorrect. This is not the role of transparency in Microsoft's Responsible AI principles."

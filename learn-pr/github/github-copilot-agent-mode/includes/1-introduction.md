@@ -15,4 +15,4 @@ By the end of this module, you are able to:
 ## Prerequisites  
 
 - A GitHub account and a fundamental understanding of GitHub Copilot  
-- Include any concepts or skills that will help learners succeed  
+- Basic familiarity with writing and reviewing code in a supported IDE.

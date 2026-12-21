@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-online-responder.summary
+metadata:
+  title: "Summary"
+  description: "Review the responder configuration, certificate addresses, and client results that document the payroll pilot."
+  ms.date: 12/11/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Summary"
+durationInMinutes: 2
+content: |
+  [!include[](includes/7-summary.md)]

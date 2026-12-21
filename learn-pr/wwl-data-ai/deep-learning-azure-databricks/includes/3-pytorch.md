@@ -38,12 +38,13 @@ While the code may seem complex at first, this class defines a relatively simple
 The **forward** function applies the layers to the input data (***x***), passing the output from each layer to the next and finally returning the output from the last layer (which contains the label prediction vector, ***y***). A *rectified linear unit* (*ReLU*) activation function is applied to the outputs of layers 1 and 2 to constrain the output values to positive numbers.
 
 > [!NOTE]
-> Depending on the type of loss criterion used, you may choose to apply an activation function such as a *log_softmax* to the return value to force it into the range 0 to 1. However, some loss criteria (such as *CrossEntropyLoss*, which is commonly used for multiclass classification) automatically apply a suitable function.
+> For multiclass classification with `CrossEntropyLoss`, pass the model's raw scores (logits). Don't apply softmax or log-softmax before computing the loss.
 
 To create a model for training, you just need to create an instance of the network class like this:
 
 ```python
-myModel = MyNet()
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+model = MyNet().to(device)
 ```
 
 ## Prepare data for modeling
@@ -91,7 +92,7 @@ To specify the loss criterion you want to use when training your model, you crea
 ```python
 import torch.nn as nn
 
-loss_criteria = nn.CrossEntropyLoss
+loss_criteria = nn.CrossEntropyLoss()
 ```
 
 > [!TIP]
@@ -102,7 +103,7 @@ loss_criteria = nn.CrossEntropyLoss
 Having calculated the loss, an optimizer is used to determine how best to adjust the weights and balances in order to minimize it. Optimizers are specific implementations of a *gradient descent* approach to minimizing a function. Available optimizers in PyTorch include (among others):
 
 - **Adadelta**: An optimizer based on the [Adaptive Learning Rate](https://arxiv.org/abs/1212.5701?azure-portal=true) algorithm.
-- **Adam**: A computationally efficient optimizer based on the [Adam](https://arxiv.org/abs/1212.5701?azure-portal=true) algorithm.
+- **Adam**: A computationally efficient optimizer based on the [Adam](https://arxiv.org/abs/1412.6980) algorithm.
 - **SGD**: An optimizer based on the [stochastic gradient descent](https://en.wikipedia.org/wiki/Stochastic_gradient_descent?azure-portal=true) algorithm.
 
 To use any of these algorithms to train a model, you need to create an instance of the optimizer and set any required parameters. The specific parameters vary depending on the optimizer chosen, but most require you to specify a **learning rate** that governs the size of adjustments made with each optimization.
@@ -130,9 +131,7 @@ The following example shows a function to train a model.
 ```python
 def train(model, data_loader, optimizer):
 
-    # Use GPU if available, otherwise CPU
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    model.to(device)
+    device = next(model.parameters()).device
     
     # Set the model to training mode (to enable backpropagation)
     model.train()
@@ -140,7 +139,7 @@ def train(model, data_loader, optimizer):
     
     # Feed the batches of data forward through the network
     for batch, tensor in enumerate(data_loader):
-        data, target = tensor # Specify features and labels in a tensor
+        data, target = (item.to(device) for item in tensor)
         optimizer.zero_grad() # Reset optimizer state
         out = model(data) # Pass the data through the network
         loss = loss_criteria(out, target) # Calculate the loss
@@ -160,8 +159,7 @@ The following example shows a function to test the model.
 
 ```python
 def test(model, data_loader):
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    model.to(device)
+    device = next(model.parameters()).device
     # Switch the model to evaluation mode (so we don't backpropagate)
     model.eval()
     test_loss = 0
@@ -172,7 +170,7 @@ def test(model, data_loader):
         batch_count = 0
         for batch, tensor in enumerate(data_loader):
             batch_count += 1
-            data, target = tensor
+            data, target = (item.to(device) for item in tensor)
             # Get the predictions
             out = model(data)
 
@@ -218,16 +216,17 @@ for epoch in range(1, epochs + 1):
 
 ## Save the trained model state
 
-After you've successfully trained a model, you can save its weights and biases like this:
+After you train a model, save its weights and biases to a Unity Catalog volume where you have write access. Replace the catalog, schema, and volume names with your own.
 
 ```python
-model_file = '/dbfs/my_model.pkl'
+model_file = '/Volumes/my_catalog/my_schema/my_volume/my_model.pt'
 torch.save(model.state_dict(), model_file)
 ```
 
 To load and use the model at a later time, create an instance of the network class on which the model is based and load the saved weights and biases.
 
 ```python
-model = myNet()
-model.load_state_dict(torch.load(model_file))
+model = MyNet()
+model.load_state_dict(torch.load(model_file, map_location="cpu"))
+model.eval()
 ```

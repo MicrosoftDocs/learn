@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=0c3fabc1-6621-4d09-91e6-f382c5b2f9e3]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this challenge, you diagnose a failure that shows up only after deployment. You apply what you learned about identities without step-by-step instructions.
 
 The report below supplies the scenario and all facts needed for the diagnosis. You don't need a second user, a teammate's project, or work from another module.
@@ -41,3 +52,5 @@ Remove the project and app created for this module. The scenario's team workspac
 1. In the Fabric portal, open your development workspace and delete the `adventure-functions` app item.
 1. Check for any child items created for the app and delete those that remain. Don't delete unrelated workspace items.
 1. Close editor windows and terminals using the project, and delete the local `adventure-functions` folder.
+
+::: zone-end

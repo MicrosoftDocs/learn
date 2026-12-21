@@ -74,7 +74,7 @@ There are several series, or 'families,' of virtual machine sizes that you can c
 
 [Memory optimized](/azure/virtual-machines/sizes/overview) - These VMs provide a high memory-to-CPU ratio. These VMs cover a broad range of CPU and memory options and are well suited for most database workloads.
 
-[Storage optimized](/azure/virtual-machines/sizes/overview) - Storage optimized VMs provide fast, local, NVMe storage that is ephemeral. They're good candidates for scale-out data workloads such as Cassandra. It's possible to use them with SQL Server; however, since the storage is ephemeral, you need to ensure you configure data protection using a feature like Always On Availability Groups or Log Shipping.
+[Storage optimized](/azure/virtual-machines/sizes/overview) - Storage optimized VMs provide fast, local NVMe storage that is ephemeral. For SQL Server, use this local storage only for transient or recreatable data, such as `tempdb`, staging, and ETL workloads. Store persistent database and transaction log files on durable storage, not on ephemeral local disks.
 
 [GPU](/azure/virtual-machines/sizes/overview) - Azure VMs with GPUs are targeted at two main types of workloads—naturally graphics processing operations like video rendering and processing, but also massively parallel machine learning workloads that can take advantage of GPUs.
 
@@ -92,9 +92,9 @@ For more information about VM size best practices, see [Best practices for SQL S
 
 ## Azure Marketplace
 
-Azure Marketplace is essentially a centralized location that provides the ability to create Azure resources based on a predesigned template. For example, you can quickly create a SQL Server 2022 instance on Windows Server 2019 with a couple of clicks, along with some basic information, such as the virtual machine name and SQL Server configuration details. Once provided, Azure Resource Manager initiates the creation of the virtual machine, and within minutes it's up and running.
+Azure Marketplace is essentially a centralized location that provides the ability to create Azure resources based on a predesigned template. For example, you can create a SQL Server 2022 instance on Windows Server 2022 by providing basic information, such as the virtual machine name and SQL Server configuration details. Once provided, Azure Resource Manager initiates the creation of the virtual machine, and within minutes it's up and running.
 
-The blade for SQL Server 2019 on Windows Server 2019 in Azure Marketplace is shown below. This blade gives you the option of preset configurations that support OLTP or Data Warehouse workloads and allows you to specify storage, patching, and backup options.
+The blade for SQL Server 2022 on Windows Server 2022 in Azure Marketplace is shown below. This blade gives you the option of preset configurations that support OLTP or Data Warehouse workloads and allows you to specify storage, patching, and backup options.
 
 :::image type="content" source="../media/module-11-azure-dba-final-01.png" alt-text="SQL Server VM Creation from Azure Marketplace":::
 

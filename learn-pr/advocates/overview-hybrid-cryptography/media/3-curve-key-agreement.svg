@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="472" viewBox="0 0 960 472" role="img" aria-labelledby="x25519-title" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="21" fill="#20364d">
+  <title id="x25519-title">Diagram that shows how Lynette's app and the gateway exchange public shares and compute the same X25519 secret locally.</title>
+  <rect width="960" height="472" fill="#ffffff"/>
+  <defs>
+    <!-- Modern Azure: identity\00321-icon-service-Security.svg -->
+    <linearGradient id="x25519-shield-blue" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0078d4"/><stop offset="0.064" stop-color="#0a7cd7"/>
+      <stop offset="0.338" stop-color="#2e8ce1"/><stop offset="0.594" stop-color="#4897e9"/>
+      <stop offset="0.822" stop-color="#589eed"/><stop offset="1" stop-color="#5ea0ef"/>
+    </linearGradient>
+    <path id="x25519-shield" d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#x25519-shield-blue)"/>
+    <!-- Modern Azure: general\10834-icon-service-Search.svg -->
+    <radialGradient id="x25519-lens" cx="10.629" cy="7.175" r="6.675" gradientUnits="userSpaceOnUse">
+      <stop offset="0.225" stop-color="#32d4f5"/><stop offset="0.59" stop-color="#32d2f2"/>
+      <stop offset="0.825" stop-color="#32caea"/><stop offset="1" stop-color="#32bedd"/>
+    </radialGradient>
+  </defs>
+
+  <g fill="#34669f" stroke="#244e7d" stroke-width="1.5">
+    <rect x="18" y="16" width="312" height="48"/>
+    <rect x="630" y="16" width="312" height="48"/>
+  </g>
+  <g font-weight="700" font-size="24" text-anchor="middle">
+    <text x="174" y="48" fill="#ffffff">Lynette's app</text>
+    <text x="480" y="48" fill="#1f497d">On the network</text>
+    <text x="786" y="48" fill="#ffffff">Contoso's gateway</text>
+  </g>
+
+  <g fill="#e5f0fd" stroke="#4978ad" stroke-width="1.6">
+    <rect x="18" y="84" width="312" height="112"/>
+    <rect x="630" y="84" width="312" height="112"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="174" y="132" font-size="23" font-weight="700" fill="#1f497d">Generate a fresh key pair</text>
+    <text x="174" y="165">Keep the client private value.</text>
+    <text x="786" y="132" font-size="23" font-weight="700" fill="#1f497d">Generate a fresh key pair</text>
+    <text x="786" y="165">Keep the gateway private value.</text>
+  </g>
+  <g fill="#125995" text-anchor="middle" font-weight="700">
+    <text x="480" y="105">Client public share</text>
+    <path d="M331 120H616" stroke="#125995" stroke-width="2.6"/>
+    <path d="M629 120L612 113L616 120L612 127Z"/>
+    <text x="480" y="161">Gateway public share</text>
+    <path d="M629 176H344" stroke="#125995" stroke-width="2.6"/>
+    <path d="M331 176L348 169L344 176L348 183Z"/>
+  </g>
+  <g fill="#354e69">
+    <path d="M174 197V222M786 197V222" stroke="#354e69" stroke-width="2.5"/>
+    <path d="M174 235L167 219L174 222L181 219Z M786 235L779 219L786 222L793 219Z"/>
+  </g>
+
+  <g fill="#e0f2f7" stroke="#36808f" stroke-width="1.6">
+    <rect x="18" y="236" width="312" height="110"/>
+    <rect x="630" y="236" width="312" height="110"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="174" y="267" font-size="23" font-weight="700" fill="#195d65">X25519 inputs</text>
+    <text x="174" y="299">Client private value and</text>
+    <text x="174" y="329">gateway public share</text>
+    <text x="786" y="267" font-size="23" font-weight="700" fill="#195d65">X25519 inputs</text>
+    <text x="786" y="299">Gateway private value and</text>
+    <text x="786" y="329">client public share</text>
+  </g>
+  <g class="symbol" transform="translate(453 223) scale(3)" aria-hidden="true">
+    <rect x="-0.375" y="12.598" width="9.73" height="2.216" rx="1.036" transform="translate(-8.376 7.19) rotate(-45)" fill="#198ab3"/>
+    <circle cx="10.629" cy="7.175" r="6.675" fill="url(#x25519-lens)"/>
+    <circle cx="10.615" cy="7.056" r="5.243" fill="#fff"/>
+    <path d="M5.535,8.353S6.97,1.171,13.676,2.8a5.14,5.14,0,0,0-6.186.047A5.121,5.121,0,0,0,5.535,8.353Z" fill="#c3f1ff"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="480" y="305">An observer sees only</text>
+    <text x="480" y="334">the public shares.</text>
+  </g>
+
+  <g fill="#354e69">
+    <path d="M174 347V378M786 347V378" stroke="#354e69" stroke-width="2.5"/>
+    <path d="M174 391L167 375L174 378L181 375Z M786 391L779 375L786 378L793 375Z"/>
+    <text x="190" y="375" font-size="20" font-weight="700">Validate</text>
+    <text x="802" y="375" font-size="20" font-weight="700">Validate</text>
+  </g>
+  <g fill="#e7f4dc" stroke="#609349" stroke-width="1.6">
+    <rect x="18" y="392" width="312" height="64"/>
+    <rect x="630" y="392" width="312" height="64"/>
+  </g>
+  <g aria-hidden="true">
+    <use xlink:href="#x25519-shield" transform="translate(43 401.5) scale(2.5)"/>
+    <use xlink:href="#x25519-shield" transform="translate(655 401.5) scale(2.5)"/>
+  </g>
+  <g text-anchor="middle" font-size="25" font-weight="700" fill="#305c32">
+    <text x="199" y="432">Shared secret</text>
+    <text x="480" y="432">Same result</text>
+    <text x="811" y="432">Shared secret</text>
+  </g>
+</svg>

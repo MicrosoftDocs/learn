@@ -13,87 +13,55 @@ When you already trained a model with PyTorch, you can convert your single proce
 
 ## Adapt your existing code
 
-First, you need to modify your single-node training code to be compatible with distributed training. When you modify your code, you need to ensure that your training logic is encapsulated within a single function. This function is used by **TorchDistributor** to distribute the training across multiple nodes.
+Put the training code and its imports inside a function that each worker runs. In this CPU example, each process sees the same dataset but uses `DistributedSampler` to train on a different subset. `DistributedDataParallel` synchronizes model gradients across processes.
 
 ```python
-import torch.nn as nn
-
-class SimpleModel(nn.Module):
-    def __init__(self):
-        super(SimpleModel, self).__init__()
-        self.fc = nn.Linear(10, 1)
-    
-    def forward(self, x):
-        return self.fc(x)
-```
-
-Now you can prepare your dataset that is in a format compatible with PyTorch using `torch.utils.data.DataLoader`.
-
-```python
-# Sample data
-inputs = torch.randn(100, 10)
-targets = torch.randn(100, 1)
-
-# Create dataset and dataloader
-from torch.utils.data import DataLoader, TensorDataset
-dataset = TensorDataset(inputs, targets)
-dataloader = DataLoader(dataset, batch_size=10)
-```
-
-## Move imports within the training function
-
-To avoid common pickling errors, place necessary imports, such as `import torch`, inside the training function. Placing all imports within the training function ensures that all required modules are available when the function is distributed across multiple nodes.
-
-## Prepare the training function
-
-Include your model, optimizer, loss function, and training loop within the training function. Ensure that the model and data are moved to the appropriate device (CPU or GPU).
-
-```python
-def train_model(dataloader):
+def train_model():
     import torch
+    import torch.distributed as dist
     import torch.nn as nn
+    from torch.nn.parallel import DistributedDataParallel
     from torch.optim import SGD
+    from torch.utils.data import DataLoader, DistributedSampler, TensorDataset
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = SimpleModel().to(device)
+    dist.init_process_group("gloo")
+    generator = torch.Generator().manual_seed(42)
+    inputs = torch.randn(100, 10, generator=generator)
+    targets = inputs.sum(dim=1, keepdim=True)
+    dataset = TensorDataset(inputs, targets)
+    sampler = DistributedSampler(dataset)
+    dataloader = DataLoader(dataset, batch_size=10, sampler=sampler)
+
+    model = DistributedDataParallel(nn.Linear(10, 1))
     optimizer = SGD(model.parameters(), lr=0.01)
     loss_fn = nn.MSELoss()
-    
+
     for epoch in range(10):
-        for batch in dataloader:
-            inputs, targets = batch
-            inputs, targets = inputs.to(device), targets.to(device)
+        sampler.set_epoch(epoch)
+        for inputs, targets in dataloader:
             optimizer.zero_grad()
             outputs = model(inputs)
             loss = loss_fn(outputs, targets)
             loss.backward()
             optimizer.step()
+
+    dist.destroy_process_group()
 ```
 
 ## Instantiate and run TorchDistributor
 
-Create an instance of `TorchDistributor` with the desired parameters and call `.run(*args)` to launch the distributed training. Running TorchDistributor distributes the training tasks across multiple nodes.
+Create an instance of `TorchDistributor` and call `.run()` with the training function. This example requires classic compute with at least two available Spark task slots.
 
 ```python
 from pyspark.ml.torch.distributor import TorchDistributor
 
-# Distribute the training
-distributor = TorchDistributor(num_workers=4)
-distributor.run(train_model, dataloader)
+distributor = TorchDistributor(num_processes=2, local_mode=False, use_gpu=False)
+distributor.run(train_model)
 ```
 
 ## Monitor and evaluate your training job
 
-You can use the built-in tools to monitor your cluster's performance, including CPU or GPU usage, and memory utilization. When training is complete, you can evaluate the model on a validation or test dataset using PyTorch evaluation techniques to assess your model's performance.
-
-```python
-# Evaluate the model (after distributed training is complete)
-model.eval()
-with torch.no_grad():
-    for inputs, targets in dataloader:
-        outputs = model(inputs)
-        # Perform evaluation logic
-```
+Use the compute metrics to monitor resource use. To evaluate the model after a distributed run, save a checkpoint from rank zero in the training function, then load it in a separate evaluation step and use a held-out dataset.
 
 > [!Tip]
 > Learn more about [distributed training with TorchDistributor](/azure/databricks/machine-learning/train-model/distributed-training/spark-pytorch-distributor?azure-portal=true).

@@ -22,7 +22,7 @@ As the CTO of Tailwind Traders, you'd like to know how Identity Protection can b
 
    :::image type="content" source="../media/risk-detections.png" alt-text="Diagram that shows risky users, risky sign-ins, and risk detections." border="false":::
 
-- **User risk** represents the probability that a given identity or account is compromised. An example is when a user's valid credentials are leaked. User risks are calculated offline by using Microsoft's internal and external threat intelligence sources. Here are some user risks that can be identified:
+- **User risk** represents the probability that a given identity or account is compromised. An example is when a user's valid credentials are leaked. User risk detections can occur in real time or offline, depending on the detection type. Here are some user risks that can be identified:
 
    - **Leaked credentials**: Microsoft checks for leaked credentials from the dark web, paste sites, or other sources. These leaked credentials are checked against Microsoft Entra users' current valid credentials for valid matches.
 

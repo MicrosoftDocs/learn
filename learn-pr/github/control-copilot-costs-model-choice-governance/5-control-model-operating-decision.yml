@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.github.control-copilot-costs-model-choice-governance.control-model-operating-decision
+title: Apply risk controls to agentic work
+metadata:
+  title: Apply risk controls to agentic work
+  description: Learn how to apply risk controls to agentic work.
+  ms.date: 10/27/2026
+  author: v-antonyvieira
+  ms.author: v-antvieira
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/5-control-model-operating-decision.md)]

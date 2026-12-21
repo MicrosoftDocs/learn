@@ -2,9 +2,10 @@
 uid: learn.wwl.integrate-fabric-data-fabric-apps-connectors.exercise-query-semantic-model
 title: Exercise - Query a semantic model and build a sales view
 metadata:
+  zone_pivot_groups: video-or-text
   title: Exercise - query a semantic model and build a sales view
   description: "Understand delegated access, DAX query results, limits, and errors while building and verifying a sales view backed by a semantic model."
-  ms.date: 11/23/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit

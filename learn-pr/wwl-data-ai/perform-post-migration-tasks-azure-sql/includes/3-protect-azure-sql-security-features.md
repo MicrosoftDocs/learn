@@ -19,7 +19,7 @@ You can configure server-level firewall rules through the Azure portal or by usi
 
 ### Database-level firewall rules
 
-Database-level rules offer more specific control within individual databases. You can configure database-level firewall rules through T-SQL only using the `sp_set_database_firewall_rule` stored procedure from within the user database.
+Database-level rules offer more specific control within individual databases, including `master`. After you configure the first server-level firewall rule, you can configure database-level firewall rules through T-SQL only by running `sp_set_database_firewall_rule` in the database to which the rule applies.
 
 When connecting, Azure SQL Database checks for a database-level firewall rule specific to the provided database name. If that rule isn't found, it checks the server-level IP firewall rules, which apply to all databases on the server. If either rule exists, the connection is established.
 
@@ -31,7 +31,7 @@ To learn more about server-level firewall rules and database-level firewall rule
 
 ## Microsoft Defender for SQL
 
-[Microsoft Defender for SQL](/azure/azure-sql/database/azure-defender-for-sql) is a comprehensive security solution for Azure SQL Database, Azure SQL Managed Instance, and SQL Server on Azure VM. It continuously monitors and assesses your database's security, offering customized recommendations to strengthen it. 
+[Microsoft Defender for SQL](/azure/azure-sql/database/azure-defender-for-sql) provides vulnerability assessment and threat protection for Azure SQL Database and Azure SQL Managed Instance. For SQL Server on Azure VMs, use [Microsoft Defender for SQL Servers on Machines](/azure/defender-for-cloud/defender-for-sql-on-machines-overview).
 
 Also, it provides advanced security capabilities, including [SQL vulnerability assessment](/azure/defender-for-cloud/sql-azure-vulnerability-assessment-overview) and [Advanced Threat Protection](/azure/azure-sql/database/threat-detection-overview), to proactively protect your data state. This all-in-one solution helps you maintain a high level of security in your SQL environment.
 

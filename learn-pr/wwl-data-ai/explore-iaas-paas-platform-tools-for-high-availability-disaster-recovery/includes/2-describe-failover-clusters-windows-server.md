@@ -14,7 +14,7 @@ A domain-joined WSFC needs a unique name in the domain (and DNS) and uses an obj
 
 A typical Azure-based WSFC will only require a single virtual network card (vNIC). Unlike on-premises setups, the IP address for the vNIC must be configured in Azure, not within the VM. Inside the VM, it appears as a dynamic (DHCP) address, which is expected. However, cluster validation generates a warning that can be safely ignored.
 
-Considerations for the WSFC’s IP address also differ from on-premises setups. There's no way to reserve the IP address at the Azure level since it's fully maintained within the guest configuration. This means that if subsequent resources in Azure use DHCP, you must check for conflicts to avoid issues.
+Prevent conflicts between virtual IP addresses used by WSFC resources and addresses assigned to other Azure resources. For a virtual network name, an Azure load balancer can hold the address in its frontend configuration. In a supported DNN-based FCI configuration, a dedicated Azure network adapter can reserve the retained virtual IP address instead. Follow the [WSFC networking guidance](/azure/azure-sql/virtual-machines/windows/hadr-windows-server-failover-cluster-overview) and the [DNN FCI configuration guidance](/azure/azure-sql/virtual-machines/windows/failover-cluster-instance-distributed-network-name-dnn-configure#avoid-ip-conflict) for your topology.
 
 ## Enable the failover clustering feature
 
@@ -44,7 +44,7 @@ Once the configuration is deemed valid by the cluster validation process, you ca
 
 ## Create a Windows Server failover cluster
 
-To create a WSFC properly in Azure, you can't use the Wizard in Failover Cluster Manager for FCIs or AGs deployed using Windows Server 2016 and earlier. Due to the DHCP issue mentioned earlier, currently the only way to create the WSFC is to use PowerShell and specify the IP address. This could change in future versions of Windows Server.
+You can create a WSFC by using PowerShell or Failover Cluster Manager. With the wizard, configure the cluster IP resources as required for the Azure network after creation. See the [multi-subnet AG tutorial](/azure/azure-sql/virtual-machines/windows/availability-group-manually-configure-tutorial-multi-subnet) for a wizard-based procedure. The following PowerShell examples specify static addresses explicitly.
 
 For a configuration that has shared storage, use the following syntax:
 
@@ -74,7 +74,7 @@ Starting with Windows Server 2019, the WSFC creation mechanism detects if it's r
 New-Cluster -Name MyWSFC -Node Node1,Node2,…,NodeN -StaticAddress w.x.y.z -NoStorage -ManagementPointNetworkType Singleton
 ```
 
-For a Workgroup Cluster, you need to ensure the name and IP address are in DNS for any name or IP address created in the context of the WSFC such as the WSFC itself, an FCI name and IP address, and an AG listener name and IP address.
+For a workgroup cluster supporting a domain-independent AG, ensure that the node names, cluster name, and AG listener name resolve correctly in DNS. A virtual network name uses its configured virtual IP addresses; a DNN resolves to the participating nodes' addresses. SQL Server FCIs aren't supported on workgroup clusters.
 
 With Windows Server 2019, Microsoft changed how WSFCs are created by default in Azure. Instead of creating a network name and an IP address, it uses a distributed network name.
 

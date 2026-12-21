@@ -2,7 +2,7 @@ The GitHub MCP Server is a hosted, secure, scalable way to integrate your favori
 
 Its suite of tools extends GitHub Copilot and other AI tools to help you automate tasks, manage repositories, and enhance your development experience with context-aware AI assistance.
 
-GitHub MCP Server helps you get started quickly while keeping your workflow simple and focused. It's available for Visual Studio Code and will expand to other editors and platforms, helping you bring AI-powered productivity to your entire development process.
+GitHub MCP Server helps you get started quickly while keeping your workflow simple and focused. It's available on every Copilot plan, in IDEs, Copilot CLI, the GitHub Copilot app, and on GitHub.com.
 
 ## Learning objectives
 

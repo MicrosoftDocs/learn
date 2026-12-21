@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-templates.inspect-certificates-diagnose-enrollment
+title: Inspect the issued certificate and diagnose enrollment
+metadata:
+  title: Inspect the Issued Certificate and Diagnose Enrollment
+  description: Inspect the issued keys and certificate usages, check who can enroll, and distinguish enrollment failures from problems verifying an update or authenticating the server.
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.date: 12/10/2026
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/6-inspect-certificates-diagnose-enrollment.md)]

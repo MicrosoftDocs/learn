@@ -1,0 +1,71 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-templates.knowledge-check
+title: Module assessment
+metadata:
+  title: Module Assessment
+  description: Apply what you've learned about ML-DSA template configuration, enrollment, certificate usage, and TLS endpoint binding to the payroll pilot.
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.date: 12/10/2026
+  ms.topic: unit
+  module_assessment: true
+durationInMinutes: 5
+content: |
+  [!include[](includes/7-knowledge-check.md)]
+quiz:
+  questions:
+    - content: "On a supported privileged access workstation, the template editor doesn't list ML-DSA. The template already allows CNG providers and its purpose is Signature. Which setting should you check next?"
+      choices:
+        - content: "On **Security**, check that the publisher has **Read** and **Enroll**."
+          isCorrect: false
+          explanation: "Incorrect. These permissions control whether the publisher can enroll. They don't control which algorithms the template editor lists."
+        - content: "On **Cryptography**, check that **Provider Category** is **Key Storage Provider**."
+          isCorrect: true
+          explanation: "Correct. A legacy provider can't create an ML-DSA key. Selecting **Key Storage Provider** makes the CNG algorithms available on a supported workstation."
+        - content: "On **Extensions**, check that **Application Policies** includes **Code Signing**."
+          isCorrect: false
+          explanation: "Incorrect. Code Signing specifies what the issued certificate can be used for, not which provider creates the key."
+    - content: "The publisher has Read and Enroll on PQC Code Signing and opens the Current User enrollment wizard on the release workstation. The template appears in `certtmpl.msc` but not in the pilot CA's issuance list. What should the administrator do?"
+      choices:
+        - content: "In `certtmpl.msc`, grant the publisher **Autoenroll** on **PQC Code Signing**."
+          isCorrect: false
+          explanation: "Incorrect. Manual enrollment doesn't require Autoenroll, and granting it wouldn't make the CA offer the template."
+        - content: "In `certlm.msc`, request **PQC Code Signing** from the release workstation's **Local Computer** store."
+          isCorrect: false
+          explanation: "Incorrect. Current User is the right store for the publisher. Changing stores doesn't publish the template."
+        - content: "In `certsrv.msc`, add **PQC Code Signing** to the templates the pilot CA issues."
+          isCorrect: true
+          explanation: "Correct. Saving a template in AD DS doesn't publish it. The pilot CA must offer the template before the publisher can request it."
+    - content: "The payroll server generated a machine key, and the pilot CA issued `payroll-tls.cer` for that request. Which command installs the certificate and associates it with that key?"
+      choices:
+        - content: "On the payroll server, run `certreq -accept -user payroll-tls.cer`."
+          isCorrect: false
+          explanation: "Incorrect. This selects the user context. The pending request and its private key belong to the computer."
+        - content: "On the release workstation, run `certreq -accept -machine payroll-tls.cer`."
+          isCorrect: false
+          explanation: "Incorrect. The release workstation doesn't hold the machine key that the payroll server created."
+        - content: "On the payroll server, run `certreq -accept -machine payroll-tls.cer`."
+          isCorrect: true
+          explanation: "Correct. The private key stayed on the payroll server. `-accept -machine` associates the issued certificate with that key in the machine context."
+    - content: "The payroll updater rejects a signed release. The publisher's certificate lists Digital Signature under Key Usage. Which finding shows that the certificate was issued for the wrong purpose?"
+      choices:
+        - content: "Its only Enhanced Key Usage is **Server Authentication**."
+          isCorrect: true
+          explanation: "Correct. **Digital Signature** describes a key operation. The updater also requires the **Code Signing** EKU, which a server-authentication-only certificate lacks."
+        - content: "Its Subject Alternative Name doesn't include the payroll server's DNS name."
+          isCorrect: false
+          explanation: "Incorrect. The payroll server's DNS name belongs on its TLS certificate. The publisher doesn't need it to sign an update."
+        - content: "Its public key is ML-DSA-44, but the issuing CA signed the certificate with ML-DSA-65."
+          isCorrect: false
+          explanation: "Incorrect. These are different keys. The publisher uses its ML-DSA-44 key to sign the release; the CA used its own key to sign the publisher's certificate."
+    - content: "A new certificate in the payroll server's Local Computer store has the correct DNS name. The app still reports a name mismatch, and the TLS endpoint presents the old certificate's thumbprint. What should the administrator do?"
+      choices:
+        - content: "Import the new server certificate into the break-room laptop's **Personal** store."
+          isCorrect: false
+          explanation: "Incorrect. Installing a certificate on the laptop doesn't change which certificate the payroll service presents."
+        - content: "Bind the new certificate to the payroll service's TLS endpoint."
+          isCorrect: true
+          explanation: "Correct. The thumbprint identifies the certificate the service actually presents. Enrollment installs a certificate but doesn't change the endpoint's binding."
+        - content: "Enroll the payroll server again using the same template and DNS name."
+          isCorrect: false
+          explanation: "Incorrect. The server already has a certificate with the right name. Enrolling again wouldn't change the endpoint's binding."

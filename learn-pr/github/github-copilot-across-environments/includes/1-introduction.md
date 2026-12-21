@@ -9,7 +9,7 @@ In this module you'll learn about:
 - How to utilize GitHub Copilot's auto-suggestions, multiple suggestions pane, and its ability to adapt to different coding styles to accelerate development workflows.
 - How to provide context to GitHub Copilot through inline comments, block comments, docstrings, and other types of comments to enhance code generation accuracy and speed.
 - Interacting with GitHub Copilot through natural language conversations to generate complex code, debug issues, obtain code explanations, and streamline development tasks in real-time.
-- How to improve the relevance of GitHub Copilot Chat's suggestions by using scope referencing, slash commands, and agents to quickly complete routine tasks.
+- How to improve the relevance of GitHub Copilot Chat's suggestions by using scope referencing and slash commands to quickly complete routine tasks.
 - Leveraging GitHub Copilot on GitHub.com for repository exploration, pull request assistance, agent tasks and collaborative code review workflows.
 - How to interact with GitHub Copilot in CLI to get command explanations, suggestions, and execute commands to automate terminal workflows.
-- How to set up GitHub Copilot CLI configurations, aliases, and manage privacy settings, including opting out of usage data collection.
+- How to configure GitHub Copilot CLI with slash commands, permissions, and sandboxing.

@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=f47e55c4-9670-469c-bb13-8334e4c85b73]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you preview a deployment, publish the production frontend to Microsoft Fabric, and verify the deployment's health. The previous exercise already created the app item and provisioned its backend in Fabric. You now publish the frontend to Fabric hosting and compare it with your local development session.
 
 ## Preview and deploy
@@ -101,3 +112,5 @@ In this exercise, you preview a deployment, publish the production frontend to M
 1. Open the hosted app URL in a private browser window.
 1. Note the sign-in behavior. The template sets `services.staticHosting.assetAccess` to `protected`, so loading the app requires Fabric sign-in.
 1. Compare the hosted app with the local one. The frontend served from the hosted URL comes from the production build that `rayfin up` uploaded.
+
+::: zone-end

@@ -2,9 +2,10 @@
 uid: learn.wwl.evaluate-fabric-apps-deploy-first-app.summary
 title: Summary
 metadata:
+  zone_pivot_groups: video-or-text
   title: Summary
   description: "This unit summarizes the key takeaways from the module on evaluating Fabric Apps."
-  ms.date: 11/20/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit

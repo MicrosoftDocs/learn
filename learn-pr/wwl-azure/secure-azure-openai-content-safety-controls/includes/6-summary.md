@@ -6,7 +6,7 @@ You began this module facing a common challenge: securing an Azure OpenAI deploy
 - **Content safety operates bidirectionally**: Both user prompts and model responses undergo analysis, creating comprehensive protection regardless of where harmful content originates
 - **Custom thresholds enable risk-based configuration**: Different applications require different strictness levels; adjust severity thresholds per category to match your organization's compliance requirements and user expectations
 - **Blocklists complement category detection**: While content filters catch broad harmful patterns, block lists enforce organization-specific policies around competitor mentions, confidential code names, or regulated terminology
-- **Response headers provide transparency**: Content safety annotations in API responses show detected severity scores for each category, enabling you to audit filtering decisions and optimize configurations based on real-world usage
+- **Response-body annotations provide transparency**: Content safety annotations in API response bodies show detected severity levels for each category, enabling you to audit filtering decisions and optimize configurations based on real-world usage
 - **Multiple protection layers create defense in depth**: Combining default filters, custom thresholds, block lists, and prompt shields provide comprehensive protection against both content policy violations and adversarial attacks
 
 ## Next steps

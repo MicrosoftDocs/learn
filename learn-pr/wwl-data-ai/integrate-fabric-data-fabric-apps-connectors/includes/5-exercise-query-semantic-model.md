@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=986f8d03-4b5f-4039-b86a-94269130d880]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you query the Adventure Works Cycles sales semantic model and add a sales-by-region view to the app. You learn how the connector returns results, display query errors, and verify the view alongside the inventory view in the deployed app.
 
 ## Confirm the connector setup
@@ -198,3 +209,5 @@ Connector calls need the deployed app, not a `rayfin dev` session. The same fron
 ## Next step
 
 In the next exercise, you predict and verify what sharing the app grants to a new manager, and distinguish app access from source access.
+
+::: zone-end

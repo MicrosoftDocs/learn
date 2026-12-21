@@ -27,6 +27,8 @@ Here are some considerations to help you decide if geo-replication or auto-failo
 | Fail over multiple databases simultaneously | No              | Yes             |
 | User must update connection string after failover | Yes             | No              |
 | SQL Managed Instance support                | No              | Yes             |
-| Can be in same region as primary            | Yes             | No              |
-| Multiple replicas                           | Yes             | No              |
+| Can be in same region as primary            | Yes             | SQL Database: Yes (preview); SQL Managed Instance: No |
+| Multiple replicas                           | Yes             | SQL Database: Yes (preview); SQL Managed Instance: No |
 | Supports read-scale                         | Yes             | Yes             |
+
+For Azure SQL Database, multiple secondaries for failover groups is a preview feature that supports up to four secondary servers in the same or different regions. This preview isn't recommended for production workloads. It doesn't apply to Azure SQL Managed Instance. For details and limitations, see [Multiple secondaries](/azure/azure-sql/database/failover-group-sql-db#multiple-secondaries).

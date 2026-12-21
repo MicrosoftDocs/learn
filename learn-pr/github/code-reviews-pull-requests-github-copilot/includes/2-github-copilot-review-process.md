@@ -12,7 +12,7 @@ Copilot introduces several features designed to streamline reviews:
 
 - **PR Summaries**: Copilot can automatically draft pull request descriptions that include a clear summary of changes and a list of affected files. This ensures reviewers start with context, not guesswork.
 
-- **Security Fixes:** With Copilot code review integrated into GitHub Code Scanning, vulnerabilities are flagged across languages. For example, in **JavaScript**, Copilot can spot unsanitized input passed to eval() and comment:
+- **Security Fixes:** Copilot code review flags security vulnerabilities across languages. For example, in **JavaScript**, Copilot can spot unsanitized input passed to eval() and comment:
 
   "eval() with user input can lead to code injection. Replace it with a safe parser like JSON.parse()." It then offers an inline patch aligned with your repository's security guidelines.
 
@@ -58,7 +58,7 @@ When you request a code review, Copilot can automatically highlight areas that d
 
 Copilot will quickly generate improvements that align with the conventions of the language, enabling you to give stronger, more accurate review feedback even outside your primary area of expertise.
 
-:::image type="content" source="../media/pull-request-go-short-variable-declaration.png" alt-text="Screenshot of a GitHub pull request showing a code suggestion to replace a variable declaration with a short variable declaration in a Go program." lightbox="../media/pull-request-go-short-variable-declaration.png":::
+:::image type="content" source="../media/pull-request-go-short-variable-declaration.png" alt-text="Screenshot of the Files changed tab of a pull request, with Copilot suggesting a Go short variable declaration in the chat panel." lightbox="../media/pull-request-go-short-variable-declaration.png":::
 
 ## Formatting data for pull requests
 
@@ -90,15 +90,15 @@ And it includes a corrected version ready to paste into the PR description:
 | 5           | 1.2                        | 0.918                             |
 | **Average** | **1.22**                   | **1.0806**                        |
 
-The reviewer can accept Copilot's suggestion with one click, ensuring the PR follows company style without spending time reformatting.
+Copy the corrected table from Copilot's comment into the pull request description.
 
 This shows Copilot acting as an automatic reviewer (not a coding agent): it sees the unformatted table, applies the company guidelines from `.github/copilot-instructions.md`, and supplies a corrected version inline.
 
 ## Writing effective pull request summaries
 
-Writing PR descriptions is often the last step in the process and can feel like a hurdle. Copilot makes this easier. From the PR description editor, you can use the Copilot icon to generate a draft summary or outline. Even if you make edits, having a well-structured starting point saves time and ensures reviewers have the information they need.
+Writing PR descriptions is often the last step in the process and can feel like a hurdle. Copilot makes this easier. In the pull request description field, select **Copilot actions**, and then select **Summary** to generate a draft summary. Even if you make edits, having a well-structured starting point saves time and ensures reviewers have the information they need.
 
-:::image type="content" source="../media/pull-request-comment-copilot-summary.png" alt-text="Screenshot of a GitHub pull request showing a comment box with GitHub Copilot options to generate a summary or outline of the changes." lightbox="../media/pull-request-comment-copilot-summary.png":::
+:::image type="content" source="../media/pull-request-comment-copilot-summary.png" alt-text="Screenshot of a pull request description field, with the Copilot actions menu open and the Summary option." lightbox="../media/pull-request-comment-copilot-summary.png":::
 
 ## Explaining and reviewing code
 

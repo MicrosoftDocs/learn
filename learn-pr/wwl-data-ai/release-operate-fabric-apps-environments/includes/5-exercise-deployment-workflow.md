@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=3425a00c-0199-468b-93f5-b4ba052a0545]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you build the deployment workflow in a GitHub repository, configure its secrets and production approval, and review it for safe handling of credentials and destructive changes.
 
 ## Prerequisites
@@ -90,3 +101,5 @@ If your tenant is ready, run the workflow manually with **target** set to `devel
 - Why is `force` a manual input and not a default?
 
 A workflow can't answer prompts, and the explicit target prevents it from depending on a local default. A destructive change needs a conscious decision on each run.
+
+::: zone-end

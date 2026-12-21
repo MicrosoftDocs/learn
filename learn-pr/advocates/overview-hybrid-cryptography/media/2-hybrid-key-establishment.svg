@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="390" viewBox="0 0 960 390" role="img" aria-labelledby="hybrid-key-title" font-family="Calibri, Segoe UI, Arial, sans-serif" fill="#20364d">
+  <title id="hybrid-key-title">Diagram that shows Lynette's app and the gateway combining ML-KEM and X25519 secrets to derive the same shared secret.</title>
+  <rect width="960" height="390" fill="#ffffff"/>
+  <defs>
+    <!-- Modern Azure: identity\00321-icon-service-Security.svg -->
+    <linearGradient id="hybrid-key-shield" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0078d4"/><stop offset="0.064" stop-color="#0a7cd7"/>
+      <stop offset="0.338" stop-color="#2e8ce1"/><stop offset="0.594" stop-color="#4897e9"/>
+      <stop offset="0.822" stop-color="#589eed"/><stop offset="1" stop-color="#5ea0ef"/>
+    </linearGradient>
+    <path id="hybrid-key-icon" d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#hybrid-key-shield)"/>
+    <g id="hybrid-key-calculation">
+      <rect x="18" y="86" width="210" height="88" fill="#e0f2f7" stroke="#36808f" stroke-width="1.6"/>
+      <rect x="252" y="86" width="210" height="88" fill="#e5f0fd" stroke="#4978ad" stroke-width="1.6"/>
+      <g text-anchor="middle">
+        <text x="123" y="122" fill="#195d65" font-size="23" font-weight="700">ML-KEM secret</text>
+        <text x="123" y="153" font-size="21">Post-quantum</text>
+        <text x="357" y="122" fill="#1f497d" font-size="23" font-weight="700">X25519 secret</text>
+        <text x="357" y="153" font-size="21">Traditional</text>
+      </g>
+      <g fill="#354e69">
+        <path d="M123 175V199H357V175M240 199V237" stroke="#354e69" stroke-width="2.5" fill="none"/>
+        <circle cx="240" cy="199" r="4.5"/>
+        <path d="M240 250L233 234L240 237L247 234Z"/>
+      </g>
+      <text x="258" y="231" font-size="20" font-weight="700" fill="#354e69">Combine</text>
+      <rect x="82" y="251" width="316" height="72" fill="#e7f4dc" stroke="#609349" stroke-width="1.6"/>
+      <use xlink:href="#hybrid-key-icon" transform="translate(111 260) scale(3)" aria-hidden="true"/>
+      <text x="272" y="296" text-anchor="middle" font-size="26" font-weight="700" fill="#305c32">Shared secret</text>
+    </g>
+  </defs>
+  <g fill="#34669f" stroke="#244e7d" stroke-width="1.5">
+    <rect x="18" y="16" width="444" height="48"/>
+    <rect x="498" y="16" width="444" height="48"/>
+  </g>
+  <g text-anchor="middle" font-size="25" font-weight="700" fill="#ffffff">
+    <text x="240" y="48">Lynette's app</text>
+    <text x="720" y="48">Contoso's gateway</text>
+  </g>
+  <use xlink:href="#hybrid-key-calculation"/>
+  <use xlink:href="#hybrid-key-calculation" x="480"/>
+  <path d="M462 280H498M462 294H498" stroke="#354e69" stroke-width="5"/>
+  <path d="M18 342H942" stroke="#9eb4c9" stroke-width="1.5"/>
+  <text x="480" y="374" text-anchor="middle" font-size="22" font-weight="700" fill="#1f497d">Both sides compute the same secret locally. Neither sends it over the network.</text>
+</svg>

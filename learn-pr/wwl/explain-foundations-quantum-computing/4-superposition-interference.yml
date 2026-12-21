@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.quantum.explain-foundations-quantum-computing.superposition-and-interference
+title: Explain superposition and interference
+metadata:
+  title: Explain superposition and interference
+  description: Predict results for one or two Hadamard gates and explain how an intermediate measurement changes the experiment.
+  author: GraemeMalcolm
+  ms.author: gmalc
+  ms.date: 11/01/2026
+  ms.topic: unit
+  ai-usage: ai-assisted
+  zone_pivot_groups: video-or-text
+durationInMinutes: 4
+content: |
+  [!include[](includes/4-superposition-interference.md)]

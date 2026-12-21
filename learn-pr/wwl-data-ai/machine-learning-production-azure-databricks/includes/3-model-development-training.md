@@ -29,7 +29,7 @@ AutoML simplifies the model development process and enables you to focus on inte
 
 Hyperparameter tuning is a critical step in optimizing machine learning models, and Azure Databricks provides tools to streamline this process.
 
-Next to using AutoML to automatically perform hyperparameter tuning for you, you can also use **Hyperopt** to efficiently explore different hyperparameter configurations and identify the best-performing models.
+You can use **Optuna** or **Ray Tune** to search for hyperparameters. Hyperopt is no longer maintained and isn't included after Databricks Runtime 16.4 LTS ML.
 
 > [!Tip]
 > Learn more about [hyperparameter tuning in Azure Databricks](/azure/databricks/machine-learning/automl-hyperparam-tuning/?azure-portal=true).

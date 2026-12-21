@@ -4,7 +4,7 @@ title: "Apply Azure Policy as the primary governance mechanism"
 metadata:
   title: "Apply Azure Policy as the Primary Governance Mechanism"
   description: "Learn how to use Azure Policy to enforce governance requirements, automate compliance, and streamline resource management for AI workloads."
-  ms.date: 02/09/2026
+  ms.date: 12/18/2026
   author: wwlpublish
   ms.author: lumac
   ms.topic: unit

@@ -20,10 +20,10 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/github/github-copilot-across-environments/index.yml
   title: "GitHub Copilot Across Environments: IDE, Chat, GitHub.com, Command Line Techniques, and the GitHub Copilot App"
   description: "GitHub Copilot Across Environments: IDE, Chat, GitHub.com, Command Line Techniques, and the GitHub Copilot App explore the versatile integration of GitHub's AI-powered coding assistance across your entire development workflow. It covers effective use of Copilot's auto-suggestions and multiple panes in IDEs, using natural language interactions in Copilot Chat, and streamlining command-line workflows. The guide delves into optimizing prompts, understanding context-aware code generation, and customizing Copilot's behavior to accelerate code changes and automate routine development tasks across different coding environments."
-  ms.date: 10/08/2024
+  ms.date: 11/27/2026
   ms.update-cycle: 180-days
-  author: a-a-ron
-  ms.author: aastewar
+  author: v-antonyvieira
+  ms.author: v-antvieira
   ms.topic: module
   ms.collection: github-ai-copilot
   ms.service: github-copilot
@@ -34,13 +34,13 @@ abstract: |
   -	Understand how to utilize GitHub Copilot's auto-suggestions, multiple suggestions pane, and its ability to adapt to different coding styles to accelerate code development.
   -	Understand how to provide context to GitHub Copilot through inline comments, block comments, doc strings, and other types of comments to enhance code generation accuracy and speed.
   -	Understand how to interact with GitHub Copilot through natural language conversations to generate complex code, debug issues, obtain code explanations, and streamline development workflows in real-time.
-  -	Understand how to improve the relevance of GitHub Copilot Chat's suggestions by using scope referencing, slash commands, and agents to quickly complete routine development tasks.
+  -	Understand how to improve the relevance of GitHub Copilot Chat's suggestions by using scope referencing and slash commands to quickly complete routine development tasks.
   -	Understand how to use GitHub Copilot on GitHub.com for repository exploration, pull request assistance, issue management, and collaborative code review workflows.
   -	Understand how to interact with GitHub Copilot in CLI to get command explanations, suggestions, and execute commands to automate terminal workflows.
-    -	Understand how to interact GitHub Copilot App and it's usecases.
+    -	Understand how to use the GitHub Copilot app and its use cases.
 prerequisites: |
   - Basic coding knowledge.
-  -	GitHub Copilot Access: To use it, you can install the GitHub Copilot extension available to you in the following Integrated Development Environments (IDEs):
+  -	GitHub Copilot access: Copilot is built into Visual Studio Code, so you don't install an extension there. You can also use Copilot in these Integrated Development Environments (IDEs):
     -	Visual Studio
     -	Visual Studio Code
     -	Neovim

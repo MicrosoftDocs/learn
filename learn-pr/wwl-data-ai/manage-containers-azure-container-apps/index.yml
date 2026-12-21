@@ -23,7 +23,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/manage-containers-azure-container-apps/index.yml
   title: Manage Containers in Azure Container Apps
   description: Manage container apps across the day-two lifecycle. Update images, manage revisions, diagnose failing deployments, tune resources and scaling, and troubleshoot with logs and health probes.
-  ms.date: 06/10/2026
+  ms.date: 12/16/2026
   author: jeffkoms
   ms.author: jeffko
   ms.topic: module-standard-task-based

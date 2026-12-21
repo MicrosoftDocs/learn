@@ -1,8 +1,8 @@
-GitHub Copilot reviews don't have to wait until you open a pull request. In VS Code or JetBrains IDEs, you can request Copilot to review changes before committing. This lets you address style violations, security gaps, or best-practice issues earlier—saving cycles in the review process. You can also configure Copilot to review all pull requests automatically, scaling this approach across repositories and teams.
+GitHub Copilot reviews don't have to wait until you open a pull request. In VS Code, Visual Studio, Xcode, or JetBrains IDEs, you can request Copilot to review changes before committing. This lets you address style violations, security gaps, or best-practice issues earlier—saving cycles in the review process. You can also configure Copilot to review all pull requests automatically, scaling this approach across repositories and teams.
 
 ### By the end of this unit, you'll be able to:
 
-- Use Copilot reviews locally in VS Code or JetBrains IDEs.
+- Use Copilot reviews locally in VS Code, Visual Studio, Xcode, or JetBrains IDEs.
 - Customize Copilot's review behavior with repository and path-specific instructions.
 - Use Copilot reviews for early analysis in your IDE
 - Configure automatic Copilot reviews for all pull requests.
@@ -64,7 +64,7 @@ When you run Copilot reviews directly inside your IDE, such as Visual Studio Cod
 
 You've seen how Copilot helps locally. Now let's explore how to scale reviews across teams and repositories.
 
-## Automating reviews and scaling with Rulesets
+## Automating reviews and scaling with rulesets
 
 Manual reviews don't scale well in fast-moving teams. GitHub allows you to configure rulesets so Copilot is automatically assigned to all PRs targeting protected branches. This ensures every change gets reviewed-even if human reviewers are delayed.
 
@@ -82,19 +82,21 @@ Automation ensures reviews happen at scale. But what about implementing review c
 
 ## Automatic reviews for your account
 
-This option is only available if you are on the Copilot Pro or Copilot Pro+ plan.
+This option is available on the Copilot Pro, Copilot Pro+, and Copilot Max plans, and with a Copilot Business or Copilot Enterprise license. It isn't available for managed user accounts.
 
 When you turn this feature on in your personal Copilot settings, every PR you open will automatically be reviewed. This helps individual developers catch issues early across all their work.
 
 Steps:
 
-- In the upper-right corner of any GitHub page, click your profile picture and select Your Copilot.
+- In the upper-right corner of any GitHub page, select your profile picture, and then select **Copilot settings**. In the sidebar, under **Copilot**, select **Code review**.
 
-  :::image type="content" source="../media/pull-request-copilot-automatic-review.png" alt-text="Screenshot of the GitHub settings panel showing options to enable or disable automatic Copilot code reviews for pull requests." lightbox="../media/pull-request-copilot-automatic-review.png":::
+  :::image type="content" source="../media/pull-request-copilot-automatic-review.png" alt-text="Screenshot of the Copilot code review settings, with the Automatic Copilot code review option highlighted." lightbox="../media/pull-request-copilot-automatic-review.png":::
 
-- Find the Automatic Copilot code review option.
+- Under **Review automations**, turn on **Automatic Copilot code review**.
 
-- From the dropdown, select Enabled.
+- Optionally, turn on **Review new pushes** to review each new push to a pull request that Copilot is already reviewing, or **Review draft pull requests** to review pull requests while they're still drafts.
+
+- Optionally, under **Review effort**, choose a **Review effort level**. The default is **Balanced**.
 
 From now on, Copilot will always be added to your pull requests.
 
@@ -106,21 +108,19 @@ Steps:
 
 - In the repository, click Settings.
 
-- In the left sidebar, expand Code and automation and select Rules → Rulesets.
-  
   :::image type="content" source="../media/repository-settings-navigation.png" alt-text="Screenshot of a GitHub repository navigation bar highlighting the Settings tab." lightbox="../media/repository-settings-navigation.png":::
+
+- In the left sidebar, under **Code, planning, and automation**, select **Rulesets**, and then select **Rulesets**.
+
+  :::image type="content" source="../media/repository-settings-rulesets.png" alt-text="Screenshot of the repository settings sidebar, with Rulesets highlighted under Code, planning, and automation." lightbox="../media/repository-settings-rulesets.png":::
 
 - Click New ruleset, then choose New branch ruleset.
 
-  :::image type="content" source="../media/repository-settings-rulesets.png" alt-text="Screenshot of the GitHub repository settings menu highlighting the Rulesets option under Code and automation." lightbox="../media/repository-settings-rulesets.png":::
-
 - Enter a name, set Enforcement status to Active, and select target branches (e.g., *default branch*).
  
-- Under Branch rules, check Require a pull request before merging.
- 
-- In the expanded options, select Request pull request review from Copilot.
+- Under Branch rules, select **Automatically request Copilot code review**. Optionally, expand the additional settings, and then select **Review new pushes** or **Review draft pull requests**.
 
-  :::image type="content" source="../media/repository-settings-pull-request-requirements.png" alt-text="Screenshot of GitHub repository settings showing pull request requirements, including required approvals, team reviews, code owner reviews, and the option to request reviews from Copilot." lightbox="../media/repository-settings-pull-request-requirements.png":::
+  :::image type="content" source="../media/repository-settings-pull-request-requirements.png" alt-text="Screenshot of the branch rule Automatically request Copilot code review in a ruleset, with its options." lightbox="../media/repository-settings-pull-request-requirements.png":::
 
 - At the bottom, click Create.
 
@@ -130,7 +130,7 @@ Now every PR targeting the chosen branches will automatically include Copilot's 
 
 For larger teams, you can scale this approach across multiple repositories at once. Organization owners can create rulesets that apply to selected repositories, based on name patterns or inclusion/exclusion rules.
 
-1. In the upper-right corner of GitHub, click your profile picture, then select Your organizations.
+1. In the upper-right corner of GitHub, select your profile picture, and then select **Organizations**.
 
 1. Choose the organization, then go to Settings.
 
@@ -146,8 +146,14 @@ For larger teams, you can scale this approach across multiple repositories at on
 
 1. Define target branches.
 
-1. Enable Require a pull request before merging, then check Request pull request review from Copilot.
+1. Under Branch rules, select **Automatically request Copilot code review**.
 
 1. Save by clicking Create.
 
 This ensures consistent standards and reduces review times across the whole organization.
+
+## Let Copilot approve pull requests
+
+Copilot approvals are off by default. Admins can enable them at the enterprise, organization, or repository level. After an admin enables approvals, Copilot can approve a pull request, and that approval counts toward the repository's required approvals. Repository admins can choose which file paths Copilot can approve.
+
+To set up approvals, see [Configuring code review by GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review).

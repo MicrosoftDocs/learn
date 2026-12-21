@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-templates.define-workload-profiles
+title: Define the workload profiles
+metadata:
+  title: Define the Workload Profiles
+  description: Distinguish Digital Signature key usage from the application policies for code signing, server authentication, and client authentication.
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.date: 12/10/2026
+  ms.topic: unit
+durationInMinutes: 3
+content: |
+  [!include[](includes/3-define-workload-profiles.md)]

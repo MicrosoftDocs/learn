@@ -1,19 +1,21 @@
-In this case study, you apply the decision framework from the previous units to a real-world scenario. Contoso Corporation is building an analytics platform with Microsoft Fabric, and you evaluate four workloads to recommend the right data store for each one.
+The store recommendations now have clear reasons, but an integrated solution still needs decisions about shared access, retention, and isolation. Apply the decision criteria to four workloads in the retail organization.
 
 > [!NOTE]
-> For each workload, read the scenario first and form your own recommendation. Then select the **Recommendation** tab to check your answer.
+> For each workload, write down a recommended store, the requirement that drives the choice, and one condition that would change it. Then select the **Recommendation** tab to compare your reasoning. This is a decision exercise and doesn't require a Fabric environment.
 
 ## The business scenario
 
-Contoso Corporation operates 500 retail stores across North America. They're modernizing their analytics platform with Microsoft Fabric to support four workloads: data engineering, business intelligence (BI), real-time inventory monitoring, and machine learning.
+The following diagram connects the organization's 500 North American retail stores to four workloads that turn incoming data into dependable information and predictions. Although the teams share that goal, they need different processing patterns: data engineering cleans and validates sources, business intelligence (BI) coordinates sales updates, operations investigates inventory events, and data science explores data and trains machine-learning models. Grouping these needs helps the team evaluate each workload without prescribing a sequence or a separate store for each.
 
-:::image type="content" source="../media/contoso-overview.svg" alt-text="Diagram showing Contoso's four analytical workloads: data engineering, business intelligence, real-time monitoring, and machine learning." lightbox="../media/contoso-overview.svg":::
+:::image type="complex" source="../media/retail-workloads-whiteboard.png" alt-text="Diagram of four analytical workloads across 500 retail stores." lightbox="../media/retail-workloads-whiteboard.png":::
+   A group of shops labeled 500 retail stores sits at the center of four independent workload groups. Data engineering combines files and notebook preparation to clean and validate data. Business intelligence requires coordinated SQL updates. Inventory monitoring investigates events quickly. Machine learning involves exploration and training. No data store recommendations are shown.
+:::image-end:::
 
 ## Workload 1: Data engineering
 
 # [Scenario](#tab/scenario-de)
 
-Contoso's data engineering team needs to build the analytics foundation. Here are their requirements:
+The data engineering team needs to build the analytics foundation. Here are its requirements:
 
 - **Data sources:** Mirrored SQL databases, supplier CSV files, partner JSON APIs, legacy Parquet exports
 - **Volume:** 5 TB of new data daily
@@ -36,12 +38,18 @@ Consider the decision factors: data format, write pattern, workload type, and te
 | **Workload type** | Data engineering | Built for ingest-transform-serve pipelines |
 | **Team skills** | Python and PySpark | Native Spark notebook environment |
 
-The lakehouse also creates a **SQL analytics endpoint** automatically, exposing every Delta table through T-SQL. This means downstream teams can query the same data with SQL or connect Power BI through **Direct Lake mode**, with no extra work from the engineering team.
+The lakehouse creates a SQL analytics endpoint that exposes supported Delta tables for read-only T-SQL queries. Load or transform files into supported Delta tables before expecting SQL access. A Power BI semantic model also needs configuration and permissions.
 
-:::image type="content" source="../media/lakehouse-data-engineering.svg" alt-text="Architecture showing data sources flowing into lakehouse with raw files zone, Spark notebook transformations, and curated Delta tables." lightbox="../media/lakehouse-data-engineering.svg":::
+In the following diagram, CSV, JSON, and Parquet inputs remain in the lakehouse's raw Files area while Spark notebooks read them alongside mirrored SQL data, clean and validate the results, and write curated Delta tables. This separates retained inputs from reusable analytical results: Spark supplies processing outside the lakehouse storage boundary, and the raw and curated areas are preparation stages rather than separate stores to provision.
+
+Once the tables are ready, SQL analysts can read them through the SQL analytics endpoint while a configured Power BI semantic model uses Direct Lake to read the supported OneLake tables directly, not through the endpoint. Both paths require suitable access, but neither requires another source copy solely to support a different reader.
+
+:::image type="complex" source="../media/lakehouse-engineering-whiteboard.png" alt-text="Diagram of lakehouse data preparation and separate SQL and Direct Lake access paths." lightbox="../media/lakehouse-engineering-whiteboard.png":::
+   CSV, JSON, and Parquet files feed raw Files inside a lakehouse storage boundary. An external Spark notebook reads those files and a separate mirrored SQL source, then writes curated Delta tables inside the lakehouse. The tables branch to a SQL analytics endpoint for read-only SQL and separately to a Power BI semantic model using Direct Lake. A reminder calls for access and semantic model configuration.
+:::image-end:::
 
 > [!TIP]
-> **AI readiness:** The lakehouse stores all data formats, including unstructured documents and images that generative AI and RAG pipelines require. Feature engineering happens here in Spark notebooks using the full Python ML ecosystem.
+> Which requirement would change this recommendation: a new CSV source or a need to maintain related tables through T-SQL transactions? Explain the difference.
 
 ---
 
@@ -49,7 +57,7 @@ The lakehouse also creates a **SQL analytics endpoint** automatically, exposing 
 
 # [Scenario](#tab/scenario-bi)
 
-With curated data now available from the engineering lakehouse, Contoso's BI team needs to build executive dashboards and operational reports. Their requirements:
+With curated data now available from the engineering lakehouse, the BI team needs executive dashboards and operational reports. Its requirements are:
 
 - **Data modeling:** Star schemas with fact and dimension tables
 - **Update pattern:** Slowly changing dimensions that require daily in-place updates (price changes, address corrections)
@@ -67,16 +75,20 @@ The engineering lakehouse's SQL analytics endpoint is read-only, so it can't sup
 | Factor | Requirement | Why warehouse fits |
 |--------|------------|-------------------|
 | **Data format** | Structured dimensional model | Warehouse enforces schemas on write |
-| **Write pattern** | UPDATE, DELETE, MERGE with multi-table transactions | Full T-SQL DML with ACID support |
+| **Write pattern** | UPDATE, DELETE, MERGE with multi-table transactions | Supported T-SQL DML with multi-table ACID transactions |
 | **Workload type** | BI reporting and dimensional modeling | Optimized for star schema queries |
-| **Team skills** | SQL Server expertise | Same T-SQL language and tooling |
+| **Team skills** | SQL Server expertise | Familiar T-SQL concepts, subject to Fabric's supported surface |
 
-The warehouse reads data from the engineering lakehouse through **cross-database queries** using three-part naming (`lakehouse.schema.table`), with no data movement required. The BI team builds **Power BI semantic models** on top of the warehouse star schema using **Direct Lake mode** for fast report performance.
+The following diagram shows how the sales team can reuse curated engineering data before loading its own reporting tables. When both items are in the same workspace and permissions allow access, a cross-database query reads the lakehouse source without copying it. Loading those results into warehouse-owned fact and dimension tables, however, **does materialize data** that the team must maintain.
 
-:::image type="content" source="../media/warehouse-star-schema.svg" alt-text="Diagram showing warehouse star schema with fact and dimension tables, connected to Power BI through Direct Lake." lightbox="../media/warehouse-star-schema.svg":::
+Because warehouse key constraints aren't enforced, the team validates uniqueness and relationships during the load while a multi-table transaction coordinates the table changes. A Power BI semantic model can then consume the resulting tables through Direct Lake, although dashboard performance still needs testing against representative volumes and concurrency.
+
+:::image type="complex" source="../media/warehouse-reporting-whiteboard.png" alt-text="Diagram of shared source reads, a warehouse-owned load, and Direct Lake reporting." lightbox="../media/warehouse-reporting-whiteboard.png":::
+   Curated engineering lakehouse tables feed a cross-database query under same-workspace and permission requirements. A distinct load step materializes results in warehouse-owned fact and dimension tables. A validation check covers keys, and a transaction groups the warehouse changes. The resulting star schema connects through Direct Lake to a Power BI semantic model.
+:::image-end:::
 
 > [!TIP]
-> **AI readiness:** The warehouse provides the governed dimensional model that Copilot and data agents query when business users ask natural language questions. Clear star schemas with descriptive names make AI-generated answers more accurate.
+> If the BI team only reads the existing curated tables and no longer needs T-SQL writes, what reason remains for maintaining a separate warehouse?
 
 ---
 
@@ -84,7 +96,7 @@ The warehouse reads data from the engineering lakehouse through **cross-database
 
 # [Scenario](#tab/scenario-rt)
 
-Contoso's operations team needs to monitor inventory across 500 stores in real time. Their requirements:
+The operations team needs to monitor inventory across 500 stores in real time. Its requirements are:
 
 - **Data source:** Point-of-sale systems generating 50,000 events per second, continuously
 - **Data pattern:** Append-only events with timestamps (transactions, inventory changes)
@@ -93,7 +105,7 @@ Contoso's operations team needs to monitor inventory across 500 stores in real t
 - **Visualization:** Dashboards that auto-refresh every few seconds
 - **Historical data:** Older events should be available for long-term trend analysis in another store
 
-Neither the lakehouse (batch ingestion) nor the warehouse (not optimized for streaming time-series at this scale) fits these requirements. **Which Fabric data store would you recommend?**
+Streaming ingestion alone doesn't decide the store because lakehouses also support streaming patterns. The distinguishing requirement is interactive investigation of high-volume, time-stamped events. **Which Fabric data store would you recommend?**
 
 # [Recommendation](#tab/recommendation-rt)
 
@@ -101,17 +113,19 @@ Neither the lakehouse (batch ingestion) nor the warehouse (not optimized for str
 
 | Factor | Requirement | Why eventhouse fits |
 |--------|------------|-------------------|
-| **Data format** | Time-series event data | Automatic time-based partitioning and indexing |
-| **Write pattern** | Continuous streaming ingestion | Purpose-built for high-throughput append-only events |
+| **Data format** | Time-series event data | Automatic indexing and partitioning |
+| **Write pattern** | Continuous streaming ingestion | Optimized for high-throughput, append-heavy events |
 | **Workload type** | Real-time monitoring | Near real-time query performance on high-granularity data |
 | **Query language** | Time-window analysis | KQL provides native time-series operators |
 
-An **eventstream** routes point-of-sale events to both the eventhouse for real-time monitoring and the lakehouse for long-term historical analysis. The operations team builds **Real-Time Dashboards** using KQL for live visibility into store operations.
+The following diagram shows how routing the same point-of-sale events to two destinations supports both current monitoring and historical analysis. Eventstream sends events to an eventhouse for KQL time-window investigation in a Real-Time Dashboard and to a lakehouse for independently retained history. Because both receive events from Eventstream, the historical copy doesn't depend on archiving data out of the eventhouse; the team must still plan retention and validate ingestion-to-dashboard latency.
 
-:::image type="content" source="../media/eventhouse-streaming.svg" alt-text="Diagram showing point-of-sale systems streaming inventory events to eventhouse with real-time dashboard powered by KQL queries." lightbox="../media/eventhouse-streaming.svg":::
+:::image type="complex" source="../media/eventstream-routing-whiteboard.png" alt-text="Diagram of Eventstream routing events to live monitoring and independently retained history." lightbox="../media/eventstream-routing-whiteboard.png":::
+   Point-of-sale systems feed Eventstream, which ingests and routes events. One arrow leads to Eventhouse, KQL queries, and a Real-Time Dashboard for time-window investigation. A separate arrow leads directly from Eventstream to a lakehouse labeled separately retained history. A note calls for independent retention planning. No arrow routes the lakehouse copy through Eventhouse.
+:::image-end:::
 
 > [!TIP]
-> **AI readiness:** The eventhouse enables real-time anomaly detection on streaming IoT data using KQL's built-in ML functions, with no batch delay and no separate ML pipeline.
+> If the team instead exposes KQL data through OneLake availability, what happens to that exposed history when the KQL retention period expires?
 
 ---
 
@@ -119,7 +133,7 @@ An **eventstream** routes point-of-sale events to both the eventhouse for real-t
 
 # [Scenario](#tab/scenario-ml)
 
-Contoso's data science team needs to build predictive models for customer churn and product recommendations. Their requirements:
+The data science team needs predictive models for customer churn and product recommendations. Its requirements are:
 
 - **Data sources:** Transaction history from the warehouse, curated datasets from the engineering lakehouse, and external economic indicators
 - **Processing:** Distributed feature engineering across 100+ GB datasets
@@ -131,34 +145,36 @@ The team needs the same Spark and Python capabilities as the engineering lakehou
 
 # [Recommendation](#tab/recommendation-ml)
 
-**A dedicated data science lakehouse.** This second lakehouse is separate from the engineering lakehouse, which provides workload isolation.
+**A separate data science lakehouse with controlled source access.** It separates experimental outputs from production data. Compute isolation is a separate decision: items in different workspaces can still compete when they use the same capacity.
 
 | Factor | Requirement | Why a dedicated lakehouse fits |
 |--------|------------|-------------------------------|
 | **Data format** | Mixed structured data from multiple sources | Lakehouse handles diverse formats |
 | **Write pattern** | Experimental, iterative batch processing | Spark notebooks with schema-on-read flexibility |
 | **Workload type** | Data science and ML | Native Python and Spark MLlib environment |
-| **Isolation** | Can't impact production pipelines | Separate lakehouse with its own workspace |
+| **Isolation** | Protect production data and processing | Separate outputs and permissions, plus a capacity plan when compute isolation is required |
 
-Instead of copying data, **shortcuts** to the engineering lakehouse and warehouse let the team read source data directly through OneLake. The SQL analytics endpoint on this lakehouse makes feature datasets and model outputs accessible to Power BI for exploratory reporting.
+The following diagram shows how experiments can reuse production history while keeping their outputs separate. Shortcuts reference supported engineering lakehouse and warehouse tables under the source permissions, while external indicators are loaded as an additional input. Spark notebooks combine these inputs for training and write new feature and prediction tables to the data science lakehouse, rather than modifying the production sources.
 
-:::image type="content" source="../media/lakehouse-data-science.svg" alt-text="Diagram showing data science lakehouse with shortcuts to engineering lakehouse and warehouse, plus Spark notebooks for ML training." lightbox="../media/lakehouse-data-science.svg":::
+Granting only the source access experiments require helps protect the shared inputs, while publishing supported output tables makes the results available for SQL analysis or Power BI semantic models. These data boundaries don't provide dedicated compute, so capacity needs a separate plan.
+
+:::image type="complex" source="../media/lakehouse-data-science-whiteboard.png" alt-text="Diagram of controlled source access, separate experimental outputs, and capacity planning." lightbox="../media/lakehouse-data-science-whiteboard.png":::
+   Engineering lakehouse tables and warehouse transaction history connect by shortcuts to shared references in a data science lakehouse. Locks mark source permissions. External indicators load into the lakehouse. A Spark notebook outside the storage boundary reads shared references, produces trained models, and writes feature and prediction tables. A separate SQL and Power BI analysis icon represents use of published outputs. Warnings distinguish separate outputs from compute isolation and call for capacity planning.
+:::image-end:::
 
 > [!TIP]
-> **AI readiness:** The ML lakehouse uses Semantic Link (SemPy) to connect data science outputs to Power BI semantic model definitions, so data scientists can reuse business logic like measures and relationships without reimplementing them.
+> Would moving the experimental lakehouse to another workspace on the same capacity guarantee that it can't slow production work? Explain which resource boundary still needs evaluation.
 
 ---
 
 ## How the complete solution fits together
 
-Step back and look at what Contoso built. Four data stores, each chosen for specific workload characteristics, all integrated through OneLake.
-
-:::image type="content" source="../media/contoso-complete-architecture.svg" alt-text="Complete architecture showing lakehouse, warehouse, eventhouse, and ML lakehouse integrated through OneLake." lightbox="../media/contoso-complete-architecture.svg":::
+Compare the four recommendations with your notes. A successful recommendation names the store, ties it to a required processing pattern, and identifies the relevant access or isolation boundary. A product name without that reasoning isn't enough.
 
 Data flows through the solution in a clear path:
 
 1. The **engineering lakehouse** ingests raw data from all sources and produces curated Delta tables.
-2. The **warehouse** builds star schemas on top of lakehouse data through cross-database queries, with no copying.
+2. The **warehouse** queries curated source tables and loads its own fact and dimension tables when T-SQL maintenance requires them.
 3. An **eventstream** routes point-of-sale events to the **eventhouse** for real-time monitoring and to the **lakehouse** for historical analysis.
 4. The **ML lakehouse** reads from both the warehouse and engineering lakehouse via shortcuts to train models.
 5. **Power BI** connects to warehouse and lakehouses with Direct Lake. **Real-Time Dashboards** query eventhouse with KQL.
@@ -168,11 +184,14 @@ The key integration patterns:
 | Pattern | What it does |
 |---------|-------------|
 | **OneLake shortcuts** | ML lakehouse reads directly from engineering lakehouse and warehouse without duplicating data |
-| **Cross-database queries** | Warehouse reads lakehouse data through three-part naming (`lakehouse.schema.table`) |
+| **Cross-database queries** | Warehouse reads accessible lakehouse tables in the same workspace through three-part naming (`lakehouse.schema.table`) |
 | **Eventstreams** | Route events from the same source to both eventhouse and lakehouse simultaneously |
-| **Direct Lake** | Power BI reads data directly from OneLake with no import refresh |
+| **Direct Lake** | A configured Power BI semantic model reads supported OneLake tables without a full import copy; framing refreshes still determine the data it sees |
 
-The deeper lesson is that you rarely choose just one store. Build in layers: start with lakehouse for your data foundation, add warehouse for BI, eventhouse for real-time, and connect them through cross-database queries and OneLake shortcuts. Let each store do what it does best, and let integration handle the rest.
+This scenario justifies multiple stores because it has different write and query requirements. A simpler workload might need only one. Add a store when an unmet requirement justifies its maintenance and integration cost, not because every architecture needs all three types.
 
 > [!NOTE]
-> Contoso's operational systems (Azure SQL Database for e-commerce, Azure Cosmos DB for the mobile app) aren't analytical data stores. They're optimized for writing individual records quickly. They integrate with Fabric through **database mirroring**, which continuously replicates data to OneLake without impacting operational performance. The engineering lakehouse reads this mirrored data as a source for transformation.
+> The organization's operational databases serve individual application transactions. Supported database mirroring can replicate their data into OneLake for analytics, but source prerequisites, limitations, and operational impact still need evaluation.
+
+> [!TIP]
+> Revisit a real workload you know. Which requirement justifies its current data store, and which extra store or copy could the team avoid without losing a needed capability?

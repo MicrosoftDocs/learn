@@ -4,7 +4,7 @@ title: Implement dimensional tables
 metadata:
   title: Implement Dimensional Tables
   description: "Implement fact and dimension tables in a Microsoft Fabric warehouse using T-SQL."
-  ms.date: 04/02/2026
+  ms.date: 11/05/2026
   author: angierudduck
   ms.author: anrudduc
   ms.topic: unit

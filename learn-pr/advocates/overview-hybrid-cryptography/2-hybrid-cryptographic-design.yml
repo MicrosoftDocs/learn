@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.overview-hybrid-cryptography.hybrid-cryptographic-design
+metadata:
+  title: "Hybrid Cryptographic Design"
+  description: "Distinguish post-quantum/traditional hybrid protection from conventional hybrid encryption and algorithm negotiation."
+  ms.date: 12/15/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Hybrid cryptographic design"
+durationInMinutes: 15
+content: |
+  [!include[](includes/2-hybrid-cryptographic-design.md)]

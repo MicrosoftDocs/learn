@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="448" viewBox="0 0 960 448" role="img" aria-labelledby="elliptic-curve-title" font-family="Calibri, Segoe UI, Arial, sans-serif" fill="#20364d">
+  <title id="elliptic-curve-title">Diagram that shows how a private number of 11 and a base point G produce the public point Q on a small elliptic curve.</title>
+  <rect width="960" height="448" fill="#ffffff"/>
+  <g fill="#34669f" stroke="#244e7d" stroke-width="1.5">
+    <rect x="18" y="16" width="504" height="48"/>
+    <rect x="544" y="16" width="398" height="48"/>
+  </g>
+  <g text-anchor="middle" font-size="25" font-weight="700" fill="#ffffff">
+    <text x="270" y="48">Elliptic-curve key generation</text>
+    <text x="743" y="48">A small example curve</text>
+  </g>
+
+  <g stroke-width="1.6">
+    <rect x="18" y="86" width="240" height="100" fill="#e5f0fd" stroke="#4978ad"/>
+    <rect x="282" y="86" width="240" height="100" fill="#fff1cb" stroke="#ab7927"/>
+  </g>
+  <g text-anchor="middle" font-size="23" font-weight="700">
+    <text x="138" y="120" fill="#1f497d">Public base point</text>
+    <text x="402" y="120" fill="#794b08">Private number</text>
+  </g>
+  <circle cx="72" cy="154" r="9" fill="#1265ad"/>
+  <text x="94" y="163" font-size="26" font-weight="700" fill="#125995">G = (5, 1)</text>
+  <!-- Modern Azure: identity\00321-icon-service-Security.svg -->
+  <g class="symbol" aria-hidden="true" transform="translate(332 134) scale(2.2)">
+    <defs>
+      <linearGradient id="elliptic-shield" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0078d4"/><stop offset="0.064" stop-color="#0a7cd7"/>
+        <stop offset="0.338" stop-color="#2e8ce1"/><stop offset="0.594" stop-color="#4897e9"/>
+        <stop offset="0.822" stop-color="#589eed"/><stop offset="1" stop-color="#5ea0ef"/>
+      </linearGradient>
+    </defs>
+    <path d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#elliptic-shield)"/>
+  </g>
+  <text x="384" y="163" font-size="26" font-weight="700" fill="#794b08">k = 11</text>
+
+  <g fill="#354e69">
+    <path d="M138 187V213H402V187M270 213V236" stroke="#354e69" stroke-width="2.5" fill="none"/>
+    <circle cx="270" cy="213" r="4.5"/>
+    <path d="M270 249L263 233L270 236L277 233Z"/>
+  </g>
+  <rect x="60" y="250" width="420" height="88" fill="#e0f2f7" stroke="#36808f" stroke-width="1.65"/>
+  <path d="M143 307l11 -11 11 11 -11 11Z" fill="#00736e"/>
+  <g text-anchor="middle">
+    <text x="270" y="280" font-size="23" font-weight="700" fill="#195d65">Public key point</text>
+    <text x="287" y="316" font-size="26" font-weight="700" fill="#00655f">Q = kG = (13, 10)</text>
+    <text x="270" y="372" font-size="21">Add 11 copies of G using the curve's addition rule.</text>
+  </g>
+
+  <g fill="none" stroke="#d1deeb" stroke-width="1.25">
+    <path d="M620 90H860M620 150H860M620 210H860M620 270H860"/>
+    <path d="M680 90V330M740 90V330M800 90V330M860 90V330"/>
+  </g>
+  <path d="M620 80V330H874" stroke="#6c849c" stroke-width="1.8" fill="none"/>
+  <g font-size="18" fill="#415c76" text-anchor="end">
+    <text x="603" y="96">16</text>
+    <text x="603" y="156">12</text>
+    <text x="603" y="216">8</text>
+    <text x="603" y="276">4</text>
+    <text x="603" y="336">0</text>
+  </g>
+  <g font-size="18" fill="#415c76" text-anchor="middle">
+    <text x="620" y="355">0</text>
+    <text x="680" y="355">4</text>
+    <text x="740" y="355">8</text>
+    <text x="800" y="355">12</text>
+    <text x="860" y="355">16</text>
+    <text x="564" y="96" font-style="italic" font-weight="700">y</text>
+    <text x="892" y="336" font-style="italic" font-weight="700">x</text>
+  </g>
+  <!-- Plot (x,y) at (620 + 15x, 330 - 15y) for the curve over the integers modulo 17. -->
+  <g fill="#748aa4" stroke="#ffffff" stroke-width="1.5">
+    <circle cx="620" cy="240" r="6"/><circle cx="620" cy="165" r="6"/>
+    <circle cx="665" cy="315" r="6"/><circle cx="665" cy="90" r="6"/>
+    <circle cx="695" cy="90" r="6"/>
+    <circle cx="710" cy="285" r="6"/><circle cx="710" cy="120" r="6"/>
+    <circle cx="725" cy="240" r="6"/><circle cx="725" cy="165" r="6"/>
+    <circle cx="755" cy="315" r="6"/><circle cx="755" cy="90" r="6"/>
+    <circle cx="770" cy="240" r="6"/><circle cx="770" cy="165" r="6"/>
+    <circle cx="815" cy="225" r="6"/>
+    <circle cx="860" cy="270" r="6"/><circle cx="860" cy="135" r="6"/>
+  </g>
+  <circle cx="695" cy="315" r="10" fill="#1265ad" stroke="#ffffff" stroke-width="2"/>
+  <text x="713" y="320" fill="#125995" font-size="22" font-weight="700">G</text>
+  <path d="M815 168L827 180L815 192L803 180Z" fill="#00736e" stroke="#ffffff" stroke-width="2"/>
+  <text x="834" y="187" fill="#00655f" font-size="22" font-weight="700">Q</text>
+  <text x="743" y="384" text-anchor="middle" font-size="20">y&#178; = x&#179; + 2x + 2 (mod 17)</text>
+
+  <path d="M18 399H942" stroke="#9eb4c9" stroke-width="1.5"/>
+  <text x="480" y="431" text-anchor="middle" font-size="22" font-weight="700" fill="#1f497d">At real key sizes, recovering k from G and Q is hard for classical computers.</text>
+</svg>

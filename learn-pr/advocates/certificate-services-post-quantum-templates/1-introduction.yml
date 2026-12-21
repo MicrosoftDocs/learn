@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-templates.introduction
+title: Introduction
+metadata:
+  title: Introduction
+  description: Identify which certificates the payroll publisher and server need and why each role gets its own pilot template, key, and enrollment permissions.
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.date: 12/10/2026
+  ms.topic: unit
+durationInMinutes: 7
+content: |
+  [!include[](includes/1-introduction.md)]

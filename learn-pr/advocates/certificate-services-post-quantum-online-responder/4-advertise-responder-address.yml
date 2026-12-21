@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-online-responder.advertise-responder-address
+metadata:
+  title: "Advertise OCSP in New Leaf Certificates"
+  description: "Add an OCSP address without changing issuer download locations, then enroll for a disposable ML-DSA Web Server certificate."
+  ms.date: 12/11/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Advertise OCSP in new leaf certificates"
+durationInMinutes: 7
+content: |
+  [!include[](includes/4-advertise-responder-address.md)]

@@ -2,9 +2,10 @@
 uid: learn.wwl.design-evolve-app-data-models-fabric-apps.exercise-define-issue-entity
 title: Exercise - Define an issue entity
 metadata:
+  zone_pivot_groups: video-or-text
   title: Exercise - define an issue entity
   description: "Enable the data service in a Universal App and define an Issue entity with bounded fields and an explicit permission decorator."
-  ms.date: 11/20/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit

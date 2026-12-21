@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.overview-hybrid-cryptography.compare-key-establishment-methods
+metadata:
+  title: "Compare Key Agreement and Key Encapsulation"
+  description: "Compare X25519 with ML-KEM, trace the public and private inputs, and interpret a .NET 10 demonstration of shared secrets."
+  ms.date: 12/15/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Compare key agreement and key encapsulation"
+durationInMinutes: 20
+content: |
+  [!include[](includes/3-compare-key-establishment-methods.md)]

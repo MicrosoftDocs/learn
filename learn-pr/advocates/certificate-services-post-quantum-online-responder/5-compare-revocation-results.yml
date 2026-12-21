@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-online-responder.compare-revocation-results
+metadata:
+  title: "Compare OCSP Results Before and After Revocation"
+  description: "Compare the same certificate's OCSP results before and after revocation and investigate missing or stale responses."
+  ms.date: 12/11/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Compare OCSP results before and after revocation"
+durationInMinutes: 10
+content: |
+  [!include[](includes/5-compare-revocation-results.md)]

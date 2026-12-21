@@ -1,0 +1,46 @@
+### YamlMime:Module
+uid: learn.intro-azure-catalyst
+metadata:
+  moduleType: introduction
+  title: Introduction to Azure Catalyst
+  description: Explore how Azure Catalyst helps you discover workloads, assess migration options, and plan a move to Azure. Evaluate when it fits your organization's needs.
+  ms.date: 12/11/2026
+  author: vrapolinario
+  ms.author: viniap
+  ms.topic: module
+  ms.custom: team=cloud_advocates
+  ms.service: azure-migrate
+title: Introduction to Azure Catalyst
+summary: Explore how Azure Catalyst supports discovery, assessment, planning, and migration to Azure. Understand the role of its planning agent and evaluate whether the service fits your migration and modernization needs.
+abstract: |
+  By the end of this module, you're able to:
+  - Describe Azure Catalyst and the migration challenges it addresses.
+  - Explain how discovery, business cases, assessments, and migration execution work together.
+  - Describe how Azure Catalyst agent supports planning and where human review is required.
+  - Evaluate whether Azure Catalyst fits your workload, business, and operational requirements.
+prerequisites: |
+  - Familiarity with basic cloud computing concepts, such as virtual machines, databases, and web applications.
+  - A general understanding of application dependencies and the Azure portal.
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+  - beginner
+roles:
+  - administrator
+  - solution-architect
+  - developer
+  - technology-manager
+products:
+  - azure
+subjects:
+  - cloud-computing
+  - migration
+units:
+  - learn.intro-azure-catalyst.introduction
+  - learn.intro-azure-catalyst.what-is-azure-catalyst
+  - learn.intro-azure-catalyst.explore-migration-lifecycle
+  - learn.intro-azure-catalyst.explore-azure-catalyst-agent
+  - learn.intro-azure-catalyst.evaluate-azure-catalyst
+  - learn.intro-azure-catalyst.knowledge-check
+  - learn.intro-azure-catalyst.summary
+badge:
+  uid: learn.intro-azure-catalyst.badge

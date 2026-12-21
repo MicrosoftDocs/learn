@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="456" viewBox="0 0 900 456" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+  <title id="title">Diagram that shows the five steps to configure and verify ML-DSA signing on a copy of the Code Signing template.</title>
+  <rect width="900" height="456" fill="#ffffff"/>
+  <defs>
+    <!-- CnE_Enterprise/Document.svg -->
+    <symbol id="template" viewBox="250 126 292 360">
+      <g fill="#2A3282">
+        <path d="M447.6,134.2H258.8v343.3h274.7V220.1L447.6,134.2z M516.3,460.4H276v-309h163.1v77.3h77.3V460.4z"/>
+        <polygon points="473.4,288.7 318.9,288.7 318.9,271.6 473.4,271.6"/>
+        <polygon points="473.4,331.6 318.9,331.6 318.9,314.5 473.4,314.5"/>
+        <polygon points="473.4,374.6 318.9,374.6 318.9,357.4 473.4,357.4"/>
+        <polygon points="473.4,417.5 318.9,417.5 318.9,400.3 473.4,400.3"/>
+      </g>
+    </symbol>
+  </defs>
+  <g id="heading">
+    <use xlink:href="#template" x="21" y="12" width="34" height="34" aria-hidden="true"/>
+    <text x="70" y="38" font-size="26" font-weight="600" fill="#142f43">Configure PQC Code Signing</text>
+  </g>
+  <g id="step-1">
+    <circle cx="38" cy="85" r="15" fill="#eaf3fa" stroke="#527b99" stroke-width="1.5"/>
+    <text x="38" y="91" text-anchor="middle" font-size="17" font-weight="600" fill="#142f43">1</text>
+    <rect x="70" y="58" width="808" height="54" rx="7" fill="#f3f8fc" stroke="#87a6ba" stroke-width="1.5"/>
+    <text x="90" y="92" font-size="20" font-weight="600" fill="#142f43">Duplicate Template</text>
+    <text x="314" y="92" font-size="18" fill="#213f52">Select Code Signing in certtmpl.msc.</text>
+  </g>
+  <line x1="38" y1="102" x2="38" y2="156" stroke="#9bb2bf" stroke-width="2"/>
+  <g id="step-2">
+    <circle cx="38" cy="173" r="15" fill="#eaf3fa" stroke="#527b99" stroke-width="1.5"/>
+    <text x="38" y="179" text-anchor="middle" font-size="17" font-weight="600" fill="#142f43">2</text>
+    <rect x="70" y="124" width="808" height="98" rx="7" fill="#ffffff" stroke="#87a6ba" stroke-width="1.5"/>
+    <text x="90" y="180" font-size="20" font-weight="600" fill="#142f43">Compatibility</text>
+    <text x="314" y="150" font-size="18" fill="#213f52">CA: Windows Server 2008 or later</text>
+    <text x="314" y="175" font-size="18" fill="#213f52">Recipient: Windows Vista / Server 2008 or later</text>
+    <text x="314" y="202" font-size="16" fill="#435f71">These settings expose CNG options, not ML-DSA support.</text>
+  </g>
+  <line x1="38" y1="190" x2="38" y2="244" stroke="#9bb2bf" stroke-width="2"/>
+  <g id="step-3">
+    <circle cx="38" cy="261" r="15" fill="#eaf3fa" stroke="#527b99" stroke-width="1.5"/>
+    <text x="38" y="267" text-anchor="middle" font-size="17" font-weight="600" fill="#142f43">3</text>
+    <rect x="70" y="234" width="808" height="54" rx="7" fill="#ffffff" stroke="#87a6ba" stroke-width="1.5"/>
+    <text x="90" y="268" font-size="20" font-weight="600" fill="#142f43">Request Handling</text>
+    <text x="314" y="268" font-size="18" fill="#213f52">Purpose: Signature</text>
+  </g>
+  <line x1="38" y1="278" x2="38" y2="315" stroke="#9bb2bf" stroke-width="2"/>
+  <g id="step-4">
+    <circle cx="38" cy="332" r="15" fill="#eaf3fa" stroke="#527b99" stroke-width="1.5"/>
+    <text x="38" y="338" text-anchor="middle" font-size="17" font-weight="600" fill="#142f43">4</text>
+    <rect x="70" y="300" width="808" height="64" rx="7" fill="#ffffff" stroke="#87a6ba" stroke-width="1.5"/>
+    <text x="90" y="339" font-size="20" font-weight="600" fill="#142f43">Cryptography</text>
+    <text x="314" y="326" font-size="18" fill="#213f52">Provider category: Key Storage Provider</text>
+    <text x="314" y="351" font-size="18" fill="#213f52">Algorithm: ML-DSA:44</text>
+  </g>
+  <line x1="38" y1="349" x2="38" y2="391" stroke="#9bb2bf" stroke-width="2"/>
+  <g id="step-5">
+    <circle cx="38" cy="408" r="15" fill="#e5f4f0" stroke="#408478" stroke-width="1.5"/>
+    <text x="38" y="414" text-anchor="middle" font-size="17" font-weight="600" fill="#142f43">5</text>
+    <rect x="70" y="376" width="808" height="64" rx="7" fill="#f0f8f6" stroke="#639a90" stroke-width="1.5"/>
+    <text x="90" y="415" font-size="20" font-weight="600" fill="#142f43">Verify settings</text>
+    <text x="314" y="402" font-size="18" fill="#213f52">Minimum key size: fixed by the parameter set</text>
+    <text x="314" y="427" font-size="18" fill="#213f52">Request hash: NoHash (ML-DSA hashes internally)</text>
+  </g>
+</svg>

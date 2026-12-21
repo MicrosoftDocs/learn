@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="316" viewBox="0 0 960 316" role="img" aria-labelledby="transcript-hash-title" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="21" fill="#20364d">
+  <title id="transcript-hash-title">Diagram that shows how TLS uses a hash of ordered handshake messages to derive keys and detect changes during the handshake.</title>
+  <rect width="960" height="316" fill="#ffffff"/>
+  <rect x="18" y="16" width="924" height="46" fill="#34669f" stroke="#244e7d" stroke-width="1.5"/>
+  <text x="480" y="47" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">TLS handshake messages in order</text>
+  <g fill="#e5f0fd" stroke="#4978ad" stroke-width="1.5">
+    <path d="M18 79H199L216 105L199 131H18Z"/>
+    <path d="M213 79H394L411 105L394 131H213L230 105Z"/>
+    <path d="M408 79H604L621 105L604 131H408L425 105Z"/>
+  </g>
+  <g font-size="20" fill="#1f497d" font-weight="700" text-anchor="middle">
+    <text x="114" y="112">ClientHello</text>
+    <text x="311" y="112">ServerHello</text>
+    <text x="511" y="112">Later messages</text>
+  </g>
+  <path d="M624 105H665" stroke="#354e69" stroke-width="2.5"/>
+  <path d="M677 105L661 98L665 105L661 112Z" fill="#354e69"/>
+  <rect x="678" y="74" width="264" height="62" fill="#e0f2f7" stroke="#36808f" stroke-width="1.6"/>
+  <!-- Modern Azure: general\10800-icon-service-File.svg -->
+  <g aria-hidden="true" transform="translate(691 84.75) scale(2.25)">
+    <defs>
+      <linearGradient id="transcript-file-blue" x1="9" y1="18" x2="9" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0078d4"/><stop offset="0.817" stop-color="#5ea0ef"/>
+      </linearGradient>
+    </defs>
+    <path d="M10.023.134H2.362A.605.605,0,0,0,1.757.74V17.26a.605.605,0,0,0,.605.606H15.638a.605.605,0,0,0,.6-.606V6.327a.605.605,0,0,0-.6-.606H11.232a.605.605,0,0,1-.6-.605V.74A.6.6,0,0,0,10.023.134Z" fill="#fff"/>
+    <path d="M9.743.908V5.057a1.524,1.524,0,0,0,1.52,1.523h4.18V17.092H2.557V.908H9.743M10.036,0H2.264A.614.614,0,0,0,1.65.615v16.77A.614.614,0,0,0,2.264,18H15.736a.614.614,0,0,0,.614-.615V6.286a.614.614,0,0,0-.614-.614H11.263a.614.614,0,0,1-.613-.615V.615A.614.614,0,0,0,10.036,0Z" fill="url(#transcript-file-blue)"/>
+    <path d="M16.116,5.794,10.438.134V4.746a1.041,1.041,0,0,0,1.035,1.048Z" fill="#0078d4"/>
+    <rect x="4" y="8.196" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef"/>
+    <rect x="4" y="10.599" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef"/>
+    <rect x="4" y="13.002" width="6.302" height="1.341" rx="0.603" fill="#5ea0ef"/>
+  </g>
+  <text x="831" y="113" text-anchor="middle" font-size="22" font-weight="700" fill="#195d65">Transcript hash</text>
+  <path d="M810 137V161H240V179M720 161V179" stroke="#354e69" stroke-width="2.5" fill="none"/>
+  <circle cx="720" cy="161" r="4" fill="#354e69"/>
+  <path d="M240 191L233 176L240 179L247 176Z M720 191L713 176L720 179L727 176Z" fill="#354e69"/>
+  <g stroke-width="1.6" fill="#f3f6fa" stroke="#748ba1">
+    <rect x="18" y="192" width="444" height="76"/>
+    <rect x="498" y="192" width="444" height="76"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="240" y="222" fill="#1f497d" font-size="23" font-weight="700">Key derivation</text>
+    <text x="240" y="252">Tie traffic keys to this handshake.</text>
+    <text x="720" y="222" fill="#1f497d" font-size="23" font-weight="700">Finished check</text>
+    <text x="720" y="252">Detect changed or reordered messages.</text>
+    <text x="480" y="301" font-weight="700" fill="#1f497d">At each stage, both peers hash the messages so far.</text>
+  </g>
+</svg>

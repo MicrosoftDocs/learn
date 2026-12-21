@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=6f9edc7a-e3a7-4087-baf8-e100582885f8]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you add an optional field to the `Issue` entity and confirm that existing records remain. You then attempt a rename, read the CLI's data-loss warning, and stop without approving it.
 
 ## Add an optional field
@@ -85,3 +96,5 @@ The store staff ask for a clearer name for the `unitsAffected` field. You try th
     ```
 
 Adding an optional field preserves existing records. Renaming a field can cause data loss, so the CLI blocks the change unless you approve it with `--force`. Review the affected data and confirm that any loss is acceptable before you approve a destructive change.
+
+::: zone-end

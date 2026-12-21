@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.quantum.explain-foundations-quantum-computing.entanglement-and-correlations
+title: Explain entanglement with a Bell pair
+metadata:
+  title: Explain entanglement with a Bell pair
+  description: Interpret Bell pair results, distinguish entanglement from classical correlations, and explain why teleportation needs a classical message.
+  author: GraemeMalcolm
+  ms.author: gmalc
+  ms.date: 11/01/2026
+  ms.topic: unit
+  ai-usage: ai-assisted
+  zone_pivot_groups: video-or-text
+durationInMinutes: 5
+content: |
+  [!include[](includes/5-entanglement-correlations.md)]

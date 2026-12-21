@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="432" viewBox="0 0 1000 432" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">Diagram that shows the first checks for a missing ML-DSA algorithm, a hidden template, incorrect certificate usage, or a rejected TLS certificate.</title>
+<rect width="1000" height="432" fill="#ffffff"/>
+<defs>
+  <!-- CnE_Enterprise/Workstation client.svg -->
+  <symbol id="icon-workstation" viewBox="241 144 349 349">
+    <path fill="#00188F" d="M567.7,274.8H346.4c-3.9,0-7.9,3.2-7.9,7.9v140.2c0,3.9,3.2,10.2,7.9,10.2h94.5c0,8.7,0,14.2,0,15 c0,4.7-7.1,13.4-12.6,13.4c-1.6,0-15.8,0-15.8,0c-17.3,0-29.9,4.7-29.9,14.2c0,4.7-0.8,4.7,16.5,4.7c0,0,4.7,0,8.7,0 c13.4,0,15.8-7.9,29.1-7.9c4.7,0,29.1,0,33.9,0c13.4,0,23.6,7.9,32.3,7.9c4.7,0,8.7,0,8.7,0c17.3,0,17.3-0.8,17.3-4.7 c0-8.7-13.4-14.2-30.7-14.2c0,0-14.2,0-15.8,0c-4.7,0-11-8.7-11-13.4c0-0.8,0-6.3,0-15h94.5c3.9,0,7.9-5.5,7.9-10.2V282.6 C575.6,278.7,572.4,274.8,567.7,274.8z M552,408.7h-189V298.4h189V408.7z"/>
+    <path fill="#00188F" d="M323.5,400.8V282.6c0-12.6,10.2-23.6,23.6-23.6h63v-86.6c0-8.7-7.1-15.8-15.8-15.8h-126 c-8.7,0-15.8,7.1-15.8,15.8v307.2h115.8c0-1.6,0-3.9,0-4.7V474c0-5.5,1.6-19.7,22.1-26.8h-3.2H348h-70.9v-15.8h49.6 c-1.6-3.2-2.4-7.1-2.4-10.2v-5.5h-47.3V400h46.5V400.8z M276.3,196h110.3v23.6H276.3V196z"/>
+  </symbol>
+  <!-- CnE_Enterprise/Document.svg -->
+  <symbol id="icon-template" viewBox="250 126 292 360">
+    <path fill="#2A3282" d="M447.6,134.2H258.8v343.3h274.7V220.1L447.6,134.2z M516.3,460.4H276v-309h163.1v77.3h77.3V460.4z"/>
+    <polygon fill="#2A3282" points="473.4,288.7 318.9,288.7 318.9,271.6 473.4,271.6"/>
+    <polygon fill="#2A3282" points="473.4,331.6 318.9,331.6 318.9,314.5 473.4,314.5"/>
+    <polygon fill="#2A3282" points="473.4,374.6 318.9,374.6 318.9,357.4 473.4,357.4"/>
+    <polygon fill="#2A3282" points="473.4,417.5 318.9,417.5 318.9,400.3 473.4,400.3"/>
+  </symbol>
+  <!-- CnE_Enterprise/Certificate.svg -->
+  <symbol id="icon-certificate" viewBox="184 125 485 420">
+    <path fill="#2A3282" d="M382.9,379.5H234.6c-7.7,0-13.7-6-13.7-13.7V212.4h42.8v-42h275.1c7.7,0,13.7,6,13.7,13.7v1.7 c6.9,1.7,14.6,5.1,21.4,7.7v-10.3c0-18.9-15.4-35.1-35.1-35.1H251.8l-51.4,52.3v165.4c0,18.9,15.4,35.1,35.1,35.1h161.1 C390.6,394.1,386.3,387.3,382.9,379.5z"/>
+    <path fill="#2A3282" transform="translate(59.286,-2749.37) translate(1.9875,4.54747E-013)" d="M507.4,3166.4l51.4,77.1l-48-12.9l-13.7,38.6l-51.4-68.6l-38.6,68.6l-18-41.1l-48,12.9l47.1-81.4 c0,0,12.9,22.3,59.1,22.3C494.5,3181.8,507.4,3166.4,507.4,3166.4z"/>
+    <path fill="#2A3282" transform="translate(59.286,-2749.37) translate(5.3475,-13.3447)" d="M447.9,3165.5c-45.4,0-82.3-36.8-82.3-81.4c0-44.6,36.8-81.4,82.3-81.4s82.3,36.8,82.3,81.4 C529.4,3128.7,493.4,3165.5,447.9,3165.5z M447.9,3020.7c-35.1,0-64.3,28.3-64.3,63.4s29.1,63.4,64.3,63.4s64.3-28.3,64.3-63.4 S483.1,3020.7,447.9,3020.7z"/>
+    <path fill="#2A3282" transform="translate(59.286,-2749.37) translate(-5.79536E-014,-8.08875)" d="M452.9,3203.5c-69.4,0-126-55.7-126-124.3s56.6-124.3,126-124.3s126,55.7,126,124.3 C578.9,3146.9,522.3,3203.5,452.9,3203.5z M452.9,2973c-59.1,0-108,48-108,106.3c0,58.3,48,106.3,108,106.3s108-48,108-106.3 C560.9,3020.1,512.9,2973,452.9,2973z"/>
+  </symbol>
+  <!-- CnE_Enterprise/Server (generic).svg -->
+  <symbol id="icon-server" viewBox="30 16 30 48">
+    <path fill="#2A3282" d="M52.6,19.1h-16c-1.1,0-2,0.9-2,2v39h20v-39C54.6,20,53.7,19.1,52.6,19.1z M51.6,56.1h-14v-2h14V56.1z M51.6,52.1h-14v-2h14V52.1z M51.6,27.1h-14v-2h14V27.1z"/>
+  </symbol>
+  <marker id="tip" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#47687d"/></marker>
+</defs>
+<text x="24" y="35" font-size="22" font-weight="600" fill="#142f43">Symptom</text>
+<text x="376" y="35" font-size="22" font-weight="600" fill="#142f43">First checks</text>
+<g id="algorithm-symptom">
+<rect x="24" y="54" width="296" height="68" rx="7" fill="#f2f7fc" stroke="#7191a9" stroke-width="1.6"/>
+<use xlink:href="#icon-workstation" x="39" y="69" width="38" height="38" aria-hidden="true"/>
+<text x="89" y="82" font-size="15" fill="#324d60">Template editor</text>
+<text x="89" y="108" font-size="20" font-weight="600" fill="#142f43">ML-DSA missing</text>
+</g>
+<line x1="322" y1="88" x2="370" y2="88" stroke="#47687d" stroke-width="2.2" marker-end="url(#tip)"/>
+<g id="algorithm-checks">
+<rect x="376" y="54" width="600" height="68" rx="7" fill="#ffffff" stroke="#93acb9" stroke-width="1.6"/>
+<text x="394" y="82" font-size="17" fill="#324d60">Check ML-DSA support on the privileged access workstation.</text>
+<text x="394" y="107" font-size="17" fill="#324d60">Confirm CNG compatibility, Signature, and Key Storage Provider.</text>
+</g>
+<g id="enrollment-symptom">
+<rect x="24" y="134" width="296" height="68" rx="7" fill="#f2f7fc" stroke="#7191a9" stroke-width="1.6"/>
+<use xlink:href="#icon-template" x="39" y="149" width="38" height="38" aria-hidden="true"/>
+<text x="89" y="162" font-size="15" fill="#324d60">Enrollment wizard</text>
+<text x="89" y="188" font-size="20" font-weight="600" fill="#142f43">Template not listed</text>
+</g>
+<line x1="322" y1="168" x2="370" y2="168" stroke="#47687d" stroke-width="2.2" marker-end="url(#tip)"/>
+<g id="enrollment-checks">
+<rect x="376" y="134" width="600" height="68" rx="7" fill="#ffffff" stroke="#93acb9" stroke-width="1.6"/>
+<text x="394" y="162" font-size="17" fill="#324d60">Check publication on the pilot CA and the user or computer store.</text>
+<text x="394" y="187" font-size="17" fill="#324d60">Does the requesting account have Read and Enroll?</text>
+</g>
+<g id="usage-symptom">
+<rect x="24" y="214" width="296" height="68" rx="7" fill="#f2f7fc" stroke="#7191a9" stroke-width="1.6"/>
+<use xlink:href="#icon-certificate" x="39" y="229" width="38" height="38" aria-hidden="true"/>
+<text x="89" y="242" font-size="15" fill="#324d60">Issued certificate</text>
+<text x="89" y="268" font-size="20" font-weight="600" fill="#142f43">Unexpected usage</text>
+</g>
+<line x1="322" y1="248" x2="370" y2="248" stroke="#47687d" stroke-width="2.2" marker-end="url(#tip)"/>
+<g id="usage-checks">
+<rect x="376" y="214" width="600" height="68" rx="7" fill="#ffffff" stroke="#93acb9" stroke-width="1.6"/>
+<text x="394" y="242" font-size="17" fill="#324d60">Compare the issued EKU and Key Usage with the published template.</text>
+<text x="394" y="267" font-size="17" fill="#324d60">The INF shows only what was requested.</text>
+</g>
+<g id="tls-symptom">
+<rect x="24" y="319" width="296" height="68" rx="7" fill="#f2f7fc" stroke="#7191a9" stroke-width="1.6"/>
+<use xlink:href="#icon-server" x="39" y="334" width="38" height="38" aria-hidden="true"/>
+<text x="89" y="347" font-size="15" fill="#324d60">Payroll app</text>
+<text x="89" y="373" font-size="20" font-weight="600" fill="#142f43">TLS certificate rejected</text>
+</g>
+<line x1="322" y1="353" x2="370" y2="353" stroke="#47687d" stroke-width="2.2" marker-end="url(#tip)"/>
+<g id="tls-checks">
+<rect x="376" y="294" width="600" height="118" rx="7" fill="#ffffff" stroke="#93acb9" stroke-width="1.6"/>
+<text x="394" y="322" font-size="17" fill="#324d60">Compare endpoint and Local Computer &gt; Personal thumbprints.</text>
+<text x="394" y="347" font-size="17" fill="#324d60">Match DNS SAN to the URL host. Check the Server Authentication EKU.</text>
+<text x="394" y="372" font-size="17" fill="#324d60">Verify the laptop trusts the chain and both ends support ML-DSA.</text>
+<text x="394" y="397" font-size="17" fill="#324d60">Keep certificate validation enabled.</text>
+</g>
+</svg>

@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=1cdecd4c-b92f-4323-977b-3728a353170a]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you expose the Adventure Works Cycles inventory table through a typed connector and build a view of the lowest stock levels. You use the generated metadata, limit access to read operations, wire the client, and verify the view in the deployed app.
 
 ## What `connector add` generates
@@ -235,3 +246,5 @@ TypeScript types describe the shape of data and don't decide who can see it, so 
 ## Next step
 
 In the next exercise, you learn how the semantic model connector returns DAX query results and use them to build a sales view alongside the inventory view.
+
+::: zone-end

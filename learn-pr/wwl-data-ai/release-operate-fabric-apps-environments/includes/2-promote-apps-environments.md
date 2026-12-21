@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=49cd674f-e186-4b1e-9f57-d8168a249450]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 You have a working issue-reporting tool for Adventure Works Cycles and need a safe path to production. This unit explains how separate workspaces and the Rayfin CLI provide that path, and how Fabric Git integration and deployment pipelines offer a different one.
 
 ## Separate development from production
@@ -57,3 +68,5 @@ In this module, the CLI and GitHub Actions paths are the hands-on labs. Treat Gi
 ## Next step
 
 In the next exercise, you deploy to a development workspace, preview and deploy to production, and compare the CLI path with promotion by deployment pipelines.
+
+::: zone-end

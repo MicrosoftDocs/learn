@@ -3,7 +3,7 @@ GitHub Copilot extends beyond your local development environment to provide AI a
 In this unit, we'll cover:
 
 - How to access GitHub Copilot on GitHub.com
-- GitHub Copilot agent tasks on GitHub.com
+- Starting a Copilot in the cloud session on GitHub.com
 - Repository exploration and documentation
 - Pull request assistance
 - Issue management
@@ -19,13 +19,13 @@ Copilot is integrated throughout the GitHub web interface, appearing as a chat b
 - **Discussions** - Help formulate responses and provide technical insights
 - **Code review** - Analyze changes and suggest improvements
 
-## GitHub Copilot agent tasks on GitHub.com
+## Copilot in the cloud on GitHub.com
 
-When using Copilot on GitHub.com, you can perform various agent-driven tasks:
+Copilot on GitHub.com is part of the connected cloud experience. You can start a session from the Copilot page or a repository's Agents tab, ask questions about code and repositories, or start code changes. Sessions can continue across supported surfaces, including GitHub Mobile, the Copilot CLI, the Copilot app, and Visual Studio Code.
 
-:::image type="content" source="../media/copilot-agent-tasks-overview.png" lightbox="../media/copilot-agent-tasks-overview.png" alt-text="Screenshot showing various GitHub Copilot agent tasks available on GitHub.com including repository exploration, pull request assistance, and issue management.":::
+:::image type="content" source="../media/copilot-agent-tasks-overview.png" lightbox="../media/copilot-agent-tasks-overview.png" alt-text="Screenshot of the Recent sessions panel in the GitHub.com header and the New session button.":::
 
-These tasks can run in the background for you while you focus on other work.
+Cloud sessions can run in the background while you focus on other work.
 
 ### Repository exploration and documentation
 
@@ -35,7 +35,7 @@ These tasks can run in the background for you while you focus on other work.
 
 Example: "Explain the main functionality of this repository and its key components"
 
-:::image type="content" source="../media/copilot-repository-exploration.png" lightbox="../media/copilot-repository-exploration.png" alt-text="Screenshot of GitHub Copilot providing code explanation and repository overview on a GitHub repository page.":::
+:::image type="content" source="../media/copilot-repository-exploration.png" lightbox="../media/copilot-repository-exploration.png" alt-text="Screenshot of GitHub Copilot on GitHub.com explaining a repository and its key components.":::
 
 ### Pull request assistance
 
@@ -43,18 +43,20 @@ GitHub Copilot on GitHub.com significantly accelerates your pull request workflo
 
 - **PR summaries**: Generate comprehensive summaries of changes made in a pull request, helping reviewers quickly understand the scope and impact of modifications
 - **Review suggestions**: Get recommendations for code improvements and potential issues before formal review, reducing review cycles
-- **Merge conflict resolution**: Receive guidance on resolving conflicts between branches, streamlining the merge process
+- **Merge conflict resolution**: Select **Watch and fix** in the merge box, and Copilot fixes failed workflows and merge conflicts on the pull request
 - **Documentation updates**: Automatically suggest updates to README files, changelogs, and other documentation based on code changes
 
 These features help maintain development velocity by reducing the manual effort required to prepare and review pull requests, allowing teams to focus on code quality rather than administrative tasks.
 
 Example: "Summarize the changes in this pull request and highlight any potential concerns"
 
-:::image type="content" source="../media/copilot-pull-request-assistance.png" lightbox="../media/copilot-pull-request-assistance.png" alt-text="Screenshot of GitHub Copilot PR Summary Button.":::
+To generate a summary on GitHub.com, open the pull request description field. In the header of the field, select **Copilot actions** (the Copilot icon), and then select **Summary**.
+
+:::image type="content" source="../media/copilot-pull-request-assistance.png" lightbox="../media/copilot-pull-request-assistance.png" alt-text="Screenshot of a new pull request form, with the Copilot actions menu open and the Summary option.":::
 
 The results show how Copilot can quickly generate comprehensive PR summaries that would typically take several minutes to write manually:
 
-:::image type="content" source="../media/copilot-pull-request-assistance-summary.png" lightbox="../media/copilot-pull-request-assistance-summary.png" alt-text="Screenshot of GitHub Copilot generating a pull request summary and providing review suggestions on a GitHub pull request page.":::
+:::image type="content" source="../media/copilot-pull-request-assistance-summary.png" lightbox="../media/copilot-pull-request-assistance-summary.png" alt-text="Screenshot of a pull request description field with a summary that Copilot generated.":::
 
 ### Issue management
 
@@ -79,9 +81,11 @@ GitHub Copilot enhances your code review process by providing intelligent insigh
 
 Example: "Review this code change and provide feedback on security and performance considerations"
 
-:::image type="content" source="../media/copilot-code-review-comments.png" lightbox="../media/copilot-code-review-comments.png" alt-text="Screenshot of GitHub Copilot generating code review comments with security and performance suggestions on a pull request.":::
+To get a review on a pull request, request Copilot as a reviewer. When Copilot finishes, it posts an overview comment. The comment shows its assessment, such as **Changes recommended**, lists open findings with their severity, and shows the review effort level that it used. Copilot also leaves its suggestions as comments on the relevant lines of code.
 
-## GitHub Copilot Explain error in actions
+:::image type="content" source="../media/copilot-code-review-comments.png" lightbox="../media/copilot-code-review-comments.png" alt-text="Screenshot of a Copilot code review overview on a pull request, with recommended changes and open findings.":::
+
+## Explain GitHub Actions errors with GitHub Copilot
 
 GitHub Copilot can help explain and resolve errors that occur in GitHub Actions workflows. This feature analyzes failed workflow runs and provides insights into what went wrong and how to fix it.
 
@@ -92,4 +96,6 @@ GitHub Copilot can help explain and resolve errors that occur in GitHub Actions 
 - **Best practices**: Offers guidance on improving workflow reliability and performance
 - **Context awareness**: Understands the relationship between different workflow steps and dependencies
 
-:::image type="content" source="../media/copilot-actions-error-explanation.png" lightbox="../media/copilot-actions-error-explanation.png" alt-text="Screenshot of GitHub Copilot analyzing a failed GitHub Actions workflow and providing error explanations and solutions.":::
+To use it, open the failed workflow run, and then select **Explain error** at the top of the page. In a pull request, you can also select the menu next to the failed check in the merge box, and then select **Explain error**. A Copilot Chat window opens with instructions to resolve the issue.
+
+:::image type="content" source="../media/copilot-actions-error-explanation.png" lightbox="../media/copilot-actions-error-explanation.png" alt-text="Screenshot of a failed GitHub Actions job log, with the Fix with Copilot and Explain error buttons.":::

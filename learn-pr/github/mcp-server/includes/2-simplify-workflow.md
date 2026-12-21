@@ -73,7 +73,7 @@ Now that you know the usefulness of MCP, let's explore how GitHub MCP Server put
 
 - Automate repository triage and task tracking to save time.
 
-Currently, GitHub MCP Server offers over 30 tools, enabling you to:
+GitHub MCP Server offers many tools, grouped in toolsets, enabling you to:
 
 - Add issues, edit files, and create branches easily.
 

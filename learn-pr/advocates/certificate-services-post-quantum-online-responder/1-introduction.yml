@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-online-responder.introduction
+metadata:
+  title: "Introduction"
+  description: "Explore how the payroll pilot uses an Online Responder and what a Windows certificate status check can establish."
+  ms.date: 12/11/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Introduction"
+durationInMinutes: 9
+content: |
+  [!include[](includes/1-introduction.md)]

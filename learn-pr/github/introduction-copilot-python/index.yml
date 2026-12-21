@@ -22,9 +22,9 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/github/introduction-copilot-python/index.yml
   title: Using GitHub Copilot with Python
   description: Make changes and updates to a Python application by using GitHub Copilot with Visual Studio Code.
-  author: bethanyjep
-  ms.author: bethanycheum
-  ms.date: 06/11/2025
+  author: v-antonyvieira
+  ms.author: v-antvieira
+  ms.date: 11/27/2026
   ms.update-cycle: 180-days
   ms.service: github-copilot
   ms.topic: module-standard-task-based
@@ -34,7 +34,7 @@ title: Using GitHub Copilot with Python
 summary: "GitHub Copilot is an AI pair programmer that offers autocomplete-style suggestions as you code in Python."
 abstract: |
   By the end of this module, you're able to:
-    - Enable the GitHub Copilot extension in Visual Studio Code.
+    - Set up GitHub Copilot in Visual Studio Code.
     - Craft prompts that can generate useful suggestions from GitHub Copilot.
     - Use GitHub Copilot to improve a Python project.
 prerequisites: |

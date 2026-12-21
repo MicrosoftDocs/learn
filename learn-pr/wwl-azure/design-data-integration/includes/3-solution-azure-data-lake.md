@@ -60,7 +60,7 @@ The following table compares storage solution criteria for using Azure Blob Stor
 | Compare                   | Azure Data Lake                                        | Azure Blob Storage                                           |
 | ------------------------- | ------------------------------------------------------ | ------------------------------------------------------------ |
 | **Data types**            | Good for storing large volumes of text data            | Good for storing unstructured nontext based data like photos, videos, and backups |
-| **Geographic redundancy** | Must manually configure data replication               | Provides geo-redundant storage by default                    |
+| **Geographic redundancy** | Replicates automatically according to the storage account's redundancy setting; select GRS or GZRS for geo-redundancy | Replicates automatically according to the storage account's redundancy setting; select GRS or GZRS for geo-redundancy |
 | **Namespaces**            | Supports hierarchical namespaces                       | Supports flat namespaces                                     |
 | **Hadoop compatibility**  | Hadoop services can use data stored in Azure Data Lake | By using Azure Blob Filesystem Driver, applications and frameworks can access data in Azure Blob Storage |
 | **Security**              | Supports granular access                               | Granular access isn't supported                              |

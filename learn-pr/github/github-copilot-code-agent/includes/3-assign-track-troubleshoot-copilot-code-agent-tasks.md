@@ -2,7 +2,7 @@ Copilot acts as an autonomous teammate that works directly inside GitHub. When C
 
 ### By the end of this unit, you will be able to:
 
-- Assign issues to Copilot using GitHub.com, GitHub Mobile, the API, or the CL.
+- Assign issues to Copilot using GitHub.com, GitHub Mobile, the API, or the CLI.
 - Monitor Copilot's progress through pull request timelines and session logs.
 - Iterate on Copilot's work by commenting on its pull requests.
 - Understand the approval rules for agent-generated pull requests.
@@ -12,17 +12,21 @@ Copilot acts as an autonomous teammate that works directly inside GitHub. When C
 
 When you assign an issue to Copilot, the agent acknowledges it by adding an 👀 reaction to the issue. It then creates a dedicated `copilot/` branch, opens a draft pull request linked to the issue, and begins an agent session inside a GitHub Actions-powered environment. As it works, Copilot pushes commits to the branch and updates the pull request body with status messages. Once the task is complete, Copilot posts a "Copilot finished work" event and requests your review.
 
-:::image type="content" source="../media/repository-navigation-issues.png" alt-text="Screenshot of a GitHub repository navigation bar highlighting the Issues tab with the number of open issues displayed." lightbox="../media/repository-navigation-issues.png":::
+:::image type="content" source="../media/repository-navigation-issues.png" alt-text="Screenshot of a GitHub repository navigation bar with the Issues tab highlighted." lightbox="../media/repository-navigation-issues.png":::
 
 On GitHub.com, you assign an issue to Copilot just like you would assign it to another user. Navigate to the repository's Issues tab, open the issue you want to delegate, and in the right sidebar under Assignees, select Copilot. Copilot receives the issue title, description, and any existing comments at the time of assignment. Later comments on the issue are not seen by the agent, so add new information as comments directly on the agent's pull request.
 
-:::image type="content" source="../media/issue-assignees-copilot.png" alt-text="Screenshot of the GitHub issue Assignees panel showing the option to assign Copilot as an AI pair programmer." lightbox="../media/issue-assignees-copilot.png":::
+:::image type="content" source="../media/issue-assignees-copilot.png" alt-text="Screenshot of the Assignees picker on a GitHub issue, with Copilot in the list." lightbox="../media/issue-assignees-copilot.png":::
 
 You can also assign issues to Copilot from the list of issues on a repository's Issues page, from GitHub Projects, or by using GitHub Mobile. For command-line workflows, you can use the GitHub CLI (`gh issue edit`) to add Copilot as an assignee.
 
 ## Assigning via the API
 
-You can assign issues to Copilot programmatically through the GraphQL API. First, check that the coding agent is available by querying `suggestedActors` for the repository and verifying that `copilot-swe-agent` appears as a suggested actor. Next, fetch the repository ID. To create and assign a new issue, use the `createIssue` mutation, passing the repository ID and Copilot's bot ID. To assign an existing issue, fetch the issue ID and then use the `replaceActorsForAssignable` mutation to add Copilot as the assignee. This approach is useful for integrating Copilot into automated workflows.
+You can assign issues to Copilot programmatically through the GraphQL API or the REST API. This approach is useful for integrating Copilot into automated workflows. For more information, see [Using Copilot cloud agent via the API](https://docs.github.com/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-via-the-api).
+
+To use the GraphQL API, first check that Copilot in the cloud is available by querying `suggestedActors` for the repository and verifying that `copilot-swe-agent` appears as a suggested actor. Next, fetch the repository ID. To create and assign a new issue, use the `createIssue` mutation, passing the repository ID and Copilot's bot ID. To assign an existing issue, fetch the issue ID and then use the `replaceActorsForAssignable` mutation to add Copilot as the assignee.
+
+To use the REST API, add `copilot-swe-agent[bot]` as an assignee when you create an issue, update an issue, or add assignees to an existing issue.
 
 ### Availability check
 
@@ -87,6 +91,19 @@ mutation {
 
 ```
 
+### Assign an existing issue with the REST API
+
+```shell
+gh api \
+  --method POST \
+  -H "Accept: application/vnd.github+json" \
+  -H "X-GitHub-Api-Version: 2022-11-28" \
+  /repos/OWNER/REPO/issues/ISSUE_NUMBER/assignees \
+  --input - <<< '{
+  "assignees": ["copilot-swe-agent[bot]"]
+}'
+```
+
 ### Tracking Copilot's progress
 
 After you assign an issue to GitHub Copilot, the agent provides visible signals so you can follow its work from start to finish.
@@ -97,17 +114,17 @@ After you assign an issue to GitHub Copilot, the agent provides visible signals 
 
 - **Draft pull request creation.** Within a few seconds, Copilot opens a draft pull request linked to the original issue. A new event appears in the issue's timeline showing the pull request.
 
-  :::image type="content" source="../media/issue-comment-copilot-mention.png" alt-text="Screenshot of a GitHub issue comment where Copilot mentions a related issue with a link to issue number 1123." lightbox="../media/issue-comment-copilot-mention.png":::
+  :::image type="content" source="../media/issue-comment-copilot-mention.png" alt-text="Screenshot of an issue timeline entry that says Copilot linked a pull request that will close this issue." lightbox="../media/issue-comment-copilot-mention.png":::
 
-- **Active agent session.** Copilot starts an agent session to work on your issue. You'll see a "Copilot started work" event in the pull request timeline. As it runs, Copilot updates the pull request body with regular status messages and pushes commits to the dedicated branch.
+- **Active agent session.** Copilot starts an agent session to work on your issue. An event in the pull request timeline shows that Copilot started work. In some pull request views, the event reads **started a Copilot session**. As it runs, Copilot updates the pull request body with regular status messages and pushes commits to the dedicated branch.
 
-  :::image type="content" source="../media/issue-timeline-copilot-started-work.png" alt-text="Screenshot of a GitHub issue timeline where Copilot started work on behalf of a user." lightbox="../media/issue-timeline-copilot-started-work.png":::
+  :::image type="content" source="../media/issue-timeline-copilot-started-work.png" alt-text="Screenshot of the activity of a pull request, with the event that shows Copilot started a session highlighted." lightbox="../media/issue-timeline-copilot-started-work.png":::
 
 - **Live session logs.** All your sessions-past and present-are visible from the Agents page. Click View session on the pull request to open the live session log viewer and watch Copilot's actions in real time. If you need to stop Copilot, click Stop session in the viewer. 
 
 - **Completion and review.** When Copilot finishes its work, the agent session ends automatically. A **"Copilot finished work"** event appears in the pull request timeline, and Copilot requests a review from you, triggering a notification.
 
-  :::image type="content" source="../media/issue-timeline-copilot-finished-work.png" alt-text="Screenshot of a GitHub issue timeline where Copilot finished work on behalf of a user after requesting a review." lightbox="../media/issue-timeline-copilot-finished-work.png":::
+  :::image type="content" source="../media/issue-timeline-copilot-finished-work.png" alt-text="Screenshot of a GitHub pull request timeline where Copilot finished work on behalf of a user after requesting a review." lightbox="../media/issue-timeline-copilot-finished-work.png":::
 
 ### Iterating with Copilot
 
@@ -115,17 +132,17 @@ You guide Copilot's work the same way you would guide a human contributor-throug
 
 ### Approvals and workflows
 
-Pull requests created by Copilot are always in draft state. They require human approval before merge, and GitHub Actions workflows triggered by the agent do not run automatically. To run workflows on a Copilot pull request, click Approve and run workflows in the merge box. The developer who asked Copilot to create the pull request cannot approve it, which preserves your repository's "required reviews" rules and ensures an independent review before merge.
+Pull requests that Copilot opens after you assign an issue start as drafts, and a human must review and merge them. By default, GitHub Actions workflows triggered by an agent's pull request don't run automatically. A user with write permission must select **Approve and run workflows** in the merge box. Optionally, you can configure Copilot in the cloud to let workflows run without human intervention. Disabling approval can let unreviewed code gain repository write access or access GitHub Actions secrets, so review workflow permissions and secrets exposure before changing this setting. The person who asked Copilot to create the pull request can't approve it. If your repository requires approvals, another reviewer must approve the pull request before merge. A Copilot automation runs Copilot on a trigger with the tools you allow. With the right tools, it can mark a pull request as ready for review or merge it, subject to repository rules.
 
 ### Troubleshooting Copilot in the cloud
 
 - **Copilot not in "Assignees" list**
 
-  Ensure you're on an eligible plan (Pro, Pro+, Business, Enterprise). Confirm the agent isn't disabled at the org/repo level. Verify on your features page: `github.com/settings/copilot/features`. 
+  Confirm that your Copilot plan supports the feature and that it isn't disabled by organization or repository policy. Check [Copilot plans](https://docs.github.com/en/copilot/get-started/plans) and your Copilot feature settings.
 
 - **Enterprise Managed User (EMU) personal repositories** 
   
-  Agent not available; use organization-owned repositories (requires GitHub-hosted runners).
+  Agent not available; use organization-owned repositories.
  
 
 - **"Cannot create a pull request" from Chat** 
@@ -147,7 +164,7 @@ Pull requests created by Copilot are always in draft state. They require human a
 
 - **Appears stuck** 
   
-  It may recover; sessions time out after one hour. Retry by unassigning/reassigning the issue or reposting the comment.
+  It may recover. A session on GitHub Actions has a maximum execution time of 59 minutes. A cloud sandbox session has no one-hour limit. Retry by unassigning/reassigning the issue or reposting the comment.
 
 - **Actions aren't running** 
   

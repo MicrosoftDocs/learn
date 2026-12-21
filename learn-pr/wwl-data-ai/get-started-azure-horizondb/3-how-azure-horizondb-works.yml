@@ -5,7 +5,7 @@ metadata:
   zone_pivot_groups: video-or-text
   title: Explain how Azure HorizonDB works
   description: "Explain Azure HorizonDB architecture, compute pools, endpoints, private connectivity, encryption, Microsoft Entra authentication, and parameter groups."
-  ms.date: 11/12/2026
+  ms.date: 12/17/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit

@@ -44,7 +44,7 @@ Immutable and transactionally consistent backups ensure that data can't be chang
 
 *Applying the approach and outcomes*
 
-- The databases are over 4 TB each, so the team can't move them to Azure SQL Database right now. Instead, the team moves them to Azure VMs that run SQL Server 2022.
+- The databases are over 4 TB each, which doesn't rule out Azure SQL Database: the [Hyperscale service tier supports databases up to 128 TB](/azure/azure-sql/database/service-tier-hyperscale-frequently-asked-questions-faq#what-is-a-hyperscale-database). However, this workload has legacy dependencies that require operating-system access on the database host. To meet that requirement, the team moves the databases to Azure VMs that run SQL Server 2022.
 
 - The team decides to use the Automated Backup function for all databases, including critical databases that the VMs use.
 - For the critical databases, they're also using the Managed Instance link function to actively replicate the databases to an Azure SQL Managed Instance.

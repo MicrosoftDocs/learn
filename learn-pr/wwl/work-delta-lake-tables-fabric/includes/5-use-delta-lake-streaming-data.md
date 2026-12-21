@@ -98,19 +98,23 @@ transformed_df = stream_df.filter(col("Price").isNotNull()) \
 
 ### Using a Delta table as a streaming sink
 
-The data stream is then written to a Delta table:
+You can write the data stream to a named Delta table with `toTable`. This avoids relying on table discovery from a storage path. In a schema-enabled default lakehouse, an unqualified table name resolves to the `dbo` schema.
 
 ```python
-# Write the stream to a delta table
-output_table_path = 'Tables/orders_processed'
 checkpointpath = 'Files/delta/checkpoint'
-deltastream = transformed_df.writeStream.format("delta").option("checkpointLocation", checkpointpath).start(output_table_path)
+deltastream = (
+    transformed_df.writeStream
+    .format("delta")
+    .option("checkpointLocation", checkpointpath)
+    .outputMode("append")
+    .toTable("orders_processed")
+)
 
 print("Streaming to orders_processed...")
 ```
 
 > [!NOTE]
-> The `checkpointLocation` option is used to write a checkpoint file that tracks the state of the stream processing. This file enables you to recover from failure at the point where stream processing left off.
+> The `checkpointLocation` option identifies where Spark stores the stream's progress and state. Spark uses this checkpoint to recover processing after a failure.
 
 After the streaming process starts, you can query the Delta Lake table to see what is in the output table. There might be a short delay before you can query the table.
 
@@ -125,10 +129,10 @@ In the results of this query, order 3005 is excluded because it had NULL in the 
 
 |OrderID|OrderDate|Customer|Product|Quantity|Price|IsBike|Total|
 |--|--|--|--|--|--|--|--|
-|3001|2023-09-01|Yang|Road Bike Red|1|1200|1|1200|
-|3002|2023-09-01|Carlson|Mountain Bike Silver|1|1500|1|1500|
-|3003|2023-09-02|Wilson|Road Bike Yellow|2|1350|1|2700|
-|3004|2023-09-02|Yang|Road Front Wheel|1|115|0|115|
+|3001|2024-09-01|Yang|Road Bike Red|1|1200|1|1200|
+|3002|2024-09-01|Carlson|Mountain Bike Silver|1|1500|1|1500|
+|3003|2024-09-02|Wilson|Road Bike Yellow|2|1350|1|2700|
+|3004|2024-09-02|Yang|Road Front Wheel|1|115|0|115|
 
 
 When finished, stop the streaming data to avoid unnecessary processing costs using the `stop` method:

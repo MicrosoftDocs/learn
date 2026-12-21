@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="356" viewBox="0 0 960 356" role="img" aria-labelledby="share-bytes-title" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="21" fill="#20364d">
+  <title id="share-bytes-title">Diagram that shows the 1,216-byte client share, the 1,120-byte gateway share, and the 64-byte secret input that stays local.</title>
+  <rect width="960" height="356" fill="#ffffff"/>
+  <rect x="18" y="16" width="924" height="50" fill="#34669f" stroke="#244e7d" stroke-width="1.5"/>
+  <!-- Modern Azure: general\10834-icon-service-Search.svg -->
+  <g aria-hidden="true" transform="translate(36 23) scale(2)">
+    <defs>
+      <radialGradient id="share-bytes-lens" cx="10.629" cy="7.175" r="6.675" gradientUnits="userSpaceOnUse">
+        <stop offset="0.225" stop-color="#32d4f5"/><stop offset="0.59" stop-color="#32d2f2"/>
+        <stop offset="0.825" stop-color="#32caea"/><stop offset="1" stop-color="#32bedd"/>
+      </radialGradient>
+    </defs>
+    <rect x="-0.375" y="12.598" width="9.73" height="2.216" rx="1.036" transform="translate(-8.376 7.19) rotate(-45)" fill="#198ab3"/>
+    <circle cx="10.629" cy="7.175" r="6.675" fill="url(#share-bytes-lens)"/>
+    <circle cx="10.615" cy="7.056" r="5.243" fill="#fff"/>
+    <path d="M5.535,8.353S6.97,1.171,13.676,2.8a5.14,5.14,0,0,0-6.186.047A5.121,5.121,0,0,0,5.535,8.353Z" fill="#c3f1ff"/>
+  </g>
+  <g fill="#ffffff">
+    <text x="88" y="49" font-weight="700" font-size="24">Visible on the network</text>
+    <text x="921" y="48" text-anchor="end">X25519MLKEM768</text>
+  </g>
+  <rect x="184" y="83" width="18" height="18" fill="#146f69"/>
+  <text x="213" y="99" font-size="20" font-weight="700" fill="#195d65">ML-KEM-768 first</text>
+  <rect x="457" y="83" width="18" height="18" fill="#346fa8"/>
+  <text x="486" y="99" font-size="20" font-weight="700" fill="#1f497d">X25519 public share last (32 bytes)</text>
+
+  <!-- Each 16-unit segment represents 32 bytes, including the local input below. -->
+  <g font-size="21" font-weight="700">
+    <text x="22" y="150">Client share</text>
+    <rect x="184" y="119" width="592" height="46" fill="#146f69"/>
+    <rect x="776" y="119" width="16" height="46" fill="#346fa8"/>
+    <path d="M776 119V165" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="480" y="150" text-anchor="middle" fill="#ffffff">1,184-byte encapsulation key</text>
+    <text x="938" y="150" text-anchor="end">1,216 bytes</text>
+
+    <text x="22" y="211">Gateway share</text>
+    <rect x="184" y="180" width="544" height="46" fill="#146f69"/>
+    <rect x="728" y="180" width="16" height="46" fill="#346fa8"/>
+    <path d="M728 180V226" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="456" y="211" text-anchor="middle" fill="#ffffff">1,088-byte ciphertext</text>
+    <text x="938" y="211" text-anchor="end">1,120 bytes</text>
+  </g>
+
+  <rect x="18" y="246" width="924" height="46" fill="#e0f2f7" stroke="#36808f" stroke-width="1.5"/>
+  <!-- Modern Azure: identity\00321-icon-service-Security.svg -->
+  <g aria-hidden="true" transform="translate(36 251) scale(2)">
+    <defs>
+      <linearGradient id="share-bytes-shield" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0078d4"/><stop offset="0.064" stop-color="#0a7cd7"/>
+        <stop offset="0.338" stop-color="#2e8ce1"/><stop offset="0.594" stop-color="#4897e9"/>
+        <stop offset="0.822" stop-color="#589eed"/><stop offset="1" stop-color="#5ea0ef"/>
+      </linearGradient>
+    </defs>
+    <path d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#share-bytes-shield)"/>
+  </g>
+  <text x="88" y="277" fill="#195d65" font-weight="700" font-size="24">Each peer keeps both secrets local</text>
+  <text x="22" y="332" font-weight="700">Extraction input</text>
+  <rect x="184" y="307" width="16" height="34" fill="#146f69"/>
+  <rect x="200" y="307" width="16" height="34" fill="#346fa8"/>
+  <path d="M200 307V341" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="241" y="332">32-byte ML-KEM secret + 32-byte X25519 secret</text>
+  <text x="938" y="332" text-anchor="end" font-weight="700">64 bytes</text>
+</svg>
