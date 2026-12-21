@@ -5,7 +5,7 @@ GitHub Copilot's Chat view is an ideal tool for generating project documentation
 You can use each of the Chat view modes (Ask, Agent, or Plan) to generate project documentation. Each mode has its own strengths and weaknesses. Project specifications and other constraints affect which mode should be used.
 
 > [!IMPORTANT]
-> When you use the Chat view in agent mode, each prompt you enter counts as one premium request, multiplied by the model's multiplier. GitHub Copilot may take several follow-up actions to complete your task, but these follow-up actions don't count toward your premium request usage. Only the prompts you enter are billed. The total premium requests used depends on how many prompts you enter and the model selected.
+> Agent mode can make multiple model calls while analyzing files and generating documentation. These calls consume GitHub AI Credits based on the model and the input, output, and cached tokens processed. Monitor your AI credit usage as you iterate on project-wide documentation.
 
 ## Establish project documentation requirements
 
@@ -55,7 +55,7 @@ Use the following process to generate project documentation using the Ask agent 
 
 1. Enter a prompt that asks for suggested project documentation, listing the required sections that you identified in the first step.
 
-    For example: "`/explain #codebase I need help creating a README file that can be used in the GitHub repository for this workspace. The file should be formatted as markdown. The README file needs to include the following sections: Project Title, Description, Table of Contents, Installation, Usage, Features, Configuration, and License.`"
+    For example: "`#codebase I need help creating a README file that can be used in the GitHub repository for this workspace. The file should be formatted as markdown. The README file needs to include the following sections: Project Title, Description, Table of Contents, Installation, Usage, Features, Configuration, and License.`"
 
 1. Review the suggested project documentation, and refine the results using new prompts if necessary.
 
@@ -65,7 +65,7 @@ Use the following process to generate project documentation using the Ask agent 
 
     You can use the Ask agent mode to suggest updates for specific sections of your project after creating the document, or use other GitHub Copilot tools to help with updates.
 
-## Use the Plan mode to generate project documentation
+## Use the Plan agent mode to generate project documentation
 
 Plan mode is best for creating a detailed implementation plan before generating project documentation. The Plan mode analyzes the codebase, identifies documentation requirements, and produces a step-by-step plan. Once the plan is approved, you can hand it off to agent mode for execution.
 
@@ -87,53 +87,127 @@ Use the following process to generate project documentation, such as a README.md
 
     When you select **Start Implementation**, GitHub Copilot switches to agent mode and begins implementing the documentation based on the approved plan. Review the generated documentation files and accept or discard the changes.
 
-## Use the agent mode to generate project documentation
+## Use Agent mode to generate project documentation
 
-Agent mode is best for generating project documentation that requires an in-depth understanding of the project. Agent mode analyzes the entire project structure before it generates project documentation. By gathering information from multiple files and folders, agent mode can describe complex relationships and include links between documents.
+Agent mode is well suited for generating project documentation that requires an in-depth understanding of a project. Copilot can explore the workspace, gather information from multiple files and folders, and use that context to generate documentation describing the project's structure, functionality, and architecture.
 
-Use the following process to generate project documentation, such as README.md file, using the agent mode:
+You can use different Agent session modes depending on how much control you want over the documentation process:
 
-1. Identify the documentation requirements and supporting resources.
+- **Interactive:** Collaborate with Copilot step by step. Review its findings, provide additional instructions, and guide the documentation process as it progresses.
+- **Autopilot:** Allow Copilot to execute documentation tasks autonomously within the configured permissions, including creating or updating multiple files and validating the results.
 
-1. Open the Chat view and start a new chat session using the agent mode.
+Use the following process to generate project documentation, such as a README.md file, using Agent mode:
 
-1. Add context to the chat session.
+1. **Identify the documentation requirements and supporting resources.**
 
-    Chat participants aren't available in agent mode, so you can't specify `@terminal` as part of your prompt. However, you can add context to the chat session using `#codebase` and by adding workspace files and folders to the chat context. External files can be opened in Visual Studio Code and then added to the chat context using the **Attach Context** button.
+   Determine which documentation files you want to create or update, such as `README.md`, `UsageExamples.md`, and `ChangeLog.md`.
 
-1. Enter a prompt to create the intended project documentation.
+2. **Open the Chat view and start a new session using Agent mode.**
 
-    For example: "Generate a collection of project documentation files. Create or update the workspace README.md file for this repository. Create or update the UsageExamples.md file. Create or update the ChangeLog.md file. Include links between the documentation files, cross-reference classes and methods, and ensure consistency across the documents."
+   Select Interactive or Autopilot depending on whether you want to collaborate with Copilot or allow it to execute the task autonomously.
 
-1. Review the document files and then save or discard the updates.
+   For the linked `README.md`, `UsageExamples.md`, and `ChangeLog.md` task below, you can also select **Copilot Fusion** in the model picker, if your plan and model policies make it available. **Fusion High** is an option when coordinating these files warrants additional model-assisted review: Fusion can draft with one model and use others to assess the response before returning it. This can take longer and use more AI credits than **Fusion Standard**. You still need to verify that examples call existing APIs, setup commands work, and links point to the correct files. See [About GitHub Copilot Fusion](https://docs.github.com/copilot/concepts/models/copilot-fusion).
 
-    Update the file using prompts to correct or enhance specific sections if necessary.
+3. **Add context to the chat session.**
+
+   Provide Copilot with relevant project context using the Add Context button or context references in your prompt. You can include workspace files, folders, code selections, and other available resources.
+
+   You can also use `#codebase` to ask Copilot to search the workspace for relevant implementation details.
+
+4. **Enter a prompt describing the documentation requirements.**
+
+   For example:
+
+   "Generate a collection of project documentation files. Create or update the workspace README.md file for this repository. Create or update the UsageExamples.md file and ChangeLog.md file. Include links between the documentation files, cross-reference relevant classes and methods, and ensure consistency across the documents. Base the documentation on the existing implementation rather than making assumptions about functionality."
+
+5. **Review the generated documentation and changes.**
+
+   Examine the proposed changes across all documentation files. In Interactive mode, provide additional instructions to correct or improve specific sections as needed. Review the changes and keep or undo them when satisfied.
+
+   In Autopilot mode, inspect the completed changes and validation results before accepting the work.
 
 ### Agent mode capabilities
 
-There are several documentation tasks where agent mode is the best choice.
+Agent mode is particularly useful for documentation tasks that involve analyzing and coordinating information across a project.
 
-1. Multi-file and cross-file documentation generation.
+1. **Multi-file and cross-file documentation generation**
 
-    - Agent mode can analyze the entire project structure, gather information from multiple files and folders, and generate documentation that links and summarizes content across the codebase. For example, generating a full API reference or a README that describes all major components.
+   Copilot can examine relevant files and folders to generate documentation that describes relationships across the codebase. For example, generating an API reference or a README that describes the project's major components.
 
-1. Automated project analysis and summarization.
+2. **Automated project analysis and summarization**
 
-    - Agent mode can perform tasks like summarizing the architecture, identifying main classes/services, and producing diagrams or tables that require understanding relationships between files and components.
+   Copilot can examine the project architecture, identify important classes and services, and produce summaries, diagrams, or tables that explain relationships between components.
 
-1. Dynamic content generation (for example, usage examples, class tables)
+3. **Dynamic content generation**
 
-    - Agent mode can scan the project to generate usage examples, class responsibility tables, or lists of public APIs.
+   Copilot can generate usage examples, class responsibility tables, and lists of public APIs based on the existing implementation.
 
-1. Batch documentation tasks.
+4. **Batch documentation tasks**
 
-    - Agent mode can execute a sequence of documentation tasks (for example, update README, create CONTRIBUTING.md, generate API docs, update changelog) in one workflow.
+   Copilot can coordinate multiple documentation tasks in one workflow. For example, updating README.md, creating CONTRIBUTING.md, generating API documentation, and updating a changelog.
 
-1. Intelligent linking and navigation.
+5. **Intelligent linking and navigation**
 
-    - Agent mode can create links between documentation files, cross-reference classes and methods, and ensure consistency across docs.
+   Copilot can create links between documentation files and cross-reference relevant classes, methods, and components to improve documentation consistency and navigation.
 
-Agent mode is ideal for project-wide, multi-file, and context-aware documentation tasks that require analysis, synthesis, and coordination.
+Agent mode is particularly useful for project-wide, multi-file documentation tasks that require codebase exploration, information synthesis, and coordinated updates across multiple files.
+
+### Maintain documentation after code changes
+
+After you generate `README.md` and `UsageExamples.md`, later code changes can leave their examples incomplete. For example, a C# service might add a cancellation-token parameter without updating its usage example. A documentation automation can compare the changed API with the example and propose a correction. Your team still verifies the example before publishing it.
+
+Use this optional workflow in a private or internal repository with a supported paid Copilot plan, write access, and policies that permit Copilot cloud agent and Automations. If you don't have access, continue maintaining documentation through the interactive Agent workflow described earlier.
+
+1. **Define the documentation check.**
+
+   Identify the source files that define the public API and the documentation that describes it. Use a merged API change for your first test, so the automation compares documentation with code already on the default branch. A proposed API change might never merge; documenting it prematurely could make the published examples incorrect.
+
+1. **Choose who maintains the automation.**
+
+   On GitHub.com, open the repository's **Agents** > **Automations** > **Create automation**, then select **Create manually**. Choose **Shared** under **Type** for this team-maintained check. Contributors with write access can update its prompt when APIs or documentation conventions change. Readers can inspect its configuration and runs, and the automation remains with the repository if its creator leaves.
+
+   Shared runs use Copilot's identity and charge AI credits to the repository owner. For an organization-owned repository, an administrator must permit **Allow use of Copilot cloud agent billed to the organization**. Choose **Personal** instead for an individual check whose configuration only you maintain and whose AI credits you pay. You can't change the type after creation. In either case, repository readers can see the run sessions, so don't put secrets in the prompt.
+
+1. **Connect the prompt to evidence.**
+
+   Adapt this prompt to the source paths and documentation files you identified:
+
+   ```text
+   Compare README.md and UsageExamples.md with the public APIs
+   on the default branch. For each outdated example, identify
+   the source file and method that support the correction.
+   Check parameter names, return types, and required setup.
+   Propose only necessary documentation changes in a pull request.
+   Explain what you validated and what still needs a maintainer's check.
+   If no correction is needed, report that result without opening a pull request.
+   Do not change application code, edit the changelog, or merge pull requests.
+   ```
+
+1. **Select triggers and tools for that task.**
+
+   Start with a schedule that fits the team's review capacity. It checks the current default branch rather than every intermediate API edit. For earlier feedback on unmerged changes, use pull request opened or synchronized triggers, filter to the API's source paths, and change the prompt to report proposed documentation corrections for that pull request instead.
+
+   Select only tools needed to read source and documentation, push documentation changes, and open a pull request. Don't grant merge tools. A prompt's instruction not to merge isn't a replacement for restricting tools. Keep events from Copilot excluded through **Can be triggered by** unless you deliberately configure a follow-up automation.
+
+1. **Set limits before recurring runs.**
+
+   Set a **Per run** AI credit limit to stop an expensive run and a daily, weekly, or monthly limit to restrict recurring usage. Period limits block new runs after the limit is reached; they don't stop active runs. GitHub Actions compute charges are separate. Check actual usage during testing before choosing a schedule your team can sustain.
+
+1. **Test and review the result.**
+
+   Save the automation, select **Run**, choose the trigger to simulate, and select **Run now**. Inspect the session and proposed pull request. For the cancellation-token example, compare the documented call with the actual method signature and compile or run the example in the supported setup. Check links and confirm that application code and the changelog remain unchanged.
+
+   Also test an already accurate example: the automation should explain that no correction is needed rather than create an unnecessary pull request. If validation fails, fix the prompt or permissions and repeat the test before relying on scheduled runs. Disable the automation if it produces repeated incorrect changes.
+
+1. **Keep publication subject to review.**
+
+   A maintainer reviews the evidence, runs the required checks, and decides whether to merge. Pull requests from shared automations require an additional approval by default when the repository requires approvals. Administrators can adjust that extra requirement in rulesets, but not in branch protection rules. Approving a workflow run and approving a pull request are separate decisions.
+
+Once the check produces useful results, extend it only for a concrete need. An external documentation report can trigger it through the REST API with the affected API and report as context. If resolving the report requires external reference material, an administrator can configure an MCP server; select only its required tools and review their access, which can extend beyond the repository.
+
+For outcome-based improvements, ask Copilot to create an evaluator in the same shared automation group. It can use recorded results and outcomes it has permission to inspect to propose changes. For example, repeated rejection of unnecessary edits might justify a narrower prompt, not broader write access. Review proposed prompt, tool, and trigger changes before applying them. If you chain a follow-up check through Copilot events or automation success or failure triggers, ensure it doesn't trigger the documentation writer again. Acceptance is useful feedback, but it doesn't prove an example works.
+
+For setup details, see [Creating automations with Copilot cloud agent](https://docs.github.com/copilot/how-tos/use-copilot-agents/cloud-agent/create-automations).
 
 ## Summary
 

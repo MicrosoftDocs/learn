@@ -1,6 +1,6 @@
 Here, we discuss some of the essential security tools and techniques available to GitHub repository administrators. 
 
->[!Note]
+>[!NOTE]
 > This content focuses on **important security considerations, tools, and features to use within a GitHub repository.
 
 ## The importance of a secure development strategy
@@ -21,7 +21,7 @@ There are many aspects to building and deploying secure applications. Here are t
 
 ### Security at every step
 
-:::image type="content" source="../media/github-security.png" alt-text="Image of a GitHub shield with security written underneath.":::
+:::image type="content" source="../media/github-security.png" alt-text="Illustration of a GitHub shield with the word security written underneath.":::
 
 Security isn't something you can just add later to an application or a system. Secure development must be part of every stage of the software-development life cycle. This concept is even more important for critical applications and those applications that process sensitive or highly confidential information.
 
@@ -132,7 +132,7 @@ To configure required reviewers:
    - **Dismiss stale pull request approvals when new commits are pushed**
    - **Require approval from someone other than the last pusher**
 
-Required reviews can’t be bypassed without admin permissions. They ensure that proposed changes are reviewed by another contributor or designated code owner before being merged.
+Required reviews help ensure that proposed changes receive the configured approvals before merging. By default, GitHub Copilot leaves comment reviews, which don't count toward required approvals. When administrators enable Copilot approvals in the applicable repository, organization, and enterprise settings, Copilot can submit approving reviews that satisfy required-approval rules. Other merge requirements, such as code owner reviews and passing status checks, still apply.
 
 For more details, see [About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
 

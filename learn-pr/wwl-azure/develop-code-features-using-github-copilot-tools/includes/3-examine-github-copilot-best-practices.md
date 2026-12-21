@@ -4,102 +4,245 @@ However, GitHub Copilot is an AI pair programmer, not a programmer. To get the m
 
 ## Choose the right GitHub Copilot tool for the job
 
-While GitHub Copilot's code completion features and GitHub Copilot's chat features share some functionality, the two tools are best used in different circumstances.
+GitHub Copilot provides several ways to assist with software development. Although these features share some functionality, each is best suited to different tasks.
 
-Code completions provide the most value when they're used to:
+**Inline suggestions** provide the most value when you want to:
 
 - Complete code snippets, variable names, and functions as you write them.
-- Generate repetitive code.
-- Generate code from inline comments in natural language.
-- Generate tests for test-driven development.
+- Generate repetitive code and boilerplate.
+- Generate code from comments written in natural language.
+- Explore implementation patterns and generate test code while working in the editor.
 
-Alternatively, GitHub Copilot's chat features provide the most value when they're used to:
+**Inline Chat** is useful when you want to:
 
-- Answer questions about code in natural language.
-- Generate large sections of code, then iterate on that code to meet your needs.
-- Accomplish specific tasks using chat participants, slash commands, and chat variables. Chat participants (such as `@vscode` or `@terminal`) set the context for a request, slash commands (such as `/explain` or `/fix`) communicate your intent, and chat variables (such as `#file` or `#codebase`) focus Copilot on specific context. Different participants and commands are available in different GitHub Copilot Chat platforms.
-- Complete a task as a specific persona. For example, you can tell GitHub Copilot Chat that it's a Senior C++ Developer who cares greatly about code quality, readability, and efficiency. After establishing the persona, you can ask GitHub Copilot to review your code.
+- Make targeted changes to code without leaving the editor.
+- Refactor a function or add error handling.
+- Ask questions about a specific code selection.
+- Generate or modify code using instructions written in natural language.
+
+**Copilot Chat and agents** provide the most value when you want to:
+
+- Ask questions about code, programming concepts, and technology.
+- Generate larger sections of code and refine the implementation through follow-up prompts.
+- Explore a codebase, investigate problems, and understand relationships between files.
+- Delegate multi-step tasks, such as implementing a feature across multiple files.
+- Plan complex development tasks before implementation.
+- Use available tools and context references to investigate and resolve coding problems.
+
+**Smart actions** are useful when you want to perform specific tasks without composing a prompt from scratch. For example, you can use the Explain action to understand selected code or the Fix action to investigate and address coding problems.
+
+Choose the interaction that best matches the scope of your task. You can combine inline suggestions, Inline Chat, and agents as your development work progresses.
 
 ## Get the most out of GitHub Copilot inline suggestions
 
-GitHub Copilot presents suggestions automatically to help you code more efficiently. GitHub Copilot provides better suggestions when you follow certain actions and behaviors. You may already be following some of these actions and behaviors, since they also help you and your colleagues understand your code.
+GitHub Copilot generates inline suggestions automatically as you write code. The quality and relevance of these suggestions depend partly on the context available in your editor.
+
+The following practices can help Copilot generate suggestions that better match your requirements and existing implementation.
 
 ### Provide context for GitHub Copilot
 
-GitHub Copilot works best when it has sufficient context to know what you're doing and what you want help with. Just as you provide a colleague with relevant context when asking for help, you need to provide GitHub Copilot with context.
+GitHub Copilot uses the surrounding code and available editor context to generate relevant suggestions. Providing clear information about what you're implementing helps Copilot understand your intentions.
 
-### Open files
+You can improve the available context by keeping related files open, writing descriptive comments, using meaningful identifiers, and including relevant dependencies.
 
-For code completions, GitHub Copilot looks at the files that are open in your editor to establish context and create appropriate suggestions. Having related files open in Visual Studio Code while using GitHub Copilot helps to define context and lets GitHub Copilot see the bigger picture of your project.
+### Open related files
 
-### Top level comment
+For inline code completions, GitHub Copilot considers the current file and other open files in the editor when establishing context.
 
-Just as you would give a brief, high-level introduction to a coworker, a top level comment in a code file can help GitHub Copilot understand the overall context of the code you're creating.
+Having related files open in Visual Studio Code can help Copilot understand the broader implementation, including related classes, methods, and dependencies.
 
-### Appropriate includes and references
+For example, if you're implementing a method that interacts with an existing service, opening the service implementation and its related interfaces can provide useful context for generating compatible suggestions.
 
-It's best to manually set the includes or module references you need for your work. GitHub Copilot can make suggestions, but you likely know best what dependencies you need to include. This can also inform GitHub Copilot about the frameworks, libraries, and their versions you'd like it to use when crafting suggestions.
+### Write top-level comments
 
-### Meaningful function names
+A top-level comment can provide a high-level description of a file, class, or component.
 
-Just as a method called fetchData() won't mean much to a coworker (or you after several months), fetchData() won't help GitHub Copilot to understand your code. Using meaningful function names helps GitHub Copilot to generate suggestions that do what you want.
+For example, a comment describing the purpose of a class can help Copilot understand the functionality you're implementing and generate suggestions that are consistent with that purpose.
 
-### Specific and well-scoped function comments
+Use comments to explain the intended behavior, important constraints, and relationships that might not be obvious from the code itself.
 
-A function name can only be so descriptive without being overly long. Function comments can help fill in details that GitHub Copilot might need to know.
+### Include appropriate dependencies and references
 
-### Prime GitHub Copilot with sample code
+Manually include the imports, dependencies, and module references required by your implementation.
 
-One trick to get GitHub Copilot on the right page, is to copy and paste desirable code samples into an open editor tab. The sample should represent the code that you want GitHub Copilot to emulate. Providing an example can help GitHub Copilot generate suggestions that match the language and tasks you want it to emulate. Once GitHub Copilot has helped you create some code that matches your goal, you can delete the sample code. This approach is especially helpful when you need to "train" GitHub Copilot. For example, suppose GitHub Copilot defaults to suggesting code snippets that implement an older version of a library. You can insert code into your project that uses the latest version of the library. This helps GitHub Copilot to begin suggesting code snippets that use the latest version of the library. Once GitHub Copilot has learned to use the new library version, you can delete the sample code.
+Existing imports help GitHub Copilot identify the frameworks, libraries, and APIs that your project uses. They can also help guide suggestions toward the appropriate implementation patterns.
 
-### Be consistent and keep the quality bar high
+When working with a particular library version, ensure that your project configuration and dependency references accurately identify the version you're using.
 
-GitHub Copilot is going to latch on to your code to generate suggestions that follow the existing pattern, so the adage "garbage in, garbage out" applies.
+### Use meaningful function and variable names
 
-Always keeping a high quality bar can take discipline. Especially when you're coding fast and loose to get something working. You might want to disable GitHub Copilot completions while in "hacking" mode. You can temporarily disable completions from the GitHub Copilot status menu (accessible from Visual Studio Code's status bar).
+Descriptive names help GitHub Copilot understand the purpose of your code.
+
+For example, a method named `fetchData()` provides little information about what data it retrieves or how it is used. A more descriptive name, such as `getCustomerPurchaseHistory()`, communicates its purpose more clearly.
+
+Use meaningful names for classes, methods, variables, and other code elements to make your implementation easier to understand and provide better context for Copilot suggestions.
+
+### Write specific function comments
+
+Function names communicate intent, but comments can provide additional details about expected behavior.
+
+Use focused comments to describe:
+
+- The purpose of a function.
+- Expected input parameters and return values.
+- Important validation requirements.
+- Constraints or edge cases that the implementation must handle.
+
+For example, a comment that specifies how a function should handle empty collections or invalid input can help Copilot generate a more appropriate implementation.
+
+Avoid writing comments that simply repeat what the code already does.
+
+### Provide representative code examples
+
+Representative code can help GitHub Copilot understand the implementation patterns you want it to follow.
+
+For example, when working with an unfamiliar library, you can reference an existing implementation that demonstrates the correct API usage, coding conventions, or error-handling approach.
+
+Having accurate examples in related files can help Copilot generate suggestions that are consistent with your project's conventions.
+
+If you're experimenting with a new library version, make sure that your examples use the correct APIs and version-specific patterns. Review generated suggestions rather than assuming that Copilot has learned or retained the information from an example.
+
+### Maintain consistent code quality
+
+GitHub Copilot uses surrounding code and project context to generate suggestions. As a result, existing implementation patterns can influence the suggestions it produces.
+
+Maintaining consistent coding standards, naming conventions, and error-handling practices helps Copilot generate code that aligns with your project.
+
+However, Copilot can also reproduce mistakes or outdated patterns found in existing code. Review generated suggestions for correctness, security, performance, and maintainability before accepting them.
+
+If you want to temporarily stop receiving inline suggestions while working, you can snooze them from the GitHub Copilot menu in the Visual Studio Code Status Bar. You can resume suggestions using the same menu.
 
 ## Get the most out of GitHub Copilot Chat
 
-When you're using GitHub Copilot's chat features, there are several things you can do to optimize your experience.
+When using GitHub Copilot Chat and agents, the quality of your prompts and the context you provide can significantly affect the results.
+
+The following practices can help you get more accurate and useful responses.
 
 ### Start general, then get specific
 
-When writing a prompt for GitHub Copilot, first give GitHub Copilot a broad description of the goal or scenario. Then list any specific requirements. Consider the following prompts:
+When writing a prompt, begin by describing the overall goal or problem. Then provide specific requirements, constraints, and expected behavior.
 
-1. Write a function that tells me if a number is prime.
-1. The function should take an integer and return true if the integer is prime.
-1. The function should throw an error if the input isn't a positive integer.
+Consider the following sequence of prompts:
+
+1. Write a function that determines whether a number is prime.
+2. The function should accept an integer and return `true` if the number is prime.
+3. The function should reject non-positive integers and handle invalid input appropriately.
+
+Starting with the general objective and progressively adding requirements helps you refine the implementation without overwhelming the initial request.
+
+You can also include all the requirements in a single prompt when they are already clear.
 
 ### Give examples
 
-Use examples to help GitHub Copilot understand what you want. You can provide example input data, example outputs, and example implementations.
+Examples help GitHub Copilot understand the expected inputs, outputs, and implementation behavior.
 
-### Break complex tasks into simpler tasks
+You can provide:
 
-If you want GitHub Copilot to complete a complex or large task, break the task into multiple simple, small tasks. For example, instead of asking GitHub Copilot to generate a word search puzzle, break the process down into smaller tasks, and ask GitHub Copilot to accomplish them one by one:
+- Example input data.
+- Expected output values.
+- Representative code implementations.
+- Examples of edge cases and error conditions.
 
-1. Write a function to generate a 10 by 10 grid of letters.
-1. Write a function to find all words in a grid of letters, given a list of valid words.
-1. Write a function to that uses the previous functions to generate a 10 by 10 grid of letters that contains at least 10 words.
-1. Update the previous function to print the grid of letters and 10 random words from the grid.
+For example, when asking Copilot to implement a function that calculates discounts, provide sample purchase amounts and the expected discount values.
+
+This gives Copilot concrete examples to use when generating and evaluating the implementation.
+
+### Break complex tasks into smaller tasks
+
+For large or complex development tasks, divide the work into smaller, manageable steps.
+
+For example, instead of asking Copilot to generate an entire word search puzzle application in one request, break the implementation into smaller tasks:
+
+1. Write a function that generates a 10-by-10 grid of letters.
+2. Write a function that searches the grid for words from a supplied list.
+3. Write a function that generates a grid containing at least 10 valid words.
+4. Add functionality to display the generated grid and a selection of words.
+
+You can use follow-up prompts to refine each implementation before moving to the next task.
+
+For larger tasks that involve multiple files, you can use Agent mode to coordinate the implementation and review the proposed changes.
 
 ### Avoid ambiguity
 
-Avoid ambiguous terms. For example, don’t ask "what does this do" when "this" could be the current file, the last GitHub Copilot response, or a specific code block. Instead of using ambiguous terms, be specific: What does the createUser function do?
+Avoid vague or ambiguous instructions that leave Copilot guessing about your requirements.
 
-### Indicate relevant code
+For example, asking "What does this do?" might refer to the active file, a selected code block, or a previous response.
 
-If you're using GitHub Copilot Chat in your IDE, open the file(s) or highlight the code that you want GitHub Copilot to reference. Use chat participants, slash commands, and chat variables in prompts to define context. For example, specify which files GitHub Copilot Chat should reference.
+Instead, specify the relevant code element:
 
-### Use chat participants, slash commands, and chat variables
+- "What does the `createUser` function do?"
+- "Explain how the `AuthenticationService` class validates user credentials."
+- "Why does the `calculateTotal` method return an incorrect value when the collection is empty?"
 
-Chat participants are designed to collect extra context either about a code base or a specific domain or technology. When you specify the appropriate participant, GitHub Copilot Chat can find and provide better information to send to the GitHub Copilot backend. For example, use `@vscode` when you ask questions about Visual Studio Code features and APIs.
+Specific instructions help Copilot identify the intended subject and generate more relevant responses.
 
-Slash commands help GitHub Copilot Chat to understand your intent when you ask a question. Are you learning about a code base (`/explain`), do you want help with fixing an issue (`/fix`), or are you creating test cases (`/tests`)? By letting GitHub Copilot Chat know what you're trying to do, it can tune its reply to your task and provide helpful commands, settings, and code snippets.
+### Indicate relevant code and provide context
 
-Chat participants, such as `@terminal` or `@vscode`, can contribute chat variables that provide domain-specific context. You can reference a chat variable in your chat prompt by using the `#` symbol. You can use chat variables to be more specific about the context of your prompt.
+Providing relevant context helps Copilot understand the code you're working with and generate responses that better match your project.
 
-For example, the `#file` chat variable lets you reference specific files from your workspace in your chat prompt. This helps make the answers from GitHub Copilot Chat more relevant to your code by providing context about the file you're working with. You can ask questions like "`Can you suggest improvements to #file:package.json?`" or "`How do I add an extension in #file:devcontainer.json?`". Using the `#file` variable can help you get more targeted and accurate responses from GitHub Copilot.
+You can provide context by:
+
+- Opening related files in the editor.
+- Selecting the relevant code before starting Inline Chat.
+- Using the **Add Context** button in Copilot Chat.
+- Referencing files, folders, and code symbols using the `#` syntax.
+- Using `#codebase` to ask Copilot to search your workspace for relevant implementation details.
+- Attaching relevant terminal output, test failures, or other available resources.
+
+For example, you can ask:
+
+"Review the implementation in #file:package.json and explain whether the dependencies are configured correctly."
+
+Or:
+
+"#codebase Identify where user authentication is implemented and explain how the related components interact."
+
+Providing relevant context reduces ambiguity and helps Copilot focus on the parts of your project that matter.
+
+### Use available tools and context references
+
+Visual Studio Code provides tools and context references that help Copilot investigate your development environment.
+
+Type `#` in the chat input field to discover available context references. Depending on your configuration, these can include files, folders, code symbols, terminal output, and workspace search.
+
+You can also use the **Add Context** button to attach relevant information to a conversation.
+
+For integrations and additional capabilities, Copilot can use configured tools, such as those provided by MCP servers and compatible extensions.
+
+Rather than relying on the older `@` chat participant syntax, describe what you want Copilot to investigate and provide the relevant context or tools.
+
+### Iterate and refine the results
+
+You don't need to get every requirement into the first prompt. You can use follow-up prompts to refine Copilot's responses and correct issues.
+
+For example, after Copilot generates a function, you might ask it to:
+
+- Add input validation.
+- Improve error handling.
+- Optimize the implementation.
+- Add support for additional edge cases.
+- Follow an existing coding convention.
+
+If Copilot takes an incorrect approach, explain what needs to change and provide additional constraints or examples.
+
+For multi-step tasks, review the proposed changes as the work progresses and redirect the agent when necessary.
+
+### Verify generated code
+
+GitHub Copilot can generate suggestions that contain incorrect assumptions, outdated APIs, security vulnerabilities, or implementation errors.
+
+Always review generated code before relying on it.
+
+Depending on the task, you can:
+
+- Inspect the generated implementation.
+- Check that referenced APIs and dependencies are correct.
+- Run relevant unit and integration tests.
+- Review error messages and terminal output.
+- Check for security and performance issues.
+- Verify that the implementation satisfies the original requirements.
+
+Treat Copilot's suggestions as assistance rather than a substitute for code review and testing.
 
 ### Experiment and iterate
 
@@ -111,6 +254,8 @@ GitHub Copilot Chat uses the chat history to get context about your request. To 
 
 - Use threads to start a new conversation for a new task.
 - Delete requests that are no longer relevant or that didn’t give you the desired result.
+
+Starting a new conversation doesn't have to mean rediscovering every project convention. If **Copilot Memory** is enabled on your paid plan, ask Copilot to remember a verified repository fact after investigating it. For example, after locating the authentication implementation, ask: "Remember for this repository which existing authentication helper new routes should reuse, with references to its implementation and callers." Repository memories apply only to that repository and require write access to create. Copilot checks supporting citations when recalling facts, but you should still verify that the helper fits the new feature. This supplements, rather than replaces, the current task context and checked-in project guidance. See [About GitHub Copilot Memory](https://docs.github.com/copilot/concepts/prompting-and-context/copilot-memory).
 
 ### Follow good coding practices
 

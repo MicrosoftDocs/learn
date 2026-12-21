@@ -47,7 +47,7 @@ This exercise takes less than one hour to complete.
 
 1. Select the **Start course** button or use the **Use this template** feature in the template repository. This action prompts you to create a new repository.
 
-   We recommend that you create a public repository because private repositories may use GitHub Actions minutes.
+   We recommend creating a public repository, as private repositories use your included GitHub Actions compute usage.
 
 1. After you create your repository from the template, wait about 20 seconds and refresh the page so that the first lesson can be prepared.
 

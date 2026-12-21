@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: Check what you learned.
-  ms.date: 11/21/2024
+  ms.date: 11/13/2026
   author: a-a-ron
   ms.author: aastewar
   ms.topic: unit
@@ -140,3 +140,15 @@ quiz:
         - content: "Store secrets in archived workflow logs"
           isCorrect: false
           explanation: "Incorrect. That approach is a security vulnerability."
+
+    - content: "An onboarded workflow calls a reusable workflow in another repository. How should you pin that call and cover the called workflow's action dependencies?"
+      choices:
+        - content: "Pin the call to a full-length commit SHA and maintain a lockfile in the source repository."
+          isCorrect: true
+          explanation: "Correct. A caller's lockfile doesn't pin job-level reusable workflow calls or cover their action dependencies. Pin the call to a full-length SHA and onboard the source repository's workflows to its own lockfile."
+        - content: "Use a version tag for the call and record all dependencies only in the caller's lockfile."
+          isCorrect: false
+          explanation: "Incorrect. Version tags can move, and the caller's lockfile doesn't cover the dependencies of a called reusable workflow."
+        - content: "Remove the caller's lockfile because the source repository's lockfile covers both repositories."
+          isCorrect: false
+          explanation: "Incorrect. Each repository's lockfile covers its own onboarded workflows. The source repository's lockfile doesn't replace the caller's coverage."

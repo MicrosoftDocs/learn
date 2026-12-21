@@ -10,7 +10,7 @@ GitHub Enterprise includes all features from GitHub Team, plus enterprise-specif
 - **Upkeep**: Features that improve security, access, and support.
 - **Automation**: Features that reduce manual workload for developers and improve code quality at scale.
 
-### Practical Example
+### Practical example
 
 Imagine your organization has brought in an external contractor team to deliver a new product feature. As an administrator, your responsibilities might include:
 
@@ -20,37 +20,37 @@ Imagine your organization has brought in an external contractor team to deliver 
 :::image type="content" source="../media/enterprise-features-dichotomy.png" alt-text="Diagram of GitHub Enterprise features categories split between Upkeep and Automation.":::
 
 
-## Establishing Developer Workflow Standards
+## Establishing developer workflow standards
 
 To ensure consistency, security, and scalability, GitHub Enterprise organizations should follow these workflow standards:
 
-### 1. Collaboration Models
+### 1. Collaboration models
 
 | Workflow             | When to Use                                             |
 |----------------------|---------------------------------------------------------|
 | **Fork-and-Pull**    | Open source or cross-organization collaboration.        |
 | **Branching**        | Internal team development within shared repositories.   |
 
-### 2. Branching Conventions
+### 2. Branching conventions
 
 - Adopt a consistent naming scheme (e.g., `feature/*`, `bugfix/*`).
 - Use `main` or `develop` as stable integration branches for CI/CD pipelines.
 
 
-## 3. Rulesets: Modern Policy Enforcement
+## 3. Rulesets: Modern policy enforcement
 
 **Rulesets** are GitHub's recommended mechanism for enforcing policy at scale. Unlike traditional branch protection rules, rulesets allow you to centrally manage policies across multiple repositories and teams.
 
-:::image type="content" source="../media/ruleset-primary-focus.png" alt-text="Screenshot of Rulesets overview.":::
+:::image type="content" source="../media/ruleset-primary-focus.png" alt-text="Screenshot of the rulesets overview page in GitHub settings.":::
 
-### Benefits of Rulesets
+### Benefits of rulesets
 
 - **Centralized control** over repository policies.
 - **Consistency** in enforcement across teams.
 - **Scalability** for growing organizations.
 - **Granular flexibility** through layered combinations.
 
-### Example Policies
+### Example policies
 
 - Require pull request reviews.
 - Enforce CI/CD checks before merge.
@@ -58,18 +58,18 @@ To ensure consistency, security, and scalability, GitHub Enterprise organization
 
 :::image type="content" source="../media/example-ruleset-policies.png" alt-text="Screenshot of the ruleset enforcement dashboard.":::
 
-#### Combining Rulesets and Branch Protection (Legacy Support)
+#### Combining rulesets and branch protection (legacy support)
 
 - Use rulesets as the **primary mechanism**.
 - Layer branch protection rules for **repository-specific exceptions**.
 - Avoid overlap between both to reduce policy conflicts.
 
 
-## Upkeep Features: Supporting Secure Access and Operations
+## Upkeep features: Supporting secure access and operations
 
 Upkeep features reduce friction in user experience, ensure secure access control, and support hybrid-cloud environments.
 
-### Key Upkeep Features
+### Key upkeep features
 
 | Feature                              | Description                                                                 |
 |--------------------------------------|-----------------------------------------------------------------------------|
@@ -78,7 +78,7 @@ Upkeep features reduce friction in user experience, ensure secure access control
 | **GitHub Connect**                   | Enables integration between Enterprise Cloud and Server.                   |
 | **Access Controls for GitHub Pages** | Restricts documentation visibility to internal collaborators.              |
 
-### Configuration Walkthrough
+### Configuration walkthrough
 
 #### Enable SAML SSO
 
@@ -86,7 +86,7 @@ Upkeep features reduce friction in user experience, ensure secure access control
 2. In your organization settings, select **Require SAML authentication**.
 3. Provide your sign-on URL, issuer, and certificate.
 
-#### Restrict GitHub Pages Access
+#### Restrict GitHub Pages access
 
 1. Go to your private repository settings.
 2. Set **GitHub Pages visibility** to *Private*.
@@ -99,19 +99,19 @@ Upkeep features reduce friction in user experience, ensure secure access control
 3. Choose organizations to link for unified search and contributions.
 
 
-## Automation Features: Secure and Scalable Workflows
+## Automation features: Secure and scalable workflows
 
 Automation features help reduce human error, enforce coding standards, and streamline CI/CD.
 
-### Core Automation Features
+### Core automation features
 
 | Feature                              | Description                                                                 |
 |--------------------------------------|-----------------------------------------------------------------------------|
 | **GitHub Advanced Security (GHAS)**  | Scans code for vulnerabilities and secrets.                                |
-| **GitHub Actions Minutes**           | Automate builds, tests, and deployments.                                   |
+| **GitHub Actions**                   | Automate builds, tests, and deployments.                                   |
 | **Automatic Security Updates**       | Keeps dependencies secure and up-to-date.                                  |
 
-### Track Automation Usage
+### Track automation usage
 
 #### GitHub Advanced Security (GHAS)
 
@@ -119,25 +119,24 @@ Automation features help reduce human error, enforce coding standards, and strea
 2. Review user usage under **GitHub Advanced Security**.
 3. If nearing limits, evaluate usage by team and prioritize.
 
-:::image type="content" source="../media/enterprise-licensing-tab-ghas.png" alt-text="Screenshot of GHAS usage dashboard.":::
+:::image type="content" source="../media/enterprise-licensing-tab-ghas.png" alt-text="Screenshot of the GitHub Advanced Security usage dashboard.":::
 
 #### GitHub Actions
 
-1. Navigate to **Your enterprises > Settings > Billing > GitHub Actions**.
-2. Monitor usage against your monthly 50,000 minutes and 50 GB storage.
-3. Note runner usage costs:
-   - Linux: baseline.
-   - Windows: 2x Linux rate.
-   - macOS: 10x Linux rate.
+1. As an enterprise owner or billing manager, open your enterprise's **Billing & Licensing** tab.
+2. Select **Usage** or **Metered usage**, and filter for GitHub Actions.
+3. Monitor eligible runner costs against the GitHub Enterprise Cloud plan's monthly included compute usage, and artifact storage against its 50 GB allowance. The artifact storage allowance is shared with GitHub Packages.
 
-:::image type="content" source="../media/actions-minutes.png" alt-text="Screenshot of GitHub Actions minutes usage.":::
+GitHub calculates runner costs at the applicable per-minute rates, which depend on the operating system and runner size. Eligible costs draw from the same allowance as other eligible compute usage. The compute allowance resets at the start of each billing cycle. Additional billable usage is charged after the allowance is exhausted, subject to the account's budgets and payment settings. See [GitHub Actions included compute usage and storage](https://docs.github.com/billing/concepts/product-billing/github-actions#included-compute-usage-and-storage) for current plan-specific amounts.
+
+:::image type="content" source="../media/actions-minutes.png" alt-text="Screenshot showing GitHub Actions usage information.":::
 
 
-## CI/CD Strategy in GitHub Enterprise
+## CI/CD strategy in GitHub Enterprise
 
 GitHub Enterprise enables secure and scalable CI/CD practices using **GitHub Actions** and integrations with external tools.
 
-### Key Capabilities
+### Key capabilities
 
 - **GitHub Actions**: Define workflows in YAML to automate builds, tests, and deployments triggered by GitHub events (e.g., pushes, pull requests).
 - **Build Pipelines**: Automate code compilation, unit testing, artifact creation, and PR validation.
@@ -151,7 +150,7 @@ GitHub Enterprise enables secure and scalable CI/CD practices using **GitHub Act
 > [!TIP]
 > Define reusable workflows and environments (e.g., staging, production) to ensure consistency and control.
 
-### Getting Started
+### Getting started
 
 To automate deployment:
 1. Create a `.github/workflows/` directory in your repository.
@@ -161,16 +160,16 @@ To automate deployment:
 
 
 
-## Monitoring Organizational Health
+## Monitoring organizational health
 
 Use insights to identify usage trends, collaboration patterns, and risk areas:
 
-### Organization Activity Insights
+### Organization activity insights
 
 - View trends in pull requests, issues, and code languages.
 - Evaluate team distribution and developer engagement.
 
-### Dependency Insights
+### Dependency insights
 
 - Identify vulnerabilities in third-party dependencies.
 - Review license risks and assess security posture.
@@ -188,7 +187,7 @@ Administrators can approve, configure, and maintain third-party tools and GitHub
 
 :::image type="content" source="../media/apps-with-verified-publisher-badge-tooltip.png" alt-text="Screenshot of Verified Creator badge in GitHub Marketplace.":::
 
-### Marketplace Guidelines
+### Marketplace guidelines
 
 | Category             | Criteria                                                                 |
 |----------------------|--------------------------------------------------------------------------|
@@ -196,11 +195,10 @@ Administrators can approve, configure, and maintain third-party tools and GitHub
 | **Verified Creators** | Require 2FA, verified domains, and GitHub partnership.                  |
 
 
-## CI/CD Tools: What to Look For
+## CI/CD tools: What to look for
 
 Choose tools that support continuous integration, delivery, or deployment with:
 
 - **Open standards**: Easy to adopt and train.
 - **Dynamic variables**: Centralized control for scaling workflows.
 - **Flexibility**: Adaptable across hybrid or cloud-native environments.
-

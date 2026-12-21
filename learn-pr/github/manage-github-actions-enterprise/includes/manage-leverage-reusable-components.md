@@ -110,11 +110,13 @@ Instead of:
 uses: org-actions-repo/setup-node@latest
 ```
 
-Use a stable version:
+Use a specific version:
 
 ```yaml
 uses: org-actions-repo/setup-node@v1.2.0
 ```
+
+A version tag can still move to another commit. Use the workflow dependency lockfile approach described below to pin action code, or use a full-length commit SHA where lockfiles aren't available.
 
 #### 2. Automating updates and maintenance
 
@@ -135,12 +137,81 @@ uses: org-actions-repo/setup-node@v1.2.0
 - Restrict write access to action repositories.
 - Require code reviews and **GitHub CODEOWNERS** for managing changes.
 - Use **GitHub Secret Scanning** to prevent hardcoding secrets in workflows.
-- 
+
 #### 5. Monitoring and deprecation strategy
 - **Set up GitHub Issues and Discussions** for feedback.
 - **Deprecation plan**:
   - Notify users before removing older versions.
   - Offer migration guides for major changes.
+
+## Pin action dependencies with a workflow lockfile
+
+An action reference such as `uses: org-actions-repo/setup-node@v1.2.0` resolves a tag at run time. If someone moves that tag, the code your workflow runs can change without a change to your workflow file.
+
+A workflow dependency lockfile records the exact commits that actions resolve to, including transitive dependencies: actions that other actions use. This makes dependency changes reviewable and helps prevent unexpected changes to the action code that runs.
+
+> [!NOTE]
+> The workflow dependency lockfile feature described here is available on GitHub Enterprise Cloud. Don't assume that these commands and enforcement policies are available on GitHub Enterprise Server.
+
+### Understand what the lockfile covers
+
+The generated file lives at `.github/workflows/actions.lock`. Its `workflows` section records the dependencies of each onboarded workflow. Its `dependencies` section records each reference's resolved commit and the source repository's numeric `owner_id` and `repo_id`. GitHub Actions checks the locked commit and repository identity at run time.
+
+Every action used by an onboarded workflow needs a lockfile entry. The locked commit must remain reachable from its recorded branch or tag in the source repository. GitHub Actions rejects dependencies that fail these checks.
+
+Lockfiles cover action calls at the step level, such as `jobs.<job_id>.steps[*].uses`. They don't pin calls to reusable workflows at `jobs.<job_id>.uses`. Pin those calls to full-length commit SHAs. A reusable workflow's action dependencies are covered by the lockfile in its source repository, not the caller's lockfile. Onboard shared workflow repositories as well as their callers.
+
+A workflow lockfile doesn't pin runner images, secrets, input values, or packages installed by `run` steps. Keep using the appropriate package lockfiles and other security controls for those dependencies.
+
+### Generate and review the lockfile
+
+Use a repository where you have write access and authenticate the GitHub CLI before starting.
+
+1. Review the action versions in the repository's workflows. Choose supported versions whose code you trust before locking them.
+
+1. Install the GitHub CLI, then install the lockfile extension:
+
+    ```bash
+    gh extension install github/gh-actions-lock
+    ```
+
+1. From the repository root, generate the lockfile for one workflow:
+
+    ```bash
+    gh actions-lock .github/workflows/ci.yml
+    ```
+
+    Replace the path with your workflow's path. Run `gh actions-lock` without arguments to onboard all workflows under `.github/workflows/`.
+
+1. Review the full diff before committing. The extension generates `actions.lock` and can rewrite workflow references from a partial version such as `v3` to a specific version such as `v3.1.0`. Never edit the lockfile by hand.
+
+    Inspect changed commits as dependency code changes. Investigate unexpected changes to `owner_id` or `repo_id` before merging: the repository behind the name might no longer be the one you originally reviewed.
+
+1. Check your enterprise, organization, and repository action allowlists. For onboarded workflows, allowed-action policies check locked commit SHAs rather than tags. A tag-specific allowlist entry might no longer match. Update the allowlist to permit the reviewed full-length SHA, or an appropriately scoped wildcard if your policy permits it.
+
+1. Commit the workflow changes and lockfile together, then run the workflow to validate the result.
+
+If a local action referenced with `uses: ./...` calls other actions, the extension can't inspect and lock those dependencies automatically. Review whether `gh actions-lock --migrate-local-actions` fits your workflow. It changes references to `$/...`, which runs the repository's action at the workflow's commit rather than from the checked-out workspace. Review that behavior change before accepting it.
+
+### Keep lockfiles current and enforce adoption
+
+- Regenerate the lockfile when you add workflows or change action dependencies.
+- Enable Dependabot updates for the `github-actions` ecosystem. For onboarded workflows, Dependabot updates the matching lockfile entries in the same pull request as the action version change. It doesn't onboard new workflows automatically.
+- Verify the lockfile before merging:
+
+    ```bash
+    gh actions-lock --verify
+    ```
+
+    Use verification as a required check. If it fails, fix the workflow references and regenerate the lockfile rather than editing it manually.
+
+- Investigate moved-reference warnings and errors. After reviewing upstream changes, use `gh actions-lock --relock` when appropriate. Don't automatically accept rewritten upstream history or use `--accept-moved` in automation.
+- Add the lockfile to `CODEOWNERS` and require code owner approval for dependency changes.
+- Pilot the **Require lockfile** policy in **Evaluate** mode and review **Policy insights** before switching to **Active**. Active enforcement blocks targeted workflows that aren't onboarded, including workflows without action dependencies. Called reusable workflows also need coverage in their own repositories.
+
+A lockfile satisfies the separate **Require actions to be pinned to a full-length commit SHA** policy for onboarded workflows. Full-SHA references alone don't satisfy **Require lockfile**. Roll out enforcement only after the targeted workflows and shared workflow repositories are ready.
+
+Locking dependencies preserves the chosen action code; it doesn't prove that the code is safe. Continue reviewing dependency updates and testing workflows before merging.
 
 ## How to distribute actions for an enterprise
 
@@ -152,7 +223,7 @@ There are three main methods for distributing GitHub Actions within an enterpris
 2. **Hosting Actions in Organization-Owned Repositories** (for internal enterprise distribution).
 3. **Using GitHub Packages to Distribute Containerized Actions** (for more controlled distribution).
 
-### Best Practices for Distributing Actions in an Enterprise
+### Best practices for distributing actions in an enterprise
 
 | **Best Practice**    | **Recommendation**                                                                  |
 | -------------------- | ----------------------------------------------------------------------------------- |
@@ -163,7 +234,7 @@ There are three main methods for distributing GitHub Actions within an enterpris
 | **Regular Updates**  | Maintain **a changelog** and notify users of updates to prevent breaking changes.   |
 
 
-### Comparison of Distribution Methods
+### Comparison of distribution methods
 
 | **Method**                                  | **Use Case**            | **Access Control**         | **Security Considerations**                |
 | ------------------------------------------- | ----------------------- | -------------------------- | ------------------------------------------ |
@@ -172,4 +243,3 @@ There are three main methods for distributing GitHub Actions within an enterpris
 | **GitHub Packages (Containerized Actions)** | Secure internal use     | Authentication required    | Images must be protected against tampering |
 
 Choosing the right method depends on **business requirements, security needs, and scalability considerations**. Enterprises should implement a **structured approach** to distributing GitHub Actions, ensuring **efficiency, security, and compliance** across their DevOps workflows.
-

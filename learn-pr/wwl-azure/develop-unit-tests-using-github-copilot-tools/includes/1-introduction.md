@@ -15,9 +15,9 @@ The topics covered in this module include:
 After completing this module, you’ll be able to:
 
 - Describe how Visual Studio Code, the .NET SDK, and the C# Dev Kit support unit testing for C# projects.
-- Use Agent mode in the GitHub Copilot Chat view to generate unit tests for files and selections, and use Ask mode to explore testing options first.
+- Use Agent mode in the GitHub Copilot Chat view to generate unit tests for attached files and selections, define expected results from requirements, and compare test runs with a baseline.
 - Use the Plan agent to design a test strategy and the Agent to automate multi-step test workflows.
-- Use ghost text suggestions, Test Explorer, and the `/fixTestFailure` slash command to extend coverage and repair failing tests.
+- Use ghost text suggestions, Test Explorer, and failure output attached to chat to extend coverage and repair failing tests.
 - Apply GitHub Copilot's capabilities to streamline unit test development for a C# application in Visual Studio Code.
 
 > [!IMPORTANT]

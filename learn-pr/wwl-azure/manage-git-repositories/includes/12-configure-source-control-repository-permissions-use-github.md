@@ -4,7 +4,7 @@ The permission model is different depending on what type of GitHub account you h
 
 - **GitHub Free for personal accounts** - Free for individual use, including unlimited collaborators on unlimited public repositories with all features, and on unlimited private repositories with limited features like issues and pull requests
 - **GitHub Pro** - For professional developers, including unlimited public and private repositories, unlimited collaborators, and advanced code review tools
-- **GitHub Free for organizations** - Free for organizations, including unlimited collaborators on unlimited public repositories with all features, and on unlimited private repositories with limited features. Also includes higher limits for GitHub Actions minutes per month and GitHub Packages storage than personal accounts
+- **GitHub Free for organizations** - Free for organizations, including unlimited collaborators on unlimited public repositories with all features, and on unlimited private repositories with limited features. Also includes a monthly GitHub Actions compute usage allowance and GitHub Packages storage
 - **GitHub Team** - For teams, including all GitHub Pro features, plus team and user permissions, code review tools, and advanced tools for private repositories
 - **GitHub Enterprise** - For enterprise-level organizations, including all GitHub Team features, plus enterprise-level security features like single sign-on, audit logs, and compliance controls. This plan can be self-hosted on-premises or in a cloud environment (GitHub Enterprise Cloud)
 

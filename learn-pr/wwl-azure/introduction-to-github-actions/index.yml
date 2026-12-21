@@ -24,7 +24,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-azure/introduction-to-github-actions/index.yml
   title: Introduction to GitHub Actions
   description: "Learn GitHub Actions fundamentals including workflows, events, jobs, and runners to automate your development processes"
-  ms.date: 09/29/2025
+  ms.date: 11/13/2026
   author: petender
   ms.author: petender
   ms.topic: module

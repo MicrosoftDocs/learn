@@ -11,17 +11,13 @@ In addition to the configuration for the GitHub Copilot plugin in your supported
 
 There are several features of GitHub Copilot that you can enable or disable using your account settings. These features are enabled by default, but you can choose to disable them if you prefer.
 
-#### GitHub Copilot in GitHub
-
-You can choose whether to use GitHub Copilot in GitHub, however, preview features aren't available. This setting is enabled by default.
-
 #### GitHub Copilot in GitHub Desktop
 
 You can choose whether to use GitHub Copilot for assistance in GitHub Desktop. This setting is enabled by default.
 
 #### Copilot in the cloud
 
-You can choose whether to enable or disable Copilot in the cloud in your repositories. Copilot in the cloud allows you to assign GitHub Copilot to GitHub issues, or ask GitHub Copilot to raise a pull request from a prompt during a chat session. Copilot in the cloud is enabled in all repositories by default, but you can block it from being used in repositories owned by your personal account. Copilot in the cloud is available with the GitHub Copilot Pro, GitHub Copilot Pro+, GitHub Copilot Business, and GitHub Copilot Enterprise plans.
+Copilot in the cloud lets you chat with GitHub Copilot and start code changes in the same conversation on GitHub.com and GitHub Mobile. The Copilot in the cloud policy in Copilot settings governs access to Copilot in both places. GitHub enables Copilot in the cloud in all repositories by default, but you can block it in repositories that your personal account owns. It's available on paid GitHub Copilot plans only. GitHub Copilot Free users can continue to use Copilot Chat on GitHub.com and GitHub Mobile.
 
 #### GitHub Copilot can search the web
 

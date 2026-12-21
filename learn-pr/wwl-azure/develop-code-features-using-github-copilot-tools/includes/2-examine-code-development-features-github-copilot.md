@@ -1,77 +1,120 @@
-GitHub Copilot is built into Visual Studio Code, bringing AI-powered assistance directly into your development environment. GitHub Copilot increases developer productivity by generating suggestions that extend or improve your applications. GitHub Copilot provides two main ways to generate code suggestions:
+GitHub Copilot integrates with Visual Studio Code to provide AI-powered assistance throughout the development process. It helps developers write code, understand existing implementations, generate new features, and improve applications.
 
-- **Inline suggestions**: GitHub Copilot generates code completion suggestions using the code you enter in the editor or your code comments.
-- **Chat interactions**: GitHub Copilot generates code suggestions based on chat interactions or smart actions that act on selected code.
+GitHub Copilot provides several ways to generate and modify code:
+
+- **Inline suggestions:** GitHub Copilot generates code completion suggestions based on the code you enter in the editor, existing code, and comments.
+- **Chat interactions:** Use natural-language prompts in Copilot Chat to generate code, explore implementation approaches, and solve coding problems.
+- **Inline Chat:** Work directly in the editor to generate or modify code without switching to the Chat view.
+- **Smart actions:** Use predefined AI actions, such as Explain and Fix, to perform specific tasks without writing an initial prompt.
 
 > [!NOTE]
-> In this module, you use GitHub Copilot to develop new code features and applications. There are separate modules that cover using GitHub Copilot to create unit tests and using GitHub Copilot to make improvements to existing code.
+> In this module, you use GitHub Copilot to develop new code features and applications. Separate modules cover using GitHub Copilot to create unit tests and improve existing code.
 
 ## GitHub Copilot tools in Visual Studio Code
 
-Visual Studio Code provides easy access to the following GitHub Copilot and GitHub Copilot Chat features:
+Visual Studio Code provides access to several GitHub Copilot features that support different stages of software development:
 
-- **Code line completions**: Use code line completions to write code more efficiently. This includes *ghost text* suggestions at your cursor and *next edit suggestions* (NES) that predict where your next edit will be and what it should be.
-- **Inline chat**: Start an inline chat conversation directly from the editor for help while you're coding.
-- **Chat view**: Open an AI assistant on the side that can help you at any time. The Chat view uses an agent picker to select how GitHub Copilot operates: **Ask** for conversational help, **Plan** to research and design an implementation plan before writing code, or **Agent** to work autonomously across multiple files.
-- **Quick Chat**: Ask a quick question and get back into what you're doing. Use the **Ctrl+Shift+Alt+L** keyboard shortcut to open Quick Chat, or select it from the Chat menu in the Visual Studio Code title bar.
-- **Smart actions**: Run smart actions to complete certain tasks without even having to write a prompt.
+- **Code completions:** Use inline suggestions to write code more efficiently. This includes *ghost text suggestions* that appear at your cursor and *next edit suggestions (NES)* that predict where additional changes are needed and suggest the corresponding edits.
+- **Inline Chat:** Start a conversation directly in the editor to generate code, make targeted changes, or ask questions about the code you're working on.
+- **Chat view:** Open the Chat view to interact with Copilot alongside your code. You can ask questions, explore your codebase, generate features, and delegate multi-step development tasks to agents.
+- **Quick Chat:** Ask short questions and get answers without opening the full Chat view. Use `Ctrl+Shift+Alt+L` on Windows or Linux, or `Shift+Option+Command+L` on macOS, to open Quick Chat.
+- **Smart actions:** Run predefined AI actions from the editor, terminal, or Source Control view. Examples include explaining selected code, fixing coding errors, generating symbol names, and reviewing code changes.
+- **Context references:** Add relevant files, folders, code symbols, selections, and other workspace information to your prompts using the `#` symbol or the Add Context button.
 
-GitHub Copilot brings the power of AI into the Visual Studio Code environment.
+GitHub Copilot integrates AI assistance into the Visual Studio Code environment, allowing you to choose the interaction method that best fits your development task.
 
 ## Generate code using code line completions with GitHub Copilot
 
 GitHub Copilot generates two kinds of inline suggestions as you write code.
 
-**Ghost text suggestions** appear at your cursor position as you type. The code already in your application provides context that GitHub Copilot uses to generate accurate suggestions. For example, suppose you're working on a class that processes customer expenditures. The class uses a list that contains expenditures for all customers. You need to create a method that returns the sum of all expenditures. If you start entering the method signature, GitHub Copilot generates a suggestion that completes the code line.
+**Ghost text suggestions** appear at your cursor position as you type. The code already in your application provides context that GitHub Copilot uses to generate relevant suggestions.
+
+For example, suppose you're working on a class that processes customer expenditures. The class uses a list that contains expenditures for all customers. You need to create a method that returns the sum of all expenditures. If you start entering the method signature, GitHub Copilot generates a suggestion that completes the code.
 
 ![Screenshot showing a code line completion based on code.](../media/code-line-completion-1.png)
 
-If you're satisfied with the suggestion, press the Tab key or select **Accept**. Autocompletions save you time and help you to write code accurately by supplying the names of variables and other code elements.
+If you're satisfied with the suggestion, press the Tab key to accept it. You can also review and accept available suggestions using the editor's suggestion controls.
 
-You can also use code line completions to view different options for constructing your code. For example, if you start typing the call statement for a method, GitHub Copilot provides suggestions that implement the various method overloads. You can cycle through the suggestions and accept the option that matches your intent. You could also reject all of the suggestions. This process helps you to quickly explore different coding styles and techniques.
+Autocompletions save you time and help you write code by supplying variable names, method calls, and other code elements based on the surrounding implementation.
 
-GitHub Copilot also generates code line completion suggestions from code comments. For example, if you type a comment that describes a method you want to create, GitHub Copilot generates a suggestion for the method signature and implementation.
+You can also use code line completions to explore different ways of constructing your code. For example, if you start typing a method call, GitHub Copilot might suggest different implementations based on the available method overloads. You can review the suggestions and accept the one that matches your requirements.
+
+GitHub Copilot also generates code completion suggestions from comments. For example, if you type a comment describing a method you want to create, GitHub Copilot can suggest the corresponding method signature and implementation.
 
 ![Screenshot showing a code line completion based on a comment.](../media/code-line-completion-2.png)
 
-Notice that the suggested code completion uses information from your existing code and the code comment that describes the method.
+Notice that the suggested code completion uses information from your existing code and the comment describing the method.
 
-Developers use ghost text completions to accelerate the development of an initial code structure.
+Developers use ghost text suggestions to accelerate the development of initial code structures and reduce repetitive typing.
 
-**Next edit suggestions (NES)** take inline suggestions further by predicting not just what comes next, but *where* your next edit needs to happen — even if it's elsewhere in the file. When you rename a variable, change a data type, or fix a logic error, NES suggests the follow-on edits that need to be made to keep your code consistent. A gutter arrow in the editor indicates that a suggestion is available. Press **Tab** to navigate to it, then press **Tab** again to accept it. You'll explore both ghost text completions and next edit suggestions in detail in the next unit.
+**Next edit suggestions (NES)** take inline suggestions further by predicting not just what comes next, but *where* your next edit might be needed, even if it's elsewhere in the file.
+
+For example, when you rename a variable, change a method signature, or modify a data type, GitHub Copilot can suggest related edits elsewhere in your code to help maintain consistency.
+
+A gutter arrow in the editor indicates when a next edit suggestion is available. Press **Tab** to navigate to the suggested edit, review the proposed change, and press **Tab** again to accept it. Press **Escape** to dismiss the suggestion.
+
+You'll explore ghost text completions and next edit suggestions in more detail in the next unit.
 
 ## Generate code using GitHub Copilot Chat
 
-GitHub Copilot Chat helps you create code using chat interfaces and smart actions. For example, if you enter a prompt asking GitHub Copilot Chat to create a new method, GitHub Copilot provides suggestions for one or more method signatures and implementations. Reviewing, and then accepting or discarding the suggestions helps you create an initial version of your code more quickly and accurately.
+GitHub Copilot Chat helps you create and modify code using natural-language prompts and AI-powered interactions.
+
+For example, you can enter a prompt asking Copilot to create a new method. Copilot can generate a proposed method signature and implementation based on your requirements and the available code context. You can review the suggested changes and keep or undo them.
 
 > [!NOTE]
-> GitHub Copilot in Visual Studio Code includes a chat interface that processes user input. This training uses the terms *question* and *prompt* when referring to the input you provide during a chat session.
+> GitHub Copilot in Visual Studio Code provides conversational interfaces for interacting with AI. This module uses the terms *question* and *prompt* to describe the input you provide during a chat interaction.
 
-GitHub Copilot Chat is especially helpful when you need to develop code that implements unfamiliar resources, such as a new library, framework, or API. When you submit a prompt that describes your requirement, GitHub Copilot Chat generates suggestions that demonstrate how to achieve your goal. Reviewing the suggestions can also teach you how to implement the new resources.
+GitHub Copilot Chat is particularly helpful when you need to work with unfamiliar resources, such as a new library, framework, or API. You can describe what you want to accomplish and ask Copilot to demonstrate how to use the relevant resources. Reviewing the generated suggestions can also help you understand unfamiliar APIs and implementation patterns.
 
-Providing GitHub Copilot Chat with prompts or questions that include a clear scope and intent improves the generated responses. You can ask questions that provide context and describe your requirements in a conversational style. GitHub Copilot Chat uses the information you provide to generate code suggestions that meet your needs and match your coding style.
+Providing clear prompts that describe your requirements and include relevant context helps Copilot generate more useful responses. You can use natural language to explain the problem, specify the desired behavior, and describe any implementation constraints.
 
-You can use chat participants, slash commands, and chat variables to clarify the context of your prompts.
+### Provide context to Copilot Chat
 
-- Chat participants, such as `@terminal`, help GitHub Copilot Chat understand the context of your question.
-- Slash commands, such as `/explain` or `/new`, help GitHub Copilot Chat understand the intent or purpose of your question.
-- Chat variables, such as `#file` or `#editor`, help Copilot Chat focus on something specific when considering the larger context of your question.
+You can improve Copilot's responses by providing relevant context with your prompts. In Visual Studio Code, type `#` in the chat input field to browse available context references, or use the **Add Context** button to attach relevant information.
 
-Using these specialized descriptors helps GitHub Copilot Chat generate more accurate and useful responses.
+Examples of context references include:
 
-You can use slash commands to perform specific actions in Copilot Chat. For example, you could scaffold a new C# console application by using the following prompt:
+- **Files and folders:** Reference specific files or folders that Copilot should consider when generating a response.
+- **Code selections:** Use `#selection` to include the currently selected code in your prompt.
+- **Workspace search:** Use `#codebase` to ask Copilot to search the workspace for relevant code.
+- **Terminal output and tools:** Reference available tools and terminal information to provide additional context when investigating or resolving issues.
+- **Code symbols:** Reference classes, methods, functions, and other symbols in your project.
 
-```text
-/new console application in C#
-```
-
-This prompt uses a slash command (/new) to help GitHub Copilot Chat perform the intended task.
-
-GitHub Copilot can scaffold more complex projects. For example, the following prompt creates a workspace for a Node.js application that uses the Express framework, the Pug template engine, and TypeScript:
+For example, the following prompt asks Copilot to investigate how authentication is implemented across the project:
 
 ```text
-/new Node.js Express Pug TypeScript
+#codebase Explain how authentication is implemented across this project.
+Identify the main classes and methods involved.
 ```
+
+You can also reference a specific file when you want Copilot to focus on a particular implementation:
+
+```text
+Explain how the authentication process works in #auth.py.
+Identify the main functions and their responsibilities.
+```
+
+### Generate a new application using GitHub Copilot Chat
+
+GitHub Copilot can also help scaffold new applications and project structures.
+
+For example, you can use Agent mode to create a C# console application by entering a natural-language prompt:
+
+```text
+Create a new C# console application in this workspace.
+Include the project configuration, a Program.cs entry point,
+and a basic implementation that displays a welcome message.
+```
+
+Copilot can also scaffold more complex projects. For example, the following prompt requests a Node.js application that uses the Express framework, the Pug template engine, and TypeScript:
+
+```text
+Create a Node.js application using Express, Pug, and TypeScript.
+Set up the project structure, configure the dependencies,
+and create a basic Express server with a Pug view.
+```
+
+Review the generated project structure and code before accepting the changes. You can provide additional instructions to refine the implementation or correct any issues.
 
 ### Generate code with GitHub Copilot Chat using the Chat view
 

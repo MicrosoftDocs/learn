@@ -1,0 +1,44 @@
+### YamlMime:Module
+uid: learn.dpu.notepad-ai-features
+title: Create and refine content with AI in Notepad on a Copilot+ PC
+metadata:
+  title: Create And Refine Content With AI In Notepad On A Copilot+ PC
+  description: 'Use Notepad AI writing features with local processing to summarize source material, create and refine workplace content, and review AI-generated results for accuracy.'
+  ms.date: 12/21/2026
+  author: sheridan-connor
+  ms.author: v-csheridan
+  ms.topic: module
+  ms.service: windows-11
+summary: >2+
+  Use Notepad AI writing features with local processing to transform workplace notes into polished content. Learn how to summarize source material, generate a draft, refine the result, and review AI-generated content before sharing it.
+abstract: |2+
+  By the end of this module, you'll be able to:
+  - Describe how Notepad AI writing features can use local processing to support workplace writing tasks.
+  - Use Summarize and Write to transform source material into structured content.
+  - Use Rewrite and human review to refine AI-generated content for a workplace audience.
+
+prerequisites: |
+  - None
+iconUrl: /training/achievements/notepad-ai-features.svg
+ratingEnabled: false
+levels:
+  - beginner
+roles:
+  - administrator
+  - business-leader
+  - business-owner
+  - business-user
+  - technology-manager
+products:
+  - windows-11
+units:
+  - learn.dpu.notepad-ai-features.introduction
+  - learn.dpu.notepad-ai-features.local-ai-notepad
+  - learn.dpu.notepad-ai-features.summarize-project-notes
+  - learn.dpu.notepad-ai-features.draft-update
+  - learn.dpu.notepad-ai-features.refine-content
+  - learn.dpu.notepad-ai-features.review-content
+  - learn.dpu.notepad-ai-features.knowledge-check
+  - learn.dpu.notepad-ai-features.summary
+badge:
+  uid: learn.dpu.notepad-ai-features.badge

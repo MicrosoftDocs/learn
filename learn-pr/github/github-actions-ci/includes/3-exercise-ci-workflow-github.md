@@ -6,9 +6,11 @@ When you select the following **Start the exercise on GitHub** button, you go to
 
 Before you start the exercise, complete these tasks:
 
-- Select the **Start course** button or the **Use this template** feature in the template repository. This action prompts you to create a new repository. We recommend that you create a public repository because  [GitHub Actions minutes are billed](https://docs.github.com/billing/managing-billing-for-github-actions/about-billing-for-github-actions) for private repositories.
-- After you make your own repository by using the template, wait about 20 seconds, and then refresh the page.
+- Select the **Start course** button or the **Use this template** feature within the template repository. This prompts you to create a new repository. We recommend creating a public repository, as private repositories use your included GitHub Actions compute usage. After you make your own repository from the template, wait about 20 seconds and refresh.
 - Follow the instructions in the repository's `readme.md` file to understand how the exercise works, its learning objectives, and how to successfully complete the exercise.
+
+> [!NOTE]
+> For more information, see [About billing for GitHub Actions](https://docs.github.com/billing/managing-billing-for-github-actions/about-billing-for-github-actions).
 
 After you finish the exercise in GitHub, return here for:
 

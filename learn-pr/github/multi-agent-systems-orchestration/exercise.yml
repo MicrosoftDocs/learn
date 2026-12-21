@@ -6,7 +6,7 @@ metadata:
   description: Learn how to use GitHub Copilot CLI and custom agents in GitHub Codespaces to plan, design, build, and validate a Project Pulse dashboard.
   author: a-a-ron
   ms.author: aastewar
-  ms.date: 08/17/2026
+  ms.date: 11/27/2026
   ms.update-cycle: 180-days
   ms.topic: unit
 durationInMinutes: 45

@@ -1,6 +1,6 @@
-Agents can take actions in repositories, but those actions run within platform limits and protections. On GitHub, Copilot in the cloud works in a GitHub Actions-powered environment, creates changes on a branch, and prepares those changes for review.
+Agents can take actions in repositories, but those actions run within platform limits and protections. On GitHub, Copilot in the cloud works in a cloud sandbox by default, creates changes on a branch, and prepares those changes for review.
 
-It doesn't finalize changes on its own. You decide whether those changes should become a pull request.
+When you assign an issue to Copilot, it opens a pull request. When you start a session with a prompt, Copilot opens a pull request after you ask for one.
 
 In this unit, you'll learn:
 
@@ -11,25 +11,25 @@ In this unit, you'll learn:
 
 ## Repository and branch limits
 
-Copilot in the cloud only has access to the repository where it's working. It can't access other repositories.
-
-Its changes are made on a separate branch, not directly on the default branch such as main. This ensures that all modifications are isolated before review.
+Copilot makes its changes on a separate branch, not directly on the default branch, such as `main`. This ensures that all modifications are isolated before review.
 
 ## Pull request control
 
-When Copilot in the cloud finishes its work, it prepares the changes for review, but it doesn't automatically create or merge a pull request.
+When Copilot in the cloud finishes its work, it prepares the changes for review. Depending on how you start the task, it might also open a pull request automatically. For example, assigning an issue to Copilot automatically opens a draft pull request when work begins.
 
 You decide whether to:
 
-- Create a pull request
 - Review the generated changes
+- Ask Copilot to create a pull request in an interactive session
 - Request updates or discard the work
 
-This keeps the final decision in human control.
+A Copilot automation runs when a trigger you choose occurs. It can open or merge pull requests only if you allow those tools.
+
+To keep the final decision in human control, require reviews in your repository rules.
 
 ## Workflow controls
 
-Agent work runs within workflows powered by GitHub Actions.
+On GitHub Actions, the agent runs in a workflow job.
 
 Repository and organization settings can control:
 
@@ -189,4 +189,4 @@ By combining these controls, agent actions can be enabled without allowing unres
 
 ## Key takeaway
 
-Agent execution on GitHub is controlled through repository scope, branch isolation, workflow permissions, environment protections, and human decision points. Agents prepare changes, but you remain responsible for reviewing and finalizing them.
+You control agent execution on GitHub through repository scope, branch isolation, workflow permissions, environment protections, and the tools you allow. If a change needs human review, require that review in your repository rules.

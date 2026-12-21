@@ -31,7 +31,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/github/manage-github-actions-enterprise/index.yml
   title: Manage GitHub Actions in the enterprise 
   description: Learn how to manage GitHub Actions in the enterprise.
-  ms.date: 11/21/2024
+  ms.date: 11/13/2026
   author: a-a-ron
   ms.author: aastewar
   ms.topic: module
@@ -41,6 +41,7 @@ summary: Discover which GitHub Actions features are available for your enterpris
 abstract: |
   In this module, you'll learn how to:
   - Identify the different tools you can use at enterprise and organization levels to manage your actions and workflows.
+  - Pin action dependencies with workflow lockfiles on GitHub Enterprise Cloud, review updates, and plan enforcement.
   - Evaluate what the appropriate runners are for your enterprise instance.
   - Discover the different configurations available for self-hosted runners and customize them according to your enterprise use case.
   - Understand what encrypted secrets are and how to use them in your actions and workflows.
