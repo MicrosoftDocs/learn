@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="554" viewBox="0 0 960 554" font-family="Calibri, Segoe UI, Arial, sans-serif" role="img" aria-labelledby="key-recovery-t key-recovery-d">
+  <title id="key-recovery-t">How many paths lead to the data key?</title>
+  <desc id="key-recovery-d">A combined wrap needs both contributions for one recovery path. Independent wraps provide two recovery paths, each sufficient to release the same data key.</desc>
+  <rect width="960" height="554" fill="#ffffff"/>
+  <text x="480" y="41" text-anchor="middle" font-size="31" font-weight="700" fill="#1f497d">How many paths lead to the data key?</text>
+  <rect x="20" y="66" width="450" height="464" stroke="#869eb9" fill="none" stroke-width="1.5"/>
+  <path class="stencil" d="M20 66h450v46h-450Z" stroke-width="1.65" stroke="#244e7d" fill="#34669f"/>
+  <text x="245" y="97" text-anchor="middle" font-size="24" font-weight="700" fill="white">One combined wrap</text>
+  <path d="M41 139h194v79h-194Z" transform="translate(2.6 3.4)" fill="#1e3555" opacity=".14"/>
+  <path class="stencil" d="M41 139h194v79h-194Z" stroke-width="1.65" stroke="#4978ad" fill="#e5f0fd"/>
+  <text x="138" y="171.5" text-anchor="middle" font-size="24" font-weight="700" fill="#1f497d">Traditional</text>
+  <text x="138" y="201.5" text-anchor="middle" font-size="21" font-weight="400" fill="#20364d">contribution</text>
+  <line class="edge" x1="138" y1="219" x2="138" y2="290" stroke="#354e69" stroke-width="2.1"/>
+  <line class="edge" x1="138" y1="290" x2="190" y2="290" stroke="#354e69" stroke-width="2.1"/>
+  <path class="tip" d="M199 290L187 295.3L190 290L187 284.7Z" fill="#354e69"/>
+  <path d="M255 139h194v79h-194Z" transform="translate(2.6 3.4)" fill="#1e3555" opacity=".14"/>
+  <path class="stencil" d="M255 139h194v79h-194Z" stroke-width="1.65" stroke="#36808f" fill="#e0f2f7"/>
+  <text x="352" y="171.5" text-anchor="middle" font-size="24" font-weight="700" fill="#1f497d">Post-quantum</text>
+  <text x="352" y="201.5" text-anchor="middle" font-size="21" font-weight="400" fill="#20364d">contribution</text>
+  <line class="edge" x1="352" y1="219" x2="352" y2="290" stroke="#354e69" stroke-width="2.1"/>
+  <line class="edge" x1="352" y1="290" x2="300" y2="290" stroke="#354e69" stroke-width="2.1"/>
+  <path class="tip" d="M291 290L303 284.7L300 290L303 295.3Z" fill="#354e69"/>
+  <path d="M200 290a45 45 0 1 0 90 0a45 45 0 1 0 -90 0Z" transform="translate(2.6 3.4)" fill="#1e3555" opacity=".14"/>
+  <path class="stencil" d="M200 290a45 45 0 1 0 90 0a45 45 0 1 0 -90 0Z" stroke-width="1.65" stroke="#ab7927" fill="#fff1cb"/>
+  <text x="245" y="298" text-anchor="middle" font-size="24" font-weight="700" fill="#20364d">AND</text>
+  <line class="edge" x1="245" y1="336" x2="245" y2="374" stroke="#354e69" stroke-width="2.1"/>
+  <path class="tip" d="M245 383L239.7 371L245 374L250.3 371Z" fill="#354e69"/>
+  <path d="M94 384h302a29 29 0 0 1 0 58H94a29 29 0 0 1 0 -58Z" transform="translate(2.6 3.4)" fill="#1e3555" opacity=".14"/>
+  <path class="stencil" d="M94 384h302a29 29 0 0 1 0 58H94a29 29 0 0 1 0 -58Z" stroke-width="1.65" stroke="#4978ad" fill="#e5f0fd"/>
+  <!-- Modern Azure: menu\00787-icon-service-Keys.svg -->
+  <g class="symbol" aria-hidden="true" transform="translate(103 413) scale(2.111111) translate(-9 -9)"><defs><linearGradient id="key-recovery-key-1-1" x1="9" y1="8.112" x2="9" y2="19.5" gradientTransform="matrix(1, 0, 0, -1, 0, 20)" gradientUnits="userSpaceOnUse"><stop offset="0.251" stop-color="#32bedd" /><stop offset="0.83" stop-color="#50e6ff" /></linearGradient><linearGradient id="key-recovery-key-1-2" x1="-120.971" y1="1279.27" x2="-120.971" y2="1293.115" gradientTransform="matrix(0.707, 0.707, 0.707, -0.707, -815.395, 1004.27)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.142" stop-color="#077bd6" /><stop offset="0.345" stop-color="#1a83db" /><stop offset="0.584" stop-color="#3990e4" /><stop offset="0.82" stop-color="#5ea0ef" /></linearGradient></defs><g><path d="M17.026,8.314A3.612,3.612,0,0,0,13.9,4.845,4.548,4.548,0,0,0,9.214.5,4.665,4.665,0,0,0,4.755,3.543,4.3,4.3,0,0,0,.974,7.681a4.37,4.37,0,0,0,4.521,4.2h7.714a.715.715,0,0,0,.2,0A3.647,3.647,0,0,0,17.026,8.314Z" fill="url(#key-recovery-key-1-1)" /><path id="key-recovery-key-1-3" d="M12.3,10.954a1.6,1.6,0,0,0,1.6-1.6h0V5.478A1.57,1.57,0,0,0,12.335,3.9H8.429A1.6,1.6,0,0,0,6.842,5.5v3.22A.464.464,0,0,1,6.708,9L3.7,12.042a.537.537,0,0,0-.161.384v1.462a.357.357,0,0,0,.348.366H6.173a.205.205,0,0,0,.205-.205V13.46a.232.232,0,0,1,.232-.232h.606a.205.205,0,0,0,.206-.205V12.39a.222.222,0,0,1,.222-.223h.607a.205.205,0,0,0,.214-.2v-.847l.152-.161Zm.339-5.8a.911.911,0,1,1-.024-.023Z" fill="url(#key-recovery-key-1-2)" /><path id="key-recovery-key-1-4" d="M15.171,14.2a1.587,1.587,0,0,0,1.588-1.587h0V8.733a1.588,1.588,0,0,0-1.588-1.587H11.3a1.6,1.6,0,0,0-1.6,1.6v3.229a.424.424,0,0,1-.134.312L6.565,15.288a.543.543,0,0,0-.151.384v1.471a.356.356,0,0,0,.356.357H9.045a.205.205,0,0,0,.205-.2v-.607a.223.223,0,0,1,.223-.223h.606a.2.2,0,0,0,.205-.2v-.615a.223.223,0,0,1,.223-.223h.607a.205.205,0,0,0,.205-.205v-.865l.16-.152Zm.33-5.788a.9.9,0,1,1-1.275,0A.9.9,0,0,1,15.5,8.412Z" fill="#50e6ff" /><path id="key-recovery-key-1-5" d="M7.083,15.734h0a.2.2,0,0,0,.205.187.2.2,0,0,0,.134-.062l2.47-2.4a.22.22,0,0,0,.062-.187h0a.2.2,0,0,0-.33-.089l-2.479,2.4A.248.248,0,0,0,7.083,15.734Z" fill="#fff" /><rect id="key-recovery-key-1-6" x="13.048" y="8.334" width="0.535" height="4.521" rx="0.241" transform="translate(-3.591 12.519) rotate(-45)" fill="#fff" /><rect id="key-recovery-key-1-7" x="12.436" y="8.948" width="0.535" height="4.521" rx="0.241" transform="translate(-4.205 12.265) rotate(-45)" fill="#fff" /></g>​
+</g>
+  <text x="263" y="421" text-anchor="middle" font-size="23" font-weight="700" fill="#1f497d">Recover the DEK</text>
+  <text x="245" y="475" text-anchor="middle" font-size="22" font-weight="700" fill="#1f497d">Derive one wrapping key.</text>
+  <text x="245" y="506" text-anchor="middle" font-size="21" font-weight="400" fill="#20364d">One input alone is insufficient.</text>
+  <rect x="490" y="66" width="450" height="464" stroke="#869eb9" fill="none" stroke-width="1.5"/>
+  <path class="stencil" d="M490 66h450v46h-450Z" stroke-width="1.65" stroke="#244e7d" fill="#34669f"/>
+  <text x="715" y="97" text-anchor="middle" font-size="24" font-weight="700" fill="white">Two independent wraps</text>
+  <path d="M511 139h194v79h-194Z" transform="translate(2.6 3.4)" fill="#1e3555" opacity=".14"/>
+  <path class="stencil" d="M511 139h194v79h-194Z" stroke-width="1.65" stroke="#4978ad" fill="#e5f0fd"/>
+  <text x="608" y="171.5" text-anchor="middle" font-size="24" font-weight="700" fill="#1f497d">Traditional</text>
+  <text x="608" y="201.5" text-anchor="middle" font-size="21" font-weight="400" fill="#20364d">wrap</text>
+  <line class="edge" x1="608" y1="219" x2="608" y2="290" stroke="#354e69" stroke-width="2.1"/>
+  <line class="edge" x1="608" y1="290" x2="660" y2="290" stroke="#354e69" stroke-width="2.1"/>
+  <path class="tip" d="M669 290L657 295.3L660 290L657 284.7Z" fill="#354e69"/>
+  <path d="M725 139h194v79h-194Z" transform="translate(2.6 3.4)" fill="#1e3555" opacity=".14"/>
+  <path class="stencil" d="M725 139h194v79h-194Z" stroke-width="1.65" stroke="#36808f" fill="#e0f2f7"/>
+  <text x="822" y="171.5" text-anchor="middle" font-size="24" font-weight="700" fill="#1f497d">Post-quantum</text>
+  <text x="822" y="201.5" text-anchor="middle" font-size="21" font-weight="400" fill="#20364d">wrap</text>
+  <line class="edge" x1="822" y1="219" x2="822" y2="290" stroke="#354e69" stroke-width="2.1"/>
+  <line class="edge" x1="822" y1="290" x2="770" y2="290" stroke="#354e69" stroke-width="2.1"/>
+  <path class="tip" d="M761 290L773 284.7L770 290L773 295.3Z" fill="#354e69"/>
+  <path d="M670 290a45 45 0 1 0 90 0a45 45 0 1 0 -90 0Z" transform="translate(2.6 3.4)" fill="#1e3555" opacity=".14"/>
+  <path class="stencil" d="M670 290a45 45 0 1 0 90 0a45 45 0 1 0 -90 0Z" stroke-width="1.65" stroke="#ab7927" fill="#fff1cb"/>
+  <text x="715" y="298" text-anchor="middle" font-size="24" font-weight="700" fill="#20364d">OR</text>
+  <line class="edge" x1="715" y1="336" x2="715" y2="374" stroke="#354e69" stroke-width="2.1"/>
+  <path class="tip" d="M715 383L709.7 371L715 374L720.3 371Z" fill="#354e69"/>
+  <path d="M564 384h302a29 29 0 0 1 0 58H564a29 29 0 0 1 0 -58Z" transform="translate(2.6 3.4)" fill="#1e3555" opacity=".14"/>
+  <path class="stencil" d="M564 384h302a29 29 0 0 1 0 58H564a29 29 0 0 1 0 -58Z" stroke-width="1.65" stroke="#36808f" fill="#e0f2f7"/>
+  <!-- Modern Azure: menu\00787-icon-service-Keys.svg -->
+  <g class="symbol" aria-hidden="true" transform="translate(573 413) scale(2.111111) translate(-9 -9)"><defs><linearGradient id="key-recovery-key-2-1" x1="9" y1="8.112" x2="9" y2="19.5" gradientTransform="matrix(1, 0, 0, -1, 0, 20)" gradientUnits="userSpaceOnUse"><stop offset="0.251" stop-color="#32bedd" /><stop offset="0.83" stop-color="#50e6ff" /></linearGradient><linearGradient id="key-recovery-key-2-2" x1="-120.971" y1="1279.27" x2="-120.971" y2="1293.115" gradientTransform="matrix(0.707, 0.707, 0.707, -0.707, -815.395, 1004.27)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.142" stop-color="#077bd6" /><stop offset="0.345" stop-color="#1a83db" /><stop offset="0.584" stop-color="#3990e4" /><stop offset="0.82" stop-color="#5ea0ef" /></linearGradient></defs><g><path d="M17.026,8.314A3.612,3.612,0,0,0,13.9,4.845,4.548,4.548,0,0,0,9.214.5,4.665,4.665,0,0,0,4.755,3.543,4.3,4.3,0,0,0,.974,7.681a4.37,4.37,0,0,0,4.521,4.2h7.714a.715.715,0,0,0,.2,0A3.647,3.647,0,0,0,17.026,8.314Z" fill="url(#key-recovery-key-2-1)" /><path id="key-recovery-key-2-3" d="M12.3,10.954a1.6,1.6,0,0,0,1.6-1.6h0V5.478A1.57,1.57,0,0,0,12.335,3.9H8.429A1.6,1.6,0,0,0,6.842,5.5v3.22A.464.464,0,0,1,6.708,9L3.7,12.042a.537.537,0,0,0-.161.384v1.462a.357.357,0,0,0,.348.366H6.173a.205.205,0,0,0,.205-.205V13.46a.232.232,0,0,1,.232-.232h.606a.205.205,0,0,0,.206-.205V12.39a.222.222,0,0,1,.222-.223h.607a.205.205,0,0,0,.214-.2v-.847l.152-.161Zm.339-5.8a.911.911,0,1,1-.024-.023Z" fill="url(#key-recovery-key-2-2)" /><path id="key-recovery-key-2-4" d="M15.171,14.2a1.587,1.587,0,0,0,1.588-1.587h0V8.733a1.588,1.588,0,0,0-1.588-1.587H11.3a1.6,1.6,0,0,0-1.6,1.6v3.229a.424.424,0,0,1-.134.312L6.565,15.288a.543.543,0,0,0-.151.384v1.471a.356.356,0,0,0,.356.357H9.045a.205.205,0,0,0,.205-.2v-.607a.223.223,0,0,1,.223-.223h.606a.2.2,0,0,0,.205-.2v-.615a.223.223,0,0,1,.223-.223h.607a.205.205,0,0,0,.205-.205v-.865l.16-.152Zm.33-5.788a.9.9,0,1,1-1.275,0A.9.9,0,0,1,15.5,8.412Z" fill="#50e6ff" /><path id="key-recovery-key-2-5" d="M7.083,15.734h0a.2.2,0,0,0,.205.187.2.2,0,0,0,.134-.062l2.47-2.4a.22.22,0,0,0,.062-.187h0a.2.2,0,0,0-.33-.089l-2.479,2.4A.248.248,0,0,0,7.083,15.734Z" fill="#fff" /><rect id="key-recovery-key-2-6" x="13.048" y="8.334" width="0.535" height="4.521" rx="0.241" transform="translate(-3.591 12.519) rotate(-45)" fill="#fff" /><rect id="key-recovery-key-2-7" x="12.436" y="8.948" width="0.535" height="4.521" rx="0.241" transform="translate(-4.205 12.265) rotate(-45)" fill="#fff" /></g>​
+</g>
+  <text x="733" y="421" text-anchor="middle" font-size="23" font-weight="700" fill="#1f497d">Recover the same DEK</text>
+  <text x="715" y="475" text-anchor="middle" font-size="22" font-weight="700" fill="#1f497d">Either wrap releases the key.</text>
+  <text x="715" y="506" text-anchor="middle" font-size="21" font-weight="400" fill="#20364d">The weaker path can expose S-104.</text>
+</svg>

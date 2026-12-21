@@ -20,7 +20,7 @@ By the end of this unit, you’ll be able to:
 
 ## Why quantum matters now for sovereign AI
 
-Sovereign AI systems often hold long-lived sensitive data, strategic models, and decision artifacts. Even if practical cryptanalytic quantum capability is not broadly operational today, “harvest now, decrypt later” risk means data captured now may be exposed later if protected only by vulnerable cryptography.
+Sovereign AI systems often hold long-lived sensitive data, strategic models, and decision artifacts. Even if practical cryptanalytic quantum capability isn't broadly operational today, “harvest now, decrypt later” risk means data captured now may be exposed later if protected only by vulnerable cryptography
 
 For regulated and sovereign contexts, this turns quantum readiness into a present-day risk-management requirement.
 
@@ -57,6 +57,8 @@ For regulated and sovereign contexts, this turns quantum readiness into a presen
 
   Treat PQC readiness as part of sovereignty controls, not a standalone security side project.
 
+Start with one AI workload that handles information that must remain confidential for years. Inventory the cryptography on every path carrying prompts, grounding data, and outputs. Where supported, pilot hybrid TLS 1.3 key exchange and record which connections negotiate it, where classical cryptography remains, and who owns each remaining dependency. Track certificates and model or software signing separately: upgrading transport key exchange doesn't upgrade the signing chain.
+
 ## Quantum-safe readiness model for 2030
 
 Use a practical four-phase model:
@@ -74,6 +76,11 @@ Use a practical four-phase model:
 
    Achieve enterprise-level ability to run sovereign AI workloads with policy-enforced quantum-safe or approved hybrid cryptographic controls, with auditable evidence.
 
+> [!TIP]
+> **2030 is an illustrative customer planning milestone, not a universal deadline.**
+>
+> It's different from Microsoft’s published 2029 PQC transition goal for our products and services and from applicable US National Security Systems requirements.
+
 ## Advanced sovereign AI topics to pair with PQC
 
 - **Confidential computing + PQC planning** for defence-in-depth on sensitive inference
@@ -81,6 +88,7 @@ Use a practical four-phase model:
 - **Cross-boundary federation and identity modernization** for quantum-safe trust chains
 - **Long-term evidence verifiability** for regulated audit retention periods
 - **Resilience drills** that test crypto-rotation and certificate rollover under incident conditions
+- **Prioritize network paths carrying long-lived sensitive AI data**, and track certificates, signing, and update trust chains as separate migration work.
 
 ## Common pitfalls
 
@@ -100,7 +108,7 @@ Use a practical four-phase model:
 - Residual-risk sign-off for exceptions and transition gaps
 
 ## Recommended references
-
+- [Azure Front Door supports hybrid key exchange over TLS 1.3 for compatible clients.](/azure/frontdoor/tls-key-exchange-policy)
 - [Sovereign CAF executive strategy (decision framing)](/azure/cloud-adoption-framework/sovereignty/executive-strategy)
 - [Microsoft Sovereign Cloud overview](/azure/azure-sovereign-clouds/microsoft-sovereign-cloud)
 - [Sovereign Public Cloud capabilities (security and key-control context)](/azure/azure-sovereign-clouds/public/sovereign-public-cloud-capabilities)
@@ -110,19 +118,5 @@ Use a practical four-phase model:
 ## Key takeaway
 
 Quantum and post-quantum readiness is now a core sovereign AI responsibility: start with crypto visibility and agility now, then execute a risk-tiered migration so high-impact workloads can meet a defensible **2030 quantum-safe operating posture**.
-
-## Knowledge check
-
-What is the most defensible way to address quantum risk in sovereign AI programs?
-
-A. Wait for universal quantum-safe defaults before making changes
-
-B. Apply PQC only to data-at-rest encryption and defer identity modernization
-
-C. Start now with crypto inventory, prioritize high-impact/long-lifetime AI workloads, implement crypto-agile hybrid transition patterns, and target auditable quantum-safe readiness by 2030
-
-D. Treat quantum as relevant only to research workloads, not operational AI systems
-
-**Answer: C.** Start with inventory and crypto agility, prioritize long-lived sensitive workloads, and validate transition controls with auditable evidence. The 2030 target is the phased planning model described in this unit.
 
 ::: zone-end

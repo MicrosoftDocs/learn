@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1040" height="432" viewBox="0 0 1040 432" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+  <title id="title">Diagram that shows when to test signing or TLS, when to stay on classical certificates, and how to confirm TLS private-key access.</title>
+  <rect width="1040" height="432" fill="#ffffff"/>
+  <defs>
+    <!-- CnE_Enterprise/Server (generic).svg -->
+    <symbol id="server" viewBox="30 16 30 48">
+      <path fill="#2A3282" d="M52.6,19.1h-16c-1.1,0-2,0.9-2,2v39h20v-39C54.6,20,53.7,19.1,52.6,19.1z M51.6,56.1h-14v-2h14V56.1z M51.6,52.1h-14v-2h14V52.1z M51.6,27.1h-14v-2h14V27.1z"/>
+    </symbol>
+    <marker id="tip" markerWidth="9" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L9 5 L0 10 Z" fill="#335e84"/>
+    </marker>
+  </defs>
+  <text x="24" y="37" font-size="23" font-weight="600" fill="#142f43">Confirm support for each workload</text>
+  <text x="452" y="37" font-size="23" font-weight="600" fill="#142f43">If support is confirmed</text>
+  <g id="signing">
+    <rect x="24" y="54" width="384" height="90" rx="8" fill="#f2f7fc" stroke="#7191a9" stroke-width="1.6"/>
+    <text x="42" y="82" font-size="20" font-weight="600" fill="#142f43">Code signing</text>
+    <text x="42" y="108" font-size="17" fill="#324d60">Check ML-DSA-44 support in the signing tool,</text>
+    <text x="42" y="130" font-size="17" fill="#324d60">package or signature format, and updater.</text>
+    <line x1="415" y1="99" x2="444" y2="99" stroke="#335e84" stroke-width="2" marker-end="url(#tip)"/>
+    <rect x="452" y="54" width="564" height="90" rx="8" fill="#f0f8f6" stroke="#729b93" stroke-width="1.6"/>
+    <text x="470" y="106" font-size="20" font-weight="600" fill="#142f43">Test a signed release with the actual updater.</text>
+  </g>
+  <g id="tls">
+    <rect x="24" y="160" width="384" height="160" rx="8" fill="#f2f7fc" stroke="#7191a9" stroke-width="1.6"/>
+    <use xlink:href="#server" x="42" y="179" width="20" height="31" aria-hidden="true"/>
+    <text x="73" y="202" font-size="20" font-weight="600" fill="#142f43">Payroll TLS</text>
+    <text x="42" y="238" font-size="17" fill="#324d60">Both the payroll service and the app must</text>
+    <text x="42" y="261" font-size="17" fill="#324d60">support ML-DSA-65 authentication and the</text>
+    <text x="42" y="284" font-size="17" fill="#324d60">algorithms in the certificate chain.</text>
+    <line x1="415" y1="240" x2="444" y2="240" stroke="#335e84" stroke-width="2" marker-end="url(#tip)"/>
+    <rect x="452" y="160" width="564" height="160" rx="8" fill="#f0f8f6" stroke="#729b93" stroke-width="1.6"/>
+    <text x="470" y="190" font-size="20" font-weight="600" fill="#142f43">Before binding, confirm private-key access.</text>
+    <text x="470" y="218" font-size="17" fill="#324d60">Identify the TLS terminator and the identity that uses the key.</text>
+    <text x="470" y="240" font-size="17" fill="#324d60">Verify that identity can use the enrolled key through its provider.</text>
+    <text x="470" y="262" font-size="17" fill="#324d60">A key in Local Computer &gt; Personal doesn't prove access.</text>
+    <text x="470" y="284" font-size="17" fill="#324d60">Follow service and provider guidance. Grant only the access needed.</text>
+    <text x="470" y="306" font-size="17" fill="#324d60">Keep the key nonexportable.</text>
+  </g>
+  <g id="fallback">
+    <rect x="24" y="338" width="992" height="74" rx="8" fill="#fff6ec" stroke="#aa7d46" stroke-width="1.6"/>
+    <text x="42" y="367" font-size="20" font-weight="600" fill="#142f43">If support is missing or unconfirmed</text>
+    <text x="42" y="394" font-size="17" fill="#324d60">Record the dependency and keep that workload on its classical configuration. Enrollment alone doesn't prove the app works.</text>
+  </g>
+</svg>

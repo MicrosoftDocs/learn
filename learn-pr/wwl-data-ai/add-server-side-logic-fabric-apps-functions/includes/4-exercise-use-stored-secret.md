@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=985e1690-8ea5-47f8-a5a9-c7aaba6631b2]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you store a demonstration API key as a Rayfin secret, read it in a shipment lookup function, and confirm that the value never reaches the browser. A supplied carrier simulation lets you complete the exercise without a carrier account or an external mock service.
 
 ## Prerequisites
@@ -155,3 +166,5 @@ The value exists on the deployed Fabric app, and locally in `local.settings.json
 ## Next step
 
 In the next exercise, you learn how audiences and the app identity support calls to Microsoft services, add a Fabric API function, and verify it after deployment.
+
+::: zone-end

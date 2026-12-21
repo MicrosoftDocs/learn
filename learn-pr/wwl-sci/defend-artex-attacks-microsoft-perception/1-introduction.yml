@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.defend-artex-attacks-microsoft-perception.introduction
+title: Introduction
+metadata:
+  title: Introduction
+  description: "Introduce the ARTEX threat context and learning goals for evidence-based defensive decisions with Microsoft Perception."
+  ms.date: 12/15/2026
+  author: wwlpublish
+  ms.author: jdetwiler
+  ms.topic: unit
+  ai-usage: ai-generated
+durationInMinutes: 1
+content: |
+  [!include[](includes/1-introduction.md)]

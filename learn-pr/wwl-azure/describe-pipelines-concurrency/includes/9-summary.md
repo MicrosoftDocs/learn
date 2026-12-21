@@ -10,9 +10,10 @@ You've explored key concepts for managing Azure Pipelines concurrency and pipeli
 
 **Project accessibility**:
 
-- Leverage public projects for open-source development with free parallel jobs
+- Use GitHub for public-facing, open-source collaboration
+- For existing Azure DevOps public projects, plan for the access and pipeline-capacity effects of conversion to private
 - Configure private projects with appropriate access controls
-- Choose the right project type for your collaboration needs
+- Verify your organization's current parallel-job grants and purchased capacity
 
 **Pipeline creation approaches**:
 
@@ -26,6 +27,7 @@ Continue your Azure Pipelines learning journey:
 
 - [Configure and pay for parallel jobs - Azure DevOps | Microsoft Learn](/azure/devops/pipelines/licensing/concurrent-jobs)
 - [Azure DevOps Services Pricing | Microsoft Azure](https://azure.microsoft.com/pricing/details/devops/azure-devops-services)
-- [About public projects - Azure DevOps Services | Microsoft Learn](/azure/devops/organizations/public/about-public-projects)
+- [Public projects retirement - Azure DevOps | Microsoft Learn](/azure/devops/organizations/projects/public-projects-retirement)
+- [Migrate from a public project to GitHub - Azure DevOps | Microsoft Learn](/azure/devops/organizations/projects/migrate-public-project)
 - [Create your first pipeline - Azure Pipelines | Microsoft Learn](/azure/devops/pipelines/create-first-pipeline)
 - [Customize your pipeline - Azure Pipelines | Microsoft Learn](/azure/devops/pipelines/customize-pipeline)

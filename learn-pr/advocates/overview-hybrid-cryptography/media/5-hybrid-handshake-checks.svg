@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="558" viewBox="0 0 960 558" role="img" aria-labelledby="hybrid-checks-title" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="21" fill="#20364d">
+  <title id="hybrid-checks-title">TLS messages and local checks between Lynette's app and the gateway determine whether the first hop meets policy for S-104. The gateway must check its connection to intake separately.</title>
+  <rect width="960" height="558" fill="#ffffff"/>
+  <g fill="#34669f" stroke="#244e7d" stroke-width="1.5">
+    <rect x="18" y="16" width="424" height="48"/>
+    <rect x="510" y="16" width="432" height="48"/>
+  </g>
+  <g text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">
+    <text x="230" y="48">What crosses the network</text>
+    <text x="726" y="48">What the receiver does locally</text>
+  </g>
+
+  <g fill="#e5f0fd" stroke="#4978ad" stroke-width="1.6">
+    <rect x="18" y="80" width="424" height="76"/>
+    <rect x="18" y="170" width="424" height="76"/>
+  </g>
+  <g fill="#e0f2f7" stroke="#36808f" stroke-width="1.6">
+    <rect x="510" y="80" width="432" height="76"/>
+    <rect x="510" y="170" width="432" height="76"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="230" y="111" fill="#1f497d" font-size="23" font-weight="700">1. App sends ClientHello</text>
+    <text x="230" y="141">ML-KEM public key + X25519 share</text>
+    <text x="726" y="111" fill="#195d65" font-size="23" font-weight="700">2. Gateway validates the key</text>
+    <text x="726" y="141">Encapsulates and computes X25519.</text>
+    <text x="230" y="201" fill="#1f497d" font-size="23" font-weight="700">3. Gateway sends ServerHello</text>
+    <text x="230" y="231">ML-KEM ciphertext + X25519 share</text>
+    <text x="726" y="201" fill="#195d65" font-size="23" font-weight="700">4. App checks ciphertext length</text>
+    <text x="726" y="231">Decapsulates and computes X25519.</text>
+  </g>
+  <g fill="#354e69">
+    <path d="M443 118H496M443 208H496" fill="none" stroke="#354e69" stroke-width="2.5"/>
+    <path d="M509 118L493 111L496 118L493 125Z M509 208L493 201L496 208L493 215Z"/>
+  </g>
+
+  <!-- Modern Azure: identity\00321-icon-service-Security.svg -->
+  <g aria-hidden="true" transform="translate(76 255) scale(2.5)">
+    <defs>
+      <linearGradient id="hybrid-checks-shield" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0078d4"/><stop offset="0.064" stop-color="#0a7cd7"/>
+        <stop offset="0.338" stop-color="#2e8ce1"/><stop offset="0.594" stop-color="#4897e9"/>
+        <stop offset="0.822" stop-color="#589eed"/><stop offset="1" stop-color="#5ea0ef"/>
+      </linearGradient>
+    </defs>
+    <path d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#hybrid-checks-shield)"/>
+  </g>
+  <text x="135" y="285" fill="#1f497d" font-weight="700">Both peers reject all-zero X25519 results. Secrets and derived keys stay local.</text>
+
+  <g fill="#e5f0fd" stroke="#4978ad" stroke-width="1.6">
+    <rect x="18" y="309" width="424" height="76"/>
+    <rect x="18" y="399" width="424" height="52"/>
+  </g>
+  <g fill="#e0f2f7" stroke="#36808f" stroke-width="1.6">
+    <rect x="510" y="309" width="432" height="76"/>
+    <rect x="510" y="399" width="432" height="52"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="230" y="330" font-size="23" font-weight="700" fill="#1f497d">5. Protected gateway messages</text>
+    <text x="230" y="353">EncryptedExtensions, Certificate, <tspan x="230" y="376">CertificateVerify, Finished</tspan></text>
+    <text x="726" y="340" font-size="23" font-weight="700" fill="#195d65">App verifies the gateway</text>
+    <text x="726" y="370">Checks identity, signature, and Finished.</text>
+    <text x="230" y="433" font-size="23" font-weight="700" fill="#1f497d">6. App sends Finished</text>
+    <text x="726" y="433" font-size="22" font-weight="700" fill="#195d65">Gateway verifies the app's Finished.</text>
+  </g>
+  <g fill="#354e69">
+    <path d="M443 347H496M443 425H496" fill="none" stroke="#354e69" stroke-width="2.5"/>
+    <path d="M509 347L493 340L496 347L493 354Z M509 425L493 418L496 425L493 432Z"/>
+  </g>
+
+  <rect x="18" y="469" width="548" height="73" fill="#fde9e0" stroke="#c56e4a" stroke-width="1.6"/>
+  <rect x="582" y="469" width="360" height="73" fill="#e7f4dc" stroke="#609349" stroke-width="1.6"/>
+  <g text-anchor="middle">
+    <text x="292" y="498" font-size="22" font-weight="700" fill="#903c26">Any failed check: stop</text>
+    <text x="292" y="527">Mismatched keys can cause failure before Finished.</text>
+    <text x="762" y="498" font-size="22" font-weight="700" fill="#305c32">Handshake and policy checks</text>
+    <text x="762" y="527">First hop passes</text>
+  </g>
+</svg>

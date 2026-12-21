@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="376" viewBox="0 0 960 376" role="img" aria-labelledby="traffic-directions-title" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="21" fill="#20364d">
+  <title id="traffic-directions-title">Diagram that shows how TLS derives four initial traffic secrets, one for each direction during the handshake and application stages.</title>
+  <rect width="960" height="376" fill="#ffffff"/>
+  <defs>
+    <!-- Modern Azure: general\10014-icon-service-Tag.svg -->
+    <linearGradient id="directions-tag-fill" x1="9" y1="0.31" x2="9" y2="17.69" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c69aeb"/><stop offset="0.09" stop-color="#bb90e4"/>
+      <stop offset="0.49" stop-color="#926bc9"/><stop offset="0.81" stop-color="#7854b8"/><stop offset="1" stop-color="#6f4bb2"/>
+    </linearGradient>
+    <g id="directions-tag">
+      <path d="M17.66,2.86,15.27.49a.58.58,0,0,0-.43-.18L10.41.48A.52.52,0,0,0,10,.65L.34,10.27a.59.59,0,0,0,0,.83l6.44,6.41a.6.6,0,0,0,.84,0l9.69-9.63a.58.58,0,0,0,.17-.37l.35-4.19A.57.57,0,0,0,17.66,2.86ZM14.78,4.43a1.08,1.08,0,1,1,1.08-1.07A1.07,1.07,0,0,1,14.78,4.43Z" fill="url(#directions-tag-fill)"/>
+      <path d="M14.78,1.44a1.92,1.92,0,1,0,1.93,1.92A1.93,1.93,0,0,0,14.78,1.44Zm1.06,2.13A1.08,1.08,0,1,1,14.57,2.3,1.08,1.08,0,0,1,15.84,3.57Z" fill="#552f99"/>
+    </g>
+  </defs>
+  <g fill="#34669f" stroke="#244e7d" stroke-width="1.5">
+    <rect x="18" y="16" width="270" height="52"/>
+    <rect x="300" y="16" width="315" height="52"/>
+    <rect x="627" y="16" width="315" height="52"/>
+  </g>
+  <g fill="#ffffff" text-anchor="middle" font-weight="700" font-size="22">
+    <text x="153" y="50">Stage and inputs</text>
+    <text x="383" y="50">Lynette's app</text>
+    <text x="553" y="50">Gateway</text>
+    <text x="689" y="50">Gateway</text>
+    <text x="859" y="50">Lynette's app</text>
+    <path d="M463 42H491M745 42H773" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+    <path d="M503 42L488 35L491 42L488 49Z M785 42L770 35L773 42L770 49Z"/>
+  </g>
+  <g fill="#e5f0fd" stroke="#4978ad" stroke-width="1.6">
+    <rect x="18" y="80" width="270" height="104"/>
+    <rect x="300" y="80" width="315" height="104"/>
+    <rect x="627" y="80" width="315" height="104"/>
+  </g>
+  <g fill="#e0f2f7" stroke="#36808f" stroke-width="1.6">
+    <rect x="18" y="196" width="270" height="104"/>
+    <rect x="300" y="196" width="315" height="104"/>
+    <rect x="627" y="196" width="315" height="104"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="153" y="109" font-size="23" font-weight="700" fill="#1f497d">1. Handshake</text>
+    <text x="153" y="140">Handshake secret</text>
+    <text x="153" y="168">+ transcript hash</text>
+    <text x="153" y="225" font-size="23" font-weight="700" fill="#195d65">2. Application</text>
+    <text x="153" y="256">Main secret</text>
+    <text x="153" y="284">+ updated transcript hash</text>
+  </g>
+  <g aria-hidden="true">
+    <use xlink:href="#directions-tag" transform="translate(327 102) scale(1.75)"/>
+    <use xlink:href="#directions-tag" transform="translate(654 102) scale(1.75)"/>
+    <use xlink:href="#directions-tag" transform="translate(327 218) scale(1.75)"/>
+    <use xlink:href="#directions-tag" transform="translate(654 218) scale(1.75)"/>
+  </g>
+  <g fill="#50357e" font-size="20">
+    <text x="370" y="125">Label: <tspan font-family="Consolas, monospace" font-weight="700">c hs traffic</tspan></text>
+    <text x="697" y="125">Label: <tspan font-family="Consolas, monospace" font-weight="700">s hs traffic</tspan></text>
+    <text x="370" y="241">Label: <tspan font-family="Consolas, monospace" font-weight="700">c ap traffic</tspan></text>
+    <text x="697" y="241">Label: <tspan font-family="Consolas, monospace" font-weight="700">s ap traffic</tspan></text>
+  </g>
+  <g text-anchor="middle" font-size="20">
+    <text x="457.5" y="162">Protects the app's Finished</text>
+    <text x="784.5" y="162">Protects the gateway's Finished</text>
+    <text x="457.5" y="278">Protects the S-104 upload</text>
+    <text x="784.5" y="278">Protects the gateway's reply</text>
+  </g>
+  <!-- Modern Azure: identity\00321-icon-service-Security.svg -->
+  <g aria-hidden="true" transform="translate(154 317.5) scale(2.5)">
+    <defs>
+      <linearGradient id="directions-shield" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0078d4"/><stop offset="0.064" stop-color="#0a7cd7"/>
+        <stop offset="0.338" stop-color="#2e8ce1"/><stop offset="0.594" stop-color="#4897e9"/>
+        <stop offset="0.822" stop-color="#589eed"/><stop offset="1" stop-color="#5ea0ef"/>
+      </linearGradient>
+    </defs>
+    <path d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#directions-shield)"/>
+  </g>
+  <text x="213" y="348" font-size="23" font-weight="700" fill="#1f497d">Both peers derive the same four initial traffic secrets.</text>
+</svg>

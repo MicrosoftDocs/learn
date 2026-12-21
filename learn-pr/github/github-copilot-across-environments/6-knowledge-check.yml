@@ -4,9 +4,9 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: This content is part of the "GitHub Copilot Across Environments - IDE, Chat, and Command Line Techniques" module.
-  ms.date: 09/18/2026
-  author: a-a-ron
-  ms.author: aastewar
+  ms.date: 11/27/2026
+  author: v-antonyvieira
+  ms.author: v-antvieira
   ms.topic: unit
   module_assessment: true
   no-loc: ['/generate', '/test', '/tests', '/unittest', 'gh copilot', 'suggest', 'explain', 'clarify', 'describe']
@@ -32,7 +32,7 @@ quiz:
     choices:
     - content: "/generate"
       isCorrect: false
-      explanation: "Incorrect. The /generate command isn't used for generating unit tests."
+      explanation: "Incorrect. /generate isn't a slash command in GitHub Copilot Chat in Visual Studio Code."
     - content: "/test"
       isCorrect: false
       explanation: "Incorrect. The /test command isn't the correct slash command for generating unit tests."
@@ -42,21 +42,21 @@ quiz:
     - content: "/unittest"
       isCorrect: false
       explanation: "Incorrect. The /unittest command isn't a valid slash command in GitHub Copilot Chat."
-  - content: "What command would you use to get an explanation of a specific command using GitHub Copilot CLI?"
+  - content: "Which option lets you send a prompt to GitHub Copilot CLI without starting an interactive session?"
     choices:
-    - content: "gh copilot suggest"
+    - content: "copilot --non-interactive"
       isCorrect: false
-      explanation: "Incorrect. The 'suggest' command is used for getting command suggestions, not explanations."
-    - content: "gh copilot explain"
+      explanation: "Incorrect. Use `--prompt` or its short form, `-p`, to pass a prompt directly to the CLI."
+    - content: "copilot --prompt"
       isCorrect: true
-      explanation: "Correct. The 'gh copilot explain' command is used to get explanations for specific commands."
-    - content: "gh copilot clarify"
+      explanation: "Correct. The `--prompt` option (or its short form, `-p`) sends a prompt without starting an interactive session."
+    - content: "copilot -i"
       isCorrect: false
-      explanation: "Incorrect. 'clarify' isn't a valid command in GitHub Copilot CLI."
-    - content: "gh copilot describe"
+      explanation: "Incorrect. `-i` starts an interactive session."
+    - content: "gh copilot explain"
       isCorrect: false
-      explanation: "Incorrect. 'describe' isn't a valid command in GitHub Copilot CLI."
-  - content: "Which of the following is NOT a common use case for GitHub Copilot agent tasks on GitHub.com?"
+      explanation: "Incorrect. The GitHub CLI Copilot extension has been retired; use GitHub Copilot CLI."
+  - content: "Which of the following is NOT a common use case for Copilot on GitHub.com?"
     choices:
     - content: "Generating pull request summaries"
       isCorrect: false
@@ -64,9 +64,9 @@ quiz:
     - content: "Explaining repository code and structure"
       isCorrect: false
       explanation: "Incorrect. Repository exploration and code explanation are key features of Copilot on GitHub.com."
-    - content: "Compiling and deploying applications"
+    - content: "Managing GitHub billing settings"
       isCorrect: true
-      explanation: "Correct. Copilot on GitHub.com provides AI assistance for understanding and reviewing code, but doesn't compile or deploy applications."
+      explanation: "Correct. Copilot on GitHub.com can help with code and repository tasks, but it doesn't manage GitHub billing settings."
     - content: "Suggesting code review comments"
       isCorrect: false
       explanation: "Incorrect. Generating thoughtful code review comments is a common use case for Copilot on GitHub.com."

@@ -3,8 +3,8 @@ uid: learn.wwl.describe-pipelines-concurrency.understand-parallel-jobs
 title: Understand parallel jobs
 metadata:
   title: Understand Parallel Jobs
-  description: "Learn how parallel jobs work in Azure Pipelines and how they enable concurrent execution of multiple pipeline tasks."
-  ms.date: 09/26/2025
+  description: "Learn how parallel jobs work in Azure Pipelines and how they enable concurrent execution of agent-pool jobs."
+  ms.date: 12/18/2026
   author: petender
   ms.author: petender
   ms.topic: unit

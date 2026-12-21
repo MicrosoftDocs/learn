@@ -3,7 +3,7 @@ uid: learn.wwl.secure-fabric-app-sso-data-permissions
 metadata:
   title: Secure a Fabric app with Fabric SSO and data permissions
   description: "Choose a sign-in path, implement Fabric single sign-on, and enforce server-side data permissions in a Fabric app."
-  ms.date: 11/20/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: module

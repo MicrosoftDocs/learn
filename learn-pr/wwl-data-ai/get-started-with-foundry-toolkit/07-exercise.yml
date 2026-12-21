@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.get-started-with-foundry-toolkit.exercise
+title: Exercise - Develop an AI agent with Foundry Toolkit
+metadata:
+  title: Exercise - Develop an AI agent with Foundry Toolkit
+  description: Build a computing history prompt agent with tools and connect it to a Python client application.
+  ms.date: 12/15/2026
+  author: graememalcolm
+  ms.author: gmalc
+  ms.topic: unit
+durationInMinutes: 60
+content: |
+  [!include[](includes/07-exercise.md)]

@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 12/02/2026
+  ms.date: 12/17/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit
@@ -37,7 +37,7 @@ quiz:
     - content: "A solution that spans two different versions of SQL Server"
       isCorrect: false
       explanation: "That's incorrect. A solution that spans two different versions of SQL Server is also not an example of a hybrid solution."
-  - content: "What is available after failover with database-level protection in SQL Server?"
+  - content: "What is available after failover with database-level protection in a traditional, non-contained availability group?"
     choices:
     - content: "Logins, Databases, and SQL Server Agent Job"
       isCorrect: false

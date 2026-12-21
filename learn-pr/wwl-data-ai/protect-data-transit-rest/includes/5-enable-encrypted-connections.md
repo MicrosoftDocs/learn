@@ -6,7 +6,7 @@ You must run SQL Server Configuration Manager with a local administrator account
 
 Furthermore, the certificate must satisfy the following conditions:
 
-- The certificate must be located in the local computer certificate store or the current user certificate store.
+- The certificate must be located in the local computer certificate store or the SQL Server service account's certificate store.
 
 - The SQL Server service account must have permission to access the certificate.
 

@@ -4,66 +4,67 @@ title: Module assessment
 metadata:
   title: Module Assessment
   description: "Test your understanding of choosing data stores in Microsoft Fabric, including decision criteria for lakehouse, warehouse, and eventhouse."
-  ms.date: 02/23/2026
+  ms.date: 12/14/2026
   author: angierudduck
   ms.author: anrudduc
   ms.topic: unit
+  ai-usage: ai-assisted
   module_assessment: true
-durationInMinutes: 3
+durationInMinutes: 4
 quiz:
   questions:
-  - content: "Which analytical data store in Microsoft Fabric provides full multi-table ACID transaction support through T-SQL?"
+  - content: "An insurance analytics team must update claim facts and related dimensions together through T-SQL. Which data store best meets this requirement?"
     choices:
     - content: "Lakehouse"
       isCorrect: false
-      explanation: "Incorrect. The lakehouse supports single-table ACID transactions through Delta Lake, but it doesn't support multi-table transactions through T-SQL. The lakehouse's SQL analytics endpoint is read-only."
+      explanation: "Incorrect. The lakehouse SQL analytics endpoint doesn't support the T-SQL table-data writes this team needs."
     - content: "Warehouse"
       isCorrect: true
-      explanation: "Correct. The warehouse provides full multi-table ACID transaction support through T-SQL, including INSERT, UPDATE, DELETE, and MERGE operations across multiple tables."
+      explanation: "Correct. Warehouse supports T-SQL data modification and transactions that commit or roll back changes to related analytical tables together."
     - content: "Eventhouse"
       isCorrect: false
-      explanation: "Incorrect. The eventhouse is optimized for append-only streaming ingestion and doesn't support transactional UPDATE or DELETE operations."
-  - content: "A data science team needs to explore a mix of structured transaction data and semi-structured web logs using Python notebooks. Which data store is the best fit?"
+      explanation: "Incorrect. Eventhouse is optimized for event analysis rather than this relational T-SQL write workflow."
+  - content: "An environmental research team transforms CSV measurements and JSON survey records with PySpark. Researchers also need SQL reads over the curated tables. Which data store is the best fit?"
     choices:
     - content: "Lakehouse"
       isCorrect: true
-      explanation: "Correct. The lakehouse supports both structured and semi-structured data, and provides native Apache Spark access through Python notebooks for data exploration and machine learning."
+      explanation: "Correct. A lakehouse supports mixed-format Spark transformations and read-only SQL access to supported Delta tables."
     - content: "Warehouse"
       isCorrect: false
-      explanation: "Incorrect. The warehouse is designed for structured data and T-SQL development. It doesn't provide Spark notebook access for Python-based data exploration."
+      explanation: "Incorrect. A warehouse provides SQL table management, but this workload centers on PySpark transformation of mixed source formats."
     - content: "Eventhouse"
       isCorrect: false
-      explanation: "Incorrect. The eventhouse is optimized for time-series and streaming data with KQL as the primary query language. It isn't designed for mixed-format data exploration with Python notebooks."
-  - content: "What is the primary query language used by the eventhouse for time-series analytics?"
+      explanation: "Incorrect. Eventhouse's event-oriented ingestion and KQL analysis aren't the primary processing requirements here."
+  - content: "A manufacturer investigates thousands of equipment events each second. Engineers compare time windows, parse log text, and identify unusual patterns. Which analytical approach best fits?"
     choices:
-    - content: "T-SQL"
+    - content: "A warehouse for coordinated dimension updates"
       isCorrect: false
-      explanation: "Incorrect. While the eventhouse supports a subset of T-SQL, KQL (Kusto Query Language) is the primary query language designed specifically for time-series analysis with built-in operators for aggregations, anomaly detection, and pattern matching."
-    - content: "Spark SQL"
+      explanation: "Incorrect. Coordinated dimension updates address a different need from interactive event investigation."
+    - content: "A lakehouse for scheduled feature engineering"
       isCorrect: false
-      explanation: "Incorrect. Spark SQL is the query language used in lakehouse notebooks. The eventhouse uses KQL as its primary query language."
-    - content: "KQL (Kusto Query Language)"
+      explanation: "Incorrect. Scheduled feature engineering doesn't address the stated event-search and time-window query pattern as directly."
+    - content: "An eventhouse for KQL time-series queries"
       isCorrect: true
-      explanation: "Correct. KQL is the primary query language for the eventhouse, purpose-built for time-series analysis with operators for time-window aggregations, anomaly detection, and pattern matching."
-  - content: "An organization needs to build a star schema with dimension tables that require frequent updates. Which data store best supports this requirement?"
+      explanation: "Correct. Eventhouse ingestion and KQL operators suit time-window comparisons, log parsing, and event-pattern investigation."
+  - content: "A health services analytics team already has curated lakehouse tables. Analysts need read-only T-SQL queries, and permissions are in place. Which recommendation meets the need without another store?"
     choices:
-    - content: "Warehouse"
+    - content: "Copy the tables into a new warehouse"
+      isCorrect: false
+      explanation: "Incorrect. Copying the tables introduces a store and maintenance work without a required SQL write workflow."
+    - content: "Query the lakehouse SQL analytics endpoint"
       isCorrect: true
-      explanation: "Correct. The warehouse provides full T-SQL DML support including UPDATE, DELETE, and MERGE operations with multi-table ACID transactions, which is essential for maintaining slowly changing dimensions in a star schema."
-    - content: "Lakehouse"
+      explanation: "Correct. The endpoint provides read-only T-SQL access to supported lakehouse Delta tables."
+    - content: "Ingest the tables into a new eventhouse"
       isCorrect: false
-      explanation: "Incorrect. While the lakehouse supports single-table transactions through Delta Lake, it doesn't provide the full T-SQL DML surface (UPDATE, DELETE, MERGE) through T-SQL. The SQL analytics endpoint is read-only."
-    - content: "Eventhouse"
-      isCorrect: false
-      explanation: "Incorrect. The eventhouse is designed for append-optimized time-series data, not for relational dimensional models that require frequent row-level updates."
-  - content: "Which feature allows data in one Fabric data store to be accessed from another store without copying or moving the data?"
+      explanation: "Incorrect. A new eventhouse isn't needed to provide SQL reads over these existing tables."
+  - content: "A government analytics team needs a warehouse query that joins its tables with supported lakehouse tables in the same workspace. Permissions are in place. Which option avoids materializing another copy?"
     choices:
-    - content: "Cross-database queries and shortcuts"
+    - content: "Use a cross-database query through the SQL endpoint"
       isCorrect: true
-      explanation: "Correct. Shortcuts let you reference data in one store from another without duplication, and cross-database queries in the warehouse let you join data from multiple warehouses and lakehouse SQL analytics endpoints using three-part naming."
-    - content: "Data pipelines"
+      explanation: "Correct. A cross-database query can read supported source tables through the lakehouse SQL analytics endpoint in the same workspace."
+    - content: "Use a pipeline to load a warehouse staging table"
       isCorrect: false
-      explanation: "Incorrect. Data pipelines move or copy data between sources and destinations. Shortcuts and cross-database queries provide access to data in place without copying it."
-    - content: "Streaming ingestion"
+      explanation: "Incorrect. Loading a staging table creates another stored copy, which this read-only query doesn't require."
+    - content: "Use INSERT SELECT to populate warehouse tables"
       isCorrect: false
-      explanation: "Incorrect. Streaming ingestion is a method for loading real-time data into an eventhouse. It doesn't provide cross-store data access without copying."
+      explanation: "Incorrect. INSERT SELECT reads the source but also writes results into destination tables, materializing data."

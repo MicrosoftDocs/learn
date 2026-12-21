@@ -24,5 +24,5 @@ To view, add, or delete locks in the Azure portal, go to the Locks section of an
 
 Although locking helps prevent accidental changes, you can still make changes by following a two-step process.
 
-To modify a locked resource, you must first remove the lock. After you remove the lock, you can apply any action you have permissions to perform. Resource locks apply regardless of RBAC permissions. Even if you're an owner of the resource, you must still remove the lock before you can perform the blocked activity.
+To perform an action blocked by a resource lock, first remove the lock. A Delete lock permits modifications but blocks deletion. A ReadOnly lock blocks management-plane updates and deletion. After you remove the lock, you can perform actions allowed by your permissions. Resource locks apply regardless of RBAC permissions. Even if you're an owner of the resource, you must still remove the lock before you can perform the blocked activity.
 

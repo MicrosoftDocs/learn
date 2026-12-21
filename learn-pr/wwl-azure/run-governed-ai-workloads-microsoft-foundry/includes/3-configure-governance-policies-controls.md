@@ -2,7 +2,11 @@ Your organization's AI governance requirements vary dramatically across differen
 
 ## Establish base security policies
 
-Start by defining organization-wide security policies that apply universally across all business units and environments. These base policies enforce non-negotiable requirements like mandating managed identities for all AI services, requiring encryption at rest and in transit, and enabling diagnostic logging to centralized workspaces. With this foundation in place, no team can accidentally deploy an Azure OpenAI endpoint with unencrypted data or anonymous access—the policy engine blocks such requests before provisioning begins. Base policies integrate directly with Azure Policy definitions, which means your existing security baselines automatically extend to AI workloads managed through Foundry.
+Start by defining organization-wide security requirements and selecting applicable Azure Policy definitions for the resource types you deploy. For Azure OpenAI resources, supported controls include restricting public network access, disabling local key authentication when Microsoft Entra ID authentication is required, and configuring diagnostic settings. Public network access and key authentication aren't anonymous access. Enable and authorize managed identities where supported and appropriate for the workload.
+
+Azure OpenAI encrypts persisted data at rest by default with Microsoft-managed keys. Customer-managed keys provide an additional key-management option when your organization requires it; they don't enable encryption on otherwise unencrypted storage. For more information, see [Azure OpenAI encryption of data at rest](/azure/ai-foundry/openai/encrypt-data-at-rest).
+
+Review the supported resource types, properties, and effects of each [built-in policy definition](/azure/governance/policy/samples/built-in-policies#azure-ai-services). A policy with the Deny effect can reject a noncompliant create or update request before it reaches the resource provider. Audit policies report findings rather than block deployment, and policies that deploy diagnostic settings require the appropriate configuration and permissions. Assign and test the policies at the intended scope instead of assuming that an existing baseline automatically covers every AI workload.
 
 Building on these universal controls, you can then layer environment-specific policies that adjust governance strictness based on risk profiles.
 
@@ -15,7 +19,7 @@ Production environments require the opposite approach:
 - Mandatory approval workflows for any new deployment
 - Cost thresholds requiring executive sign out above **$5,000** monthly spend
 
-This differentiation happens through policy scopes—you assign development policies to subscriptions or resource groups tagged with `Environment: Dev`, while production policies target resources tagged `Environment: Prod`.
+Assign the policies at the appropriate subscription or resource-group scope, and use tag conditions in the policy rules to apply different requirements to resources tagged with `Environment: Dev` or `Environment: Prod`. The assignment scope determines which resources are evaluated; the tag conditions determine when each rule applies.
 :::image type="content" source="../media/implement-environment-quotas-controls.png" alt-text="Diagram that illustrates business unit policies addressing organizational boundaries and budget ownership.":::
 
 At the same time, business unit policies let you address organizational boundaries and budget ownership.
@@ -24,7 +28,7 @@ At the same time, business unit policies let you address organizational boundari
 
 Each business unit manages distinct budgets and faces different regulatory requirements. Your healthcare division might enforce policies requiring all customer data to remain in HIPAA-compliant regions, while your retail division prioritizes cost optimization over geographic restrictions. Business unit policies operate at the management group or subscription level, inheriting base security policies while adding unit-specific rules.
 
-Consider a scenario where the finance team gets monthly Azure OpenAI budget allocation of **$50,000** and the marketing team receives **$20,000**. The quotas are in the business unit policies and the policy engine enforces them automatically. When finance attempts to deploy resources that would exceed their allocation, Foundry routes the request through an approval workflow to their VP rather than blocking it outright.
+Consider a scenario where the finance team gets monthly Azure OpenAI budget allocation of **$50,000** and the marketing team receives **$20,000**. The organization configures its deployment workflow to check proposed deployments against these allocations. When finance requests resources with estimated costs that would exceed its allocation, the workflow routes the request to their VP for approval before submitting the deployment.
 
 :::image type="content" source="../media/implement-environment-specific-controls.png" alt-text="Diagram that illustrates environment-specific controls.":::
 
@@ -40,7 +44,9 @@ Now that you understand policy types and scopes, let's examine how these policie
 
 ## Policy evaluation hierarchy
 
-When a developer requests an Azure OpenAI deployment, Foundry evaluates policies in a specific order: base security policies first, then business unit policies, then environment-specific policies, and finally project-level overrides. This hierarchy ensures that universal security requirements always apply, while allowing appropriate flexibility at lower levels. Consider what happens when conflicting policies exist: if base policy requires managed identities (allowed: true) but a development environment policy attempts to disable this requirement (allowed: false), the more restrictive policy wins—in this case, the base policy enforcement. This fail-secure approach prevents accidental weakening of security postures through misconfigurations.
+When a developer requests an Azure OpenAI deployment, Azure Policy independently evaluates each applicable policy assignment. Your organization can layer base security, business unit, and environment-specific requirements through assignments at appropriate scopes, but these organizational categories don't define an evaluation order. The effects of applicable assignments are cumulative; a lower-level assignment doesn't override an inherited restriction.
+
+For example, suppose an inherited policy with the Deny effect restricts resource deployments to `westeurope`, while a development resource-group policy permits both `westeurope` and `eastus`. A request to deploy in `eastus` is still denied by the inherited policy. The development policy doesn't cancel that restriction. For more information, see [Layering policy definitions](/azure/governance/policy/concepts/effect-basics#layering-policy-definitions).
 
 With this hierarchical understanding in place, you're ready to examine the specific policy types and their practical applications. The following table shows common governance scenarios and their corresponding policy implementations:
 

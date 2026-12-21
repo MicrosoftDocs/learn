@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=c8b3361c-c9ae-4e4f-ae75-c7fdcb1113ef]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you sign in with the Rayfin CLI and run the scaffolded app in a development session. You then identify which parts of the session run on your machine and which run in Fabric.
 
 ## Sign in and start the development loop
@@ -132,3 +143,5 @@ Press **Ctrl+C** in the terminal to stop the local frontend. The Fabric backend 
 - After you stop the session, does the app item still exist in the workspace?
 
 The frontend dev server runs locally. The backend (database, authentication, and API) runs in Fabric. The app item stays in the workspace after you stop the session.
+
+::: zone-end

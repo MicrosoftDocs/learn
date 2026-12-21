@@ -1,4 +1,4 @@
-You can transform data with queries, but every time you need the same result, you have to rewrite or copy the query. Views solve this problem by letting you define a query once and reference it by name, similar to saving a reusable function that returns a table.
+Your transformation query now produces the analytical result you need. Copying that query into several reports makes the logic harder to maintain. A view lets you define the query once and reference it by name, so reports can share the same transformation rules.
 
 ## What views provide
 
@@ -6,55 +6,55 @@ A view is a named `SELECT` statement stored as a database object. When you query
 
 Views provide three key benefits:
 
-- **Reusability**: Define transformation logic once and reference it from multiple queries, reports, and semantic models. When the logic changes, you update the view definition in one place.
-- **Abstraction**: Hide complex joins and calculations behind a simple name. Consumers query the view without knowing the underlying table structure, which reduces errors and makes onboarding new team members faster.
-- **Security**: Expose only specific columns or filtered rows to different user groups, restricting access to sensitive data without duplicating tables.
+- **Reusability**: A view lets multiple queries, reports, and semantic models reference one definition of the transformation logic. Changes to that definition apply wherever consumers query the view.
+- **Abstraction**: A view hides complex joins and calculations behind a simple name. Consumers can query the view without repeating the logic or working directly with the underlying tables.
+- **Security**: A view can expose selected columns or filtered rows with appropriate SQL permissions. It doesn't remove permissions that consumers already have on the underlying tables.
 
 ## Create views in a warehouse
 
-You create a view with the `CREATE VIEW` statement. The following example creates a view that joins fact and dimension tables to produce a monthly sales summary:
+You create a view with the `CREATE VIEW` statement. The following example uses the same order data and joins product attributes from `staging.products` to summarize completed sales by calendar month and category:
 
 ```sql
 CREATE VIEW gold.vw_monthly_sales
 AS
 SELECT
-    d.fiscal_year,
-    d.fiscal_month,
+    YEAR(o.order_date) AS order_year,
+    MONTH(o.order_date) AS order_month,
     p.category,
-    SUM(f.sales_amount) AS total_sales,
-    COUNT(*) AS transaction_count
-FROM fact.sales AS f
-INNER JOIN dim.date AS d
-    ON f.date_key = d.date_key
-INNER JOIN dim.product AS p
-    ON f.product_key = p.product_key
-GROUP BY d.fiscal_year, d.fiscal_month, p.category;
+    SUM(o.amount) AS total_sales,
+    COUNT(*) AS order_count
+FROM staging.orders AS o
+INNER JOIN staging.products AS p
+    ON o.product_id = p.product_id
+WHERE o.status = 'Completed'
+GROUP BY YEAR(o.order_date), MONTH(o.order_date), p.category;
 ```
 
-After creating this view, any user or tool can query it with a simple `SELECT * FROM gold.vw_monthly_sales` instead of rewriting the join and aggregation logic. If the business later changes how it calculates `total_sales`, you update the view definition and every consumer gets the updated logic automatically.
+Consumers with permission to query the view can use `SELECT * FROM gold.vw_monthly_sales` instead of repeating the joins and calculations. If the business changes how it calculates `total_sales`, you can revise the view definition in one place. Queries against the view then use that definition.
 
-To modify an existing view, use `ALTER VIEW` with the same syntax:
+The `ALTER VIEW` statement lets you modify an existing view. This example adds product subcategory to the grouping:
 
 ```sql
 ALTER VIEW gold.vw_monthly_sales
 AS
 SELECT
-    d.fiscal_year,
-    d.fiscal_month,
+    YEAR(o.order_date) AS order_year,
+    MONTH(o.order_date) AS order_month,
     p.category,
     p.subcategory,
-    SUM(f.sales_amount) AS total_sales,
-    COUNT(*) AS transaction_count
-FROM fact.sales AS f
-INNER JOIN dim.date AS d
-    ON f.date_key = d.date_key
-INNER JOIN dim.product AS p
-    ON f.product_key = p.product_key
-GROUP BY d.fiscal_year, d.fiscal_month, p.category, p.subcategory;
+    SUM(o.amount) AS total_sales,
+    COUNT(*) AS order_count
+FROM staging.orders AS o
+INNER JOIN staging.products AS p
+    ON o.product_id = p.product_id
+WHERE o.status = 'Completed'
+GROUP BY YEAR(o.order_date), MONTH(o.order_date), p.category, p.subcategory;
 ```
 
+The result now contains one row per month, category, and subcategory rather than one row per month and category. This change can affect reports that expect one row per category. Sharing a definition reduces duplication, but changes to its columns or grain also affect the queries that depend on it.
+
 > [!NOTE]
-> Fabric warehouses support custom schemas. Organize views into schemas like `gold` or `reporting` to separate them from staging and intermediate objects.
+> Fabric warehouses support custom schemas. Schemas like `gold` or `reporting` can separate views for analytical consumption from staging and intermediate objects.
 
 ## Common view patterns
 
@@ -74,9 +74,13 @@ Views and tables serve different purposes. The right choice depends on how the d
 
 | Factor | Views | Tables |
 |---|---|---|
-| **Data freshness** | Always current (runs the query live) | Snapshot at load time |
-| **Performance** | Depends on query complexity | Already computed for faster results |
-| **Storage cost** | No extra storage | Consumes storage |
+| **Data freshness** | Reflects source data when queried | Reflects the most recent load |
+| **Performance** | Computes the underlying query | Reuses stored transformation results |
+| **Storage cost** | No separate storage for query results | Consumes storage for the results |
 | **Best for** | Simple to moderate aggregations, security filtering, abstraction | Performance-critical dashboards, large result sets, complex multi-step transforms |
 
-If a transformation is straightforward and consumers need the latest data, a view is the right choice. If the transformation is expensive to compute, produces a large result, or queried frequently by dashboards, consider materializing the results into a table. Stored procedures, which are covered in the next unit, provide the mechanism to materialize results into tables in a repeatable, automated way.
+If a transformation is straightforward and consumers need current source data, a view is a useful starting point. A table can avoid repeating expensive transformations for frequently queried reports, but it also needs a refresh process and an acceptable delay between loads. Query performance measurements help you assess that tradeoff: storing results doesn't guarantee every query is faster.
+
+The view now provides one reusable definition, but it doesn't run the write operations needed to refresh a stored result. A stored procedure can make those operations repeatable.
+
+*If a report can use yesterday's data but runs the same expensive transformation throughout the day, what evidence helps you choose between a view and a refreshed table?*

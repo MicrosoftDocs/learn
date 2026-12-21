@@ -23,23 +23,25 @@ metadata:
   gs-solution.area: "Cloud & AI Platforms"
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl/fabric-transform-data-tsql/index.yml
   title: Transform Data Using T-SQL in Microsoft Fabric
-  description: "Use T-SQL in Microsoft Fabric warehouses to transform and query data, create reusable views and stored procedures, and build dimensional tables."
-  ms.date: 04/02/2026
+  description: "Prepare data for consistent reporting and analysis in Microsoft Fabric warehouses by using T-SQL to apply shared business rules and reuse processing logic."
+  ms.date: 11/05/2026
   author: angierudduck
   ms.author: anrudduc
   ms.topic: module-standard-task-based # Please don't edit, used for our analytics
   ms.service: fabric
   ai-usage: ai-generated
 title: Transform data using T-SQL in Microsoft Fabric
-summary: "Use T-SQL in Microsoft Fabric warehouses to transform and query data, create reusable views and stored procedures, and build dimensional tables."
+summary: "Prepare data for consistent reporting and analysis in Microsoft Fabric warehouses by using T-SQL to apply shared business rules and reuse processing logic."
 abstract: |
-  By the end of this module, you'll be able to:
-    - Transform warehouse data using T-SQL queries
-    - Create views for reusable transformation logic
-    - Build stored procedures for repeatable data processing
-    - Implement dimensional tables in a warehouse
+  In this module, you learn how to:
+    - Transform warehouse data with T-SQL to prepare it for analytics
+    - Create views that share transformation logic across queries and reports
+    - Create stored procedures that repeat data processing steps
+    - Create and load fact and dimension tables to support analytical queries
 prerequisites: |
-  - Understanding of warehouse concepts and T-SQL fundamentals
+  - Understanding of relational tables, keys, and relationships
+  - Experience writing T-SQL queries that filter, join, and aggregate data
+  - Familiarity with data warehouse concepts and Microsoft Fabric warehouses
 iconUrl: /training/achievements/generic-badge.svg
 levels:
   - intermediate

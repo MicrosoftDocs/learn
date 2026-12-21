@@ -30,13 +30,15 @@ While you consider how to use Microsoft Entra access reviews for Tailwind Trader
 
 ### Determine who conducts the access reviews
 
-Access reviews are only as good as the person doing the reviewing. Selecting good reviewers is critical to your success. The creator of the access review decides who conducts the review. This setting can't be changed after the review is started. There are three types of reviewers:
+Access reviews are only as good as the person doing the reviewing. Selecting good reviewers is critical to your success. The creator of the access review decides who conducts the review. Supported reviewer changes depend on the reviewer type. For recurring reviews, updates can apply to the current review or future occurrences. For details and restrictions, see [Update an access review](/entra/id-governance/create-access-review#update-the-access-review). Available reviewer options depend on the review type and can include:
 
-- **Resource owners**: The business owners of a resource.
+- **Group owners**: Owners of the group or team being reviewed, for group or team reviews.
 
-- **Delegates**: A group of individuals selected by the access reviews admin.
+- **Selected users or groups**: Reviewers selected by the access review administrator.
 
-- **End user**: A user who self-attests to their need for continued access.
+- **Users reviewing their own access**: Users who self-attest to their need for continued access.
+
+- **Managers**: Managers of the users whose access is being reviewed.
 
 When you create an access review, admins can choose one or more reviewers. All reviewers can start and carry out a review, and choose to grant the user continued access to a resource or remove their access.
 

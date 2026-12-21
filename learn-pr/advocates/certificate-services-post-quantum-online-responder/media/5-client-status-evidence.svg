@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1040" height="270" viewBox="0 0 1040 270" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif" fill="#172535">
+  <title id="title">Diagram that shows how certutil displays the OCSP address with -dump and the leaf's OCSP result with -verify -urlfetch.</title>
+  <rect width="1040" height="270" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#405b70"/></marker>
+    <!-- Document and Laptop from the CnE_Enterprise Azure Icons set. -->
+    <symbol id="document" viewBox="247 122 298 368">
+      <path fill="#2A3282" d="M447.6,134.2H258.8v343.3h274.7V220.1L447.6,134.2z M516.3,460.4H276v-309h163.1v77.3h77.3V460.4z"/>
+      <path fill="#2A3282" d="M318.9 271.6h154.5v17.1H318.9z M318.9 314.5h154.5v17.1H318.9z M318.9 357.4h154.5v17.2H318.9z M318.9 400.3h154.5v17.2H318.9z"/>
+    </symbol>
+    <symbol id="laptop" viewBox="160 140 480 330">
+      <path fill="#2A3282" d="M579.7,383.7c0-189.7,0-189.7,0-189.7c0-9.4-8.6-24.9-18.9-24.9c-23.2,0-328.7,0-328.7,0c-10.3,0-20.6,15.5-20.6,24.9c0,189.7,0,189.7,0,189.7c-36.9,39.5-35.2,39.5-35.2,39.5c0,11.2,10.3,19.7,23.2,19.7c394,0,394,0,394,0c12.9,0,23.2-9.4,23.2-19.7L579.7,383.7L579.7,383.7L579.7,383.7z M426.9,426.6c-68.7,0-68.7,0-68.7,0c-3.4,0-6.9-1.7-6.9-3.4c7.7-12.9,7.7-12.9,7.7-12.9c0-1.7,2.6-2.6,6-2.6c54.9,0,54.9,0,54.9,0c2.6,0,5.2,0.9,5.2,2.6c8.6,12.9,8.6,12.9,8.6,12.9C433.8,425.7,430.3,426.6,426.9,426.6L426.9,426.6z M563.4,382.8c-338.2,0-335.6,0-335.6,0c0-187.1,0-187.1,0-187.1c0-4.3,4.3-10.3,9.4-10.3c319.3,0,317.6,0,317.6,0c5.2,0,8.6,6,8.6,10.3V382.8L563.4,382.8L563.4,382.8L563.4,382.8z"/>
+    </symbol>
+  </defs>
+  <text x="20" y="33" font-size="23" font-weight="600">On a pilot laptop that trusts the new root CA</text>
+  <g id="address" class="node">
+    <rect x="20" y="52" width="434" height="198" rx="9" fill="#f2f7fc" stroke="#6589a9" stroke-width="1.6"/>
+    <use xlink:href="#document" x="36" y="65" width="38" height="37" aria-hidden="true"/>
+    <text x="87" y="92" font-size="21" font-weight="600">Where can Windows ask?</text>
+    <text x="40" y="126" font-family="Consolas, monospace" font-size="16">certutil -dump ocsp-probe.cer</text>
+    <line x1="40" y1="142" x2="434" y2="142" stroke="#b8cede"/>
+    <text x="40" y="175" font-size="19" font-weight="600">AIA: OCSP entry</text>
+    <text x="40" y="204" font-size="17">Match the host and path to the pilot responder.</text>
+    <text x="40" y="232" font-size="17">The address alone doesn't prove use.</text>
+  </g>
+  <line x1="457" y1="151" x2="502" y2="151" stroke="#405b70" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <g id="result" class="node">
+    <rect x="506" y="52" width="514" height="198" rx="9" fill="#eff8f5" stroke="#56877c" stroke-width="1.6"/>
+    <use xlink:href="#laptop" x="522" y="65" width="42" height="37" aria-hidden="true"/>
+    <text x="577" y="92" font-size="21" font-weight="600">What OCSP result did certutil report?</text>
+    <text x="526" y="126" font-family="Consolas, monospace" font-size="16">certutil -verify -urlfetch ocsp-probe.cer</text>
+    <line x1="526" y1="142" x2="1000" y2="142" stroke="#a9c8c0"/>
+    <text x="526" y="175" font-size="19" font-weight="600">Leaf's Certificate OCSP: Verified "OCSP"</text>
+    <text x="526" y="204" font-size="17">A CRL result alone isn't an OCSP result.</text>
+    <text x="526" y="232" font-size="17">A cached response counts. No new request is required.</text>
+  </g>
+</svg>

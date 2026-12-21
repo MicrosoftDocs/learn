@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="266" viewBox="0 0 1000 266" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif" fill="#172535">
+  <title id="title">Diagram that shows how one cached CRL covers many certificates while an OCSP request checks one certificate.</title>
+  <rect width="1000" height="266" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#405b70"/></marker>
+    <!-- Document, Certificate, and Server (generic) from the CnE_Enterprise Azure Icons set. -->
+    <symbol id="document" viewBox="247 122 298 368">
+      <path fill="#2A3282" d="M447.6,134.2H258.8v343.3h274.7V220.1L447.6,134.2z M516.3,460.4H276v-309h163.1v77.3h77.3V460.4z"/>
+      <path fill="#2A3282" d="M318.9 271.6h154.5v17.1H318.9z M318.9 314.5h154.5v17.1H318.9z M318.9 357.4h154.5v17.2H318.9z M318.9 400.3h154.5v17.2H318.9z"/>
+    </symbol>
+    <symbol id="certificate" viewBox="184 125 485 420">
+      <g fill="#2A3282">
+        <path d="M382.9,379.5H234.6c-7.7,0-13.7-6-13.7-13.7V212.4h42.8v-42h275.1c7.7,0,13.7,6,13.7,13.7v1.7c6.9,1.7,14.6,5.1,21.4,7.7v-10.3c0-18.9-15.4-35.1-35.1-35.1H251.8l-51.4,52.3v165.4c0,18.9,15.4,35.1,35.1,35.1h161.1C390.6,394.1,386.3,387.3,382.9,379.5z"/>
+        <g transform="translate(59.286,-2749.37)">
+          <path transform="translate(1.9875,0)" d="M507.4,3166.4l51.4,77.1l-48-12.9l-13.7,38.6l-51.4-68.6l-38.6,68.6l-18-41.1l-48,12.9l47.1-81.4c0,0,12.9,22.3,59.1,22.3C494.5,3181.8,507.4,3166.4,507.4,3166.4z"/>
+          <path transform="translate(5.3475,-13.3447)" d="M447.9,3165.5c-45.4,0-82.3-36.8-82.3-81.4c0-44.6,36.8-81.4,82.3-81.4s82.3,36.8,82.3,81.4C529.4,3128.7,493.4,3165.5,447.9,3165.5z M447.9,3020.7c-35.1,0-64.3,28.3-64.3,63.4s29.1,63.4,64.3,63.4s64.3-28.3,64.3-63.4S483.1,3020.7,447.9,3020.7z"/>
+          <path transform="translate(0,-8.08875)" d="M452.9,3203.5c-69.4,0-126-55.7-126-124.3s56.6-124.3,126-124.3s126,55.7,126,124.3C578.9,3146.9,522.3,3203.5,452.9,3203.5z M452.9,2973c-59.1,0-108,48-108,106.3c0,58.3,48,106.3,108,106.3s108-48,108-106.3C560.9,3020.1,512.9,2973,452.9,2973z"/>
+        </g>
+      </g>
+    </symbol>
+    <symbol id="server" viewBox="27 15 36 50">
+      <path fill="#2A3282" d="M52.6,19.1h-16c-1.1,0-2,0.9-2,2v39h20v-39C54.6,20,53.7,19.1,52.6,19.1z M51.6,56.1h-14v-2h14V56.1z M51.6,52.1h-14v-2h14V52.1z M51.6,27.1h-14v-2h14V27.1z"/>
+    </symbol>
+  </defs>
+  <g id="crl" class="node">
+    <rect x="20" y="16" width="470" height="234" rx="9" fill="#eff8f5" stroke="#56877c" stroke-width="1.6"/>
+    <text x="40" y="51" font-size="21" font-weight="600">CRL: check a cached list</text>
+    <use xlink:href="#document" x="85" y="66" width="42" height="44" aria-hidden="true"/>
+    <line x1="147" y1="88" x2="268" y2="88" stroke="#405b70" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <use xlink:href="#certificate" x="283" y="69" width="39" height="38" aria-hidden="true"/>
+    <use xlink:href="#certificate" x="326" y="69" width="39" height="38" aria-hidden="true"/>
+    <use xlink:href="#certificate" x="369" y="69" width="39" height="38" aria-hidden="true"/>
+    <text x="106" y="136" text-anchor="middle" font-size="17">One CRL download</text>
+    <text x="346" y="136" text-anchor="middle" font-size="17">Many certificates, one issuer</text>
+    <line x1="40" y1="152" x2="470" y2="152" stroke="#a9c8c0"/>
+    <text x="40" y="180" font-size="17">Works offline while the cached list is current.</text>
+    <text x="40" y="205" font-size="17">Large lists use bandwidth. When the list expires,</text>
+    <text x="40" y="230" font-size="17">the laptop must reach a CDP to refresh it.</text>
+  </g>
+  <g id="ocsp" class="node">
+    <rect x="510" y="16" width="470" height="234" rx="9" fill="#fff8ed" stroke="#a78954" stroke-width="1.6"/>
+    <text x="530" y="51" font-size="21" font-weight="600">OCSP: ask about one certificate</text>
+    <use xlink:href="#server" x="588" y="66" width="42" height="44" aria-hidden="true"/>
+    <line x1="650" y1="88" x2="824" y2="88" stroke="#405b70" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <use xlink:href="#document" x="846" y="66" width="42" height="44" aria-hidden="true"/>
+    <text x="609" y="136" text-anchor="middle" font-size="17">Online Responder</text>
+    <text x="867" y="136" text-anchor="middle" font-size="17">One signed answer</text>
+    <line x1="530" y1="152" x2="960" y2="152" stroke="#d3bf9e"/>
+    <text x="530" y="180" font-size="17">No list download. A fresh lookup needs a reachable</text>
+    <text x="530" y="205" font-size="17">responder with a valid signing credential.</text>
+    <text x="530" y="230" font-size="17">The responder sees which certificate you check.</text>
+  </g>
+</svg>

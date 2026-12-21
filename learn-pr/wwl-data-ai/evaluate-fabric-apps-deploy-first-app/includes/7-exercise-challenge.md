@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=80416638-02d6-4de6-9f8b-080a56a48797]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this challenge, you combine what you practiced without step-by-step instructions. You change the frontend, deploy it, and use the prototype as evidence for the Adventure Works fit decision.
 
 ## Challenge
@@ -22,3 +33,5 @@ Trial capacities allow only a few SQL databases, so remove what you no longer ne
 1. Otherwise, in the Fabric portal, open your workspace and delete the app item.
 1. Confirm that no child items for the app remain in the workspace. Delete any that do.
 1. Delete the local project folder if you no longer need it.
+
+::: zone-end

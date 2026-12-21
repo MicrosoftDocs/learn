@@ -24,7 +24,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-azure/implement-resilient-ai-ready-infrastructure/index.yml
   title: "Implement resilient AI-ready infrastructure"
   description: "This module explains building resilient, multi-region AI infrastructure using Microsoft Foundry hubs, geo-redundant storage, and Azure Container Registry geo-replication. It shows how coordinated replication and failover protect data, model images, and AI services during regional outages."
-  ms.date: 02/03/2026
+  ms.date: 12/18/2026
   author: wwlpublish
   ms.author: robbarefoot
   ms.topic: module

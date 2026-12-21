@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="254" viewBox="0 0 840 254" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif">
+  <title id="title">Diagram that shows the two settings for the ML-DSA template copy: Signature for Purpose and Key Storage Provider for Provider Category.</title>
+  <rect width="840" height="254" fill="#ffffff"/>
+  <defs>
+    <!-- CnE_Enterprise/Document.svg -->
+    <symbol id="document" viewBox="250 126 292 360">
+      <g fill="#2A3282">
+        <path d="M447.6,134.2H258.8v343.3h274.7V220.1L447.6,134.2z M516.3,460.4H276v-309h163.1v77.3h77.3V460.4z"/>
+        <polygon points="473.4,288.7 318.9,288.7 318.9,271.6 473.4,271.6"/>
+        <polygon points="473.4,331.6 318.9,331.6 318.9,314.5 473.4,314.5"/>
+        <polygon points="473.4,374.6 318.9,374.6 318.9,357.4 473.4,357.4"/>
+        <polygon points="473.4,417.5 318.9,417.5 318.9,400.3 473.4,400.3"/>
+      </g>
+    </symbol>
+    <!-- CnE_Enterprise/Key, permissions.svg -->
+    <symbol id="key" viewBox="304 142 184 329">
+      <path fill="#2A3282" transform="translate(1.50075,-1.50075)" d="M455.7,152.9H334.5c-11.1,0-20.5,9.4-20.5,20.5v84.5c0,11.1,9.4,19.6,21.3,19.6h23.9v151.1c0,19.6,12,33.3,29,33.3c15.4,0,27.3-12,29-28.2c4.3-0.9,7.7-0.9,7.7-0.9s0.9-15.4,0-20.5c-0.9-5.1,9.4-11.1,9.4-11.1s0.9-8.5,0-9.4c-9.4-4.3-14.5-8.5-17.1-12v-10.2c2.6-3.4,6-6,7.7-7.7c3.4-4.3,11.1-16.2,11.1-16.2s-8.5-12-11.1-14.5c-4.3-5.1-6.8-10.2-7.7-14.5v-7.7c2.6-17.1,22.2-31.6,22.2-31.6h-22.2l0,0h39.3c10.2,0,19.6-8.5,19.6-19.6v-84.5C475.3,162.2,466.8,152.9,455.7,152.9z M385.7,432.9c0,5.1-0.9,11.1-6.8,11.1c-6,0-6.8-6-6.8-11.1v-140c0-5.1,1.7-11.1,6.8-11.1s6.8,6,6.8,11.1V432.9z M395.1,204.1c-10.2,0-18.8-8.5-18.8-18.8c0-10.2,8.5-18.8,18.8-18.8c10.2,0,18.8,8.5,18.8,18.8C413.9,195.5,405.3,204.1,395.1,204.1z"/>
+    </symbol>
+  </defs>
+  <g id="copy">
+    <rect x="208" y="16" width="424" height="68" rx="8" fill="#f2f7fc" stroke="#7191a9" stroke-width="1.6"/>
+    <text x="420" y="46" text-anchor="middle" font-size="22" font-weight="600" fill="#142f43">PQC Code Signing</text>
+    <text x="420" y="71" text-anchor="middle" font-size="16" fill="#324d60">Copy of the built-in Code Signing certificate template</text>
+  </g>
+  <g id="branches" stroke="#526f85" stroke-width="2">
+    <line x1="420" y1="85" x2="420" y2="104"/>
+    <line x1="214" y1="104" x2="626" y2="104"/>
+    <line x1="214" y1="104" x2="214" y2="124"/>
+    <line x1="626" y1="104" x2="626" y2="124"/>
+  </g>
+  <g id="purpose">
+    <rect x="22" y="124" width="384" height="110" rx="8" fill="#ffffff" stroke="#7191a9" stroke-width="1.6"/>
+    <use xlink:href="#document" x="40" y="144" width="38" height="38" aria-hidden="true"/>
+    <text x="94" y="155" font-size="17" fill="#324d60">Purpose</text>
+    <text x="94" y="184" font-size="22" font-weight="600" fill="#142f43">Signature</text>
+    <text x="40" y="215" font-size="17" fill="#324d60">ML-DSA signs but can't encrypt data.</text>
+  </g>
+  <g id="provider">
+    <rect x="434" y="124" width="384" height="110" rx="8" fill="#ffffff" stroke="#7191a9" stroke-width="1.6"/>
+    <use xlink:href="#key" x="452" y="144" width="38" height="38" aria-hidden="true"/>
+    <text x="506" y="155" font-size="17" fill="#324d60">Provider Category</text>
+    <text x="506" y="184" font-size="22" font-weight="600" fill="#142f43">Key Storage Provider (CNG)</text>
+    <text x="452" y="215" font-size="17" fill="#324d60">Legacy providers can't create ML-DSA keys.</text>
+  </g>
+</svg>

@@ -36,7 +36,7 @@ In this module, you learn how to:
 
 - Design for Microsoft Entra business-to-business (Microsoft Entra B2B).
 
-- Design for Azure Active Directory B2C (business-to-customer).
+- Design for Azure Active Directory B2C (business-to-customer) in existing deployments, with Microsoft Entra External ID recommended for new projects.
 
 - Design for conditional access.
 

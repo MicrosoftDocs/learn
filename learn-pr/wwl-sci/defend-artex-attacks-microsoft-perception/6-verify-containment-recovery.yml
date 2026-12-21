@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.defend-artex-attacks-microsoft-perception.verify-containment-recovery
+title: Verify containment and recovery
+metadata:
+  title: Verify containment and recovery
+  description: Verify credential remediation, follow-up access, owner acceptance, and application recovery while tracking unresolved impact.
+  ms.date: 12/09/2026
+  author: wwlpublish
+  ms.author: jdetwiler
+  ms.topic: unit
+  ai-usage: ai-generated
+durationInMinutes: 4
+content: |
+  [!include[](includes/6-verify-containment-recovery.md)]

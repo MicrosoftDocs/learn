@@ -1,16 +1,16 @@
-:::image type="content" source="../media/gh-copilot.png" alt-text="The logo icon for the GitHub Copilot skills exercise with the copilot icon in the middle." border="false":::
+:::image type="content" source="../media/gh-copilot.png" alt-text="Illustration of the GitHub Copilot skills exercise logo with the Copilot icon in the middle." border="false":::
 
 This exercise walks you through the following steps:
 
-- Install GitHub Copilot by using GitHub Codespaces
-- Prompt GitHub Copilot for code suggestions
-- Accept code suggestions from GitHub Copilot
+- Use a preconfigured codespace to run Visual Studio Code in your browser.
+- Learn different interaction options to develop and plan with GitHub Copilot.
+- Optional: Use Copilot to summarize and review your pull request. Skip either activity if your plan or organization doesn't give you access to that feature.
 
 ## Instructions
 
 1. Select the **Start the exercise on GitHub** button at the bottom of this page. It takes you to a public GitHub template repository that prompts you to complete a series of small challenges.
 
-1. Select the **Start course** button or the **Use this template** feature in the template repository. This action prompts you to create a new repository. We recommend that you create a public repository, because private repositories use GitHub Actions minutes.
+1. Select the **Copy Exercise** button in the template repository. This prompts you to create a new repository. We recommend creating a public repository, as private repositories use your included GitHub Actions compute usage.
 
    After you make your own repository from the template, wait about 20 seconds and refresh.
 

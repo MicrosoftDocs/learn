@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=8aca7e3c-50fd-4da7-b450-f25d2ec0db7b]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you review a patch that contains deliberate defects. Agent output varies from run to run, so a supplied patch makes sure that you practice the review on defects that are always present. You never apply or deploy this patch. If the diff from your own agent run contains defects, review those too.
 
 ## The patch
@@ -114,3 +125,5 @@ Before you approve `--force`, which three things do you check? Compare with this
 - Why do you fix permission gaps yourself instead of asking the agent to guess?
 
 The hard-coded key compiles, and so does a missing permission decorator. Permissions express a decision about who can access data, so they need your judgment.
+
+::: zone-end

@@ -1,4 +1,4 @@
-GitHub Copilot Agent Mode significantly enhances traditional AI-assisted coding by autonomously handling complex, multi-step tasks and continuously iterating on its solutions. Understanding this capability allows developers to streamline workflows, optimize productivity, and effectively balance automation with human oversight.
+GitHub Copilot Agent Mode can help with multi-step coding tasks by using workspace context and available tools. The examples below illustrate possible workflows; the actions an agent takes depend on the task, IDE, and permissions.
 
 ## Autonomous operation
 
@@ -8,24 +8,23 @@ Copilot Agent Mode independently analyzes coding requests, dynamically identifie
 
 **Task:** Create a new REST API endpoint.
 
-**Agent Mode autonomously:**
+Agent Mode might:
 
-- Creates API routes (`routes/api.js`)
-- Updates main application (`app.js`)
-- Installs necessary dependencies (`npm install express`)
-- Generates test cases (`tests/api.test.js`)
+- Identify relevant files.
+- Propose or make changes to an API route and its tests.
+- Suggest a dependency installation command; whether it can run the command depends on available tools and permissions.
 
-Although highly autonomous, Agent Mode provides developers with complete transparency and control over each proposed change.
+Review the proposed changes and any commands before accepting or running them.
 
 ## Handling complex, multi-step tasks
 
-Going beyond simple code suggestions, Agent Mode excels in breaking down complex tasks into structured, sequential actions. This capability significantly reduces manual workload and speeds up complex project operations.
+For a multi-step task, Agent Mode can propose changes across files. Review the approach and validate the result.
 
 ### Multi-step task example
 
 **Task:** Integrate a new database into an existing application.
 
-**Agent Mode performs the following autonomously:**
+Agent Mode might propose or make changes such as:
 
 1. Updates dependencies (`npm install mongoose`)
 2. Generates database connection logic (`database.js`)
@@ -33,11 +32,11 @@ Going beyond simple code suggestions, Agent Mode excels in breaking down complex
 4. Creates relevant data model definitions (`models/userModel.js`)
 5. Writes associated automated tests (`tests/userModel.test.js`)
 
-This systematic approach streamlines intricate development tasks.
+Whether it runs commands or makes each change depends on the available tools and permissions.
 
-## Multi-step orchestration workflows
+## Planning and revising a multi-step task
 
-Agent Mode excels at coordinating complex development processes through intelligent orchestration. Rather than requiring manual intervention at each step, Agent Mode can draft, review, and refine code in a seamless workflow that accelerates development cycles.
+Agent Mode can draft and revise code as part of a task. Review the changes and run appropriate tests before using them.
 
 ### Draft-review-accept workflow
 
@@ -51,31 +50,21 @@ Consider how Agent Mode handles feature development through an integrated approa
    - Password hashing utilities (`utils/password.js`)
    - Basic frontend login form (`views/login.html`)
 
-2. **Review phase:** Agent Mode immediately evaluates its own draft:
-   - Identifies potential security vulnerabilities in password handling
-   - Suggests improvements to error handling patterns
-   - Recommends additional validation for edge cases
-   - Proposes unit tests for critical authentication functions
+2. **Review phase:** The developer asks Agent Mode to review the draft. It may identify potential issues, suggest improvements, or propose tests; its review can miss defects.
 
-3. **Accept phase:** Learner reviews the refined, PR-ready implementation:
-   - Complete feature with built-in security best practices
-   - Comprehensive error handling and validation
-   - Ready-to-merge code that follows project conventions
-   - Documentation and tests included from the start
+3. **Validate phase:** The developer reviews the changes, checks security-sensitive code, and runs relevant tests before deciding whether to use the implementation.
 
-This orchestrated approach eliminates traditional back-and-forth review cycles, enabling faster delivery of production-ready features.
+This workflow can help organize a feature task, but it doesn't replace code review or guarantee production readiness.
 
 > [!NOTE]
 > Agent mode can make multiple model calls during a task. AI credit usage depends on the model and tokens used.
 > For more details, see [GitHub Copilot billing](https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing).
 
-### Automated foundation building
+### Creating a project foundation
 
-Agent Mode shines when handling repetitive setup tasks, allowing developers to focus on core business logic rather than boilerplate implementation:
+Agent Mode can help create or update project setup files. For example, it might suggest:
 
 **Scenario:** Setting up a new microservice
-
-**Agent Mode automatically generates:**
 
 - Project structure with standard directories (`src/`, `tests/`, `config/`)
 - Package configuration (`package.json`, `Dockerfile`, `.gitignore`)
@@ -84,62 +73,55 @@ Agent Mode shines when handling repetitive setup tasks, allowing developers to f
 - Environment configuration templates (`.env.example`, `config/default.js`)
 - Basic monitoring and logging setup (`utils/logger.js`, health check endpoints)
 
-**Developer focuses on:**
+Treat generated setup as a starting point. Check it against the project's requirements, implement any missing business logic, and validate integrations and workflows.
 
-- Implementing specific business logic and domain models
-- Customizing the generated foundation for unique requirements
-- Adding specialized integrations and custom workflows
+### Choosing a model for complex tasks
 
-This division of labor maximizes developer productivity by automating standard setup while preserving creative control over core functionality.
+When your plan and IDE let you choose a more capable model, it may help with analysis tasks such as:
 
-### Advanced reasoning capabilities
-
-For complex scenarios requiring deeper analysis, Agent Mode can leverage premium reasoning to provide more sophisticated solutions:
-
-- **Architectural decision analysis:** Evaluate trade-offs between different implementation approaches
-- **Cross-system impact assessment:** Understand how changes affect multiple components
-- **Performance optimization strategies:** Identify bottlenecks and suggest improvements
-- **Security vulnerability analysis:** Detect and propose fixes for potential security issues
+- Comparing trade-offs between implementation approaches.
+- Tracing how a change might affect multiple components.
+- Suggesting performance improvements or security checks.
 
 > [!NOTE]
-> More capable models consume more AI credits.
+> More capable models may consume more AI credits.
 > For more details, see [GitHub Copilot billing](https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing).
 
-## Using intelligent tools and context awareness
+## Using tools and project context
 
-To effectively complete tasks, Agent Mode uses context from your project's files, dependencies, and prior actions. By analyzing existing project structure and context, it offers accurate and contextually relevant outputs.
+Agent Mode can use available project files, dependencies, and prior actions as context. The amount and relevance of that context vary by environment and task.
 
-### Context-aware deployment example
+### Example: Working with a React app
 
-**Scenario:** Deploying a React application.
+**Task:** Check a React app's build configuration.
 
-**Agent Mode intelligently:**
+Agent Mode might:
 
-- Recognizes project type via `package.json`
-- Runs suitable build scripts (`npm run build`)
-- Prepares deployment scripts aligned with existing workflow contexts
+- Inspect `package.json` and identify relevant build scripts.
+- Suggest or run a build command if the tools and permissions allow it.
+- Propose changes to the existing configuration.
 
-Providing clear and complete context ensures better, more precise results.
+Clear requirements and relevant context can improve suggestions, but don't ensure correctness.
 
-## Iterative improvement and self-healing
+## Iterating with available tool results
 
-One of Copilot Agent Mode's core strengths is its iterative problem-solving capability. If an error occurs, Agent Mode autonomously detects, corrects, and revalidates its solutions, significantly minimizing manual debugging effort.
+Agent Mode can use tool results, such as test output, to revise its suggestions. It may not detect or fix every error, so inspect the changes and validate them independently.
 
-### Self-healing example
+### Example
 
 **Issue:** Generated unit tests initially fail due to a syntax error.
 
 **Agent Mode autonomously:**
 
-- Detects the cause of failure
-- Applies a corrective solution
-- Re-runs the tests until they pass successfully
+- Analyzes the failure output
+- Proposes a correction
+- Runs the tests again if it has permission and the required tools
 
-This iterative process enhances code reliability and accelerates issue resolution.
+Passing tests are useful evidence, but do not by themselves prove that a change is correct.
 
 ## Ensuring user control and oversight
 
-Despite its autonomy, Agent Mode keeps developers fully in control. Every action proposed by Agent Mode can be reviewed, adjusted, or reverted at any time, ensuring alignment with project standards.
+Agent Mode provides opportunities to review and steer its work. Available approvals and controls depend on the IDE and tool permissions; inspect changes before accepting or running commands.
 
 ### Developer control example
 
@@ -147,11 +129,11 @@ Despite its autonomy, Agent Mode keeps developers fully in control. Every action
 
 **Developer can:**
 
-- Review summarized changes in a pull request
-- Request specific modifications or revisions
-- Easily undo or adjust changes as required
+- Inspect the proposed changes in the IDE.
+- Ask for revisions before accepting changes.
+- Run tests and revise or undo changes as needed.
 
-This ensures a productive balance between AI-driven efficiency and human judgment.
+Developer review remains essential for project standards and important decisions.
 
 ## Limitations and practical considerations
 
@@ -168,4 +150,4 @@ While powerful, Agent Mode does have limitations. It may struggle with specializ
 
 Understanding these limitations helps developers set realistic expectations and provide clearer context to maximize results.
 
-GitHub Copilot Agent Mode represents a significant advancement in AI-assisted software development, combining autonomous operations with intelligent iteration and robust oversight capabilities. By understanding its capabilities, proactively managing limitations, and effectively using its built-in tools, developers can significantly enhance productivity, maintain high-quality code standards, and accelerate their overall development workflow.
+Agent Mode can assist with multi-step development tasks, but results depend on the task, available context, and permissions. Review and test changes before relying on them.

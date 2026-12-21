@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=5d2e98c7-209a-47c9-b75c-b7f9e763538b]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 In this exercise, you read App Metrics for your deployed app, diagnose a set of reported failures, and make a release decision from evidence. You then clean up.
 
 ## Generate activity and read app metrics
@@ -50,3 +61,4 @@ Compare your decision with this guidance: stop. The workflow targets the wrong w
 1. Delete the GitHub environments and their secrets, and delete the service principal's client secret, if you don't plan to reuse them. This module is the last in the learning path, so no later exercise depends on them.
 1. Remove any lab-only permissive policies and test data before you reuse the project outside the exercise.
 
+::: zone-end

@@ -3,7 +3,7 @@ uid: learn.wwl.integrate-fabric-data-fabric-apps-connectors
 metadata:
   title: Integrate existing Fabric data using Fabric Apps connectors
   description: "Connect a Fabric app to a warehouse, lakehouse, SQL database, or semantic model, choose whether the app or each user accesses the data, and verify the result."
-  ms.date: 11/23/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: module

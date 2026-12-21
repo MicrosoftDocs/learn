@@ -3,8 +3,8 @@ uid: learn.wwl.describe-pipelines-concurrency.describe-azure-pipelines-open-sour
 title: Describe Azure Pipelines and open-source projects
 metadata:
   title: Describe Azure Pipelines And Open-Source Projects
-  description: "Explore how Azure Pipelines supports open-source projects with free parallel jobs and community-friendly features."
-  ms.date: 09/26/2025
+  description: "Understand Azure DevOps public project retirement, plan access and pipeline capacity changes, and explore GitHub for public collaboration."
+  ms.date: 12/18/2026
   author: petender
   ms.author: petender
   ms.topic: unit

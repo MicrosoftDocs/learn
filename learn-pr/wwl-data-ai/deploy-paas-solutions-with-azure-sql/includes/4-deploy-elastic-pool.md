@@ -19,7 +19,7 @@ Using the Azure portal, search for *“SQL elastic pools”*. Then select **Crea
 
 ## Adding a database to an existing pool
 
-1. Using the Azure portal, locate the pool to which you're adding a database.
+1. In the Azure portal, open the elastic pool and select **Configure**. Select the **Databases** tab.
 
     :::image type="content" source="../media/module-22-plan-implement-final-18.png" alt-text="Screenshot showing how to add a database to an Elastic Pool in Azure portal."  lightbox="../media/module-22-plan-implement-final-18.png":::
 

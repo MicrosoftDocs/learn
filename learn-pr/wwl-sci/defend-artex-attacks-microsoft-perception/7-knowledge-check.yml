@@ -1,0 +1,51 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.defend-artex-attacks-microsoft-perception.knowledge-check
+title: Module assessment
+metadata:
+  title: Module assessment
+  description: Evaluate evidence, choose a Perception workflow, and assess containment verification in new defensive scenarios.
+  ms.date: 12/15/2026
+  author: wwlpublish
+  ms.author: jdetwiler
+  ms.topic: unit
+  module_assessment: true
+  ai_generated_module_assessment: false
+  ai-usage: ai-generated
+durationInMinutes: 3
+content: ""
+quiz:
+  title: ""
+  questions:
+  - content: An application rapidly authenticates and lists subscriptions with a common command-line client. An agent concludes that ARTEX exports database records, but database access logs are unavailable. Which assessment best fits this evidence?
+    choices:
+    - content: The client identifier establishes ARTEX attribution, and rapid authentication establishes database export.
+      isCorrect: false
+      explanation: A common client doesn't identify the framework, and authentication plus subscription discovery doesn't establish database access.
+    - content: Subscription discovery is evidenced, but framework attribution and database export need further evidence.
+      isCorrect: true
+      explanation: The records support a specific operation. They don't prove who operates the client or which database records, if any, are accessed.
+    - content: The missing database logs establish that no database access or data export occurs.
+      isCorrect: false
+      explanation: Missing collection limits the investigation. It doesn't establish that an operation is absent.
+  - content: A security team receives a trusted ARTEX article before a breach. It needs exposure analysis, detection proposals, and ranked posture fixes. Which Perception playbook best matches this objective?
+    choices:
+    - content: Protect against a threat, followed by evidence review, detection testing, and owner-approved fixes.
+      isCorrect: true
+      explanation: The four-agent workflow combines threat analysis, Azure exposure assessment, detection proposals, and ranked posture recommendations. Using it before a breach supports prevention, but humans still validate and act on its outputs.
+    - content: Detect emerging threats, followed by treating its detection proposals as a complete exposure assessment.
+      isCorrect: false
+      explanation: This playbook provides tenant-aware detection proposals, not the combined Recon and Posture Prioritization assessment the team needs.
+    - content: Investigate attack, followed by treating the threat article as an existing Defender incident.
+      isCorrect: false
+      explanation: Investigate attack performs incident investigation from an existing alert or incident. A threat article supports preparation through a different playbook.
+  - content: An exposed application secret is removed from code and rotated, and the agent session completes. What additional work best supports closing the response?
+    choices:
+    - content: Close after the repository edit because the original secret is no longer visible.
+      isCorrect: false
+      explanation: Removal from code doesn't address copies, additional credentials, persistence, or access through previously issued tokens.
+    - content: Close after the completed agent session because recommendations demonstrate verified containment.
+      isCorrect: false
+      explanation: A completed assessment isn't evidence that an authorized owner applies and verifies its recommendations.
+    - content: Verify credential and permission cleanup, follow-up access, service health, and remaining evidence gaps.
+      isCorrect: true
+      explanation: Closure needs evidence of completed, verified response work and a disposition for unresolved impact questions, not just a changed credential or completed session.

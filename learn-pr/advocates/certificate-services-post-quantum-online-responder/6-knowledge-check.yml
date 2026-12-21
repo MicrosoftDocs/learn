@@ -1,0 +1,71 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-online-responder.knowledge-check
+metadata:
+  title: "Module Assessment"
+  description: "Assess how to select an issuer, identify the OCSP signer, interpret cached responses, and read certificate status results."
+  ms.date: 12/11/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+  module_assessment: true
+title: "Module assessment"
+durationInMinutes: 5
+content: |
+quiz:
+  questions:
+    - content: "The responder is healthy, but a laptop using last week's payroll certificate can't find it. Which entry in that certificate should point to the responder?"
+      choices:
+        - content: "The OCSP entry in Authority Information Access (AIA)."
+          isCorrect: true
+          explanation: "Correct. The OCSP entry gives the responder's address. If last week's certificate lacks it, test with a certificate issued after the CA change."
+        - content: "The CRL address in CRL Distribution Points."
+          isCorrect: false
+          explanation: "Incorrect. A CRL distribution point tells the laptop where to download a list of revoked certificates."
+        - content: "The CA Issuers entry in Authority Information Access (AIA)."
+          isCorrect: false
+          explanation: "Incorrect. CA Issuers identifies where to download the issuing CA certificate, not where to request a status response."
+    - content: "At 8:55, the laptop received a `good` OCSP response valid until 9:15. IT revoked the test certificate at 9:00, and the responder has read the new CRL. Why might the laptop still report `good` at 9:05?"
+      choices:
+        - content: "The responder must renew its signing certificate before it can report the revocation."
+          isCorrect: false
+          explanation: "Incorrect. The current signing credential can sign a revoked status. Renewing it wouldn't clear the laptop's cached response."
+        - content: "Windows can reuse the 8:55 response while it's still current."
+          isCorrect: true
+          explanation: "Correct. Publishing a new CRL doesn't clear the laptop's cached answer. The 8:55 response is still current at 9:05."
+        - content: "The CA must reissue the test certificate before the revocation takes effect."
+          isCorrect: false
+          explanation: "Incorrect. Revocation applies to the existing certificate. A replacement would have a different serial number."
+    - content: "The laptop trusts Contoso's root CA. The pilot issuing CA signed the payroll server certificate. Which certificate should IT select as the issuer in the revocation configuration?"
+      choices:
+        - content: "Contoso's root CA certificate."
+          isCorrect: false
+          explanation: "Incorrect. The root signed the issuing CA certificate. It didn't issue the payroll certificate."
+        - content: "The pilot issuing CA's certificate."
+          isCorrect: true
+          explanation: "Correct. The configuration needs revocation data for the CA that issued the payroll certificate. The root is the trust anchor, not the leaf's issuer."
+        - content: "The responder's OCSP signing certificate."
+          isCorrect: false
+          explanation: "Incorrect. The responder uses this credential to sign status responses. It didn't issue the payroll certificate."
+    - content: "Which private key signs the OCSP response about the payroll server certificate?"
+      choices:
+        - content: "The pilot issuing CA's private key."
+          isCorrect: false
+          explanation: "Incorrect. In this pilot, the issuing CA signs the responder certificate and the CRL. It delegates response signing to the responder."
+        - content: "The payroll server's TLS private key."
+          isCorrect: false
+          explanation: "Incorrect. The payroll server uses its TLS key to prove its identity, not to sign certificate status responses."
+        - content: "The Online Responder's ML-DSA private key."
+          isCorrect: true
+          explanation: "Correct. The issuing CA signs the responder's *certificate*. The responder uses its own private key to sign the *response*."
+    - content: "The laptop runs `certutil -verify -urlfetch ocsp-probe.cer`. The test certificate's **Certificate OCSP** section shows `Verified \"OCSP\"`. What does this result establish?"
+      choices:
+        - content: "`certutil` reported a verified OCSP result for the test certificate."
+          isCorrect: true
+          explanation: "Correct. The leaf's **Certificate OCSP** section gives the result for this check. A cached response can produce it, and the command doesn't test the payroll app's behavior."
+        - content: "The payroll app will refuse a connection if the certificate is revoked."
+          isCorrect: false
+          explanation: "Incorrect. The command checks an exported certificate. Test the payroll application separately with its own TLS client and revocation policy."
+        - content: "The laptop contacted the responder during this command."
+          isCorrect: false
+          explanation: "Incorrect. A cached OCSP response can produce this result without a new request to the responder."

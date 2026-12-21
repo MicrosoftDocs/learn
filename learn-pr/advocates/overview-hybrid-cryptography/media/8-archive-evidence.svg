@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="468" viewBox="0 0 960 468" font-family="Calibri, Segoe UI, Arial, sans-serif" role="img" aria-labelledby="archive-evidence-t archive-evidence-d">
+  <title id="archive-evidence-t">What must survive for 20 years?</title>
+  <desc id="archive-evidence-d">Keep the signed record and validation evidence at intake. Renew the evidence before it weakens. At review, check both the report and the trust evidence that applied at signing.</desc>
+  <rect width="960" height="468" fill="#ffffff"/>
+  <text x="480" y="41" text-anchor="middle" font-size="31" font-weight="700" fill="#1f497d">What must survive for 20 years?</text>
+  <path class="stencil" d="M20 66h298v46h-298Z" stroke-width="1.65" stroke="#244e7d" fill="#34669f"/>
+  <text x="169" y="97" text-anchor="middle" font-size="24" font-weight="700" fill="white">1. At intake</text>
+  <path class="stencil" d="M318 66h324v46h-324Z" stroke-width="1.65" stroke="#244e7d" fill="#34669f"/>
+  <text x="480" y="97" text-anchor="middle" font-size="24" font-weight="700" fill="white">2. Before expiry</text>
+  <path class="stencil" d="M642 66h298v46h-298Z" stroke-width="1.65" stroke="#244e7d" fill="#34669f"/>
+  <text x="791" y="97" text-anchor="middle" font-size="24" font-weight="700" fill="white">3. In year 20</text>
+  <rect x="20" y="112" width="920" height="273" stroke="#869eb9" fill="none" stroke-width="1.5"/>
+  <path d="M55 153h228v109c-79.8 -35 -148.20000000000002 35 -228 0Z" transform="translate(2.6 3.4)" fill="#1e3555" opacity=".14"/>
+  <path class="stencil" d="M55 153h228v109c-79.8 -35 -148.20000000000002 35 -228 0Z" stroke-width="1.65" stroke="#4978ad" fill="#e5f0fd"/>
+  <!-- Modern Azure: general\10800-icon-service-File.svg -->
+  <g class="symbol" aria-hidden="true" transform="translate(169 187) scale(2.333333) translate(-9 -9)"><defs><linearGradient id="archive-evidence-file-1-1" x1="9" y1="18" x2="9" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0078d4" /><stop offset="0.817" stop-color="#5ea0ef" /></linearGradient></defs><g id="archive-evidence-file-1-2"><g><g><path d="M10.023.134H2.362A.605.605,0,0,0,1.757.74V17.26a.605.605,0,0,0,.605.606H15.638a.605.605,0,0,0,.6-.606V6.327a.605.605,0,0,0-.6-.606H11.232a.605.605,0,0,1-.6-.605V.74A.6.6,0,0,0,10.023.134Z" fill="#fff" /><path d="M9.743.908V5.057a1.524,1.524,0,0,0,1.52,1.523h4.18V17.092H2.557V.908H9.743M10.036,0H2.264A.614.614,0,0,0,1.65.615v16.77A.614.614,0,0,0,2.264,18H15.736a.614.614,0,0,0,.614-.615V6.286a.614.614,0,0,0-.614-.614H11.263a.614.614,0,0,1-.613-.615V.615A.614.614,0,0,0,10.036,0Z" fill="url(#archive-evidence-file-1-1)" /><path d="M16.116,5.794,10.438.134V4.746a1.041,1.041,0,0,0,1.035,1.048Z" fill="#0078d4" /></g><rect x="4" y="8.196" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef" /><rect x="4" y="10.599" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef" /><rect x="4" y="13.002" width="6.302" height="1.341" rx="0.603" fill="#5ea0ef" /></g></g></g>
+  <text x="169" y="241" text-anchor="middle" font-size="24" font-weight="700" fill="#1f497d">Preserve</text>
+  <path d="M366 153h228v108h-228Z" transform="translate(2.6 3.4)" fill="#1e3555" opacity=".14"/>
+  <path class="stencil" d="M366 153h228v108h-228Z" stroke-width="1.65" stroke="#36808f" fill="#e0f2f7"/>
+  <!-- Modern Azure: web\00049-icon-service-App-Service-Certificates.svg -->
+  <g class="symbol" aria-hidden="true" transform="translate(480 187) scale(2.444444) translate(-9 -9)"><defs><linearGradient id="archive-evidence-cert-2-1" x1="9" y1="13.51" x2="9" y2="0.76" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f78d1e" /><stop offset="0.44" stop-color="#f8911e" /><stop offset="0.85" stop-color="#f99c1d" /><stop offset="1" stop-color="#faa21d" /></linearGradient></defs><rect y="0.76" width="18" height="12.75" rx="0.6" fill="url(#archive-evidence-cert-2-1)" /><rect x="1.05" y="1.88" width="15.9" height="10.5" rx="0.3" fill="#fff" /><path id="archive-evidence-cert-2-2" d="M14.94,9.34a.29.29,0,0,1-.28.29H8.16a.29.29,0,0,1,0-.58h6.5a.28.28,0,0,1,.28.29" fill="#d15900" /><path id="archive-evidence-cert-2-3" d="M14.94,7.54a.29.29,0,0,1-.28.29H8.16a.29.29,0,0,1,0-.58h6.5a.28.28,0,0,1,.28.29" fill="#d15900" /><path id="archive-evidence-cert-2-4" d="M14.94,4.93a.28.28,0,0,1-.28.29H3.77a.29.29,0,1,1,0-.58H14.66a.28.28,0,0,1,.28.29" fill="#d15900" /><path id="archive-evidence-cert-2-5" d="M5.13,12.69a2.52,2.52,0,0,1-3.37,0l-.21,4.19a.33.33,0,0,0,.57.25l1.3-1.32,1.31,1.33a.33.33,0,0,0,.57-.24Z" fill="#b31b1b" /><ellipse id="archive-evidence-cert-2-6" cx="3.48" cy="10.54" rx="3.01" ry="3.02" fill="#e62323" /><ellipse id="archive-evidence-cert-2-7" cx="3.48" cy="10.54" rx="2.29" ry="2.29" fill="#ffb34d" /></g>
+  <text x="480" y="241" text-anchor="middle" font-size="24" font-weight="700" fill="#1f497d">Renew</text>
+  <path d="M677 151a114 14 0 0 1 228 0v107a114 14 0 0 1 -228 0Z" transform="translate(2.6 3.4)" fill="#1e3555" opacity=".14"/>
+  <path class="stencil" d="M677 151a114 14 0 0 1 228 0v107a114 14 0 0 1 -228 0Z" stroke-width="1.65" stroke="#4978ad" fill="#e5f0fd"/>
+  <ellipse cx="791" cy="151" rx="114" ry="14" fill="#eef9fb" stroke="#4978ad" stroke-width="1.6"/>
+  <!-- Modern Azure: storage\10086-icon-service-Storage-Accounts.svg -->
+  <g class="symbol" aria-hidden="true" transform="translate(791 193) scale(2.444444) translate(-9 -9)"><defs><linearGradient id="archive-evidence-store-3-1" x1="9" y1="15.83" x2="9" y2="5.79" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b3b3b3" /><stop offset="0.26" stop-color="#c1c1c1" /><stop offset="1" stop-color="#e6e6e6" /></linearGradient></defs><path d="M.5,5.79h17a0,0,0,0,1,0,0v9.48a.57.57,0,0,1-.57.57H1.07a.57.57,0,0,1-.57-.57V5.79A0,0,0,0,1,.5,5.79Z" fill="url(#archive-evidence-store-3-1)" /><path d="M1.07,2.17H16.93a.57.57,0,0,1,.57.57V5.79a0,0,0,0,1,0,0H.5a0,0,0,0,1,0,0V2.73A.57.57,0,0,1,1.07,2.17Z" fill="#37c2b1" /><path d="M2.81,6.89H15.18a.27.27,0,0,1,.26.27v1.4a.27.27,0,0,1-.26.27H2.81a.27.27,0,0,1-.26-.27V7.16A.27.27,0,0,1,2.81,6.89Z" fill="#fff" /><path d="M2.82,9.68H15.19a.27.27,0,0,1,.26.27v1.41a.27.27,0,0,1-.26.27H2.82a.27.27,0,0,1-.26-.27V10A.27.27,0,0,1,2.82,9.68Z" fill="#37c2b1" /><path d="M2.82,12.5H15.19a.27.27,0,0,1,.26.27v1.41a.27.27,0,0,1-.26.27H2.82a.27.27,0,0,1-.26-.27V12.77A.27.27,0,0,1,2.82,12.5Z" fill="#258277" /></g>
+  <text x="791" y="243" text-anchor="middle" font-size="24" font-weight="700" fill="#1f497d">Verify</text>
+  <line class="edge" x1="284" y1="209" x2="355" y2="209" stroke="#354e69" stroke-width="2.1"/>
+  <path class="tip" d="M364 209L352 214.3L355 209L352 203.7Z" fill="#354e69"/>
+  <line class="edge" x1="595" y1="209" x2="666" y2="209" stroke="#354e69" stroke-width="2.1"/>
+  <path class="tip" d="M675 209L663 214.3L666 209L663 203.7Z" fill="#354e69"/>
+  <text x="169" y="307" text-anchor="middle" font-size="21" font-weight="400" fill="#20364d">Keep signed bytes, both</text>
+  <text x="169" y="337" text-anchor="middle" font-size="21" font-weight="400" fill="#20364d">signatures, trust paths,</text>
+  <text x="169" y="367" text-anchor="middle" font-size="21" font-weight="400" fill="#20364d">status and timestamps.</text>
+  <text x="480" y="307" text-anchor="middle" font-size="21" font-weight="400" fill="#20364d">Protect the record and</text>
+  <text x="480" y="337" text-anchor="middle" font-size="21" font-weight="400" fill="#20364d">prior evidence before</text>
+  <text x="480" y="367" text-anchor="middle" font-size="21" font-weight="400" fill="#20364d">the algorithms weaken.</text>
+  <text x="791" y="307" text-anchor="middle" font-size="21" font-weight="400" fill="#20364d">Recover the signed report.</text>
+  <text x="791" y="337" text-anchor="middle" font-size="21" font-weight="400" fill="#20364d">Check historical trust</text>
+  <text x="791" y="367" text-anchor="middle" font-size="21" font-weight="400" fill="#20364d">and renewal records.</text>
+  <text x="480" y="435" text-anchor="middle" font-size="22" font-weight="700" fill="#1f497d">Rewrapping a data key cannot restore missing evidence of signing time.</text>
+</svg>

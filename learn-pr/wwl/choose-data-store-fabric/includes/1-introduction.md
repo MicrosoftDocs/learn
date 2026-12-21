@@ -1,16 +1,9 @@
-Microsoft Fabric provides multiple analytical data stores, each designed for different data patterns and workloads. Choosing the right store for your scenario is one of the most important decisions you make when building an analytics solution. The right choice affects how you ingest data, how your team queries it, and how well your solution adapts as requirements evolve.
+You probably organize receipts differently from photos because you use them for different tasks. Choosing where to keep analytical data follows the same principle: **start with what people need to do with it**.
 
-The three primary analytical data stores in Fabric are the lakehouse, the warehouse, and the eventhouse. Each one stores data in OneLake using an open format, but they differ in query language support, write capabilities, and the types of workloads they handle best.
+Consider a retail organization adopting Microsoft Fabric. The sales team needs structured reporting with coordinated updates to related tables. The data science team explores transaction data and web logs with Python. The operations team investigates sensor events from distribution centers as they arrive.
 
-Suppose you're a data professional at a retail organization that's adopting Microsoft Fabric. Your team needs to build analytics solutions for several business groups. The sales team wants structured reporting with complex joins. The data science team needs to explore a mix of transaction data and web clickstream logs. The operations team monitors IoT sensor data from distribution centers in real time. Each group has different data types, query preferences, and performance requirements.
+The problem is that one storage and processing approach doesn't suit all three workloads. Choosing solely because a team knows SQL, for example, can overlook whether that team needs to change data or only read it. The wrong choice can add unnecessary copies, transformation work, or delays.
 
-Your task is to evaluate Fabric's analytical data stores and recommend the right one for each business group. To do that, you need to understand what each store does well, when to use it, and when a different option is a better fit.
+Fabric provides lakehouses, warehouses, and eventhouses for these analytical needs. Comparing data format, required writes, query patterns, and team skills helps you select a suitable store without assuming every workload needs a separate one.
 
-In this module, you:
-
-- Survey the three analytical data store options in Microsoft Fabric: lakehouse, warehouse, and eventhouse.
-- Evaluate the strengths and ideal use cases for each data store.
-- Apply a decision framework to match data characteristics and team skills to the right store.
-- Practice choosing the appropriate data store for real-world business scenarios.
-
-By the end of this module, you're able to evaluate lakehouse, warehouse, and eventhouse capabilities and confidently choose the appropriate data store for a given business scenario.
+The goal of this module is to connect workload requirements to the data store capabilities that meet them. After completing it, you can explain a recommendation, identify a requirement that would change your choice, and recognize when teams can share existing data instead of creating another copy.

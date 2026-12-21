@@ -1,32 +1,44 @@
-When your data science team requests an Azure OpenAI deployment, Microsoft Foundry orchestrates a series of governance checks before provisioning any resources. This orchestration happens through four integrated components that work together to enforce enterprise policies while maintaining developer productivity.
+When your data science team requests an Azure OpenAI deployment, your organization can combine standardized provisioning, policy evaluation, approval processes, and compliance monitoring. This governance design combines Azure controls with templates and workflows that your organization configures; it isn't a set of four built-in Microsoft Foundry components.
 
-## Resource catalog: Preapproved AI infrastructure templates
+## Organization-managed catalog: Approved infrastructure templates
 
-The resource catalog acts as your organization's AI service storefront. Instead of developers creating resources from scratch and potentially misconfiguring security settings, they select from preapproved templates that already embed your security baselines. With this approach, a developer requesting GPU compute automatically gets managed identities enabled, diagnostic logging configured, and network isolation applied—all without understanding the underlying policy requirements. The catalog integrates with Azure Resource Manager and uses Bicep templates to ensure consistent deployments across all environments.
+Your platform team can maintain a catalog or repository of approved Bicep or Terraform templates for AI infrastructure. Developers use these templates instead of configuring each resource from scratch. The templates must explicitly configure supported security controls, such as managed identities, diagnostic settings, and private networking. Selecting a template doesn't guarantee these controls are enabled; your team reviews and tests the template for the resource types it deploys.
 
-Building on this foundation, the policy engine evaluates each request against your governance rules before any provisioning occurs.
+This organization-managed catalog is distinct from [Microsoft Foundry AI solution templates](/azure/foundry/how-to/develop/ai-template-get-started), which provide sample applications and deployment guidance. Assign applicable Azure Policy definitions at the deployment scope to enforce supported configuration requirements. For example, [custom Azure policies for Foundry](/azure/foundry/how-to/custom-policy-definition) can restrict which connection categories developers create.
 
-## Policy engine: Automated rule evaluation
+Building on this foundation, policy evaluation checks deployment requests against the applicable governance rules.
 
-The policy engine connects to both Azure Policy for platform-level controls and custom Foundry policies for AI-specific requirements. When a developer selects an Azure OpenAI template from the catalog, the engine validates the request against rules like budget thresholds, approved model versions, and data residency requirements. Unlike traditional governance approaches that rely on manual reviews, this automated evaluation happens in seconds and provides immediate feedback to the requester. The engine evaluates security policies (such as requiring private endpoints), cost policies (such as monthly spending caps per business unit), and compliance policies (such as restricting customer data to specific Azure regions) simultaneously.
+## Azure Policy: Deployment guardrails
+
+Azure Policy evaluates resources against the built-in and custom policy definitions assigned at the applicable scope. For supported resource types and properties, policies with the Deny effect can block deployment requests that don't meet your requirements. For example, [Foundry model deployment policies](/azure/foundry/how-to/model-deployment-policy) can restrict deployments to approved models or publishers. Applicable location policies can restrict where Azure resources are deployed, but don't by themselves guarantee all data processing and storage meet your data residency requirements.
+
+Custom Azure Policy definitions can add controls for supported Foundry resource properties, such as allowed connection categories. These definitions use Azure Policy rather than a separate Foundry policy engine. Assign and test the policies before relying on them to enforce your deployment requirements.
+
+Manage spending separately with [Cost Management budgets and alerts](/azure/cost-management-billing/costs/tutorial-acm-create-budgets). Budget alerts notify you when actual or forecasted costs exceed configured thresholds. Budgets don't automatically block deployments or stop consumption. Any approval or resource-management action triggered by an alert requires separately configured automation.
 
 This becomes especially important when requests exceed standard approval thresholds and require stakeholder review.
 
-## Approval workflows: Intelligent request routing
+## Organization-configured approval processes
 
-Approval workflows integrate with Microsoft Entra ID to route high-value or high-risk requests to appropriate decision makers. For example, requests under $1,000 monthly cost might autoapprove, while production deployments requiring GPT-4 models trigger a workflow involving the AI governance board, security team, and budget owner. The workflow engine tracks approval history, enforces timeout policies, and escalates stalled requests automatically. With Power Automate integration, you can customize routing logic based on your organizational hierarchy and risk appetite.
+Your organization can configure an approval process in its deployment pipeline or workflow system before provisioning AI infrastructure. For example, a hypothetical organizational rule might allow a development deployment with an estimated monthly cost below $1,000 to proceed without manual approval, while a production deployment requires review by the security team and budget owner. These are organizational rules, not built-in Foundry approval thresholds.
+
+Configure approver selection, approval records, timeouts, and escalation explicitly in the system that implements the process. If that system uses Microsoft Entra ID for authentication, it can identify reviewers through your organization's identities; authentication alone doesn't implement approval routing. Ensure the deployment process waits for the required approval before submitting resource changes. [Foundry workflows](/azure/foundry/agents/concepts/workflow) support agent and business-process orchestration, including human-in-the-loop steps, but don't establish this infrastructure approval process automatically.
 :::image type="content" source="../media/approval-workflows-integrate-compliant-lifecycle.png" alt-text="Diagram that illustrates continuous monitoring for approved resources are compliant throughout their lifecycle.":::
-At the same time, continuous monitoring ensures that approved resources remain compliant throughout their lifecycle.
+After deployment, compliance monitoring helps you identify resources that no longer meet evaluated requirements.
 
-## Compliance scanner: Continuous assessment
+## Compliance monitoring: Review policy and security findings
 
-The compliance scanner continuously evaluates deployed AI resources against your governance policies, detecting configuration drift and unauthorized changes. This scanner integrates with Azure Monitor and Microsoft Defender for Cloud to correlate security alerts with policy violations. Consider what happens when a developer manually disables diagnostic logging on an Azure OpenAI endpoint: the scanner detects the drift within minutes, creates an incident ticket, and optionally autoremediates by re-enabling logging. These compliance results feed governance reports that demonstrate adherence to regulatory frameworks like SOC 2, ISO 27001, or industry-specific requirements.
+Use [Compliance in Microsoft Foundry](/azure/foundry/control-plane/how-to-manage-compliance-security) to review applicable policy results and Microsoft Defender for Cloud security recommendations. This view brings together information from underlying services; it isn't a separate Foundry compliance scanner. Available information depends on the selected scope, your permissions, and configured integrations. Check reported evaluation timestamps rather than assuming that results reflect resource changes immediately.
+
+For example, if diagnostic logging is disabled on a resource, an applicable Azure Policy assignment can identify the configuration as noncompliant when it evaluates that resource. Investigate the finding and restore the required settings through the service responsible for the control. Incident-ticket creation and automated remediation require separately configured integrations or supported remediation mechanisms. The Compliance view doesn't create tickets or restore logging automatically.
+
+Policy results and security recommendations support governance reviews, but a compliant result covers only the evaluated requirements. It doesn't establish that every requirement of SOC 2, ISO 27001, or another regulatory framework is satisfied.
 
 Now that you understand how these components work together, let's examine the specific integration points that connect Foundry to your existing Azure environment. The following diagram shows how a resource request flows through each governance component:
 
 ## Integration architecture
 
-Microsoft Foundry doesn't operate in isolation—it extends and orchestrates your existing Azure governance tools. The policy engine uses Azure Policy definitions you created, enriching them with AI-specific rules. Microsoft Entra ID provides the identity foundation for both approval workflows and resource access controls, eliminating duplicate identity management. Azure Monitor streams telemetry from provisioned resources back to the compliance scanner, creating a closed-loop governance system. This integration approach means you're enhancing your current governance investments rather than replacing them.
+Microsoft Foundry doesn't operate in isolation—it uses your existing Azure governance tools. Azure Policy evaluates applicable built-in and custom definitions assigned to Foundry resources and deployments. Microsoft Entra ID provides identity and access control for Foundry resources. Your organization separately configures any approval process and its integration with your identity provider. Use Azure Monitor for resource telemetry and the Foundry Compliance view for available policy results and security recommendations. Continue investigation and remediation in the service responsible for each control rather than assuming that these views form an automatically correlated incident or remediation workflow.
 
 With this architectural understanding in place, you can now compare how each component contributes to different governance scenarios. The following table maps governance requirements to the Foundry components that address them:
 

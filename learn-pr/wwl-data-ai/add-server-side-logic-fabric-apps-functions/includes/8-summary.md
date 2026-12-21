@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=bdf7e3a0-abc4-4013-9238-b9448a232fb7]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 You moved sensitive and external work to server-side functions that call services as the app identity. The Adventure Works Cycles scenario shows that a function can look correct locally and still fail in Fabric, so you verify the deployed function.
 
 ## What you learned
@@ -18,3 +29,5 @@ Remove test secrets with `npx rayfin secret delete <NAME>`, and remove test func
 - [Connect Functions to external resources](/fabric/apps/functions-connect-external-resources)
 - [Rayfin: Secrets in functions](https://rayfin.ai/docs/functions/secrets)
 - [Rayfin: Connections](https://rayfin.ai/docs/functions/connections)
+
+::: zone-end

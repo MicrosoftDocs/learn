@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=f61a84c2-523b-4400-8f11-a3d176b9a107]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 You start the Adventure Works Cycles issue-reporting tool with the smallest useful piece: a single `Issue` entity. Before writing it, you learn how decorators describe a table and which platform rules shape the design.
 
 ## Treat the model as the source of truth
@@ -109,3 +120,5 @@ In the next exercise, you enable the data service in the default Universal App w
 Relative imports between entity files must end in `.js`, even though the source files end in `.ts`, because the CLI compiles the files as ES modules. An import such as `./Store` without the extension fails with a `TS2835` error. When you add Rayfin to an existing project that isn't an ES module, the CLI adds a `rayfin/package.json` file that sets `"type": "module"`. Keep that file.
 
 You now have the vocabulary to describe a single entity: a class with `@entity()`, typed fields, bounded text, and a permission decorator. In the next unit, you apply it by defining the `Issue` entity in a Fabric Apps project.
+
+::: zone-end

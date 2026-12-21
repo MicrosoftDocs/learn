@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1040" height="236" viewBox="0 0 1040 236" role="img" aria-labelledby="title" font-family="Segoe UI, Arial, sans-serif" fill="#172535">
+  <title id="title">Diagram that shows how the responder's public key differs from the CA signature on its certificate.</title>
+  <rect width="1040" height="236" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#405b70"/></marker>
+    <!-- CnE_Enterprise: Key, permissions.svg and Document.svg. -->
+    <symbol id="key" viewBox="303 141 186 332">
+      <path transform="translate(1.50075,-1.50075)" fill="#2A3282" d="M455.7,152.9H334.5c-11.1,0-20.5,9.4-20.5,20.5v84.5c0,11.1,9.4,19.6,21.3,19.6h23.9v151.1c0,19.6,12,33.3,29,33.3c15.4,0,27.3-12,29-28.2c4.3-0.9,7.7-0.9,7.7-0.9s0.9-15.4,0-20.5c-0.9-5.1,9.4-11.1,9.4-11.1s0.9-8.5,0-9.4c-9.4-4.3-14.5-8.5-17.1-12v-10.2c2.6-3.4,6-6,7.7-7.7c3.4-4.3,11.1-16.2,11.1-16.2s-8.5-12-11.1-14.5c-4.3-5.1-6.8-10.2-7.7-14.5v-7.7c2.6-17.1,22.2-31.6,22.2-31.6h-22.2l0,0h39.3c10.2,0,19.6-8.5,19.6-19.6v-84.5C475.3,162.2,466.8,152.9,455.7,152.9z M385.7,432.9c0,5.1-0.9,11.1-6.8,11.1c-6,0-6.8-6-6.8-11.1v-140c0-5.1,1.7-11.1,6.8-11.1s6.8,6,6.8,11.1V432.9z M395.1,204.1c-10.2,0-18.8-8.5-18.8-18.8c0-10.2,8.5-18.8,18.8-18.8c10.2,0,18.8,8.5,18.8,18.8C413.9,195.5,405.3,204.1,395.1,204.1z"/>
+    </symbol>
+    <symbol id="document" viewBox="247 122 298 368">
+      <path fill="#2A3282" d="M447.6,134.2H258.8v343.3h274.7V220.1L447.6,134.2z M516.3,460.4H276v-309h163.1v77.3h77.3V460.4z"/>
+      <path fill="#2A3282" d="M318.9 271.6h154.5v17.1H318.9z M318.9 314.5h154.5v17.1H318.9z M318.9 357.4h154.5v17.2H318.9z M318.9 400.3h154.5v17.2H318.9z"/>
+    </symbol>
+  </defs>
+  <text x="20" y="34" font-size="24" font-weight="600">Responder signing certificate: Details</text>
+  <g id="public-field" class="node">
+    <rect x="20" y="52" width="338" height="72" rx="9" fill="#fff8ed" stroke="#a78954" stroke-width="1.6"/>
+    <use xlink:href="#key" x="35" y="68" width="35" height="40" aria-hidden="true"/>
+    <text x="83" y="80" font-size="20" font-weight="600">Public key</text>
+    <text x="83" y="109" font-size="17">Responder's ML-DSA public key</text>
+  </g>
+  <g id="responder-signs">
+    <text x="529" y="78" text-anchor="middle" font-size="17">Responder's matching private key signs</text>
+    <line x1="360" y1="94" x2="698" y2="94" stroke="#405b70" stroke-width="2.2" marker-end="url(#arrow)"/>
+  </g>
+  <g id="response" class="node">
+    <rect x="702" y="52" width="318" height="72" rx="9" fill="#fff8ed" stroke="#a78954" stroke-width="1.6"/>
+    <use xlink:href="#document" x="718" y="68" width="36" height="40" aria-hidden="true"/>
+    <text x="768" y="95" font-size="20" font-weight="600">OCSP response</text>
+  </g>
+  <g id="signature-field" class="node">
+    <rect x="20" y="144" width="338" height="72" rx="9" fill="#f2f7fc" stroke="#6589a9" stroke-width="1.6"/>
+    <use xlink:href="#document" x="35" y="160" width="35" height="40" aria-hidden="true"/>
+    <text x="83" y="172" font-size="20" font-weight="600">Signature algorithm</text>
+    <text x="83" y="201" font-size="17">Algorithm used by the issuing CA</text>
+  </g>
+  <g id="issuer-signs">
+    <text x="529" y="170" text-anchor="middle" font-size="17">Issuing CA's private key signs</text>
+    <line x1="360" y1="186" x2="698" y2="186" stroke="#405b70" stroke-width="2.2" marker-end="url(#arrow)"/>
+  </g>
+  <g id="certificate" class="node">
+    <rect x="702" y="144" width="318" height="72" rx="9" fill="#f2f7fc" stroke="#6589a9" stroke-width="1.6"/>
+    <use xlink:href="#document" x="718" y="160" width="36" height="40" aria-hidden="true"/>
+    <text x="768" y="187" font-size="20" font-weight="600">Responder's certificate</text>
+  </g>
+</svg>

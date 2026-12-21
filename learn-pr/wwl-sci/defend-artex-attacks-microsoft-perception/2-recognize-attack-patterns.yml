@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.defend-artex-attacks-microsoft-perception.recognize-attack-patterns
+title: Recognize ARTEX-enabled attack patterns
+metadata:
+  title: Recognize ARTEX-enabled attack patterns
+  description: Distinguish attacker acceleration from evidence of a particular technique, campaign, or confirmed compromise.
+  ms.date: 12/15/2026
+  author: wwlpublish
+  ms.author: jdetwiler
+  ms.topic: unit
+  ai-usage: ai-generated
+durationInMinutes: 4
+content: |
+  [!include[](includes/2-recognize-attack-patterns.md)]

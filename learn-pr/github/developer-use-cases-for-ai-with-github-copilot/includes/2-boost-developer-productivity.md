@@ -19,10 +19,7 @@ Learning new programming languages or frameworks can be challenging, but GitHub 
 - **Language support**: Supports a wide range of languages, helping you transition smoothly from one language to another.
 - **Documentation integration:** By providing inline suggestions related to API usage and function parameters, GitHub Copilot reduces the need to constantly refer to external documentation.
 
-Let’s take a look at an example.
-Imagine working on a Golang project in a language you're unfamiliar with. GitHub Copilot can generate the code for you. You can then use the "Explain this" option in the context menu to explain what the code does.
-
-:::image type="content" source="../media/accelerate-learning.gif" alt-text="Animation of a developer using Copilot in VS Code to generate Go code and ask how it works.":::
+For example, imagine working on a Golang project in a language you're unfamiliar with. GitHub Copilot can generate the code for you. You can then select the code and ask Copilot Chat to explain it, for example: `Explain how this code works`.
 
 ### Minimizing context switching
 

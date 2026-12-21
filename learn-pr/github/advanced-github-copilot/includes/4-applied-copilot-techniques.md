@@ -51,7 +51,7 @@ Copilot can search your project for relevant code, but this doesn't mean every f
 1. Ask the following question, and compare the response with the attached files.
 
    ```text
-   Explain how this API loads weather data and how its routes use the region, city, and month keys. Identify the existing tests. Don't change files.
+   Explain how this API loads weather data and how its routes use the country, city, and month keys. Identify the existing tests. Don't change files.
    ```
 
 Explicit context also helps when a request depends on several files. Imagine you need to package your project using a Dockerfile. A Dockerfile is a special file that needs to have specific instructions to package your project. Before you ask for one, attach `requirements.txt` and `main.py` so that the response can reflect the project's actual dependencies and application code. Then, with **Ask** selected, enter a prompt like this one:

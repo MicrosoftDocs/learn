@@ -1,3 +1,14 @@
+::: zone pivot="video"
+
+>[!VIDEO https://learn-video.azurefd.net/vod/player?id=216557ef-04d3-4ef6-84f7-a81692dcf7f3]
+
+> [!TIP]
+> See the **Text and images** tab for more details!
+
+::: zone-end
+
+::: zone pivot="text"
+
 You secured a Fabric app by choosing a sign-in path and enforcing data permissions on the server. The Adventure Works Cycles scenario shows that protections belong on the data model, because callers can reach the API without using your UI.
 
 ## What you learned
@@ -19,3 +30,5 @@ Remove the `LabIssueReport` entity, and apply the change with `npx rayfin up db 
 - [Define data permissions](/fabric/apps/data-permissions)
 - [Anonymous data access in Fabric apps](/fabric/apps/anonymous-data-access)
 - [Rayfin: Permissions and row-level security](https://rayfin.ai/docs/data/permissions)
+
+::: zone-end

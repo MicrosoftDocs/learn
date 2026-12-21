@@ -4,7 +4,7 @@ title: 'Exercise: Create and connect to an Azure HorizonDB cluster'
 metadata:
   title: 'Exercise: Create and connect to an Azure HorizonDB cluster'
   description: "Create your first Azure HorizonDB cluster in the Azure portal, configure client access, and connect with psql from Azure Cloud Shell to run a query."
-  ms.date: 09/29/2026
+  ms.date: 12/17/2026
   author: JulianePadrao
   ms.author: jupadrao
   ms.topic: unit

@@ -4,13 +4,13 @@ title: Exercise - Develop with AI-powered code suggestions by using GitHub Copil
 metadata:
   title: Exercise - Develop with AI-powered code suggestions by using GitHub Copilot and VS Code
   description: Learn GitHub Copilot by going through a hands-on exercise to develop by using AI-powered code suggestions in VS Code.
-  author: a-a-ron
-  ms.author: aastewar
-  ms.date: 09/12/2024
+  author: v-antonyvieira
+  ms.author: v-antvieira
+  ms.date: 11/27/2026
   ms.update-cycle: 180-days
   ms.topic: unit
   ms.collection:
     - ce-skilling-ai-copilot
-durationInMinutes: 1
+durationInMinutes: 60
 content: |
   [!include[](includes/5-exercise.md)]

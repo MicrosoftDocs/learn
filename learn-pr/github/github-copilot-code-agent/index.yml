@@ -24,9 +24,9 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/github/github-copilot-code-agent/index.yml
   title: Accelerate development with Copilot in the cloud
   description: Learn how Copilot in the cloud automates routine tasks, manages pull requests, and supports your development workflow.
-  author: camihmerhar
-  ms.author: camhernandez
-  ms.date: 09/22/2025
+  author: a-a-ron
+  ms.author: aastewar
+  ms.date: 11/27/2026
   ms.update-cycle: 180-days
   ms.service: github
   ms.topic: module
@@ -44,7 +44,7 @@ abstract: |
   - Apply responsible use practices to define tasks, secure environments, and improve performance.
 
 prerequisites: |
-  - GitHub account with Copilot Pro, Copilot Pro+, Copilot Business, or Copilot Enterprise
+  - GitHub account with a paid Copilot plan
   - A repository hosted on GitHub
   - Basic familiarity with issues, pull requests, Actions, and repository rulesets
 

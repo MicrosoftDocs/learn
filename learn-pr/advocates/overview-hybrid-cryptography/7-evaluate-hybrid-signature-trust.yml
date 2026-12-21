@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.overview-hybrid-cryptography.evaluate-hybrid-signature-trust
+metadata:
+  title: "Evaluate Hybrid Signatures and Trust"
+  description: "Distinguish certificate, handshake and report signatures. Check that both report signatures cover the same approval by an authorized signer."
+  ms.date: 12/15/2026
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.topic: unit
+  ai-usage: ai-assisted
+title: "Evaluate hybrid signatures and trust"
+durationInMinutes: 25
+content: |
+  [!include[](includes/7-evaluate-hybrid-signature-trust.md)]

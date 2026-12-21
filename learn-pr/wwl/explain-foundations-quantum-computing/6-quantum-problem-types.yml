@@ -1,0 +1,15 @@
+### YamlMime:ModuleUnit
+uid: learn.quantum.explain-foundations-quantum-computing.quantum-problem-types
+title: Explore potential applications and current limitations
+metadata:
+  title: Explore potential applications and current limitations
+  description: Connect quantum simulation, factoring, and search to algorithm assumptions and distinguish experiments from fault-tolerant applications.
+  author: GraemeMalcolm
+  ms.author: gmalc
+  ms.date: 11/01/2026
+  ms.topic: unit
+  ai-usage: ai-assisted
+  zone_pivot_groups: video-or-text
+durationInMinutes: 5
+content: |
+  [!include[](includes/6-quantum-problem-types.md)]

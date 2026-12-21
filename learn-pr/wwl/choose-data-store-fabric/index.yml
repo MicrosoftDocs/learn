@@ -25,23 +25,23 @@ metadata:
   gs-solution.area: "Cloud & AI Platforms"
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl/choose-data-store-fabric/index.yml
   title: Choose Data Stores in Microsoft Fabric
-  description: "Evaluate lakehouse, warehouse, and eventhouse options in Microsoft Fabric to select the appropriate analytical data store for different business scenarios based on data format, query language, write patterns, and team skills."
-  ms.date: 02/23/2026
+  description: "Evaluate analytical workload requirements for a Microsoft Fabric data store, explain the tradeoffs, and avoid unnecessary copies or stores when teams can share existing data."
+  ms.date: 12/14/2026
   author: angierudduck
   ms.author: anrudduc
   ms.topic: module
   ms.service: fabric
   ai-usage: ai-assisted
 title: Choose data stores in Microsoft Fabric
-summary: Evaluate lakehouse, warehouse, and eventhouse options to select the appropriate analytical data store for business scenarios in Microsoft Fabric.
+summary: Evaluate analytical workload requirements for a Microsoft Fabric data store, explain the tradeoffs, and avoid unnecessary copies or stores when teams can share existing data.
 abstract: |
   By the end of this module, you're able to:
   - Describe analytical data store options in Microsoft Fabric.
   - Evaluate lakehouse, warehouse, and eventhouse capabilities.
   - Choose the appropriate data store for a business scenario.
 prerequisites: |
-  - Understanding of lakehouse, warehouse, and eventhouse concepts in Microsoft Fabric.
-  - Familiarity with data analytics and engineering terminology.
+  - Familiarity with Microsoft Fabric workspaces and OneLake.
+  - Experience reading tables, files, or analytical reports, and SQL queries.
 iconUrl: /training/achievements/generic-badge.svg
 levels:
 - intermediate

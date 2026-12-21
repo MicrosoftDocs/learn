@@ -84,16 +84,16 @@ Copilot in the cloud is evolving. Monitor new security risks and best practices 
 
 **Avoiding privilege escalation**
 
-- Copilot responds only to interactions from users with **write** access.
-- Actions workflows triggered by agent PRs require approval from a user with write access before they run.
+- Copilot makes changes only for users with **write** access. Without write access to a repository, your Copilot use in that repository is read-only.
+- By default, Actions workflows triggered by agent PRs require approval from a user with write access before they run. Administrators can allow workflows to run without approval.
 - Hidden characters (not rendered on GitHub.com) are filtered to reduce prompt-injection risks.
  
 
 **Constraining Copilot's permissions**
 
-- The agent only accesses the repository where it is scoped to; it cannot access other repositories.
-- Pushes are limited to branches with names beginning with copilot/ (not your default branch).
-- The agent does not have access to org/repo Actions secrets or variables at runtime. Only secrets/variables added to the copilot environment are passed to the agent.
+- On GitHub Actions, the agent only accesses the repository that you specify. A session in a cloud sandbox can work across multiple repositories in one organization. Additional context or tools can expand what the agent can access, so configure them carefully.
+- The agent can push only to a single branch. When you mention @copilot on an existing pull request, it pushes to that pull request's branch. In other cases, it creates a new `copilot/` branch and pushes only to that branch.
+- The agent doesn't have access to organization or repository Actions secrets or variables at runtime. It receives only the Agents secrets and variables that you create for it.
 
 **Preventing data exfiltration**
 

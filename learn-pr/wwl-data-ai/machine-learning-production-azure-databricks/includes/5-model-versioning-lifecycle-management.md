@@ -7,7 +7,7 @@ MLflow is an open-source platform that simplifies the management of the machine 
 - **Tracking**: Log parameters, metrics, and artifacts from your experiments. Review a detailed record of model performance, making it easier to compare different models and select the best one.
 - **Projects**: Package your code in a reusable and reproducible format. You can easily share projects with others, which help your team replicate your work.
 - **Models**: Use standard format for packaging machine learning models. A standard format makes it easy to deploy models across various platforms.
-- **Model registry**: Manage the lifecycle of your machine learning models in a centralized repository. Register, version, and track models, and manage model stages (such as staging, production).
+- **Model registry**: Register, version, and track models. Models in Unity Catalog use aliases to reference versions and tags to label them. Fixed stages such as `Staging` and `Production` belong to the legacy Workspace Model Registry.
 
 ## Use Unity Catalog for enhanced governance
 
@@ -27,6 +27,6 @@ Use the MLflow model registry to version your models. You can also implement **v
 
 Use the **collaborative** features of Azure Databricks and Unity Catalog to facilitate teamwork and ensure that all stakeholders have access to the latest models.
 
-It's important to use different **environments**, or **stages**. Develop your models in an experimentation or development environment, and only move thoroughly tested code and models to your production environment. Define clear criteria for transitioning models between environments, or stages.
+Keep development and production environments separate. Define clear criteria for promoting a model version to production after testing. A deployment job can automate validation and promotion; assigning an alias doesn't change the version configured on a serving endpoint.
 
 By following these practices and using the tools provided by Azure Databricks and MLflow, you can effectively manage the lifecycle of your machine learning models, ensuring they're robust, reproducible, and ready for production.

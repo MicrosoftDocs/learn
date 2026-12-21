@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="352" viewBox="0 0 960 352" role="img" aria-labelledby="recorded-traffic-title" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="21" fill="#20364d">
+  <title id="recorded-traffic-title">Diagram that shows why the observer can read S-104 only if both the X25519 and ML-KEM secrets are recovered from the recording.</title>
+  <rect width="960" height="352" fill="#ffffff"/>
+  <defs>
+    <!-- Modern Azure: identity\00321-icon-service-Security.svg -->
+    <linearGradient id="recorded-shield-blue" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0078d4"/><stop offset="0.064" stop-color="#0a7cd7"/>
+      <stop offset="0.338" stop-color="#2e8ce1"/><stop offset="0.594" stop-color="#4897e9"/>
+      <stop offset="0.822" stop-color="#589eed"/><stop offset="1" stop-color="#5ea0ef"/>
+    </linearGradient>
+    <path id="recorded-shield" d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#recorded-shield-blue)"/>
+    <!-- Modern Azure: general\10800-icon-service-File.svg -->
+    <linearGradient id="recorded-file-blue" x1="9" y1="18" x2="9" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0078d4"/><stop offset="0.817" stop-color="#5ea0ef"/>
+    </linearGradient>
+  </defs>
+  <rect x="18" y="16" width="924" height="52" fill="#34669f" stroke="#244e7d" stroke-width="1.5"/>
+  <text x="480" y="50" text-anchor="middle" fill="#ffffff" font-size="25" font-weight="700">Which secrets can the observer recover from the recording?</text>
+
+  <g fill="#e5f0fd" stroke="#4978ad" stroke-width="1.6">
+    <rect x="18" y="86" width="294" height="50"/>
+    <rect x="333" y="86" width="294" height="50"/>
+    <rect x="648" y="86" width="294" height="50"/>
+  </g>
+  <g text-anchor="middle" font-size="22" font-weight="700" fill="#1f497d">
+    <text x="165" y="119">Only the X25519 secret</text>
+    <text x="480" y="119">Only the ML-KEM secret</text>
+    <text x="795" y="119">Both secrets</text>
+  </g>
+  <path d="M165 137V159M480 137V159M795 137V159" fill="none" stroke="#354e69" stroke-width="2.5"/>
+  <path d="M165 172L158 156L165 159L172 156Z M480 172L473 156L480 159L487 156Z M795 172L788 156L795 159L802 156Z" fill="#354e69"/>
+
+  <g stroke-width="1.6">
+    <rect x="18" y="173" width="294" height="162" fill="#e7f4dc" stroke="#609349"/>
+    <rect x="333" y="173" width="294" height="162" fill="#fff1cb" stroke="#ab7927"/>
+    <rect x="648" y="173" width="294" height="162" fill="#fde9e0" stroke="#c56e4a"/>
+  </g>
+  <g aria-hidden="true">
+    <use xlink:href="#recorded-shield" transform="translate(138 181) scale(3)"/>
+    <use xlink:href="#recorded-shield" transform="translate(453 181) scale(3)"/>
+    <g transform="translate(771.6 184.6) scale(2.6)">
+      <path d="M10.023.134H2.362A.605.605,0,0,0,1.757.74V17.26a.605.605,0,0,0,.605.606H15.638a.605.605,0,0,0,.6-.606V6.327a.605.605,0,0,0-.6-.606H11.232a.605.605,0,0,1-.6-.605V.74A.6.6,0,0,0,10.023.134Z" fill="#fff"/>
+      <path d="M9.743.908V5.057a1.524,1.524,0,0,0,1.52,1.523h4.18V17.092H2.557V.908H9.743M10.036,0H2.264A.614.614,0,0,0,1.65.615v16.77A.614.614,0,0,0,2.264,18H15.736a.614.614,0,0,0,.614-.615V6.286a.614.614,0,0,0-.614-.614H11.263a.614.614,0,0,1-.613-.615V.615A.614.614,0,0,0,10.036,0Z" fill="url(#recorded-file-blue)"/>
+      <path d="M16.116,5.794,10.438.134V4.746a1.041,1.041,0,0,0,1.035,1.048Z" fill="#0078d4"/>
+      <rect x="4" y="8.196" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef"/>
+      <rect x="4" y="10.599" width="9.999" height="1.341" rx="0.603" fill="#5ea0ef"/>
+      <rect x="4" y="13.002" width="6.302" height="1.341" rx="0.603" fill="#5ea0ef"/>
+    </g>
+  </g>
+  <g text-anchor="middle">
+    <text x="165" y="258" font-size="24" font-weight="700" fill="#305c32">S-104 stays private</text>
+    <text x="165" y="290">ML-KEM still provides</text>
+    <text x="165" y="318">quantum resistance.</text>
+    <text x="480" y="258" font-size="24" font-weight="700" fill="#704608">S-104 stays private</text>
+    <text x="480" y="290">Only X25519's traditional</text>
+    <text x="480" y="318">protection remains.</text>
+    <text x="795" y="258" font-size="24" font-weight="700" fill="#903c26">S-104 is readable</text>
+    <text x="795" y="290">The observer can derive</text>
+    <text x="795" y="318">the traffic keys.</text>
+  </g>
+</svg>

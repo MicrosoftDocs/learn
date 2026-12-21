@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="306" viewBox="0 0 960 306" role="img" aria-labelledby="expansion-title" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="21" fill="#20364d">
+  <title id="expansion-title">Diagram that shows how two TLS labels derive different handshake traffic secrets for the app and the gateway.</title>
+  <rect width="960" height="306" fill="#ffffff"/>
+  <defs>
+    <!-- Modern Azure: general\10014-icon-service-Tag.svg -->
+    <linearGradient id="expansion-purple" x1="9" y1="0.31" x2="9" y2="17.69" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c69aeb"/><stop offset="0.09" stop-color="#bb90e4"/>
+      <stop offset="0.49" stop-color="#926bc9"/><stop offset="0.81" stop-color="#7854b8"/><stop offset="1" stop-color="#6f4bb2"/>
+    </linearGradient>
+    <g id="expansion-tag">
+      <path d="M17.66,2.86,15.27.49a.58.58,0,0,0-.43-.18L10.41.48A.52.52,0,0,0,10,.65L.34,10.27a.59.59,0,0,0,0,.83l6.44,6.41a.6.6,0,0,0,.84,0l9.69-9.63a.58.58,0,0,0,.17-.37l.35-4.19A.57.57,0,0,0,17.66,2.86ZM14.78,4.43a1.08,1.08,0,1,1,1.08-1.07A1.07,1.07,0,0,1,14.78,4.43Z" fill="url(#expansion-purple)"/>
+      <path d="M14.78,1.44a1.92,1.92,0,1,0,1.93,1.92A1.93,1.93,0,0,0,14.78,1.44Zm1.06,2.13A1.08,1.08,0,1,1,14.57,2.3,1.08,1.08,0,0,1,15.84,3.57Z" fill="#552f99"/>
+    </g>
+  </defs>
+  <rect x="190" y="16" width="580" height="52" fill="#34669f" stroke="#244e7d" stroke-width="1.5"/>
+  <text x="480" y="50" text-anchor="middle" font-size="25" font-weight="700" fill="#ffffff">Handshake secret + transcript hash</text>
+  <path d="M480 69V91M240 104V91H720V104" stroke="#354e69" stroke-width="2.5" fill="none"/>
+  <circle cx="480" cy="91" r="4" fill="#354e69"/>
+  <path d="M240 116L233 101L240 104L247 101Z M720 116L713 101L720 104L727 101Z" fill="#354e69"/>
+  <g stroke="#8665b2" stroke-width="1.5" fill="#f3effb">
+    <rect x="64" y="117" width="352" height="56"/>
+    <rect x="544" y="117" width="352" height="56"/>
+  </g>
+  <g aria-hidden="true">
+    <use xlink:href="#expansion-tag" transform="translate(85 127) scale(2)"/>
+    <use xlink:href="#expansion-tag" transform="translate(565 127) scale(2)"/>
+  </g>
+  <g fill="#50357e" font-size="21">
+    <text x="136" y="152">Label: <tspan font-family="Consolas, monospace" font-weight="700">c hs traffic</tspan></text>
+    <text x="616" y="152">Label: <tspan font-family="Consolas, monospace" font-weight="700">s hs traffic</tspan></text>
+  </g>
+  <path d="M240 174V199M720 174V199" stroke="#354e69" stroke-width="2.5"/>
+  <path d="M240 211L233 196L240 199L247 196Z M720 211L713 196L720 199L727 196Z" fill="#354e69"/>
+  <rect x="18" y="212" width="444" height="78" fill="#e5f0fd" stroke="#4978ad" stroke-width="1.6"/>
+  <rect x="498" y="212" width="444" height="78" fill="#e0f2f7" stroke="#36808f" stroke-width="1.6"/>
+  <g text-anchor="middle">
+    <text x="240" y="244" fill="#1f497d" font-size="23" font-weight="700">Client handshake traffic secret</text>
+    <text x="240" y="274">For messages from Lynette's app</text>
+    <text x="720" y="244" fill="#195d65" font-size="23" font-weight="700">Server handshake traffic secret</text>
+    <text x="720" y="274">For messages from the gateway</text>
+  </g>
+</svg>

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="604" viewBox="0 0 960 604" role="img" aria-labelledby="decision-title" font-family="Calibri, Segoe UI, Arial, sans-serif" font-size="21" fill="#20364d">
+  <title id="decision-title">A full TLS handshake establishes whether the app-to-gateway connection meets policy for S-104, not whether the gateway-to-intake connection does. Withhold S-104 if checks fail or evidence is missing.</title>
+  <rect width="960" height="604" fill="#ffffff"/>
+
+  <g fill="#e5f0fd" stroke="#4978ad" stroke-width="1.6">
+    <rect x="80" y="16" width="800" height="84"/>
+    <rect x="80" y="130" width="800" height="84"/>
+    <rect x="80" y="244" width="800" height="110"/>
+  </g>
+  <rect x="80" y="384" width="800" height="72" fill="#e0f2f7" stroke="#36808f" stroke-width="1.6"/>
+  <g fill="#354e69" aria-hidden="true">
+    <path d="M480 101V119 M480 215V233 M480 355V373 M480 457V493 M166 493V478H794V493" fill="none" stroke="#354e69" stroke-width="2.5"/>
+    <path d="M480 129l-6-13 6 3 6-3Z M480 243l-6-13 6 3 6-3Z M480 383l-6-13 6 3 6-3Z"/>
+    <circle cx="480" cy="478" r="4"/>
+    <path d="M166 503l-6-13 6 3 6-3Z M480 503l-6-13 6 3 6-3Z M794 503l-6-13 6 3 6-3Z"/>
+  </g>
+
+  <!-- Modern Azure: networking\10081-icon-service-Connections.svg -->
+  <g aria-hidden="true" transform="translate(105 31) scale(3)">
+    <defs>
+      <radialGradient id="decision-connection" cx="46.42" cy="43.21" r="9" gradientTransform="translate(-34.84 -31.81) scale(0.94 0.94)" gradientUnits="userSpaceOnUse">
+        <stop offset="0.18" stop-color="#5ea0ef"/><stop offset="0.56" stop-color="#5c9fee"/>
+        <stop offset="0.69" stop-color="#559ced"/><stop offset="0.78" stop-color="#4a97e9"/>
+        <stop offset="0.86" stop-color="#3990e4"/><stop offset="0.93" stop-color="#2387de"/>
+        <stop offset="0.99" stop-color="#087bd6"/><stop offset="1" stop-color="#0078d4"/>
+      </radialGradient>
+      <clipPath id="decision-left">
+        <path d="M10.58,8.34,13,10.92a.22.22,0,0,1,0,.3l-.47.49a.2.2,0,0,1-.3,0h0L9,8.34A.22.22,0,0,1,9,8l3.15-3.32a.2.2,0,0,1,.3,0h0l.47.49a.23.23,0,0,1,0,.31L10.58,8A.22.22,0,0,0,10.58,8.34Z" fill="none"/>
+      </clipPath>
+      <clipPath id="decision-right">
+        <path d="M7.11,9.91,4.68,12.48a.23.23,0,0,0,0,.31l.47.49a.2.2,0,0,0,.3,0h0l3.2-3.37a.22.22,0,0,0,0-.3L5.5,6.29a.2.2,0,0,0-.3,0h0l-.47.49a.22.22,0,0,0,0,.3L7.11,9.61A.2.2,0,0,1,7.11,9.91Z" fill="none"/>
+      </clipPath>
+    </defs>
+    <circle cx="9" cy="9" r="8.5" fill="url(#decision-connection)"/>
+    <circle cx="9" cy="9" r="7.4" fill="#fff"/>
+    <g clip-path="url(#decision-left)">
+      <polygon points="10.43 8.19 13.16 11.07 12.39 11.87 8.89 8.19 12.34 4.56 13.11 5.36 10.43 8.19" fill="#5e9624"/>
+      <polygon points="13.16 11.07 10.43 8.19 9.67 8.99 12.39 11.87 13.16 11.07" fill="#86d633"/>
+    </g>
+    <g clip-path="url(#decision-right)">
+      <polygon points="7.26 9.76 4.54 12.64 5.3 13.44 8.8 9.76 5.35 6.13 4.58 6.93 7.26 9.76" fill="#5e9624"/>
+      <polygon points="4.54 12.64 7.26 9.76 8.02 10.56 5.3 13.44 4.54 12.64" fill="#86d633"/>
+    </g>
+  </g>
+  <text x="184" y="51" font-size="24" font-weight="700" fill="#1f497d">1. Identify the connection and intended service name</text>
+  <text x="184" y="81">Use the offer and result from the same attempt.</text>
+
+  <!-- Modern Azure: menu\00787-icon-service-Keys.svg -->
+  <g aria-hidden="true" transform="translate(105 145) scale(3)">
+    <defs>
+      <linearGradient id="decision-cloud" x1="9" y1="8.112" x2="9" y2="19.5" gradientTransform="matrix(1, 0, 0, -1, 0, 20)" gradientUnits="userSpaceOnUse">
+        <stop offset="0.251" stop-color="#32bedd"/><stop offset="0.83" stop-color="#50e6ff"/>
+      </linearGradient>
+      <linearGradient id="decision-keys" x1="-120.971" y1="1279.27" x2="-120.971" y2="1293.115" gradientTransform="matrix(0.707, 0.707, 0.707, -0.707, -815.395, 1004.27)" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0078d4"/><stop offset="0.142" stop-color="#077bd6"/>
+        <stop offset="0.345" stop-color="#1a83db"/><stop offset="0.584" stop-color="#3990e4"/>
+        <stop offset="0.82" stop-color="#5ea0ef"/>
+      </linearGradient>
+    </defs>
+    <path d="M17.026,8.314A3.612,3.612,0,0,0,13.9,4.845,4.548,4.548,0,0,0,9.214.5,4.665,4.665,0,0,0,4.755,3.543,4.3,4.3,0,0,0,.974,7.681a4.37,4.37,0,0,0,4.521,4.2h7.714a.715.715,0,0,0,.2,0A3.647,3.647,0,0,0,17.026,8.314Z" fill="url(#decision-cloud)"/>
+    <path d="M12.3,10.954a1.6,1.6,0,0,0,1.6-1.6h0V5.478A1.57,1.57,0,0,0,12.335,3.9H8.429A1.6,1.6,0,0,0,6.842,5.5v3.22A.464.464,0,0,1,6.708,9L3.7,12.042a.537.537,0,0,0-.161.384v1.462a.357.357,0,0,0,.348.366H6.173a.205.205,0,0,0,.205-.205V13.46a.232.232,0,0,1,.232-.232h.606a.205.205,0,0,0,.206-.205V12.39a.222.222,0,0,1,.222-.223h.607a.205.205,0,0,0,.214-.2v-.847l.152-.161Zm.339-5.8a.911.911,0,1,1-.024-.023Z" fill="url(#decision-keys)"/>
+    <path d="M15.171,14.2a1.587,1.587,0,0,0,1.588-1.587h0V8.733a1.588,1.588,0,0,0-1.588-1.587H11.3a1.6,1.6,0,0,0-1.6,1.6v3.229a.424.424,0,0,1-.134.312L6.565,15.288a.543.543,0,0,0-.151.384v1.471a.356.356,0,0,0,.356.357H9.045a.205.205,0,0,0,.205-.2v-.607a.223.223,0,0,1,.223-.223h.606a.2.2,0,0,0,.205-.2v-.615a.223.223,0,0,1,.223-.223h.607a.205.205,0,0,0,.205-.205v-.865l.16-.152Zm.33-5.788a.9.9,0,1,1-1.275,0A.9.9,0,0,1,15.5,8.412Z" fill="#50e6ff"/>
+    <path d="M7.083,15.734h0a.2.2,0,0,0,.205.187.2.2,0,0,0,.134-.062l2.47-2.4a.22.22,0,0,0,.062-.187h0a.2.2,0,0,0-.33-.089l-2.479,2.4A.248.248,0,0,0,7.083,15.734Z" fill="#fff"/>
+    <rect x="13.048" y="8.334" width="0.535" height="4.521" rx="0.241" transform="translate(-3.591 12.519) rotate(-45)" fill="#fff"/>
+    <rect x="12.436" y="8.948" width="0.535" height="4.521" rx="0.241" transform="translate(-4.205 12.265) rotate(-45)" fill="#fff"/>
+  </g>
+  <text x="184" y="165" font-size="24" font-weight="700" fill="#1f497d">2. Check the selected group</text>
+  <text x="184" y="195">Does the final ServerHello specify an approved hybrid group?</text>
+
+  <!-- Modern Azure: app services\00049-icon-service-App-Service-Certificates.svg -->
+  <g aria-hidden="true" transform="translate(105 272) scale(3)">
+    <defs>
+      <linearGradient id="decision-certificate" x1="9" y1="13.51" x2="9" y2="0.76" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#f78d1e"/><stop offset="0.44" stop-color="#f8911e"/>
+        <stop offset="0.85" stop-color="#f99c1d"/><stop offset="1" stop-color="#faa21d"/>
+      </linearGradient>
+    </defs>
+    <rect y="0.76" width="18" height="12.75" rx="0.6" fill="url(#decision-certificate)"/>
+    <rect x="1.05" y="1.88" width="15.9" height="10.5" rx="0.3" fill="#fff"/>
+    <path d="M14.94,9.34a.29.29,0,0,1-.28.29H8.16a.29.29,0,0,1,0-.58h6.5a.28.28,0,0,1,.28.29" fill="#d15900"/>
+    <path d="M14.94,7.54a.29.29,0,0,1-.28.29H8.16a.29.29,0,0,1,0-.58h6.5a.28.28,0,0,1,.28.29" fill="#d15900"/>
+    <path d="M14.94,4.93a.28.28,0,0,1-.28.29H3.77a.29.29,0,1,1,0-.58H14.66a.28.28,0,0,1,.28.29" fill="#d15900"/>
+    <path d="M5.13,12.69a2.52,2.52,0,0,1-3.37,0l-.21,4.19a.33.33,0,0,0,.57.25l1.3-1.32,1.31,1.33a.33.33,0,0,0,.57-.24Z" fill="#b31b1b"/>
+    <ellipse cx="3.48" cy="10.54" rx="3.01" ry="3.02" fill="#e62323"/>
+    <ellipse cx="3.48" cy="10.54" rx="2.29" ry="2.29" fill="#ffb34d"/>
+  </g>
+  <text x="184" y="277" font-size="24" font-weight="700" fill="#1f497d">3. Verify the gateway and handshake</text>
+  <text x="184" y="307">Did the client trust the certificate chain, match the service name,</text>
+  <text x="184" y="335">verify the signature, and complete the handshake?</text>
+
+  <!-- Modern Azure: identity\00321-icon-service-Security.svg -->
+  <g aria-hidden="true" transform="translate(105 393) scale(3)">
+    <defs>
+      <linearGradient id="decision-shield" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0078d4"/><stop offset="0.064" stop-color="#0a7cd7"/>
+        <stop offset="0.338" stop-color="#2e8ce1"/><stop offset="0.594" stop-color="#4897e9"/>
+        <stop offset="0.822" stop-color="#589eed"/><stop offset="1" stop-color="#5ea0ef"/>
+      </linearGradient>
+    </defs>
+    <path d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#decision-shield)"/>
+  </g>
+  <text x="184" y="428" font-size="24" font-weight="700" fill="#195d65">4. Does the first hop meet Contoso's policy for S-104?</text>
+
+  <g text-anchor="middle" stroke-width="1.6">
+    <rect x="18" y="504" width="296" height="84" fill="#e7f4dc" stroke="#609349"/>
+    <text x="166" y="538">Yes: policy met</text>
+    <text x="166" y="570" font-size="24" font-weight="700" fill="#305c32">First hop passes</text>
+    <rect x="332" y="504" width="296" height="84" fill="#fde9e0" stroke="#c56e4a"/>
+    <text x="480" y="538">No: a check fails</text>
+    <text x="480" y="570" font-size="24" font-weight="700" fill="#903c26">Withhold S-104</text>
+    <rect x="646" y="504" width="296" height="84" fill="#fff1cb" stroke="#ab7927"/>
+    <text x="794" y="538">Unknown: missing evidence</text>
+    <text x="794" y="570" font-size="24" font-weight="700" fill="#704608">Withhold S-104</text>
+  </g>
+</svg>

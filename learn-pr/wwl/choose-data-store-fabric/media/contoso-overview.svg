@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="Segoe UI, sans-serif" font-size="13">
-  <title>Contoso Corporation — Four Analytical Workloads</title>
-  <desc>Diagram showing Contoso's four analytical workloads: data engineering, business intelligence, real-time monitoring, and machine learning.</desc>
+  <title>Retail Organization: Four Analytical Workloads</title>
+  <desc>Diagram showing a retail organization's four analytical workloads: data engineering, business intelligence, real-time monitoring, and machine learning.</desc>
 
   <!-- Background -->
   <rect width="800" height="400" fill="#FAFAFA" rx="4"/>
 
   <!-- Center node -->
   <rect x="230" y="160" width="340" height="64" rx="12" fill="#0078D4"/>
-  <text x="400" y="185" text-anchor="middle" fill="#FFF" font-size="15" font-weight="600">Contoso Corporation</text>
+  <text x="400" y="185" text-anchor="middle" fill="#FFF" font-size="15" font-weight="600">Retail Organization</text>
   <text x="400" y="205" text-anchor="middle" fill="#DCEEFB" font-size="12">500 Retail Stores</text>
 
   <!-- Connector lines (thin gray, no arrowheads) -->

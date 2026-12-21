@@ -3,8 +3,8 @@ The Azure Pipelines Visual Designer (also called "Classic Pipelines") provides a
 ## How Visual Designer works
 
 1. **Connect your repository**: Link Azure Pipelines to your Git repository
-2. **Design your pipeline**: Use drag-and-drop interface to add tasks
-3. **Trigger builds**: Code pushes automatically start your pipeline
+2. **Design your pipeline**: Select **+** on the agent job, choose a task from the catalog, and select **Add**. Drag existing tasks to reorder them
+3. **Configure CI triggers**: On the **Triggers** tab, select **Enable continuous integration** and configure branch and path filters. Matching pushes then trigger the pipeline
 4. **Create artifacts**: Build process generates deployable artifacts
 5. **Deploy**: Release pipeline delivers artifacts to target environments
 
@@ -16,7 +16,7 @@ The Azure Pipelines Visual Designer (also called "Classic Pipelines") provides a
 
 - Visual pipeline representation makes workflows clear
 - No need to learn YAML syntax initially
-- Drag-and-drop interface for adding tasks
+- Task catalog for adding tasks and graphical controls for configuring them
 
 **Integrated experience**:
 

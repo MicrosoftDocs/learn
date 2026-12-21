@@ -32,7 +32,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-azure/run-governed-ai-workloads-microsoft-foundry/index.yml
   title: "Run Governed AI Workloads with Microsoft Foundry"
   description: "Implement enterprise AI governance with Microsoft Foundry by understanding the governance framework, configuring policy‑driven controls, enforcing quotas and safeguards, and applying hands‑on exercises to balance compliance, security, cost management, and innovation."
-  ms.date: 02/02/2026
+  ms.date: 12/18/2026
   author: wwlpublish
   ms.author: robbarefoot
   ms.topic: module

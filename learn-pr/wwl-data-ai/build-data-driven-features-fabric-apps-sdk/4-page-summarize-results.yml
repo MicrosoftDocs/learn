@@ -2,9 +2,10 @@
 uid: learn.wwl.build-data-driven-features-fabric-apps-sdk.page-and-summarize-results
 title: Page and summarize query results
 metadata:
+  zone_pivot_groups: video-or-text
   title: Page and summarize query results
   description: "Use cursor pagination to avoid silent truncation and use aggregation with grouping to summarize data on the server."
-  ms.date: 11/20/2026
+  ms.date: 12/14/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit

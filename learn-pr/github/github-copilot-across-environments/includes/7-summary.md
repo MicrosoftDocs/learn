@@ -4,15 +4,15 @@ With the completion of this module, you now have the knowledge to:
 - Learn how to utilize GitHub Copilot's auto-suggestions and multiple suggestions pane for efficient code completion.
 - Understand how GitHub Copilot adapts to different coding styles and incorporates coding comments for improved suggestions.
 - Effectively use GitHub Copilot Chat for complex code generation, debugging assistance, and code explanations.
-- Improve Copilot Chat responses using scope referencing, slash commands, and Copilot agents.
+- Improve Copilot Chat responses using scope referencing and slash commands.
 - Interact with GitHub Copilot through the command line interface, including getting command explanations and suggestions.
-- Configure GitHub Copilot CLI settings, including alias setup and data handling preferences.
+- Use GitHub Copilot CLI in interactive and non-interactive modes, and choose a sandbox option when appropriate.
 
 
 ## References
 - [GitHub Copilot documentation](https://docs.github.com/copilot)
-- [GitHub Copilot Chat documentation](https://docs.github.com/en/copilot/responsible-use-of-github-copilot-features/responsible-use-of-github-copilot-chat-in-your-ide)
-- [GitHub CLI documentation](https://docs.github.com/en/github-cli)
+- [Application card: GitHub Copilot Chat](https://docs.github.com/en/copilot/responsible-use/chat)
+- [GitHub Copilot CLI documentation](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli)
 
 
 ## Provide feedback

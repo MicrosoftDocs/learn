@@ -1,13 +1,14 @@
 ### YamlMime:ModuleUnit
 uid: learn.wwl.work-delta-lake-tables-fabric.optimize-delta-tables
-title: Optimize delta tables
+title: Optimize Delta tables
 metadata:
-  title: Optimize delta tables
+  title: Optimize Delta tables
   description: "Optimize Delta tables"
-  ms.date: 05/23/2025
-  author: theresa-i
-  ms.author: lumac
+  ms.date: 12/10/2026
+  ai-usage: ai-assisted
+  author: AngieRudduck
+  ms.author: anrudduc
   ms.topic: unit
-durationInMinutes: 5
+durationInMinutes: 8
 content: |
   [!include[](includes/3b-optimize-delta-tables.md)]

@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.devrel.certificate-services-post-quantum-templates.script-certificate-enrollment
+title: Enroll by using an INF and certreq
+metadata:
+  title: Enroll by Using an INF and Certreq
+  description: Use an INF file and certreq to request a user or machine certificate, retrieve it after approval if needed, and associate it with the original private key.
+  author: Orin-Thomas
+  ms.author: orthomas
+  ms.date: 12/10/2026
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/5-script-certificate-enrollment.md)]

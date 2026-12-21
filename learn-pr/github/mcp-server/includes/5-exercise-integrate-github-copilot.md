@@ -7,7 +7,7 @@ In this exercise, you'll:
 
 ## Getting started
 
-When you select the Start the exercise on GitHub button below, you'll be navigated to a public GitHub template repository that prompts you to complete a series of small challenges.
+This exercise takes less than one hour to complete. When you select the Start the exercise on GitHub button below, you'll be navigated to a public GitHub template repository that prompts you to complete a series of small challenges.
 
 When you've finished the exercise in GitHub, return here for:
 

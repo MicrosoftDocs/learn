@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="464" viewBox="0 0 960 464" role="img" aria-labelledby="hybrid-classification-title" font-family="Calibri, Segoe UI, Arial, sans-serif" fill="#20364d" font-size="21">
+  <title id="hybrid-classification-title">Diagram that shows which designs combine traditional and post-quantum algorithms for one task and why HPKE alone is inconclusive.</title>
+  <rect width="960" height="464" fill="#ffffff"/>
+  <rect x="16" y="16" width="928" height="56" fill="#34669f" stroke="#244e7d" stroke-width="1.6"/>
+  <text x="480" y="52" text-anchor="middle" fill="#ffffff" font-size="23" font-weight="700">Do traditional and post-quantum algorithms contribute to the same operation?</text>
+  <g fill="#354e69">
+    <path d="M480 73V106M190 106V90H770V106" fill="none" stroke="#354e69" stroke-width="2.5"/>
+    <circle cx="480" cy="90" r="4"/>
+    <path d="M190 118L183 103L190 106L197 103Z M480 118L473 103L480 106L487 103Z M770 118L763 103L770 106L777 103Z"/>
+  </g>
+  <g stroke-width="1.6">
+    <rect x="16" y="119" width="348" height="49" fill="#e7f4dc" stroke="#609349"/>
+    <rect x="382" y="119" width="196" height="49" fill="#fff1cb" stroke="#ab7927"/>
+    <rect x="596" y="119" width="348" height="49" fill="#e5f0fd" stroke="#4978ad"/>
+  </g>
+  <g font-size="23" font-weight="700" text-anchor="middle">
+    <text x="190" y="151" fill="#305c32">Yes: PQ/T hybrid</text>
+    <text x="480" y="151" fill="#794b08">Unknown</text>
+    <text x="770" y="151" fill="#1f497d">No: not PQ/T hybrid</text>
+  </g>
+
+  <g stroke="#36808f" stroke-width="1.5" fill="#f1fafa">
+    <rect x="16" y="182" width="348" height="126"/>
+    <rect x="16" y="322" width="348" height="126"/>
+  </g>
+  <!-- Modern Azure: identity\00321-icon-service-Security.svg -->
+  <g class="symbol" aria-hidden="true" transform="translate(29 218) scale(3)">
+    <defs>
+      <linearGradient id="classification-shield" x1="9" y1="16.795" x2="9" y2="1.205" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0078d4"/><stop offset="0.064" stop-color="#0a7cd7"/>
+        <stop offset="0.338" stop-color="#2e8ce1"/><stop offset="0.594" stop-color="#4897e9"/>
+        <stop offset="0.822" stop-color="#589eed"/><stop offset="1" stop-color="#5ea0ef"/>
+      </linearGradient>
+    </defs>
+    <path d="M15.5,8.485c0,4.191-5.16,7.566-6.282,8.25a.412.412,0,0,1-.428,0C7.664,16.051,2.5,12.676,2.5,8.485V3.441a.4.4,0,0,1,.4-.4C6.916,2.935,5.992,1.205,9,1.205s2.084,1.73,6.1,1.837a.4.4,0,0,1,.4.4Z" fill="url(#classification-shield)"/>
+  </g>
+  <text x="94" y="220" fill="#195d65" font-size="23" font-weight="700">Key establishment</text>
+  <text x="94" y="253">X25519 and ML-KEM</text>
+  <text x="94" y="281">produce one secret.</text>
+  <!-- Modern Azure: web\00049-icon-service-App-Service-Certificates.svg -->
+  <g class="symbol" aria-hidden="true" transform="translate(31.25 360.25) scale(2.75)">
+    <defs>
+      <linearGradient id="classification-cert" x1="9" y1="13.51" x2="9" y2="0.76" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#f78d1e"/><stop offset="0.44" stop-color="#f8911e"/>
+        <stop offset="0.85" stop-color="#f99c1d"/><stop offset="1" stop-color="#faa21d"/>
+      </linearGradient>
+    </defs>
+    <rect y="0.76" width="18" height="12.75" rx="0.6" fill="url(#classification-cert)"/>
+    <rect x="1.05" y="1.88" width="15.9" height="10.5" rx="0.3" fill="#fff"/>
+    <path d="M14.94,9.34a.29.29,0,0,1-.28.29H8.16a.29.29,0,0,1,0-.58h6.5a.28.28,0,0,1,.28.29 M14.94,7.54a.29.29,0,0,1-.28.29H8.16a.29.29,0,0,1,0-.58h6.5a.28.28,0,0,1,.28.29 M14.94,4.93a.28.28,0,0,1-.28.29H3.77a.29.29,0,1,1,0-.58H14.66a.28.28,0,0,1,.28.29" fill="#d15900"/>
+    <path d="M5.13,12.69a2.52,2.52,0,0,1-3.37,0l-.21,4.19a.33.33,0,0,0,.57.25l1.3-1.32,1.31,1.33a.33.33,0,0,0,.57-.24Z" fill="#b31b1b"/>
+    <ellipse cx="3.48" cy="10.54" rx="3.01" ry="3.02" fill="#e62323"/>
+    <ellipse cx="3.48" cy="10.54" rx="2.29" ry="2.29" fill="#ffb34d"/>
+  </g>
+  <text x="94" y="360" fill="#195d65" font-size="23" font-weight="700">Data authentication</text>
+  <text x="94" y="393">S-104 requires RSA-PSS</text>
+  <text x="94" y="421">and ML-DSA signatures.</text>
+
+  <rect x="382" y="182" width="196" height="266" fill="#fffbef" stroke="#c49947" stroke-width="1.5"/>
+  <!-- Modern Azure: general\10834-icon-service-Search.svg -->
+  <g class="symbol" aria-hidden="true" transform="translate(448.5 211) scale(3.5)">
+    <defs>
+      <radialGradient id="classification-search" cx="10.629" cy="7.175" r="6.675" gradientUnits="userSpaceOnUse">
+        <stop offset="0.225" stop-color="#32d4f5"/><stop offset="0.59" stop-color="#32d2f2"/>
+        <stop offset="0.825" stop-color="#32caea"/><stop offset="1" stop-color="#32bedd"/>
+      </radialGradient>
+    </defs>
+    <rect x="-0.375" y="12.598" width="9.73" height="2.216" rx="1.036" transform="translate(-8.376 7.19) rotate(-45)" fill="#198ab3"/>
+    <circle cx="10.629" cy="7.175" r="6.675" fill="url(#classification-search)"/>
+    <circle cx="10.615" cy="7.056" r="5.243" fill="#fff"/>
+    <path d="M5.535,8.353S6.97,1.171,13.676,2.8a5.14,5.14,0,0,0-6.186.047A5.121,5.121,0,0,0,5.535,8.353Z" fill="#c3f1ff"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="480" y="307" font-size="23" font-weight="700" fill="#794b08">HPKE alone</text>
+    <text x="480" y="346">Check the key</text>
+    <text x="480" y="374">encapsulation</text>
+    <text x="480" y="402">mechanism.</text>
+  </g>
+
+  <g fill="#f4f8fd" stroke="#779ac2" stroke-width="1.5">
+    <rect x="596" y="182" width="348" height="88"/>
+    <rect x="596" y="282" width="348" height="66"/>
+    <rect x="596" y="360" width="348" height="88"/>
+  </g>
+  <g text-anchor="middle" font-size="20">
+    <text x="770" y="207" font-weight="700" fill="#1f497d">Conventional hybrid encryption</text>
+    <text x="770" y="234">RSA protects the key.</text>
+    <text x="770" y="258">AES encrypts S-104.</text>
+    <text x="770" y="308" font-size="22" font-weight="700" fill="#1f497d">Algorithm negotiation</text>
+    <text x="770" y="335">Choose X25519 or ML-KEM.</text>
+    <text x="770" y="386" font-size="22" font-weight="700" fill="#1f497d">Mixed use</text>
+    <text x="770" y="412">ML-KEM establishes a secret.</text>
+    <text x="770" y="436">RSA authenticates the gateway.</text>
+  </g>
+</svg>

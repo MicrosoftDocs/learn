@@ -7,9 +7,9 @@ SQL Server 2025 enhances analytics capabilities for reporting, analysis, and dat
 
 Database mirroring is like having a real-time copy of your database running on a separate server. Think of it as creating an exact mirror image that stays synchronized with your main database. In SQL Server 2025's context, this mirroring specifically focuses on creating copies for analytical purposes in Microsoft Fabric, rather than just for backup and failover.
 
-The following diagram illustrates SQL Server 2025's modern mirroring architecture. On the left, you see the source SQL Server database where your operational data resides. The change feed technology (shown in the middle) captures changes for Fabric mirroring in SQL Server 2025. Mirroring from SQL Server 2016 through 2022 uses [Change Data Capture](/sql/relational-databases/track-changes/about-change-data-capture-sql-server) instead; CDC remains a separate SQL Server feature. Changes are streamed directly to Microsoft Fabric's OneLake storage. Resource Governor, represented by the gears icon, helps manage resource usage. Blue arrows indicate the data flow while maintaining near real-time synchronization.
+The following diagram shows SQL Server and Azure SQL sources replicating data to Microsoft Fabric's OneLake storage for read-only analytics. SQL Server 2025 uses change feed technology for Fabric mirroring. Mirroring from SQL Server 2016 through 2022 uses [Change Data Capture](/sql/relational-databases/track-changes/about-change-data-capture-sql-server) instead. CDC remains a separate SQL Server feature.
 
-:::image type="content" source="../media/sql-2005-mirroring.png" alt-text="Diagram showing SQL Server 2025's mirroring architecture with data flow from SQL Server through Change Feed to Microsoft Fabric's OneLake." :::
+:::image type="content" source="../media/sql-2005-mirroring.png" alt-text="Diagram showing SQL Server and Azure SQL sources replicating data to OneLake for read-only analytics in Microsoft Fabric." :::
 
 Microsoft Fabric mirroring enables:
 

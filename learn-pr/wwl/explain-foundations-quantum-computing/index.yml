@@ -1,0 +1,44 @@
+### YamlMime:Module
+uid: learn.quantum.explain-foundations-quantum-computing
+metadata:
+  title: Explain the basics of quantum computing
+  description: Learn why researchers are exploring quantum computing and how quantum computers process information. Start from real physics experiments, see how those effects are used in physical hardware, and explore how quantum programs describe operations. Along the way, compare classical bits with qubits and explore superposition, interference, entanglement, possible applications, and the limitations of current hardware.
+  author: GraemeMalcolm
+  ms.author: gmalc
+  ms.date: 11/01/2026
+  ms.topic: module
+  ms.service: azure-quantum
+  ms.subservice: core
+  ai-usage: ai-assisted
+title: Explain the basics of quantum computing
+summary: Learn why researchers are exploring quantum computing and how quantum computers process information. Start from physics experiments, see how those effects are used in physical hardware, and explore how quantum programs describe operations. Along the way, compare classical bits with qubits and explore superposition, interference, entanglement, possible applications, and the limitations of current hardware.
+abstract: |
+  By the end of this module, you'll be able to:
+  - Explain why simulating quantum systems is an important motivation for quantum computing.
+  - Describe experiments that reveal quantized, probabilistic quantum behavior.
+  - Compare classical bits and qubits as information and as physical systems.
+  - Describe how quantum gates and measurement can affect qubits, and how gates can be implemented physically.
+  - Use simple examples to explain superposition, interference, and entanglement.
+  - Describe how a quantum program is translated into operations supported by hardware and how measurements produce classical results.
+  - Describe possible quantum applications and the limitations of current quantum computers.
+prerequisites: No prior knowledge of quantum physics or quantum computing is required. Familiarity with basic arithmetic, including squaring a number, is helpful.
+iconUrl: /training/achievements/generic-badge.svg
+levels:
+  - beginner
+roles:
+  - developer
+products:
+  - qdk
+  - azure-quantum
+units:
+  - learn.quantum.explain-foundations-quantum-computing.introduction
+  - learn.quantum.explain-foundations-quantum-computing.why-quantum-computing
+  - learn.quantum.explain-foundations-quantum-computing.bits-and-qubits
+  - learn.quantum.explain-foundations-quantum-computing.superposition-and-interference
+  - learn.quantum.explain-foundations-quantum-computing.entanglement-and-correlations
+  - learn.quantum.explain-foundations-quantum-computing.connect-physics-software
+  - learn.quantum.explain-foundations-quantum-computing.quantum-problem-types
+  - learn.quantum.explain-foundations-quantum-computing.knowledge-check
+  - learn.quantum.explain-foundations-quantum-computing.summary
+badge:
+  uid: learn.quantum.explain-foundations-quantum-computing.badge
