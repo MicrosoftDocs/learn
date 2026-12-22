@@ -1,0 +1,44 @@
+### YamlMime:Module
+uid: learn.dpu.narrator-visual-content
+title: Understand visual content with AI-powered Narrator on a Copilot+ PC
+metadata:
+  title: Understand Visual Content With AI-Powered Narrator On A Copilot+ PC
+  description: 'Learn how to use AI-powered Narrator capabilities to understand visual information, decide when to explore it further with Copilot, and capture useful information for another task.'
+  ms.date: 12/21/2026
+  author: sheridan-connor
+  ms.author: v-csheridan
+  ms.topic: module
+  ms.service: windows-11
+summary: >2+
+  Learn how to use AI-powered Narrator capabilities on a Copilot+ PC to understand visual content such as images, charts, and graphs. Explore how on-device rich image descriptions can provide an initial understanding of visual information, when to use Copilot for deeper exploration, and how to capture useful information and verify important details before using them. 
+abstract: |2+
+  After completing this module, you'll be able to:
+  - Explain how on-device AI enhances rich image descriptions in Narrator on Copilot+ PCs.
+  - Use Narrator to navigate to and understand visual content with rich image descriptions.
+  - Determine when to use a rich image description or Copilot to explore visual information.
+  - Capture useful information from an AI-generated description and verify important details before using them.
+
+prerequisites: |
+  - None
+iconUrl: /training/achievements/narrator-visual-content.svg
+ratingEnabled: false
+levels:
+  - beginner
+roles:
+  - administrator
+  - business-leader
+  - business-owner
+  - business-user
+  - technology-manager
+products: 
+  - windows-11
+units:
+  - learn.dpu.narrator-visual-content.introduction
+  - learn.dpu.narrator-visual-content.understand-visual-content
+  - learn.dpu.narrator-visual-content.exercise-identify-information
+  - learn.dpu.narrator-visual-content.explore-visual-information
+  - learn.dpu.narrator-visual-content.exercise-actionable-information
+  - learn.dpu.narrator-visual-content.knowledge-check
+  - learn.dpu.narrator-visual-content.summary
+badge:
+  uid: learn.dpu.narrator-visual-content.badge

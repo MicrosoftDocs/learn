@@ -1,0 +1,84 @@
+### YamlMime:ModuleUnit
+uid: learn.dpu.narrator-visual-content.knowledge-check
+title: Module assessment
+metadata:
+  title: Module Assessment
+  description: This content is part of the "Understand visual content with AI-powered Narrator on a Copilot+ PC" module.
+  ms.date: 12/21/2026
+  author: sheridan-connor
+  ms.author: v-csheridan
+  ms.topic: unit
+durationInMinutes: 5
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: "You're reviewing a chart on a Copilot+ PC and want to quickly understand what it contains. What should you do first?"
+    choices:
+        - content: "Ask Copilot to analyze the entire screen"
+          isCorrect: false
+          explanation: "Incorrect. The module recommends starting with the on-device rich image description and using Copilot when deeper exploration is needed."
+        - content: "Focus the chart and generate a rich image description"
+          isCorrect: true
+          explanation: "Correct. A rich image description can use on-device AI to provide an initial understanding of the visual."
+        - content: "Copy the chart into another app"
+          isCorrect: false
+          explanation: "Incorrect. Moving the chart to another app isn't required to generate a rich image description."
+        - content: "Manually record every label and value"
+          isCorrect: false
+          explanation: "Incorrect. Narrator can first provide a rich description of visual elements such as text, numbers, charts, and graphs."
+  - content: "A rich image description has given you a general understanding of a visual, but you now want to compare two specific series in a chart. What is the best next step?"
+    choices:
+        - content: "Generate the same rich image description repeatedly"
+          isCorrect: false
+          explanation: "Incorrect. Once the description provides an initial understanding, a specific unanswered question can be explored with Copilot."
+        - content: "Analyze every element on the screen"
+          isCorrect: false
+          explanation: "Incorrect. The module recommends choosing the narrowest scope that fits your information need."
+        - content: "Ask Copilot a targeted question about the two series"
+          isCorrect: true
+          explanation: "Correct. Copilot can support targeted exploration when the rich image description leads to a more specific question."
+        - content: "Treat the initial description as the final analysis"
+          isCorrect: false
+          explanation: "Incorrect. A rich image description is a starting point and isn't necessarily sufficient when you have a more specific question."
+  - content: "You're using Scan mode in Narrator and need to move to the next graphic in the content. Which key should you press?"
+    choices:
+        - content: "G"
+          isCorrect: true
+          explanation: "Correct. In Scan mode, pressing G moves Narrator to the next graphic."
+        - content: "Shift+G"
+          isCorrect: false
+          explanation: "Incorrect. Shift+G moves Narrator to the previous graphic."
+        - content: "Space Bar"
+          isCorrect: false
+          explanation: "Incorrect. The module identifies Narrator key plus Space Bar as the command for manually opening Scan mode, not moving to the next graphic."
+        - content: "Enter"
+          isCorrect: false
+          explanation: "Incorrect. The module doesn't identify Enter as the command for moving to the next graphic in Scan mode."
+  - content: "An AI-generated description provides an exact financial figure that you want to include in an important report. What should you do before using it?"
+    choices:
+        - content: "Use the figure directly because the AI model ran on the device"
+          isCorrect: false
+          explanation: "Incorrect. AI-generated descriptions can contain inaccuracies even when generated using on-device AI."
+        - content: "Ask Copilot to rewrite the figure"
+          isCorrect: false
+          explanation: "Incorrect. Another AI-generated response doesn't replace verification against authoritative data."
+        - content: "Copy the figure to your notes without further review"
+          isCorrect: false
+          explanation: "Incorrect. Exact information that affects a consequential task should be verified before you rely on it."
+        - content: "Verify the figure against the original or authoritative source"
+          isCorrect: true
+          explanation: "Correct. The module recommends verifying exact or consequential information against its original or authoritative source."
+  - content: "You've identified a useful takeaway from a rich image description while preparing for a meeting. How should you turn it into useful working information?"
+    choices:
+        - content: "Memorize the entire AI-generated description"
+          isCorrect: false
+          explanation: "Incorrect. The module recommends capturing useful information rather than relying on memory."
+        - content: "Treat the AI-generated interpretation as established fact"
+          isCorrect: false
+          explanation: "Incorrect. AI-generated information should not be treated as authoritative when the source doesn't support the conclusion."
+        - content: "Capture the useful takeaway and verify consequential details as needed"
+          isCorrect: true
+          explanation: "Correct. Capturing the takeaway lets you reuse it in another task, while verification helps ensure important details are reliable."
+        - content: "Continue generating descriptions of other visuals before recording the takeaway"
+          isCorrect: false
+          explanation: "Incorrect. The workflow focuses on capturing information that supports the current task rather than analyzing every other visual first."
