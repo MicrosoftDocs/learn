@@ -9,19 +9,22 @@
 
 ::: zone pivot="text"
 
-Azure Key Vault customer-managed keys and Microsoft Sentinel enforce data isolation at the cryptographic and monitoring layers, ensuring tenant boundaries hold even when application code fails. In this unit, you implement boundary validation at every API endpoint, configure per-tenant encryption, and monitor for cross-tenant access attempts.
+Azure Key Vault customer-managed keys and Microsoft Sentinel complement application tenant authorization with encryption controls and monitoring. They don't replace correct application authorization. In this unit, you implement boundary validation, configure account-level customer-managed encryption, and monitor for cross-tenant access attempts.
 
 ## Validate tenant boundaries at every API boundary
 
 Every inter-agent API call must validate that the tenant context in the request matches the tenant context in the operation. Agent A serving Customer X should never make a request on behalf of Customer Y—even accidentally.
 
-Implement tenant boundary validation as a decorator:
+The following decorator illustrates validation for synchronous methods. Register it on the protected operation and keep the repository's authorized partition scoping from the preceding unit:
 
 ```python
 # agents/shared/tenant_validation.py
 from functools import wraps
+import logging
 from fastapi import HTTPException
 from agents.shared.tenant_context import current_tenant
+
+logger = logging.getLogger("agents.tenant_validation")
 
 def require_tenant_match(extract_tenant_from_args):
     """
@@ -36,6 +39,7 @@ def require_tenant_match(extract_tenant_from_args):
             # Get current tenant from request context
             request_tenant = current_tenant.get()
             if not request_tenant:
+                logger.warning("Tenant context missing at protected operation")
                 raise HTTPException(status_code=403, detail="No tenant context")
             
             # Extract tenant from operation arguments
@@ -43,8 +47,15 @@ def require_tenant_match(extract_tenant_from_args):
             
             # Validate match
             if request_tenant != operation_tenant:
-                # LOG SECURITY INCIDENT
-                print(f"SECURITY: Attempted cross-tenant access - request tenant {request_tenant} tried to access {operation_tenant} data")
+                logger.error(
+                    "TenantBoundaryViolation",
+                    extra={
+                        "EventType": "TenantBoundaryViolation",
+                        "SourceTenantId": request_tenant,
+                        "TargetTenantId": operation_tenant,
+                        "AgentName": type(args[0]).__name__,
+                    },
+                )
                 raise HTTPException(status_code=403, detail="Cross-tenant access denied")
             
             return func(*args, **kwargs)
@@ -58,7 +69,7 @@ class OrchestatorAgent:
     def get_review_result(self, review_id: str):
         """Retrieve review result with tenant boundary validation."""
         
-        # Validation passed - safe to proceed
+        # Repository still scopes the read to the authorized customer partition.
         return self.repository.get_review(review_id)
     
     def _extract_tenant_from_review_id(self, review_id: str) -> str:
@@ -66,43 +77,58 @@ class OrchestatorAgent:
         return review_id.split("_")[0]
 ```
 
-Any attempt to access data from a different tenant triggers an exception and generates a security log. This creates an audit trail of potential cross-tenant access attempts for investigation.
+In this example, a missing context raises HTTP 403; a mismatched tenant raises HTTP 403 and emits a security log only when the protected method runs. It doesn't intercept unprotected routes or direct database calls. The `tenant_timestamp_uuid` identifier format is a local convention, not an Azure standard, and assumes tenant IDs contain no underscores. Never treat a caller-controlled identifier prefix as proof of ownership: preserve tenant-scoped repository access or check an authoritative ownership record.
 
 ## Use customer-managed encryption keys for maximum isolation
 
-For maximum data isolation, use customer-managed encryption keys (CMK) stored in customer-controlled Azure Key Vaults. Each customer's data is encrypted with their own key. Even Fabrikam staff cannot read customer data without the customer's key authorization.
+For customers requiring independent key control, use a separate Cosmos DB account per customer with its own CMK in Azure Key Vault. Cosmos DB CMK configuration is account-level, not a different key for each logical partition. The service uses the authorized key to protect account encryption keys; data access authorization remains separate. Staff or agents with data-plane access can still read data while the account has key access.
 
-Configure Cosmos DB with per-tenant encryption keys:
+For a same-directory example, first prepare a supported Key Vault key with the required soft-delete, purge-protection, and network settings. Create a user-assigned managed identity and authorize it before creating the Cosmos DB account. The caller needs permission to create the identity and role assignment. Allow time for permission propagation:
 
 ```azurecli
-# Customer A provides their Key Vault and key
+az identity create \
+  --name fabrikam-cosmos-customer-a \
+  --resource-group fabrikam-production
+
+identityId=$(az identity show \
+  --name fabrikam-cosmos-customer-a \
+  --resource-group fabrikam-production --query id -o tsv)
+principalId=$(az identity show \
+  --name fabrikam-cosmos-customer-a \
+  --resource-group fabrikam-production --query principalId -o tsv)
+vaultId=$(az keyvault show --name customer-a-kv --query id -o tsv)
+
+# Assumes the vault uses Azure RBAC authorization
+az role assignment create \
+  --assignee-object-id "$principalId" \
+  --assignee-principal-type ServicePrincipal \
+  --role "Key Vault Crypto Service Encryption User" \
+  --scope "$vaultId"
+
 az cosmosdb create \
   --name fabrikam-reviews-customer-a \
   --resource-group fabrikam-production \
   --key-uri https://customer-a-kv.vault.azure.net/keys/cosmos-encryption-key \
-  --assign-identity [system]
-
-# Grant Cosmos DB managed identity access to customer's Key Vault
-az keyvault set-policy \
-  --name customer-a-kv \
-  --object-id <cosmos-managed-identity-oid> \
-  --key-permissions get unwrapKey wrapKey
+  --assign-identity "$identityId" \
+  --default-identity "UserAssignedIdentity=$identityId"
 ```
 
-With CMK, each customer's data is encrypted with a unique key they control. If Customer A revokes Fabrikam's access to their key, Fabrikam's agents can no longer decrypt Customer A's data—providing a cryptographic guarantee of data control.
+This sequence avoids trying to authorize a system-assigned identity that doesn't exist until after account creation. A key in another Entra directory requires the separately documented cross-tenant setup, not just this command sequence. See [configure Cosmos DB customer-managed keys](/azure/cosmos-db/how-to-setup-customer-managed-keys).
+
+Revoking key access can make the account unavailable, subject to service-specific detection and caching. It isn't an immediate per-request authorization check or proof that all copies have been erased. Validate revocation, recovery, and customer deletion requirements separately.
 
 ## Monitor and alert on cross-tenant access attempts
 
 Despite all defensive controls, monitor for cross-tenant access attempts as indicators of compromise or bugs. Log every operation that fails tenant boundary validation and aggregate patterns.
 
-Export tenant validation logs to Azure Sentinel:
+Configure application logging to export the validation events to your Microsoft Sentinel workspace. The following query assumes a custom `FabrikamAgentLogs_CL` table and ingestion mapping for `EventType`, `SourceTenantId`, `TargetTenantId`, `AgentName`, and `TimeGenerated`; these aren't built-in Sentinel fields for Python logs. The hourly threshold is illustrative, not a validated diagnostic cutoff:
 
 ```kusto
 // Sentinel KQL query: Detect cross-tenant access patterns
-FabrikamAgentLogs
+FabrikamAgentLogs_CL
 | where EventType == "TenantBoundaryViolation"
 | summarize AttemptCount=count(), DistinctTargetTenants=dcount(TargetTenantId) by RequestTenant=SourceTenantId, AgentName, bin(TimeGenerated, 1h)
-| where AttemptCount > 10  // More than 10 violations per hour indicates systematic issue
+| where AttemptCount > 10  // Tune using baseline volume and investigation results
 | project TimeGenerated, RequestTenant, AgentName, AttemptCount, DistinctTargetTenants
 ```
 
@@ -112,14 +138,14 @@ Generate alerts when:
 - A single agent generates violations for many different tenants (possible code bug)
 - Violations spike suddenly (possible attack or deployment regression)
 
-Treat these alerts as high-priority security incidents requiring immediate investigation.
+Assign severity and response targets using exposure, frequency, affected tenants, and investigation findings. Suspected active data leakage warrants urgent escalation, while an isolated denied request might need a different response. The query alone doesn't establish incident severity.
 
 With tenant context propagation, data layer isolation, boundary validation, customer-managed encryption, and monitoring in place, you establish comprehensive multitenant isolation. The final security layer is configuring compliance controls that map regulatory requirements to agent behaviors.
 
 ## Key takeaways
 
-- **API boundary validation** enforces tenant identity checks at every service endpoint, returning HTTP 403 for cross-tenant access attempts even if the caller is authenticated.
-- **Customer-managed encryption keys (CMK)** give each tenant control over their data encryption, ensuring one tenant's data cannot be decrypted using another tenant's key material.
+- **API boundary validation** must be applied to every protected endpoint, returning HTTP 403 for missing or mismatched tenant context; it doesn't automatically intercept other code paths.
+- **Customer-managed encryption keys (CMK)** give customers independent key control when backed by separate accounts and keys; they don't replace data-plane authorization or guarantee immediate erasure.
 - **Cross-tenant monitoring** uses Azure Monitor alerts to detect and respond to anomalous access patterns that could indicate data leakage or compromised credentials.
 
 ::: zone-end

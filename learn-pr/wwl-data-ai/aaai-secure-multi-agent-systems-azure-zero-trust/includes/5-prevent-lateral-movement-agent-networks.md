@@ -9,16 +9,16 @@
 
 ::: zone pivot="text"
 
-Azure Kubernetes Service network policies, Azure Private Link, and Microsoft Sentinel work together to prevent compromised agents from moving laterally through your infrastructure. In this unit, you define explicit traffic allow-lists, eliminate public endpoints, enforce mutual TLS between agent services, and detect anomalous communication patterns.
+Azure Kubernetes Service network policies, Azure Private Link, and Microsoft Sentinel work together to prevent compromised agents from moving laterally through your infrastructure. In this unit, you define explicit traffic allowlists, eliminate public endpoints, enforce mutual TLS between agent services, and detect anomalous communication patterns.
 
 | Network Control | Defense Mechanism | Implementation Technology |
 |----------------|-------------------|--------------------------|
-| Network policies | Explicit allow-list for pod-to-pod traffic | Kubernetes NetworkPolicy, Azure CNI |
+| Network policies | Explicit allowlist for pod-to-pod traffic | Kubernetes NetworkPolicy, Azure CNI |
 | Private endpoints | No public IP exposure for internal services | Azure Private Link |
 | Mutual TLS | Cryptographic authentication of both caller and receiver | Service mesh (Istio, Linkerd) |
 | Traffic monitoring | Anomaly detection for unexpected communication patterns | Azure Sentinel, network flow logs |
 
-## Define network policies with explicit allow-lists
+## Define network policies with explicit allowlists
 
 The default Kubernetes network behavior allows all pods to communicate with all other pods. This "implicit allow" model enables lateral movement. Replace it with explicit deny-all followed by specific allow rules for legitimate agent communication paths.
 
@@ -117,7 +117,7 @@ az cognitiveservices account update \
   --public-network-access Disabled
 ```
 
-With public access disabled and private endpoints configured, Azure OpenAI is accessible only from within the agent virtual network. Even if an attacker compromises a component outside the network, they can't reach Azure OpenAI to steal model access.
+With public access disabled, clients reach Azure OpenAI through the private endpoint. Access can originate in the same VNet, a peered VNet, or an on-premises network connected through VPN or ExpressRoute when routing and private DNS are configured. A private endpoint isn't a same-VNet-only boundary or a replacement for authentication and authorization. See [private endpoint connectivity](/azure/private-link/private-endpoint-overview).
 
 Apply the same pattern to all agent dependencies:
 
@@ -153,15 +153,14 @@ Then apply the revision label to the agents namespace:
 kubectl label namespace agents istio.io/rev=asm-1-24
 ```
 
-This step is required. The standard `istio-injection=enabled` label doesn't work with the managed add-on and causes the sidecar injection to skip the namespace entirely. Once labeled, every new pod deployment in the namespace automatically receives an Istio proxy sidecar, and mTLS is enforced transparently without modifying application code.
+This step is required. The standard `istio-injection=enabled` label isn't supported by the managed add-on. Use the revision installed rather than copying the example revision unchanged. Namespace labeling enables injection for eligible new pods, subject to workload opt-outs and webhook availability; recreate existing pods and verify proxy injection and mTLS policy before relying on the mesh.
 
-For teams that prefer Linkerd or are deploying outside AKS, the following example shows the OSS installation approach. Deploy Linkerd OSS to the Fabrikam AKS cluster:
+For teams that prefer Linkerd, the following version-specific example illustrates the [Linkerd 2.12 CRD-first installation sequence](https://linkerd.io/2.12/getting-started/). It isn't a recommendation to deploy that historical version today. For a deployment, select a supported release and use its matching CLI and installation instructions; don't combine a current CLI installer with historical commands:
 
 ```bash
-# Install Linkerd CLI
-curl -sL https://run.linkerd.io/install | sh
+# Prerequisite: the CLI matching the selected Linkerd version is installed
 
-# Install Linkerd CRDs (required for Linkerd 2.12+)
+# Install CRDs first (Linkerd 2.12 example)
 linkerd install --crds | kubectl apply -f -
 
 # Install Linkerd control plane
@@ -174,7 +173,7 @@ linkerd check
 kubectl annotate namespace agents linkerd.io/inject=enabled
 ```
 
-Once the namespace has the Linkerd injection annotation, every new pod deployment automatically gets a Linkerd proxy sidecar. The sidecar intercepts all network traffic and enforces mTLS:
+With the namespace annotation and a functioning admission webhook, eligible new pods receive a Linkerd proxy unless injection is disabled for the workload. Excluded namespaces and traffic exceptions still apply; existing pods need recreation. Verify both endpoints are meshed and enforce authorization separately. Proxy-to-proxy connections use mTLS; this doesn't mean every possible network path is encrypted. See [Linkerd proxy injection](https://linkerd.io/2-edge/features/proxy-injection/).
 
 ```yaml
 # agents/deployments/security-scanner.yaml
@@ -258,7 +257,7 @@ AzureNetworkFlowLog
 | project FirstSeen, source_agent, dest_agent, Count, SourceIP, DestinationIP
 ```
 
-This query identifies agent-to-agent traffic that doesn't match the baseline and generates alerts for investigation. Security teams can investigate whether the new communication path is legitimate (perhaps a new feature was deployed that requires it) or malicious (lateral movement by an attacker).
+This query finds unexpected agent-to-agent traffic and creates alerts for investigation. Security teams can then determine whether the traffic is legitimate or an attempted lateral movement attack.
 
 Combine network policies, private endpoints, mutual TLS, and anomaly monitoring to create defense in depth. An attacker must bypass multiple independent security controls to achieve lateral movement. Even if one control fails, others contain the breach.
 

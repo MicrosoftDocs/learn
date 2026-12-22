@@ -9,25 +9,28 @@
 
 ::: zone pivot="text"
 
-Azure Privileged Identity Management (PIM) and AKS workload identity federation minimize the time window and credential surface area for agent access to sensitive resources. In this unit, you configure just-in-time access for high-sensitivity operations, bind Kubernetes service accounts to managed identities, and validate caller identity in agent-to-agent requests.
+Microsoft Entra Privileged Identity Management (PIM) limits human administrative access, while application approval workflows and AKS workload identity federation help constrain agent operations and credentials. In this unit, you design just-in-time approval for sensitive operations, bind Kubernetes service accounts to managed identities, and validate caller identity in agent-to-agent requests.
 
 ## Implement just-in-time access for sensitive operations
 
-For highly sensitive operations—accessing production customer data, modifying security configurations, or accessing non-anonymized source code—don't maintain permanent access. Use Azure Privileged Identity Management (PIM) to grant temporary elevated access only when the operation is requested and approved.
+For highly sensitive operations, such as accessing production customer data or modifying security configurations, avoid broad standing access. For human administrators, use PIM eligible Azure resource role assignments with approval and time-limited activation. The configured maximum activation duration can range from 1 to 24 hours.
 
-Configure PIM role assignments that require approval:
+> [!IMPORTANT]
+> Azure resource PIM eligible assignments support users, not applications, service principals, or managed identities. Don't make an agent identity eligible and instruct it to activate an Azure RBAC role through PIM. See [PIM integration with Azure RBAC](/azure/role-based-access-control/pim-integration).
 
-1. Define an eligible role assignment in Azure AD (agent identity is eligible for "Sensitive Data Reader" role but doesn't have it active by default)
-2. When the agent needs sensitive access, request activation via PIM API
-3. Designated approvers receive notification and approve/deny the request
-4. If approved, the role activates for a limited duration (1-4 hours)
-5. After expiration, access automatically revokes
+For agent actions, implement a separate application-enforced approval workflow:
 
-This approach creates an audit trail for every sensitive access attempt and ensures that even if an agent is completely compromised, the attacker must still pass human approval to access the most critical data.
+1. Keep the requesting agent's ordinary identity unable to perform the sensitive action directly.
+2. Record a request specifying the tenant, resource, action, justification, and expiration.
+3. Require an authorized human approver to approve that exact request.
+4. Have a separate, least-privileged execution service validate the approval, scope, expiration, and one-time use before performing the action.
+5. Deny expired or reused approvals and log requests, decisions, and execution outcomes.
+
+This is an application architecture, not a built-in PIM activation API for agents. The execution service and approval store are security boundaries: the requesting agent must not be able to modify approvals or bypass validation. Audit and test these controls independently.
 
 ## Configure workload identity for containerized agents
 
-When agents run in Azure Kubernetes Service (AKS), use workload identity federation to bind Kubernetes service accounts to Azure AD managed identities. This eliminates the need to store credentials in pod configurations or environment variables.
+When agents run in Azure Kubernetes Service (AKS), use Microsoft Entra Workload ID to federate Kubernetes service accounts to user-assigned managed identities. This avoids stored client secrets in pod configuration.
 
 Enable workload identity on the AKS cluster:
 
@@ -39,7 +42,7 @@ az aks create \
   --enable-workload-identity
 ```
 
-Create a federated identity credential linking the Kubernetes service account to an Azure managed identity:
+First create the user-assigned identity `fabrikam-security-scanner-identity` and grant it the required downstream resource roles. Create a federated identity credential linking the Kubernetes service account to that identity; the issuer, namespace, and service account must match exactly:
 
 ```azurecli
 az identity federated-credential create \
@@ -79,7 +82,7 @@ spec:
         image: fabrikam.azurecr.io/security-scanner:latest
 ```
 
-The Azure SDK automatically uses workload identity when running in a pod with the annotated service account. No credential management needed in application code:
+The annotated service account alone isn't sufficient. The cluster needs its OIDC issuer and workload identity enabled, the federated credential must match, and the pod template must include `azure.workload.identity/use: "true"` as shown. The webhook injects the projected token and configuration used by a compatible Azure Identity SDK (`azure-identity` 1.13.0 or later for Python). With these prerequisites, `DefaultAzureCredential` can use workload identity:
 
 ```python
 # agents/security_scanner/client.py
@@ -191,11 +194,11 @@ def handle_analysis_request(request: Request):
 
 This validation ensures that only legitimate agents in Fabrikam's system can invoke other agents—external attackers can't call agent APIs even if they breach the network perimeter.
 
-With per-agent identities, least-privilege RBAC, user-context federation, just-in-time access patterns, and workload identity implementation, you establish zero-trust identity foundations. The next layer is network controls that prevent lateral movement between agents.
+With separated identities, least-privilege RBAC, delegated user access, approval-gated sensitive actions, and workload identity, you establish zero-trust identity foundations. The next layer is network controls that prevent lateral movement between agents.
 
 ## Key takeaways
 
-- **Just-in-time (JIT) access** with Azure PIM grants elevated permissions only when needed and for a limited time window, preventing agents from accumulating persistent access to sensitive resources.
+- **Time-limited access** uses PIM for eligible human Azure administrators and separately enforced approval workflows for agent actions; managed identities can't self-activate eligible Azure resource roles.
 - **Workload identity for AKS** replaces static Kubernetes secrets with Azure identity federation, enabling containerized agents to authenticate using managed identities without storing credentials in pods.
 - **Caller identity validation** in agent-to-agent calls uses JWT token verification to ensure only legitimate agents can invoke other agents—critical for preventing unauthorized lateral access across the agent network.
 
