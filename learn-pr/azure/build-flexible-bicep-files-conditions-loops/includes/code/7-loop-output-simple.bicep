@@ -6,4 +6,4 @@ var items = [
   'item5'
 ]
 
-output outputItems array = [for i in range(0, length(items)): items[i]]
+output outputItems string[] = [for i in range(0, length(items)): items[i]]

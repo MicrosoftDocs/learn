@@ -35,7 +35,7 @@ Make resource locations and names configurable by adding parameters to your file
    >
    > Changing a resource's `location` property doesn't move an existing resource. If you restart these exercises in another region, use a new dedicated resource group and available resource names.
 
-1. Find the places within the resource definitions where the `location` and `name` properties are set, and update them to use the parameter values. After you're finished, the resource definitions within your Bicep file should look like this:
+1. Find the places within the resource definitions where the `location` and `name` properties are set, and update them to use the parameter and variable values. After you're finished, the resource definitions within your Bicep file should look like this:
 
    :::code language="bicep" source="code/6-template-1.bicep" range="7-34" highlight="2-3, 14-15, 22-23":::
 

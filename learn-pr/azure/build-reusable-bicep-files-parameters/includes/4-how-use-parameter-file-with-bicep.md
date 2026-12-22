@@ -1,10 +1,10 @@
-In the previous units, you provided the parameter values on the command line when you created a deployment. This approach works well when you're writing and testing your Bicep files, but it doesn't work well when you have many parameters or when you need to automate your deployments. In this unit, you'll learn about different ways that parameter values can be specified.
+In the previous exercise, you deployed your Bicep file by using the default values of its parameters. You can also provide parameter values on the command line when you create a deployment. These approaches work well when you're writing and testing your Bicep files, but they don't work well when you have many parameters or when you need to automate your deployments. In this unit, you'll learn about different ways that parameter values can be specified.
 
 [!INCLUDE [Note - don't run commands](../../../includes/dont-run-commands.md)]
 
 ## Create parameters files
 
-_Parameters files_ make it easy to specify parameter values together as a set. Within the parameters file, you provide values for the parameters in your Bicep file. parameters files are created by using a Bicep parameters file with the `.bicepparam` file extension or a JSON parameters file that contains the parameter values. You can supply a parameters file when you deploy your Bicep template. Here's what a JSON parameters file looks like:
+_Parameters files_ make it easy to specify parameter values together as a set. Within the parameters file, you provide values for the parameters in your Bicep file. You can create a parameters file as a Bicep parameters file, which uses the `.bicepparam` file extension, or as a JSON parameters file that contains the parameter values. You can supply a parameters file when you deploy your Bicep template. This module uses JSON parameters files. To learn about Bicep parameters files, see [Create a parameters file for Bicep deployment](/azure/azure-resource-manager/bicep/parameter-files). Here's what a JSON parameters file looks like:
 
 ```json
 {
@@ -54,7 +54,7 @@ Generally, you'll create a parameters file for each environment. It's a good pra
 
 When you create a new deployment by using the `az deployment group create` command, you can specify the name of the parameters file you want to use with the `--parameters` argument:
 
-:::code language="azurecli" source="code/4-deployment.sh" highlight="3":::
+:::code language="azurecli" source="code/4-deployment.sh" highlight="5":::
 
 ::: zone-end
 
@@ -62,7 +62,7 @@ When you create a new deployment by using the `az deployment group create` comma
 
 When you create a new deployment by using the `New-AzResourceGroupDeployment` cmdlet, you can specify the name of the parameters file you want to use with the `-TemplateParameterFile` argument:
 
-:::code language="azurepowershell" source="code/4-deployment.ps1" highlight="3":::
+:::code language="azurepowershell" source="code/4-deployment.ps1" highlight="5":::
 
 ::: zone-end
 
@@ -79,7 +79,7 @@ Let's see how this approach works. Here's an example Bicep file that defines thr
 ```bicep
 param location string = resourceGroup().location
 param appServicePlanInstanceCount int = 1
-param appServicePlanSku object = {
+param appServicePlanSku { name: string, tier: string } = {
   name: 'F1'
   tier: 'Free'
 }
@@ -107,9 +107,9 @@ Let's look at a parameters file that overrides the value of two of the parameter
 
 ::: zone pivot="cli"
 
-When you create the deployment, we also override the value for `appServicePlanInstanceCount`. Like with parameters files, you use the `--parameters` argument, but you add the value you want to override as its own value:
+When you create the deployment, you also override the value for `appServicePlanInstanceCount`. Like with parameters files, you use the `--parameters` argument, but you add the value you want to override as its own value:
 
-:::code language="azurecli" source="code/4-override.sh" highlight="4":::
+:::code language="azurecli" source="code/4-override.sh" highlight="6":::
 
 ::: zone-end
 
@@ -117,7 +117,7 @@ When you create the deployment, we also override the value for `appServicePlanIn
 
 When you create the deployment, you override one of the parameter values. You specify the parameter name as if it's an argument to the cmdlet:
 
-:::code language="azurepowershell" source="code/4-override.ps1" highlight="4":::
+:::code language="azurepowershell" source="code/4-override.ps1" highlight="6":::
 
 ::: zone-end
 

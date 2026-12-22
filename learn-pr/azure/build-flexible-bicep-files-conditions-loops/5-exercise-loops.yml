@@ -6,7 +6,7 @@ metadata:
   unitType: exercise
   title: Exercise - Deploy multiple resources by using loops
   description: Learn how to use loops to deploy multiple instances of resources.
-  ms.date: 04/18/2025
+  ms.date: 12/16/2026
   author: mumian
   ms.author: lumac
   ms.topic: unit

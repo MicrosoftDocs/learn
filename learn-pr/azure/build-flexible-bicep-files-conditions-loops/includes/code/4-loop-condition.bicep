@@ -1,4 +1,4 @@
-param sqlServerDetails array = [
+param sqlServerDetails { name: string, location: string, environmentName: string }[] = [
   {
     name: 'sqlserver-we'
     location: 'westeurope'
@@ -16,7 +16,7 @@ param sqlServerDetails array = [
   }
 ]
 
-resource sqlServers 'Microsoft.Sql/servers@2024-05-01-preview' = [for sqlServer in sqlServerDetails: if (sqlServer.environmentName == 'Production') {
+resource sqlServers 'Microsoft.Sql/servers@2025-01-01' = [for sqlServer in sqlServerDetails: if (sqlServer.environmentName == 'Production') {
   name: sqlServer.name
   location: sqlServer.location
   properties: {

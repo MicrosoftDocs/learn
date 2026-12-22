@@ -17,10 +17,10 @@ param solutionName string = 'toyhr${uniqueString(resourceGroup().id)}'
 param appServicePlanInstanceCount int = 1
 
 @description('The name and tier of the App Service plan SKU.')
-param appServicePlanSku object
+param appServicePlanSku { name: string, tier: string }
 
 @description('The Azure region into which the resources should be deployed.')
-param location string = 'eastus'
+param location string = 'westus3'
 
 @secure()
 @description('The administrator login username for the SQL server.')
@@ -31,14 +31,14 @@ param sqlServerAdministratorLogin string
 param sqlServerAdministratorPassword string
 
 @description('The name and tier of the SQL database SKU.')
-param sqlDatabaseSku object
+param sqlDatabaseSku { name: string, tier: string }
 
 var appServicePlanName = '${environmentName}-${solutionName}-plan'
 var appServiceAppName = '${environmentName}-${solutionName}-app'
 var sqlServerName = '${environmentName}-${solutionName}-sql'
 var sqlDatabaseName = 'Employees'
 
-resource appServicePlan 'Microsoft.Web/serverfarms@2024-04-01' = {
+resource appServicePlan 'Microsoft.Web/serverfarms@2025-03-01' = {
   name: appServicePlanName
   location: location
   sku: {
@@ -48,7 +48,7 @@ resource appServicePlan 'Microsoft.Web/serverfarms@2024-04-01' = {
   }
 }
 
-resource appServiceApp 'Microsoft.Web/sites@2024-04-01' = {
+resource appServiceApp 'Microsoft.Web/sites@2025-03-01' = {
   name: appServiceAppName
   location: location
   properties: {
@@ -57,7 +57,7 @@ resource appServiceApp 'Microsoft.Web/sites@2024-04-01' = {
   }
 }
 
-resource sqlServer 'Microsoft.Sql/servers@2024-05-01-preview' = {
+resource sqlServer 'Microsoft.Sql/servers@2025-01-01' = {
   name: sqlServerName
   location: location
   properties: {
@@ -66,7 +66,7 @@ resource sqlServer 'Microsoft.Sql/servers@2024-05-01-preview' = {
   }
 }
 
-resource sqlDatabase 'Microsoft.Sql/servers/databases@2024-05-01-preview' = {
+resource sqlDatabase 'Microsoft.Sql/servers/databases@2025-01-01' = {
   parent: sqlServer
   name: sqlDatabaseName
   location: location

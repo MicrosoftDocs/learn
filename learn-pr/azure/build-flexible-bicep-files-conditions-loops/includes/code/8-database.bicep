@@ -10,7 +10,7 @@ param sqlServerAdministratorLogin string
 param sqlServerAdministratorLoginPassword string
 
 @description('The name and tier of the SQL database SKU.')
-param sqlDatabaseSku object = {
+param sqlDatabaseSku { name: string, tier: string } = {
   name: 'Standard'
   tier: 'Standard'
 }
@@ -30,7 +30,7 @@ var sqlDatabaseName = 'TeddyBear'
 var auditingEnabled = environmentName == 'Production'
 var auditStorageAccountName = take('bearaudit${location}${uniqueString(resourceGroup().id)}', 24)
 
-resource sqlServer 'Microsoft.Sql/servers@2024-05-01-preview' = {
+resource sqlServer 'Microsoft.Sql/servers@2025-01-01' = {
   name: sqlServerName
   location: location
   properties: {
@@ -39,14 +39,14 @@ resource sqlServer 'Microsoft.Sql/servers@2024-05-01-preview' = {
   }
 }
 
-resource sqlDatabase 'Microsoft.Sql/servers/databases@2024-05-01-preview' = {
+resource sqlDatabase 'Microsoft.Sql/servers/databases@2025-01-01' = {
   parent: sqlServer
   name: sqlDatabaseName
   location: location
   sku: sqlDatabaseSku
 }
 
-resource auditStorageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = if (auditingEnabled) {
+resource auditStorageAccount 'Microsoft.Storage/storageAccounts@2026-09-01' = if (auditingEnabled) {
   name: auditStorageAccountName
   location: location
   sku: {
@@ -55,13 +55,14 @@ resource auditStorageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = if
   kind: 'StorageV2'  
 }
 
-resource sqlServerAudit 'Microsoft.Sql/servers/auditingSettings@2024-05-01-preview' = if (auditingEnabled) {
+resource sqlServerAudit 'Microsoft.Sql/servers/auditingSettings@2025-01-01' = if (auditingEnabled) {
   parent: sqlServer
   name: 'default'
   properties: {
     state: 'Enabled'
-    storageEndpoint: environmentName == 'Production' ? auditStorageAccount.properties.primaryEndpoints.blob : ''
-    storageAccountAccessKey: environmentName == 'Production' ? listKeys(auditStorageAccount.id, auditStorageAccount.apiVersion).keys[0].value : ''
+    storageEndpoint: auditStorageAccount.?properties.primaryEndpoints.blob ?? ''
+    #disable-next-line BCP422 // Both resources use the same condition.
+    storageAccountAccessKey: auditingEnabled ? auditStorageAccount.listKeys().keys[0].value : ''
   }
 }
 

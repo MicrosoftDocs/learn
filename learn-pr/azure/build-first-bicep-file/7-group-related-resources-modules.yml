@@ -5,7 +5,7 @@ metadata:
   unitType: learning-content
   title: Group Related Resources by Using Modules
   description: Learn how to create self-contained, reusable modules for your Bicep code.
-  ms.date: 10/25/2026
+  ms.date: 12/16/2026
   author: Orin-Thomas
   ms.author: orthomas
   ms.topic: unit

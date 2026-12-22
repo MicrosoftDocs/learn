@@ -24,7 +24,7 @@ Create a self-contained module for your App Service resources:
 
    Notice that you've copied the parameters and variables from your _main.bicep_ Bicep file since the _appService.bicep_ Bicep file needs to be self-contained.
 
-1. Save the changes to the file. Notice that Visual Studio Code doesn't show you any red squiggles to indicate warnings about missing variables, missing parameters, or invalid resources.
+1. Save the changes to the file. Notice that Visual Studio Code doesn't show you any red squiggles to indicate errors about missing variables, missing parameters, or invalid resources.
 
 ### Add a reference to the module from the parent Bicep file
 
@@ -125,7 +125,7 @@ Confirm that the module deployed and returned the app's host name:
 
     :::image type="content" source="../media/8-addmodule-details.png" alt-text="Screenshot of Azure portal deployment details listing the App Service module." border="true":::
 
-1. Select the **Outputs** tab. Notice that there's an output called **appServiceAppHostName** with the host name of your App Service app. Copy the host name to your clipboard.
+1. On the left menu, select **Outputs**. Notice that there's an output called **appServiceAppHostName** with the host name of your App Service app. Copy the host name to your clipboard.
 
     :::image type="content" source="../media/8-addmodule-outputs.png" alt-text="Screenshot of Azure portal deployment outputs showing the App Service app's host name." border="true":::
 

@@ -27,7 +27,7 @@ metadata:
   description: Control and apply parameters to a Bicep file while protecting sensitive inputs.
   ms.service: azure-resource-manager
   manager: jasongroce
-  ms.date: 01/31/2025
+  ms.date: 12/16/2026
   author: mumian
   ms.author: lumac
   ms.topic: module
@@ -52,7 +52,7 @@ prerequisites: |
   - [Bicep CLI](/azure/azure-resource-manager/bicep/install) for your computing platform.
   - One of these command-line shells:
     - The latest [Azure CLI](/cli/azure/install-azure-cli).
-    - The latest [Azure PowerShell](/powershell/azure/install-az-ps).
+    - The latest [Azure PowerShell](/powershell/azure/install-azure-powershell).
 
   [!INCLUDE [](../../includes/azure-optional-exercise-subscription-prerequisite.md)]
 

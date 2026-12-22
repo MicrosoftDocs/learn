@@ -58,9 +58,9 @@ In the auditing settings for the logical servers, you need to specify a storage 
 
 1. Below the storage account resource you just added, add the following:
 
-   ::: code language="bicep" source="code/3-template.bicep" range="58-66" :::
+   ::: code language="bicep" source="code/3-template.bicep" range="58-67" :::
 
-   Notice that the definition includes the same `if` condition as the storage account. Also, the `storageEndpoint` and `storageAccountAccessKey` properties use the question mark (`?`) ternary operator to ensure that their values are always valid. If you don't do this, Azure Resource Manager evaluates the expression values before it evaluates the resource deployment condition and returns an error, because the storage account can't be found.
+   Notice that the definition includes the same `if` condition as the storage account. Also, the `storageEndpoint` property uses the safe-dereference (`.?`) and coalesce (`??`) operators, and the `storageAccountAccessKey` property uses the question mark (`?`) ternary operator, to ensure that their values are always valid. The `#disable-next-line` directive turns off a warning that the storage account might not exist when `listKeys()` is called.
 
 1. Save the changes to the file.
 
@@ -76,28 +76,28 @@ If it doesn't, either copy the example or adjust your Bicep file to match the ex
 
 ::: zone pivot="cli"
 
-[!INCLUDE [Bootstrapping instructions for first Bicep exercise - CLI](../../includes/azure-template-bicep-exercise-sandbox-deploy-cli.md)]
+[!INCLUDE [Bootstrapping instructions for first Bicep exercise - CLI](../../includes/azure-template-bicep-exercise-nosandbox-deploy-cli.md)]
 
 ### Deploy the Bicep file to Azure by using the Azure CLI
 
-In the Visual Studio Code terminal, deploy the Bicep file to Azure by running the following code. Notice that you're explicitly setting the `location` parameter to `westus3`.
+In the Visual Studio Code terminal, deploy the Bicep file to Azure by running the following code. Replace `YOUR_RESOURCE_GROUP_NAME` with the name of the resource group that you selected or created at the beginning of this exercise. Notice that you're explicitly setting the `location` parameter to `westus3`.
 
 ```azurecli
-az deployment group create --name main --template-file main.bicep --parameters location=westus3
+az deployment group create --resource-group YOUR_RESOURCE_GROUP_NAME --name main --template-file main.bicep --parameters location=westus3
 ```
 
 ::: zone-end
 
 ::: zone pivot="powershell"
 
-[!INCLUDE [Bootstrapping instructions for first Bicep exercise - PowerShell](../../includes/azure-template-bicep-exercise-sandbox-deploy-powershell.md)]
+[!INCLUDE [Bootstrapping instructions for first Bicep exercise - PowerShell](../../includes/azure-template-bicep-exercise-nosandbox-deploy-powershell.md)]
 
 ### Deploy the Bicep file to Azure by using Azure PowerShell
 
-In the Visual Studio Code terminal, deploy the Bicep file to Azure by running the following Azure PowerShell command. This process can take a couple of minutes to complete, and then you'll have a successful deployment.
+In the Visual Studio Code terminal, deploy the Bicep file to Azure by running the following Azure PowerShell command. Replace `YOUR_RESOURCE_GROUP_NAME` with the name of the resource group that you selected or created at the beginning of this exercise. This process can take a couple of minutes to complete, and then you'll have a successful deployment.
 
 ```azurepowershell
-New-AzResourceGroupDeployment -Name main -TemplateFile main.bicep -location westus3
+New-AzResourceGroupDeployment -ResourceGroupName YOUR_RESOURCE_GROUP_NAME -Name main -TemplateFile main.bicep -location westus3
 ```
 
 ::: zone-end
@@ -116,25 +116,19 @@ You're prompted to enter the values for `sqlServerAdministratorLogin` and `sqlSe
 
 Because you haven't specified a value for the `environmentName` parameter, the deployment uses the default value of `Development`.
 
-Wait for deployment to finish. If your deployment fails with a message that a location isn't accepting creation of new Windows Azure SQL Database servers, select a different region like `eastus` or `eastus2`.
+Wait for the deployment to finish. If your deployment fails with an error that says a location isn't accepting creation of new Windows Azure SQL Database servers, select a different region and run the command again. Use that region in place of `westus3` in the rest of this module.
 
 ## Verify the deployment
 
 Use the Azure portal to inspect the resources that you deploy and to inspect the results of each deployment.
 
-1. Go to the [Azure portal](https://portal.azure.com?azure-portal=true), and make sure you're in the sandbox subscription by doing the following:
-
-   a. Select your avatar at the upper right.  
-   b. Select **Switch directory**. In the list, select the **Microsoft Learn Sandbox** directory.
+1. Go to the [Azure portal](https://portal.azure.com?azure-portal=true) and make sure you're in the correct subscription.
 
 1. On the left pane, select **Resource groups**.
 
 1. Select your resource group name.
 
 1. In the **Overview** section, you can see that one deployment has succeeded. You can also see that a logical server and a SQL database are deployed, but the storage account for auditing isn't deployed.
-
-   > [!NOTE]
-   > The storage account with a name beginning with `cloudshell` is unrelated to your deployment and was created by the Learn sandbox.
 
     :::image type="content" source="../media/3-development-deployment.png" alt-text="Screenshot of the Azure portal resource group overview pane, with a section displaying a successful deployment." border="true":::
 
@@ -160,20 +154,20 @@ Now you'll explicitly set the parameter value to `Production`. You expect that, 
 
 ::: zone pivot="cli"
 
-In the Visual Studio Code terminal, deploy the Bicep file to Azure by running the following code:
+In the Visual Studio Code terminal, deploy the Bicep file to Azure by running the following code. Replace `YOUR_RESOURCE_GROUP_NAME` with the name of your resource group.
 
 ```azurecli
-az deployment group create --name main --template-file main.bicep --parameters environmentName=Production location=westus3
+az deployment group create --resource-group YOUR_RESOURCE_GROUP_NAME --name main --template-file main.bicep --parameters environmentName=Production location=westus3
 ```
 
 ::: zone-end
 
 ::: zone pivot="powershell"
 
-In the Visual Studio Code terminal, deploy the Bicep file to Azure by running the following Azure PowerShell command:
+In the Visual Studio Code terminal, deploy the Bicep file to Azure by running the following Azure PowerShell command. Replace `YOUR_RESOURCE_GROUP_NAME` with the name of your resource group.
 
 ```azurepowershell
-New-AzResourceGroupDeployment -Name main -TemplateFile main.bicep -environmentName Production -location westus3
+New-AzResourceGroupDeployment -ResourceGroupName YOUR_RESOURCE_GROUP_NAME -Name main -TemplateFile main.bicep -environmentName Production -location westus3
 ```
 
 ::: zone-end
@@ -181,7 +175,7 @@ New-AzResourceGroupDeployment -Name main -TemplateFile main.bicep -environmentNa
 > [!CAUTION]
 > Be sure to use the same login and password that you used previously, or the deployment won't finish successfully.
 
-After minute or two, the deployment should finish successfully.
+After a minute or two, the deployment should finish successfully.
 
 ### Verify the redeployment
 

@@ -1,4 +1,4 @@
-resource appServicePlan 'Microsoft.Web/serverfarms@2024-04-01' = {
+resource appServicePlan 'Microsoft.Web/serverfarms@2025-03-01' = {
   name: appServicePlanName
   location: location
   tags: resourceTags
@@ -7,7 +7,7 @@ resource appServicePlan 'Microsoft.Web/serverfarms@2024-04-01' = {
   }
 }
 
-resource appServiceApp 'Microsoft.Web/sites@' = {
+resource appServiceApp 'Microsoft.Web/sites@2025-03-01' = {
   name: appServiceAppName
   location: location
   tags: resourceTags
