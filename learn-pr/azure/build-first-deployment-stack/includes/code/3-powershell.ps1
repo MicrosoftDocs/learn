@@ -1,17 +1,17 @@
-Id                            : /subscriptions/././rg-depositsApplication/././deploymentStacks/stack-deposits
+Id                            : /subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/rg-depositsApplication/providers/Microsoft.Resources/deploymentStacks/stack-deposits
 Name                          : stack-deposits
 ProvisioningState             : succeeded
 resourcesCleanupAction        : detach
 resourceGroupsCleanupAction   : detach
 managementGroupsCleanupAction : detach
-CorrelationId                 : .
+CorrelationId                 : aaaa0000-bb11-2222-33cc-444444dddddd
 DenySettingsMode              : none
 CreationTime(UTC)             : 1/01/2024 0:00:01 AM
-DeploymentId                  : /subscriptions/././rg-depositsApplication/././deployments/stack-deposits
-Resources                     : /subscriptions/././rg-depositsApplication/././serverfarms/plan-deposits
-                                /subscriptions/././rg-depositsApplication/././sites/webapp-eque2jlrboltq
-                                /subscriptions/././rg-depositsApplication/././servers/sql-eque2jlrboltq
-                                /subscriptions/././rg-depositsApplication/././servers/sql-eque2jlrboltq/databases/sqldb-eque2jlrboltq
+DeploymentId                  : /subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/rg-depositsApplication/providers/Microsoft.Resources/deployments/stack-deposits
+Resources                     : /subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/rg-depositsApplication/providers/Microsoft.Web/serverfarms/plan-deposits
+                                /subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/rg-depositsApplication/providers/Microsoft.Web/sites/webapp-eque2jlrboltq
+                                /subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/rg-depositsApplication/providers/Microsoft.Sql/servers/sql-eque2jlrboltq
+                                /subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/rg-depositsApplication/providers/Microsoft.Sql/servers/sql-eque2jlrboltq/databases/sqldb-eque2jlrboltq
 Parameters                    : 
                                 Name                      Type                       Value     
                                 ========================  =========================  ==========

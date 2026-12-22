@@ -8,6 +8,7 @@ During the process, you'll:
 >
 > - Create a Bicep file that defines your initial architecture
 > - Create a deployment stack scoped to a resource group using your Bicep file.
+> - Create a Log Analytics workspace outside of the deployment stack
 > - Modify the properties of an existing managed resource
 > - Update the Bicep file to include an existing Log Analytics workspace and a new Application Insights instance
 > - Update the deployment stack to deploy the managed resources
@@ -33,7 +34,7 @@ Our first step is to create a Bicep file that defines our resources to use with 
 
     Notice that you're using expressions that include string interpolation and the `uniqueString()` function to define default parameter values. Someone deploying this template can override the default parameter values by specifying the values at deployment time, but they can't override the variable values.
 
-    Also notice that you're using a variable for the App Service plan name, but you're using parameters for the other names. Storage accounts and App Service apps need globally unique names, but App Service plan names need to be unique only within their resource group. This difference means it's not a concern to use the same App Service plan name across different deployments, as long as the deployments are all going into different resource groups.
+    Also notice that you're using a variable for the App Service plan name, but you're using parameters for the other names. App Service apps need globally unique names, but App Service plan names need to be unique only within their resource group. This difference means it's not a concern to use the same App Service plan name across different deployments, as long as the deployments are all going into different resource groups.
 
 1. Save the changes to the file.
 
@@ -96,7 +97,7 @@ Next, we need to create our deployment stack scoped to our recently created reso
 
     :::image type="content" source="../media/sql-password-cli.png" alt-text="A screenshot showing the Azure CLI command line prompting you to enter an SQL server administrator password.":::
 
-1. Wait for the update operation to complete before moving on to the next task.
+1. Wait for the create operation to complete before moving on to the next task.
 
 ::: zone-end
 
@@ -121,9 +122,41 @@ Next, we need to create our deployment stack scoped to our recently created reso
 
     :::image type="content" source="../media/sql-password-powershell.png" alt-text="A screenshot showing the Azure PowerShell command line prompting you to enter an SQL server administrator password.":::
 
-1. Wait for the update operation to complete before moving on to the next task.
+1. Wait for the create operation to complete before moving on to the next task.
 
 ::: zone-end
+
+## Create the Log Analytics workspace
+
+The Log Analytics workspace that you add to the deployment stack must already exist. Create it now, outside of the deployment stack.
+
+::: zone pivot="cli"
+
+1. To create the Log Analytics workspace, run the following command from the terminal in Visual Studio Code.
+
+    ```azurecli
+    az monitor log-analytics workspace create \
+        --resource-group rg-depositsApplication \
+        --workspace-name log-deposits \
+        --location eastus
+    ```
+
+::: zone-end
+
+::: zone pivot="powershell"
+
+1. To create the Log Analytics workspace, run the following command from the terminal in Visual Studio Code.
+
+    ```azurepowershell
+    New-AzOperationalInsightsWorkspace `
+        -ResourceGroupName rg-depositsApplication `
+        -Name log-deposits `
+        -Location eastus
+    ```
+
+::: zone-end
+
+The deployment stack doesn't manage the workspace yet. In the next section, you add the workspace to your Bicep file so that the stack manages it.
 
 ## Modify the Bicep file to add the existing Log Analytics workspace and a new Application Insights instance
 
@@ -170,15 +203,15 @@ With the Bicep file modified, we want to update the deployment stack so that the
         --deny-settings-mode none
     ```
 
-1. You receive a message stating that the stack already exists in the current subscription. If the value of the _action on unmanage_ parameter changed, the warning alerts you of the new values. Press `y`, followed by 'Enter`.
+1. You receive a message stating that the stack already exists in the current resource group, followed by the action on unmanage values that the update applies. Press `y`, followed by `Enter`.
 
     :::image type="content" source="../media/stack-exists-cli.png" alt-text="A screenshot showing the Azure CLI command line warning that the deployment stack already exists.":::
 
-1. It prompts you to enter a value for `sqlServerAdminUserName`. Create a name for the SQL server administrator, followed by 'Enter.'
+1. It prompts you to enter a value for `sqlServerAdminUserName`. Enter the name that you used when you created the stack, followed by 'Enter.' The name of the SQL server administrator can't be changed, so the update fails if you enter a different name.
 
     :::image type="content" source="../media/sql-admin-cli.png" alt-text="A screenshot showing the Azure CLI command line prompting you to enter an SQL server administrator user name.":::
 
-1. It prompts you to enter a value for `sqlServerAdminPassword`. Create a complex password for the SQL server administrator, followed by 'Enter.'
+1. It prompts you to enter a value for `sqlServerAdminPassword`. Enter the password that you used when you created the stack, followed by 'Enter.'
 
     :::image type="content" source="../media/sql-password-cli.png" alt-text="A screenshot showing the Azure CLI command line prompting you to enter an SQL server administrator password.":::
 
@@ -201,11 +234,11 @@ With the Bicep file modified, we want to update the deployment stack so that the
         -DenySettingsMode none
     ```
 
-1. It prompts you to enter a value for `sqlServerAdminUserName`. Create a name for the SQL server administrator, followed by 'Enter.'
+1. It prompts you to enter a value for `sqlServerAdminUserName`. Enter the name that you used when you created the stack, followed by 'Enter.' The name of the SQL server administrator can't be changed, so the update fails if you enter a different name.
 
     :::image type="content" source="../media/sql-admin-powershell.png" alt-text="A screenshot showing the Azure PowerShell command line prompting you to enter an SQL server administrator user name.":::
 
-1. It prompts you to enter a value for `sqlServerAdminPassword`. Create a complex password for the SQL server administrator, followed by 'Enter.'
+1. It prompts you to enter a value for `sqlServerAdminPassword`. Enter the password that you used when you created the stack, followed by 'Enter.'
 
     :::image type="content" source="../media/sql-password-powershell.png" alt-text="A screenshot showing the Azure PowerShell command line prompting you to enter an SQL server administrator password.":::
 
@@ -223,7 +256,7 @@ With the update complete, we want to validate that the app service plan's sku is
 
     ```azurecli
     az appservice plan show \
-        --name plan-deposits
+        --name plan-deposits \
         --resource-group rg-depositsApplication
     ```
 
@@ -249,7 +282,7 @@ With the update complete, we want to validate that the app service plan's sku is
 
 1. Take notice of the resources section of the output. We now see the existing Log Analytics workspace and the new Application Insights instance listed as managed resources. The result should appear similar to the following output:
 
-    :::code language="json" source="code/2a-json.json" range="43-80" highlight="68-79":::
+    :::code language="json" source="code/2a-json.json" range="50-111" highlight="2-21":::
 
 ::: zone-end
 

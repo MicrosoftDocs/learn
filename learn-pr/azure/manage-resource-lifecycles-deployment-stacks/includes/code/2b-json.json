@@ -2,36 +2,60 @@
   "actionOnUnmanage": {
     "managementGroups": "detach",
     "resourceGroups": "detach",
-    "resources": "detach"
+    "resources": "detach",
+    "resourcesWithoutDeleteSupport": "fail"
   },
   "bypassStackOutOfSyncError": null,
-  "correlationId": ".",
+  "correlationId": "aaaa0000-bb11-2222-33cc-444444dddddd",
   "debugSetting": null,
   "deletedResources": [],
   "denySettings": {
     "applyToChildScopes": false,
-    "excludedActions": null,
-    "excludedPrincipals": null,
+    "excludedActions": [],
+    "excludedPrincipals": [],
     "mode": "none"
   },
-  "deploymentId": "/subscriptions/./resourceGroups/rg-depositsApplication/././deployments/stack-deposits",
+  "deploymentExtensions": [],
+  "deploymentId": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/rg-depositsApplication/providers/Microsoft.Resources/deployments/stack-deposits",
   "deploymentScope": null,
   "description": null,
-  "detachedResources": [],
+  "detachedResources": [
+    {
+      "apiVersion": null,
+      "extension": null,
+      "id": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/rg-depositsApplication/providers/Microsoft.Insights/components/appinsights-deposits",
+      "identifiers": null,
+      "resourceGroup": "rg-depositsApplication",
+      "type": null
+    },
+    {
+      "apiVersion": null,
+      "extension": null,
+      "id": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/rg-depositsApplication/providers/Microsoft.OperationalInsights/workspaces/log-deposits",
+      "identifiers": null,
+      "resourceGroup": "rg-depositsApplication",
+      "type": null
+    }
+  ],
   "duration": "PT47.3708833S",
   "error": null,
+  "extensionConfigs": null,
+  "externalInputDefinitions": null,
+  "externalInputs": null,
   "failedResources": [],
-  "id": "/subscriptions/./resourceGroups/rg-depositsApplication/././deploymentStacks/stack-deposits",
+  "id": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/rg-depositsApplication/providers/Microsoft.Resources/deploymentStacks/stack-deposits",
   "location": null,
   "name": "stack-deposits",
   "outputs": null,
   "parameters": {
     "sqlServerAdminPassword": {
+      "expression": null,
       "reference": null,
       "type": "securestring",
       "value": ""
     },
     "sqlServerAdminUserName": {
+      "expression": null,
       "reference": null,
       "type": "string",
       "value": "sqladmin"
@@ -42,28 +66,44 @@
   "resourceGroup": "rg-depositsApplication",
   "resources": [
     {
+      "apiVersion": null,
       "denyStatus": "none",
-      "id": "/subscriptions/./resourceGroups/rg-depositsApplication/././servers/sql-brpdm7iotbwjm",
+      "extension": null,
+      "id": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/rg-depositsApplication/providers/Microsoft.Sql/servers/sql-brpdm7iotbwjm",
+      "identifiers": null,
       "resourceGroup": "rg-depositsApplication",
-      "status": "managed"
+      "status": "managed",
+      "type": null
     },
     {
+      "apiVersion": null,
       "denyStatus": "none",
-      "id": "/subscriptions/./resourceGroups/rg-depositsApplication/././servers/sql-brpdm7iotbwjm/databases/sqldb-brpdm7iotbwjm",
+      "extension": null,
+      "id": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/rg-depositsApplication/providers/Microsoft.Sql/servers/sql-brpdm7iotbwjm/databases/sqldb-brpdm7iotbwjm",
+      "identifiers": null,
       "resourceGroup": "rg-depositsApplication",
-      "status": "managed"
+      "status": "managed",
+      "type": null
     },
     {
+      "apiVersion": null,
       "denyStatus": "none",
-      "id": "/subscriptions/./resourceGroups/rg-depositsApplication/././serverfarms/plan-deposits",
+      "extension": null,
+      "id": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/rg-depositsApplication/providers/Microsoft.Web/serverfarms/plan-deposits",
+      "identifiers": null,
       "resourceGroup": "rg-depositsApplication",
-      "status": "managed"
+      "status": "managed",
+      "type": null
     },
     {
+      "apiVersion": null,
       "denyStatus": "none",
-      "id": "/subscriptions/./resourceGroups/rg-depositsApplication/././sites/webapp-brpdm7iotbwjm",
+      "extension": null,
+      "id": "/subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/rg-depositsApplication/providers/Microsoft.Web/sites/webapp-brpdm7iotbwjm",
+      "identifiers": null,
       "resourceGroup": "rg-depositsApplication",
-      "status": "managed"
+      "status": "managed",
+      "type": null
     }
   ],
   "systemData": {
@@ -77,5 +117,6 @@
   "tags": {},
   "template": null,
   "templateLink": null,
-  "type": "./deploymentStacks"
+  "type": "Microsoft.Resources/deploymentStacks",
+  "validationLevel": null
 }

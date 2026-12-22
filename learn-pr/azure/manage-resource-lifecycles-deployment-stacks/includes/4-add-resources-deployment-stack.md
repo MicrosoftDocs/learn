@@ -11,12 +11,12 @@ The resources that an application uses change over time. How do we update a depl
 Bicep allows you to define a resource that already exists in Azure. Defining an existing resource is similar to defining a new resource with slight differences. For example, you can define an existing resource in a resource declaration using the `existing` keyword:
 
 ```bicep
-resource logAnalyticsWorkspace 'Microsoft.OperationsManagement/solutions@2015-11-01-preview' existing  = {
+resource logAnalyticsWorkspace 'Microsoft.OperationalInsights/workspaces@2026-03-01' existing = {
     name: 'log-deposits'
 }
 ```
 
-When we are adding an existing resource as a managed resource to a deployment stack, we do not need to use this `existing` keyword. We simply need to define the existing resource in our Bicep file, ARM JSON template, or template spec. In the end, the deployment stack manages the existing resource.
+To add an existing resource to a deployment stack, define it in your Bicep file, ARM JSON template, or template spec without the `existing` keyword. A resource declared with `existing` is only a reference, so the stack doesn't manage it. Make sure that your definition matches the resource's current configuration, because the stack update applies it to the resource.
 
 Let's consider our Bicep file from the last unit. Our file defines an app service plan, a web app, and an Azure SQL server and database. We want to add an existing Log Analytics workspace to our deployment stack. The workspace is in the same resource group where our managed resources exist.
 
@@ -60,7 +60,7 @@ Set-AzResourceGroupDeploymentStack `
 
 ## Add a new managed resource
 
-The process of adding a new resource to a deployment stack is identical to adding an existing resource to the stack. We simply need to define the existing resource in our Bicep file, ARM JSON template, or template spec. In the end, the deployment stack manages the new resource.
+The process of adding a new resource to a deployment stack is identical to adding an existing resource to the stack. We define the new resource in our Bicep file, ARM JSON template, or template spec. In the end, the deployment stack manages the new resource.
 
 Let's consider our Bicep file from the previous section. Our file now defines an app service plan, app service, an Azure SQL server and database, and a Log Analytics workspace. We want to add a new Application Insights instance to our deployment stack and configure the app service to use the instance. To add the new Application Insights instance, we need to add its definition to our Bicep file and update the app service to use the new instance.
 
@@ -84,7 +84,7 @@ az stack group create \
 > [!NOTE]
 > Azure CLI does not have a dedicated command to update a deployment stack. Use the create command to update the stack.
 
-When performing an update on the stack, you receive a message stating that the stack already exists in the current subscription. If the value of the _action on unmanage_ parameter changes, the warning alerts you of the new values.
+When performing an update on the stack, you receive a message stating that the stack already exists in the current resource group. The message lists the action on unmanage values that the update applies to any resources the stack no longer manages, and asks you to confirm.
 
 ::: zone-end
 

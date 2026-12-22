@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: Knowledge check.
-  ms.date: 08/01/2023
+  ms.date: 12/16/2026
   author: joshuawaddell
   ms.author: jowaddel
   ms.topic: unit
@@ -31,7 +31,7 @@ quiz:
       explanation: Unauthorized changes to Azure resources are protected with the deny settings property.
     - content: Deployment stacks provide reliable resource cleanup.
       isCorrect: false
-      explanation: When you delete a deployment stack, the resources are also be deleted, depending on your `actionOnUnmanage` setting.
+      explanation: When you delete a deployment stack, the resources can also be deleted, depending on your `actionOnUnmanage` setting.
     - content: Deployment stacks use a special type of template for defining resources.
       isCorrect: true
       explanation: Deployment stacks support the use of Bicep files, ARM JSON templates, or template specs for defining resources in a stack.

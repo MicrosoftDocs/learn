@@ -23,7 +23,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/azure/manage-resource-lifecycles-deployment-stacks/index.yml
   title: Manage resource lifecycles with deployment stacks
   description: Understand how deployment stacks manage resources on your behalf, and how resources change as stacks are deployed, updated, and removed.
-  ms.date: 08/01/2023
+  ms.date: 12/16/2026
   author: joshuawaddell
   ms.author: jowaddel
   ms.service: azure-resource-manager

@@ -1,13 +1,13 @@
-Id                            : /subscriptions/./resourceGroups/rg-depositsApplication/././deploymentStacks/stack-deposits
+Id                            : /subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/rg-depositsApplication/providers/Microsoft.Resources/deploymentStacks/stack-deposits
 Name                          : stack-deposits
 ProvisioningState             : succeeded
 resourcesCleanupAction        : delete
 resourceGroupsCleanupAction   : delete
 managementGroupsCleanupAction : delete
-CorrelationId                 : .
+CorrelationId                 : aaaa0000-bb11-2222-33cc-444444dddddd
 DenySettingsMode              : none
 CreationTime(UTC)             : 1/01/2024 0:00:01 AM
-DeploymentId                  : /subscriptions/./resourceGroups/rg-depositsApplication/././deployments/stack-deposits
-Resources                     : /subscriptions/./resourceGroups/rg-depositsApplication/././serverfarms/plan-deposits
-                                /subscriptions/./resourceGroups/rg-depositsApplication/././sites/webapp-brpdm7iotbwjm
+DeploymentId                  : /subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/rg-depositsApplication/providers/Microsoft.Resources/deployments/stack-deposits
+Resources                     : /subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/rg-depositsApplication/providers/Microsoft.Web/serverfarms/plan-deposits
+                                /subscriptions/aaaa0a0a-bb1b-cc2c-dd3d-eeeeee4e4e4e/resourceGroups/rg-depositsApplication/providers/Microsoft.Web/sites/webapp-brpdm7iotbwjm
 Parameters                    : 

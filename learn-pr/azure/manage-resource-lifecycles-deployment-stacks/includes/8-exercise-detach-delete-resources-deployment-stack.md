@@ -2,7 +2,7 @@ Sprint 3 for the new deposits application is coming to an end. The deposits team
 
 In this exercise, you detach and delete Azure resources from the deployment stack that are no longer needed for the deposits application. You start by detaching resources from the deployment stack that need to continue to exist within Azure. You then delete resources from the deployment stack that are no longer needed. Finally, you delete the deployment stack, its managed resources, and the resource group.
 
-During the process, you'll
+During the process, you'll:
 
 > [!div class="checklist"]
 >
@@ -48,11 +48,19 @@ With the Bicep file modified, we want to update the deployment stack so that the
         --deny-settings-mode none
     ```
 
-1. You receive a message stating that the stack already exists in the current subscription. If the value of the _action on unmanage_ parameter changed, the warning alerts you of the new values. Press `y`, followed by 'Enter`.
+1. You receive a message stating that the stack already exists in the current resource group, followed by the action on unmanage values that the update applies. Press `y`, followed by `Enter`.
 
     :::image type="content" source="../media/stack-exists-cli.png" alt-text="A screenshot showing the Azure CLI command line warning that the deployment stack already exists.":::
 
-Wait for the update operation to complete before moving on to the next task.
+1. Your Bicep file still defines the Azure SQL server, so you're prompted to enter a value for `sqlServerAdminUserName`. Enter the name that you used when you created the stack, followed by 'Enter.'
+
+    :::image type="content" source="../media/sql-admin-cli.png" alt-text="A screenshot showing the Azure CLI command line prompting you to enter an SQL server administrator user name.":::
+
+1. You're prompted to enter a value for `sqlServerAdminPassword`. Enter the password that you used when you created the stack, followed by 'Enter.'
+
+    :::image type="content" source="../media/sql-password-cli.png" alt-text="A screenshot showing the Azure CLI command line prompting you to enter an SQL server administrator password.":::
+
+1. Wait for the update operation to complete before moving on to the next task.
 
 ::: zone-end
 
@@ -70,6 +78,14 @@ With the Bicep file modified, we want to update the deployment stack so that the
         -ActionOnUnmanage DetachAll `
         -DenySettingsMode none
     ```
+
+1. Your Bicep file still defines the Azure SQL server, so you're prompted to enter a value for `sqlServerAdminUserName`. Enter the name that you used when you created the stack, followed by 'Enter.'
+
+    :::image type="content" source="../media/sql-admin-powershell.png" alt-text="A screenshot showing the Azure PowerShell command line prompting you to enter an SQL server administrator user name.":::
+
+1. You're prompted to enter a value for `sqlServerAdminPassword`. Enter the password that you used when you created the stack, followed by 'Enter.'
+
+    :::image type="content" source="../media/sql-password-powershell.png" alt-text="A screenshot showing the Azure PowerShell command line prompting you to enter an SQL server administrator password.":::
 
 1. Wait for the update operation to complete before moving on to the next task.
 
@@ -89,13 +105,17 @@ With the update complete, we want to validate that the deployment stack is no lo
         --name stack-deposits
     ```
 
-1. Take notice of the `actionOnUnmanage` section of the output. The values are all set to `detach`. This result is because you performed the deployment stack update with the `--action-on-unmanage detachAll`.
+1. Take notice of the `actionOnUnmanage` section of the output. The values for resources, resource groups, and management groups are all set to `detach`. This result is because you performed the deployment stack update with the `--action-on-unmanage detachAll`.
 
-    :::code language="json" source="code/2b-json.json" range="2-6":::
+    :::code language="json" source="code/2b-json.json" range="2-7":::
 
 1. Now look at the resources section of the output. We no longer see the Log Analytics workspace and Application Insights instance as managed resources.
 
-    :::code language="json" source="code/2b-json.json" range="43-68":::
+    :::code language="json" source="code/2b-json.json" range="67-108":::
+
+1. The `detachedResources` section of the output lists the two resources that the update detached.
+
+    :::code language="json" source="code/2b-json.json" range="22-39":::
 
 ::: zone-end
 
@@ -159,7 +179,7 @@ The deposits team requested that we detach and delete the Azure SQL server and d
 
 ::: zone pivot="cli"
 
-With the Bicep file modified, we want to update the deployment stack so that the Azure SQL server and database are detached from the stack and deleted from Azure. We use `--action-on-unmanage deleteAll` to accomplish this result. This action also deletes the Log Analytics workspace and Application Insights instance we detached in the last section.
+With the Bicep file modified, we want to update the deployment stack so that the Azure SQL server and database are detached from the stack and deleted from Azure. We use `--action-on-unmanage deleteAll` to accomplish this result. The Log Analytics workspace and Application Insights instance that you detached in the last section aren't affected, because the stack no longer manages them.
 
 1. To update the deployment stack, run the following command from the terminal in Visual Studio Code.
 
@@ -172,7 +192,7 @@ With the Bicep file modified, we want to update the deployment stack so that the
         --deny-settings-mode none
     ```
 
-2. You receive a message stating that the stack already exists in the current subscription. If the value of the _action on unmanage_ parameter changed, the warning alerts you of the new values. Press `y`, followed by 'Enter`.
+2. You receive a message stating that the stack already exists in the current resource group, followed by the action on unmanage values that the update applies. Press `y`, followed by `Enter`.
 
     :::image type="content" source="../media/stack-exists-cli.png" alt-text="A screenshot showing the Azure CLI command line warning that the deployment stack already exists.":::
 
@@ -182,7 +202,7 @@ With the Bicep file modified, we want to update the deployment stack so that the
 
 ::: zone pivot="powershell"
 
-With the Bicep file modified, we want to update the deployment stack so that the Azure SQL server and database are detached from the stack and deleted from Azure. We use `-ActionOnUnmanage DeleteAll` to accomplish this. This action also deletes the Log Analytics workspace and Application Insights instance we detached in the last section.
+With the Bicep file modified, we want to update the deployment stack so that the Azure SQL server and database are detached from the stack and deleted from Azure. We use `-ActionOnUnmanage DeleteAll` to accomplish this. The Log Analytics workspace and Application Insights instance that you detached in the last section aren't affected, because the stack no longer manages them.
 
 1. To update the deployment stack, run the following command from the terminal in Visual Studio Code.
 
@@ -203,7 +223,7 @@ With the Bicep file modified, we want to update the deployment stack so that the
 
 ::: zone pivot="cli"
 
-With the update complete, we want to validate that the deployment stack is no longer managing the Log Analytics workspace, Application Insights instance, and the Azure SQL server and database. We also want to verify that the resources are deleted from Azure.
+With the update complete, we want to validate that the deployment stack is no longer managing the Log Analytics workspace, Application Insights instance, and the Azure SQL server and database. We also want to verify that the Azure SQL server and database are deleted from Azure.
 
 1. To view the configuration of the deployment stack, run the following command from the terminal in Visual Studio Code.
 
@@ -213,19 +233,23 @@ With the update complete, we want to validate that the deployment stack is no lo
         --name stack-deposits
     ```
 
-2. Take notice of the `actionOnUnmanage` section of the output. The values are all set to `delete`. This result is because you performed the deployment stack update with the `--action-on-unmanage deleteAll`.
+2. Take notice of the `actionOnUnmanage` section of the output. The values for resources, resource groups, and management groups are all set to `delete`. This result is because you performed the deployment stack update with the `--action-on-unmanage deleteAll`.
 
-    :::code language="json" source="code/2c-json.json" range="2-6":::
+    :::code language="json" source="code/2c-json.json" range="2-7":::
 
 3. Now look at the resources section of the output. We no longer see the Azure SQL server and database as managed resources.
 
-    :::code language="json" source="code/2c-json.json" range="32-45":::
+    :::code language="json" source="code/2c-json.json" range="54-75":::
+
+4. The `deletedResources` section of the output lists the Azure SQL server and database that the update deleted.
+
+    :::code language="json" source="code/2c-json.json" range="11-28":::
 
 ::: zone-end
 
 ::: zone pivot="powershell"
 
-With the update complete, we want to validate that the deployment stack is no longer managing the Log Analytics workspace, Application Insights instance, and the Azure SQL server and database. We also want to verify that the resources are deleted from Azure.
+With the update complete, we want to validate that the deployment stack is no longer managing the Log Analytics workspace, Application Insights instance, and the Azure SQL server and database. We also want to verify that the Azure SQL server and database are deleted from Azure.
 
 1. To view the configuration of the deployment stack, run the following command from the terminal in Visual Studio Code.
 
@@ -257,7 +281,7 @@ With the update complete, we want to validate that the deployment stack is no lo
 
 1. Select **stack-deposits**.
 
-1. Verify that the app service plan and app service still exist as managed resources, and our other resources are deleted.
+1. Verify that the app service plan and app service still exist as managed resources, and that the Azure SQL server and database are deleted.
 
     :::image type="content" source="../media/azure-portal-deployment-stacks-resources-2.png" alt-text="A screenshot showing the Azure portal representing a deployment stack and its two managed resources.":::
 
@@ -278,13 +302,13 @@ With the update complete, we want to validate that the deployment stack is no lo
 
     :::image type="content" source="../media/confirm-cli.png" alt-text="A screenshot showing a command line confirmation to delete the deployment stack using Azure CLI.":::
 
-1. After the delete operation completes, open the Azure portal and verify that the deployment stack and its resources are removed.
+1. After the delete operation completes, open the Azure portal and verify that the deployment stack and its resources are removed. The Log Analytics workspace and Application Insights instance that you detached earlier still exist in the resource group, along with an alert rule that Azure implicitly created for the Application Insights instance. Deleting the resource group in the next step removes them.
 
 1. To delete the resource group used in these exercises, run the following command from the terminal in Visual Studio Code.
 
-    ```azurepowershell
+    ```azurecli
     az group delete \
-        -name rg-depositsApplication
+        --name rg-depositsApplication
     ```
 
 1. It prompts you to confirm if you would like to remove the resource group. Press 'Y', followed by 'Enter.'
@@ -308,7 +332,7 @@ With the update complete, we want to validate that the deployment stack is no lo
 
     :::image type="content" source="../media/confirm-powershell.png" alt-text="A screenshot showing a command line confirmation to delete the deployment stack using Azure PowerShell.":::
 
-1. After the delete operation completes, open the Azure portal and verify that the deployment stack and its resources are removed.
+1. After the delete operation completes, open the Azure portal and verify that the deployment stack and its resources are removed. The Log Analytics workspace and Application Insights instance that you detached earlier still exist in the resource group, along with an alert rule that Azure implicitly created for the Application Insights instance. Deleting the resource group in the next step removes them.
 
 1. To delete the resource group used in these exercises, run the following command from the terminal in Visual Studio Code.
 
@@ -327,4 +351,4 @@ With the update complete, we want to validate that the deployment stack is no lo
 
 1. On the left-side panel, select **Resource groups**.
 
-1. Verify that the **rg-depositsApplication** no longer exists.
+1. Verify that the **rg-depositsApplication** resource group no longer exists.

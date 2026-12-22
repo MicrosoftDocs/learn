@@ -28,7 +28,7 @@ When you create a deployment stack, you can specify a permission that is applied
 
 Deny settings may sound similar in concept to Azure role-based access control (RBAC) and Azure Locks. RBAC is used to assign specific roles to specific users at a specific scope. For example, assigning the contributor role to a user at the resource group scope. Locks are used to prevent modification or deletion of resources at specific scopes, regardless of the user performing the action. For example, placing a read-only lock at the subscription scope prevents any modifications or deletions to all resources even if the user has the RBAC permission to do so.
 
-Deployment stack deny settings allow you to implement controls over a collection of resources across scopes, which supersede any RBAC assignments or locks that may be in place.
+Deployment stack deny settings allow you to implement controls over a collection of resources across scopes. Azure enforces deny settings with deny assignments, which take precedence over RBAC role assignments. A user who has the Owner role still can't make a change that the deny settings block. Deny settings don't replace locks. To learn how locks affect a deployment stack, see [Known issues for deployment stacks](/azure/azure-resource-manager/bicep/deployment-stacks-known-issues#known-issues).
 
 ### Reliable resource cleanup
 
@@ -38,7 +38,7 @@ Deployment stacks allow you to delete the stack and all of its resources through
 
 Another advantage of deleting resources managed by a stack is the potential for cost savings. Deleting an application and its resources not managed by a deployment stack is many times a manual effort that is prone to error. It's possible to accidentally forget to delete certain resources, which continue to incur cost. Deployment stacks solve for this problem acting as a cost management tool, especially when dealing with ephemeral environments.
 
-When deleting a deployment stack, you can use the `actionOnUnmanage` property to determine how Azure handles the resources, resource groups, and management groups contained in the stack. Azure can delete the resources, resource groups, and management groups, or it can *detach* them, which means the the resources aren't deleted but are no longer managed by the stack.
+When deleting a deployment stack, you can use the `actionOnUnmanage` property to determine how Azure handles the resources, resource groups, and management groups contained in the stack. Azure can delete the resources, resource groups, and management groups, or it can *detach* them, which means the resources aren't deleted but are no longer managed by the stack.
 
 ### Standardized process and templates
 

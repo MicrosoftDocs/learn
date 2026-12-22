@@ -1,4 +1,4 @@
-As an application evolves, so does its resources. How do we update a deployment stack and its managed resources when new services and features are added? What situations require us to update a deployment stack?
+As an application evolves, so do its resources. How do we update a deployment stack and its managed resources when new services and features are added? What situations require us to update a deployment stack?
 
 The deposits application is undergoing significant change. Azure resource properties need to be modified, new resources need to be added, and existing resources need to be removed. You need to learn more about when to update a deployment stack and how to update existing managed resources.
 
@@ -43,11 +43,11 @@ az stack group create \
 
 After the stack update is complete, we want to verify that the app service plan is now running on the `S1` SKU.
 
-To view the configuration of the app service plan using Azure CLI, use the `az appservice plan show` command
+To view the configuration of the app service plan using Azure CLI, use the `az appservice plan show` command.
 
 ```azurecli
 az appservice plan show \
-    --name plan-deposits
+    --name plan-deposits \
     --resource-group rg-depositsApplication
 ```
 
@@ -82,7 +82,7 @@ Set-AzResourceGroupDeploymentStack `
 
 After the stack update is complete, we want to verify that the app service plan is now running on the `S1` SKU.
 
-To view the configuration of the app service plan using Azure PowerShell, use the `Get-AzAppServicePlan` command
+To view the configuration of the app service plan using Azure PowerShell, use the `Get-AzAppServicePlan` command.
 
 ```powershell
 $plan = Get-AzAppServicePlan `

@@ -28,7 +28,7 @@ Our first step is to create a Bicep file that defines our resources to use with 
 
     Notice that you're using expressions that include string interpolation and the `uniqueString()` function to define default parameter values. Someone deploying this template can override the default parameter values by specifying the values at deployment time, but they can't override the variable values.
 
-    Also notice that you're using a variable for the Azure App Service plan name, but you're using parameters for the other names. Storage accounts and App Service apps need globally unique names, but App Service plan names need to be unique only within their resource group. This difference means it's not a concern to use the same App Service plan name across different deployments, as long as the deployments are all going into different resource groups.
+    Also notice that you're using a variable for the Azure App Service plan name, but you're using parameters for the other names. App Service apps need globally unique names, but App Service plan names need to be unique only within their resource group. This difference means it's not a concern to use the same App Service plan name across different deployments, as long as the deployments are all going into different resource groups.
 
 1. Save the changes to the file.
 
@@ -108,9 +108,9 @@ az stack group show \
     --name stack-deposits
 ```
 
-The results include the properties of the deployment stack and the status of the managed resources. The json output should appear familiar to the following image:
+The results include the properties of the deployment stack and the status of the managed resources. The JSON output should look similar to the following output:
 
-:::code language="json" source="code/2-json.json" range="1-27, 40-43, 56-81":::
+:::code language="json" source="code/2-json.json" range="1-32, 47-50, 71-105":::
 
 Take notice of the resources section of the output. For each resource, it shows its status as "managed," its resource group, its resource id, and its deny settings.
 
@@ -126,7 +126,7 @@ Get-AzResourceGroupDeploymentStack `
     -Name stack-deposits
 ```
 
-The results include the properties of the deployment stack and the status of the managed resources. The PowerShell output should appear familiar to the following image:
+The results include the properties of the deployment stack and the status of the managed resources. The PowerShell output should look similar to the following output:
 
 :::code language="powershell" source="code/3-powershell.ps1" range="1-12":::
 
