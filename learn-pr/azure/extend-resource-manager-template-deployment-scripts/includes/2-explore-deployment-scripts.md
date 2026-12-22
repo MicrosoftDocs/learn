@@ -25,9 +25,9 @@ To add a custom behavior to an ARM template, you start with the `deploymentScrip
 - The location (`location` value) where the supporting resources are created.
 - An empty `properties` object. You get to that shortly.
 
-Two `deploymentScripts`-specific values are required:
+Two `deploymentScripts`-specific values are important:
 
-- `kind`: The type of script to run (either `AzurePowerShell` or `AzureCLI`).
+- `kind`: The type of script to run (either `AzurePowerShell` or `AzureCLI`). This value is required.
 
   ::: zone pivot="jsoncli,jsonpowershell"
 
@@ -41,7 +41,7 @@ Two `deploymentScripts`-specific values are required:
 
   ::: zone-end
 
-- `identity`: The managed identity that the container instance uses. You can create the managed identity ahead of time and specify it like the following example. Or, you can create it in the template and reference it there which is what you do in the next exercise.
+- `identity`: The managed identity that the container instance uses. The identity is optional, but your script needs one to sign in to Azure and work with Azure resources. You can create the managed identity ahead of time and specify it like the following example. Or, you can create it in the template and reference it there, which is what you do in the next exercise.
 
   ::: zone pivot="jsoncli,jsonpowershell"
 
@@ -92,7 +92,7 @@ For a PowerShell script, you pass outputs back by creating a variable named `$De
 
 Within the `properties` section, you also define the various options that `deploymentScripts` can take. In this module, we keep it simple and just add enough to get the script to run. At a minimum, you need to provide the version of Azure PowerShell or the Azure CLI to use, a script to run, and a retention interval.
 
-The retention interval is how long the results should be kept if you want to keep the resources. By default, the results are removed after you run the script.
+The retention interval is how long Azure keeps the `deploymentScripts` resource, including its outputs and logs, after the script finishes. By default, the storage account and container instance that run the script are deleted when the script finishes.
 
   ::: zone pivot="jsoncli,jsonpowershell"
 
@@ -126,7 +126,7 @@ Our full template would look something like:
 
 Embedding scripts inline in templates can be cumbersome, hard to read and understand, and difficult to change. Bicep uses the `loadTextContent()` function to embed an external text file in your deployment. When Bicep transpiles your template into JSON, it embeds the external file into the template it emits.
 
-Let's say you have a PowerShell file named *myscript.ps1* in the same folder as your Bicep template. You can tell Bicep to embed the file like this:
+Let's say you have a PowerShell file named *myscript.ps1* in the same folder as your Bicep file. You can tell Bicep to embed the file like this:
 
 :::code language="bicep" source="code/2-example-template-external.bicep" range="11-15" highlight="3" :::
 

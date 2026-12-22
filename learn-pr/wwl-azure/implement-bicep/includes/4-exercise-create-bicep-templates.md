@@ -1,4 +1,4 @@
-It's time to create your first **Bicep** template. After following this unit, you'll learn how the **Bicep** extension in **VS Code** simplifies development by providing type safety, syntax validation, and autocompletion.
+It's time to create your first **Bicep** file. After following this unit, you'll learn how the **Bicep** extension in **VS Code** simplifies development by providing type safety, syntax validation, and autocompletion.
 
 ## Prerequisites
 
@@ -8,9 +8,9 @@ To follow along, you'll need to have access to an **Azure** subscription. You al
 - **Azure CLI.**
 - **Bicep** extension for **VS Code.**
 
-## Create your first template
+## Create your first Bicep file
 
-Open your **VS Code** and create a new file called `main.bicep`. When it's done, open the file and start typing `storage`. You should see a menu appears from which you select the first option `res-storage` by pressing **Enter** or **Tab**. You should end up with a snippet that looks like:
+Open your **VS Code** and create a new file called `main.bicep`. When it's done, open the file and start typing `storage`. You should see a menu appear from which you select the first option `res-storage` by pressing **Enter** or **Tab**. You should end up with a snippet that looks like:
 
 ```Bicep
 resource storageaccount 'Microsoft.Storage/storageAccounts@2021-02-01' = {
@@ -60,20 +60,22 @@ This command generates a **JSON ARM template** from your **Bicep** file. Feel fr
 
 ## Deploying the Bicep file
 
-Now is the time to deploy the **Bicep** file you've created. In the same terminal, run the following commands:
+Now is the time to deploy the **Bicep** file you've created. In the same terminal, run the following commands. If you're already signed in to **Azure CLI**, you can skip `az login`.
 
 ```azurecli
+az login
 az group create --name Bicep --location eastus
 az deployment group create --resource-group Bicep --template-file main.bicep --parameters storageName=uniqueName
 ```
 
 > [!NOTE]
-> Replace the `uniqueName` with a unique name, but you can also ignore providing the parameter since it has a default value.
+> Replace the `uniqueName` with a unique name that has 3 to 24 lowercase letters and numbers, but you can also ignore providing the parameter since it has a default value.
 
 ### Understanding the commands
 
-- **az group create:** Creates a new **resource group** named `Bicep` in the `eastus` region.
-- **az deployment group create:** Deploys the **Bicep** template to the specified **resource group**.
+- `az login`: Signs you in to your **Azure** account.
+- `az group create`: Creates a new **resource group** named `Bicep` in the `eastus` region.
+- `az deployment group create`: Deploys the **Bicep** file to the specified **resource group**.
 
 When the deployment finishes, you'll get a message indicating the deployment succeeded.
 
@@ -81,4 +83,4 @@ When the deployment finishes, you'll get a message indicating the deployment suc
 
 ## Next steps
 
-Now that you've learned how to create a basic template and deploy it, head over to the next unit to learn more about the constructs in a **Bicep** file.
+Now that you've learned how to create a basic **Bicep** file and deploy it, head over to the next unit to learn more about the constructs in a **Bicep** file.

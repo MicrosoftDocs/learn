@@ -59,7 +59,7 @@ bicep --help
 
 ### macOS installation
 
-For **macOS**, use **homebrew** or the previous script for **Linux:**
+For **macOS**, use **homebrew:**
 
 ```Bash
 brew tap azure/bicep
@@ -67,10 +67,12 @@ brew install bicep
 bicep --version
 ```
 
+For other install options for **macOS**, see [Install Bicep manually](/azure/azure-resource-manager/bicep/install#macos).
+
 ## Troubleshooting the installation
 
 If any errors or issues occur during the installation, visit the [troubleshooting guide](/azure/azure-resource-manager/bicep/installation-troubleshoot/) in the **Azure Bicep** documentation.
 
 ## Next steps
 
-In the next unit, you'll create your first **Bicep** template and deploy it to **Azure**.
+In the next unit, you'll create your first **Bicep** file and deploy it to **Azure**.
