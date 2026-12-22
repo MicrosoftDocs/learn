@@ -1,7 +1,7 @@
 Sometimes you need to pass sensitive values into your deployments, like passwords and API keys. But you need to ensure these values are protected. In some situations, you don't want the person who's creating the deployment to know the secret values. Other times, someone will enter the parameter value when they create the deployment, but you need to make sure the secret values aren't logged. In this unit, you'll learn about the ways you can protect your parameters.
 
 > [!TIP]
-> The best approach is to avoid using credentials entirely. [Managed identities for Azure resources](/azure/active-directory/managed-identities-azure-resources/overview) can enable the components of your solution to securely communicate with one another without any credentials. Managed identities aren't available for every resource, but it's a good idea to use them wherever you can. Where you can't, you can use the approaches described here.
+> The best approach is to avoid using credentials entirely. [Managed identities for Azure resources](/entra/identity/managed-identities-azure-resources/overview) can enable the components of your solution to securely communicate with one another without any credentials. Managed identities aren't available for every resource, but it's a good idea to use them wherever you can. Where you can't, you can use the approaches described here.
 
 [!INCLUDE [Note - don't run commands](../../../includes/dont-run-commands.md)]
 
@@ -44,6 +44,9 @@ Here's a parameters file that uses Key Vault references to look up the SQL logic
 :::code language="json" source="code/5-key-vault-parameters.json" highlight="6-11,14-19":::
 
 Notice that instead of specifying a `value` for each of the parameters, this file has a `reference` object, which contains details of the key vault and secret.
+
+> [!NOTE]
+> If you use a Bicep parameters file (`.bicepparam`) instead of a JSON parameters file, use the `getSecret()` function to refer to a key vault secret, like `param sqlServerAdministratorPassword = getSecret('<subscription-id>', 'PlatformResources', 'toysecrets', 'sqlAdminLoginPassword')`. For more information, see [Retrieve secrets in a parameters file](/azure/azure-resource-manager/bicep/key-vault-parameter#retrieve-secrets-in-a-parameters-file).
 
 > [!IMPORTANT]
 > Your key vault must be configured to allow Resource Manager to access the data in the key vault during template deployments. Also, the user who deploys the template must have permission to access the key vault. You'll learn how to do these tasks in the next unit.

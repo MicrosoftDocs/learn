@@ -9,7 +9,7 @@ metadata:
     You'll learn about parameter decorators, which make your parameters easy to understand and work with.
     You'll also learn about the different ways that you can provide parameter values and how to protect these values when you're working with secure information.
 
-  ms.date: 01/31/2025
+  ms.date: 12/16/2026
   author: mumian
   ms.author: lumac
   ms.topic: unit

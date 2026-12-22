@@ -190,11 +190,11 @@ Because you're changing the deployment script to deploy one or more files, you n
 
 1. Update the `outputs` in the template to return the whole object, which contains a URI for each file.
 
-    :::code language="json" source="code/5-template-with-deploymentscript-parameters.json" range="127-136" highlight="3-4" :::
+    :::code language="json" source="code/5-template-with-deploymentscript-parameters.json" range="143-152" highlight="3-4" :::
 
 1. Add another output with the storage account name (which has a random identifier). You use this account name later to validate that the deployment script did what you expected.
 
-    :::code language="json" source="code/5-template-with-deploymentscript-parameters.json" range="127-136" highlight="6-9" :::
+    :::code language="json" source="code/5-template-with-deploymentscript-parameters.json" range="143-152" highlight="6-9" :::
 
 ::: zone-end
 
@@ -379,8 +379,8 @@ After the deployment is complete, you can validate that both files were copied t
 
     ```json
     [
-      "swagger.Staging.json",
-      "appsettings.Staging.json"
+      "appsettings.Staging.json",
+      "swagger.Staging.json"
     ]
     ```
 
@@ -398,7 +398,7 @@ After the deployment is complete, you can validate that both files were copied t
 
     ```azurepowershell
     $storageAccountName = (Get-AzResourceGroupDeployment -ResourceGroupName $resourceGroupName -Name $deploymentName).Outputs.storageAccountName.Value
-    $storageAccount = Get-AzStorageAccount -ResourceGroupName $resourceGroupName
+    $storageAccount = Get-AzStorageAccount -ResourceGroupName $resourceGroupName -Name $storageAccountName
     Get-AzStorageBlob -Context $storageAccount.Context -Container config |
         Select-Object Name
     ```
@@ -408,8 +408,8 @@ After the deployment is complete, you can validate that both files were copied t
     ```
     Name
     ----
-    swagger.Staging.json
     appsettings.Staging.json
+    swagger.Staging.json
     ```
 
 1. You can also review the logs (and other details about the deployment) from the Azure portal or by using the following command.

@@ -1,7 +1,7 @@
 > [!NOTE]
 > This exercise is optional. If you want to complete it, you'll need an Azure subscription before you begin. If you don't have an Azure account or don't want to create one now, you can read through the instructions to understand the concepts.
 >
-> You'll also need a resource group. You can use an existing group or create one specifically for this exercise. A dedicated resource group makes cleanup easier. For instructions on creating a group with the Azure portal or Azure CLI, see the resource group management links in the More info section of the Summary unit.
+> You'll also need a resource group. You can use an existing group or create one specifically for this exercise. A dedicated resource group makes cleanup easier. This exercise shows you how to create a group from the command line after you sign in. For other ways to create a group, see the resource group management links in the More info section of the Summary unit.
 
 For your toy-launch website, you decide to first create a proof of concept by creating a basic Bicep file. In this exercise, you'll create a storage account, Azure App Service plan, and app. Later, you'll modify the file to make it more reusable.
 
@@ -17,7 +17,7 @@ During the process, you'll:
 This exercise uses the Bicep extension for Visual Studio Code. Be sure to install it before you begin. You'll find the extension link in the More info section of the Summary unit.
 
 > [!IMPORTANT]
-> These optional exercises create resources in your subscription and may incur charges. Prefer a new resource group dedicated to this module. The sample uses `eastus`; if you select another supported region before starting, use it for each resource as you add that resource in this exercise, and use it in the later `location` parameter defaults. If deployment is rejected because of subscription restrictions, policy, quota, or regional capacity, resolve the reported restriction before continuing. Don't switch to a paid App Service tier merely to bypass a deployment error without reviewing the cost.
+> These optional exercises create resources in your subscription and might incur charges. Prefer a new resource group dedicated to this module. The sample uses `eastus`; if you select another supported region before starting, use it for each resource as you add that resource in this exercise, and use it in the later `location` parameter defaults. If deployment is rejected because of subscription restrictions, policy, quota, or regional capacity, resolve the reported restriction before continuing. Don't switch to a paid App Service tier merely to bypass a deployment error without reviewing the cost.
 
 ## Create a Bicep file that contains a storage account
 
@@ -29,7 +29,7 @@ Start by defining a storage account in a new Bicep file:
 
 1. Save the empty file so that Visual Studio Code loads the Bicep tooling.
 
-   You can either select **File** > **Save As** or select <kbd>Ctrl+S</kbd> in Windows (<kbd>⌘+S</kbd> on macOS). Be sure to remember where you've saved the file. For example, you might want to create a _files_ folder in which to save the file.
+   You can either select **File** > **Save As** or select <kbd>Ctrl+S</kbd> in Windows (<kbd>⌘+S</kbd> on macOS). Be sure to remember where you've saved the file. For example, you might want to create a _templates_ folder in which to save the file.
 
 1. Add the following Bicep code into the Bicep file. You'll deploy the file soon. It's a good idea to type the code yourself instead of copying and pasting so you can see how the tooling helps you to write your Bicep files.
 
@@ -103,19 +103,25 @@ Sign in and select the subscription you'll use for this exercise:
    az account set --subscription "Your Subscription Name or ID"
    ```
 
-### Select the resource group
+### Select or create the resource group
 
-Use the resource group you selected or created at the beginning of this exercise. Replace `YOUR_RESOURCE_GROUP_NAME` below with its actual name. Keep using this group in the remaining exercises. If you open a new terminal, sign in and select the intended subscription as needed, then set the variable again.
+Use the resource group you selected or created at the beginning of this exercise, or create one now. Replace `YOUR_RESOURCE_GROUP_NAME` below with the group's name. Keep using this group in the remaining exercises. If you open a new terminal, sign in and select the intended subscription as needed, then set the variable again.
 
 ```azurecli
 resourceGroupName='YOUR_RESOURCE_GROUP_NAME'
+```
+
+If the group doesn't exist yet, create it. This example creates the group in the East US region, the same region the sample uses for its resources:
+
+```azurecli
+az group create --name "$resourceGroupName" --location eastus
 ```
 
 ### Deploy the Bicep file to Azure
 
 Run the following command from the terminal in Visual Studio Code to deploy the Bicep file to Azure. The command can take a minute or two to complete.
 
-A linter warning about a hard-coded location doesn't itself prevent deployment. In a later exercise, you'll make the location configurable. Deployment also depends on permissions, policy, quota, and resource availability in the selected region; inspect any deployment error before proceeding.
+Deployment depends on permissions, policy, quota, and resource availability in the selected region. If the command returns an error, inspect it before proceeding.
 
 ```azurecli
 az deployment group create --resource-group "$resourceGroupName" --name main --template-file main.bicep
@@ -167,7 +173,7 @@ Sign in and select the subscription you'll use for this exercise:
    Connect-AzAccount
    ```
 
-1. Complete the sign-in prompts in the browser or sign-in window that opens.
+1. Complete the sign-in prompts in the browser or sign-in window that opens. If the terminal prompts you to choose a subscription, select the one you'll use for this exercise.
 
 1. List your subscriptions and copy the ID of the subscription you want to use:
 
@@ -183,19 +189,25 @@ Sign in and select the subscription you'll use for this exercise:
    Set-AzContext -SubscriptionId 'YOUR_SUBSCRIPTION_ID'
    ```
 
-### Select the resource group
+### Select or create the resource group
 
-Use the resource group you selected or created at the beginning of this exercise. Replace `YOUR_RESOURCE_GROUP_NAME` below with its actual name. Keep using this group in the remaining exercises. If you open a new terminal, sign in and select the intended subscription as needed, then set the variable again.
+Use the resource group you selected or created at the beginning of this exercise, or create one now. Replace `YOUR_RESOURCE_GROUP_NAME` below with the group's name. Keep using this group in the remaining exercises. If you open a new terminal, sign in and select the intended subscription as needed, then set the variable again.
 
 ```azurepowershell
 $resourceGroupName = 'YOUR_RESOURCE_GROUP_NAME'
+```
+
+If the group doesn't exist yet, create it. This example creates the group in the East US region, the same region the sample uses for its resources:
+
+```azurepowershell
+New-AzResourceGroup -Name $resourceGroupName -Location eastus
 ```
 
 ### Deploy the Bicep file to Azure
 
 Deploy the Bicep file to Azure by using the following Azure PowerShell command in the terminal. The command can take a minute or two to complete.
 
-A linter warning about a hard-coded location doesn't itself prevent deployment. In a later exercise, you'll make the location configurable. Deployment also depends on permissions, policy, quota, and resource availability in the selected region; inspect any deployment error before proceeding.
+Deployment depends on permissions, policy, quota, and resource availability in the selected region. If the command returns an error, inspect it before proceeding.
 
 ```azurepowershell
 New-AzResourceGroupDeployment -ResourceGroupName $resourceGroupName -Name main -TemplateFile main.bicep
@@ -217,7 +229,7 @@ The first time you deploy a Bicep file, you might want to use the Azure portal t
 
     :::image type="content" source="../media/4-deployment-succeeded.png" alt-text="Screenshot of the Azure portal resource group overview showing one successful deployment." border="true":::
 
-1. Select the **Deployments** link to open the deployment history.
+1. Select the link next to **Deployments**, such as **1 Succeeded**, to open the deployment history.
 
     :::image type="content" source="../media/4-deployment.png" alt-text="Screenshot of Azure portal deployment history showing one successful deployment." border="true":::
 
@@ -256,7 +268,7 @@ In the previous task, you learned how to create a Bicep file that contains a sin
 
 1. In the _main.bicep_ file in Visual Studio Code, add the following code to the bottom of the file:
 
-   :::code language="bicep" source="code/4-template.bicep" range="13-29":::
+   :::code language="bicep" source="code/4-template.bicep" range="13-28":::
 
 1. Update the name of the App Service app from `toy-product-launch-1` to something that's likely to be unique. Make sure the name is 2 to 60 characters with uppercase and lowercase letters, numbers, and hyphens, and doesn't start or end with a hyphen.
 
@@ -266,7 +278,7 @@ In the previous task, you learned how to create a Bicep file that contains a sin
 
 ::: zone pivot="cli"
 
-Deploy the updated file using the same subscription, resource group, and resource location. A hard-coded-location linter warning isn't itself a deployment error.
+Deploy the updated file using the same subscription, resource group, and resource location.
 
 ```azurecli
 az deployment group create --resource-group "$resourceGroupName" --name main --template-file main.bicep
@@ -276,7 +288,7 @@ az deployment group create --resource-group "$resourceGroupName" --name main --t
 
 ::: zone pivot="powershell"
 
-Deploy the updated file using the same subscription, resource group, and resource location. A hard-coded-location linter warning isn't itself a deployment error.
+Deploy the updated file using the same subscription, resource group, and resource location.
 
 ```azurepowershell
 New-AzResourceGroupDeployment -ResourceGroupName $resourceGroupName -Name main -TemplateFile main.bicep

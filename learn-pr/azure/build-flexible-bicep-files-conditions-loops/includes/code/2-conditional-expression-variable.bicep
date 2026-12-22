@@ -9,7 +9,7 @@ param auditStorageAccountName string = 'bearaudit${uniqueString(resourceGroup().
 var auditingEnabled = environmentName == 'Production'
 var storageAccountSkuName = 'Standard_LRS'
 
-resource auditStorageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = if (auditingEnabled) {
+resource auditStorageAccount 'Microsoft.Storage/storageAccounts@2026-09-01' = if (auditingEnabled) {
   name: auditStorageAccountName
   location: location
   sku: {
@@ -18,12 +18,13 @@ resource auditStorageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = if
   kind: 'StorageV2'
 }
 
-resource auditingSettings 'Microsoft.Sql/servers/auditingSettings@2024-05-01-preview' = if (auditingEnabled) {
+resource auditingSettings 'Microsoft.Sql/servers/auditingSettings@2025-01-01' = if (auditingEnabled) {
   parent: server
   name: 'default'
   properties: {
     state: 'Enabled'
-    storageEndpoint: environmentName == 'Production' ? auditStorageAccount.properties.primaryEndpoints.blob : ''
-    storageAccountAccessKey: environmentName == 'Production' ? listKeys(auditStorageAccount.id, auditStorageAccount.apiVersion).keys[0].value : ''
+    storageEndpoint: auditStorageAccount.?properties.primaryEndpoints.blob ?? ''
+    #disable-next-line BCP422 // Both resources use the same condition.
+    storageAccountAccessKey: auditingEnabled ? auditStorageAccount.listKeys().keys[0].value : ''
   }
 }

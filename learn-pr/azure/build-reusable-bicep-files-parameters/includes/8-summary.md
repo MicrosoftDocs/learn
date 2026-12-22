@@ -10,9 +10,11 @@ Now, when you want to deploy your infrastructure for other environments, you can
 
 [!INCLUDE[](../../../includes/azure-optional-exercise-subscription-cleanup.md)]
 
+After you delete the key vault or its resource group, you can't reuse the vault's name until the deleted vault is purged. For more information, see [Azure Key Vault recovery management with soft delete and purge protection](/azure/key-vault/general/key-vault-recovery).
+
 ## Learn more
 
-- [Bicep parameters](/azure/azure-resource-manager/templates/bicep-file#parameters)
+- [Bicep parameters](/azure/azure-resource-manager/bicep/file#parameters)
 - [Parameters in Bicep](/azure/azure-resource-manager/bicep/parameters)
 - [Create Bicep parameter file](/azure/azure-resource-manager/bicep/parameter-files)
 - [Azure Key Vault references](/azure/azure-resource-manager/bicep/key-vault-parameter)

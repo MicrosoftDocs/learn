@@ -241,11 +241,11 @@ az policy assignment create \
   --scope /subscriptions/<subscription-id>/resourceGroups/fabrikam-agents-production
 ```
 
-**Regular access reviews via Microsoft Entra ID Governance**: Schedule quarterly access reviews where managers verify that team members still need access to agent infrastructure. Use the Microsoft Graph PowerShell SDK (`Microsoft.Graph.Beta.Identity.Governance` module), which replaces the deprecated AzureAD module:
+**Regular access reviews via Microsoft Entra ID Governance**: Schedule quarterly access reviews where managers verify that team members still need access to agent infrastructure. Use the stable Microsoft Graph PowerShell SDK (`Microsoft.Graph.Identity.Governance` module) for this supported operation rather than requiring beta cmdlets:
 
 ```powershell
 # Install the Microsoft Graph Identity Governance module
-Install-Module Microsoft.Graph.Beta.Identity.Governance -Scope CurrentUser
+Install-Module Microsoft.Graph.Identity.Governance -Scope CurrentUser
 
 # Connect with required permissions
 Connect-MgGraph -Scopes "AccessReview.ReadWrite.All", "Directory.Read.All"
@@ -267,6 +267,7 @@ $params = @{
     settings = @{
         mailNotificationsEnabled = $true
         reminderNotificationsEnabled = $true
+        defaultDecisionEnabled = $true
         defaultDecision = "Deny"
         autoApplyDecisionsEnabled = $true
         instanceDurationInDays = 14
@@ -276,10 +277,10 @@ $params = @{
         }
     }
 }
-New-MgBetaIdentityGovernanceAccessReviewDefinition -BodyParameter $params
+New-MgIdentityGovernanceAccessReviewDefinition -BodyParameter $params
 ```
 
-The `defaultDecision = "Deny"` setting ensures stale access is automatically revoked when reviewers don't respond, enforcing least privilege without manual follow-up.
+Together, `defaultDecisionEnabled = $true` and `defaultDecision = "Deny"` assign a denial when a reviewer doesn't respond. The existing `autoApplyDecisionsEnabled = $true` applies review decisions when the review instance completes; setting `defaultDecision` alone doesn't automatically remove access. Verify the review scope, exclusions, and results. See [configure group access reviews](/graph/tutorial-accessreviews-securitygroup).
 
 **Penetration testing**: Conduct annual penetration testing of agent endpoints, network controls, and multitenant isolation boundaries. Document findings and remediation in compliance evidence repository.
 

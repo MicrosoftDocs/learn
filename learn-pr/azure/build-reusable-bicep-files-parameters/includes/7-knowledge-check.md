@@ -1,4 +1,4 @@
-You're deploying a template that a colleague has written. They give you a Bicep template named _main.bicep_ with these parameter definitions:
+You're deploying a Bicep file that a colleague wrote. They give you a file named _main.bicep_ with these parameter definitions:
 
 ```bicep
 @maxLength(5)
@@ -32,10 +32,11 @@ They also give you the following parameters file named _main.parameters.producti
 
 ::: zone pivot="cli"
 
-You deploy the template by using this Azure CLI command:
+You deploy the Bicep file by using this Azure CLI command:
 
 ```azurecli
 az deployment group create \
+  --resource-group YOUR_RESOURCE_GROUP_NAME \
   --template-file main.bicep \
   --parameters main.parameters.production.json \
                projectName=bird
@@ -45,10 +46,11 @@ az deployment group create \
 
 ::: zone pivot="powershell"
 
-You deploy the template by using this Azure PowerShell command:
+You deploy the Bicep file by using this Azure PowerShell command:
 
 ```azurepowershell
 New-AzResourceGroupDeployment `
+  -ResourceGroupName YOUR_RESOURCE_GROUP_NAME `
   -TemplateFile main.bicep `
   -TemplateParameterFile main.parameters.production.json `
   -projectName bird

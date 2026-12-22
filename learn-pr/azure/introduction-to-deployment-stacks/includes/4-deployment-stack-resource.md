@@ -6,7 +6,7 @@ In this unit, you learn about the deployment stacks resource and some of the ope
 
 Azure Resource Manager (ARM) is the service that deploys and manages resources in Azure. You can use Resource Manager to create, update, and delete resources in your Azure subscription.
 
-A deployment stack is a native Azure resource, which allows for typical ARM operations to be performed on the stack as a whole. A deployment stack can inherit an Azure policy assignment, and Azure role-based access control (RBAC) assignment, or even a Microsoft Defender for Cloud security recommendation. Within a deployment stack are pointers to all of the resources, resource groups, and management groups managed by the stack. The managed resources defined in the stack can easily be created, updated, or deleted with a single operation on the deployment stack resource.
+A deployment stack is a native Azure resource, which allows for typical ARM operations to be performed on the stack as a whole. A deployment stack can inherit an Azure policy assignment, an Azure role-based access control (RBAC) assignment, or even a Microsoft Defender for Cloud security recommendation. Within a deployment stack are pointers to all of the resources, resource groups, and management groups managed by the stack. The managed resources defined in the stack can easily be created, updated, or deleted with a single operation on the deployment stack resource.
 
 ![A diagram representing an application's resources managed by a deployment stack and deployed to multiple resource groups.](../media/deployment-stack-application.png)
 
@@ -14,7 +14,7 @@ A deployment stack is a native Azure resource, which allows for typical ARM oper
 
 A resource provider is a collection of REST operations that enable features for a particular Azure service. For example, the Azure SQL Database service consists of a resource provider named `Microsoft.Sql` and its full resource type is `Microsoft.Sql/servers/databases`.
 
-Deployment stacks are part of the `Microsoft.Resources` resource provider and its full resource type is `Microsoft.Resources/deploymentStacks`. Its REST operations include creating a new stack, listing a stack, updating an existing stack, or deleting a stack. For its resources, you're able the view the resources in the stack, add and remove resources, and protect resources from deletion.
+Deployment Stacks is part of the `Microsoft.Resources` resource provider and its full resource type is `Microsoft.Resources/deploymentStacks`. Its REST operations include creating a new stack, listing a stack, updating an existing stack, or deleting a stack. For its resources, you're able to view the resources in the stack, add and remove resources, and protect resources from deletion.
 
 Each of these operations has a few key properties that control the behavior of the stack.
 
@@ -26,15 +26,17 @@ When using deny settings, you can set a parameter that defines which operations 
 
 The *deny delete* value allows resources managed by the stack to be modified, but not deleted. The *deny write and delete* value effectively makes the resources managed by the stack read-only. The *none* value allows resources managed by the stack to be modified and deleted.
 
-Deny settings also allow you to apply the settings to child scopes and nested resources. For example, if a deployment stack, with deny settings, is created at the subscription scope, those deny settings would apply to the resource group scope as well. Additionally, any nested resources defined in Bicep files, ARM JSON templates, or template specs would inherit the values defined in the deny settings.
+By default, deny settings apply only to the resources that the stack manages. To also protect child resources that aren't defined in your Bicep file, you can apply the deny settings to child scopes.
 
-It's possible to override the deny settings for specific role based access control roles. Let's say that you create a deployment stack with the deny settings mode set to deny write and delete. One of the managed resources in the stack is a virtual machine. You don't want changes to be made to the configuration of the virtual machine, but you do want your administrators to be able to power it on and off. To provide the appropriate access, you exclude the "Microsoft.Compute/virtualMachines/start/action" and "Microsoft.Compute/virtualMachines/powerOff/action" actions using the *deny settings excluded actions* parameter.
+It's possible to exclude specific actions from the deny settings. Let's say that you create a deployment stack with the deny settings mode set to deny write and delete. One of the managed resources in the stack is a virtual machine. You don't want changes to be made to the configuration of the virtual machine, but you do want your administrators to be able to power it on and off. To provide the appropriate access, you exclude the "Microsoft.Compute/virtualMachines/start/action" and "Microsoft.Compute/virtualMachines/powerOff/action" actions using the *deny settings excluded actions* parameter.
 
 Another scenario that may exist is to override the deny setting for a specific user or service principal. For example, if you're using an infrastructure as code pipeline to create your deployment stacks, the service principal executing the pipeline needs to have permission to make changes to the resources managed by the stack. The *deny settings excluded principals* parameter controls this behavior.
 
+To learn more about deny settings, including the limits on exclusions, see [Protect managed resources](/azure/azure-resource-manager/bicep/deployment-stacks#protect-managed-resources). To learn which roles can manage deny settings, see [Built-in roles](/azure/azure-resource-manager/bicep/deployment-stacks#built-in-roles).
+
 ### Resource detachment and deletion
 
-A resource that is no longer managed or tracked by a deployment stack, is known as a detached resource. A detached resource still exists within Azure, but the stack no longer tracks it. You're able to control how Azure handles detached resources, resource groups, and management groups with a property known as the *action on unmanage* parameter.
+A resource that is no longer managed or tracked by a deployment stack is known as a detached resource. A detached resource still exists within Azure, but the stack no longer tracks it. You're able to control how Azure handles detached resources, resource groups, and management groups with a property known as the *action on unmanage* parameter.
 
 When using this parameter, you choose from three possible options that determine how detached resources are handled:
 

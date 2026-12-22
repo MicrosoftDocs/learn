@@ -41,7 +41,7 @@ With the Bicep file updated, we want to update the deployment stack so that the 
         --deny-settings-mode none
     ```
 
-1. You receive a message stating that the stack already exists in the current subscription. If the value of the _action on unmanage_ parameter changed, the warning alerts you of the new values. Press `y`, followed by 'Enter`.
+1. You receive a message stating that the stack already exists in the current resource group. Because you changed the _action on unmanage_ parameter to `deleteAll`, the message lists deletion for resources, resource groups, and management groups. Press `y`, followed by `Enter`.
 
     :::image type="content" source="../media/stack-exists-cli.png" alt-text="A screenshot showing the Azure CLI command line warning that the deployment stack already exists.":::
 
@@ -98,7 +98,7 @@ az stack group show \
 
 The result should appear familiar to the following output:
 
-:::code language="json" source="code/2-json.json":::
+:::code language="json" source="code/2-json.json" range="50-91" highlight="2-21":::
 
 Take notice of the resources section of the output. We now see the SQL server and SQL database listed as managed resources.
 
@@ -143,9 +143,9 @@ Take notice of the resources section of the output. We now see the SQL server an
 
 1. To delete the resource group used in these exercises, run the following command from the terminal in Visual Studio Code.
 
-    ```azurepowershell
+    ```azurecli
     az group delete \
-        -name rg-depositsApplication
+        --name rg-depositsApplication
     ```
 
 1. You're asked to confirm if you would like to remove the resource group. Press 'Y', followed by 'Enter.'

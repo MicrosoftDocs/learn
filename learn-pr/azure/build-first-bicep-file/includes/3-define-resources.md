@@ -12,9 +12,9 @@ In this unit, you'll learn how to define a resource in a Bicep file, how resourc
 The main thing you'll do with Bicep files is define your Azure resources. Here's an example of what a typical resource definition looks like in Bicep. This example creates a storage account named `toylaunchstorage`.
 
 ```bicep
-resource storageAccount 'Microsoft.Storage/storageAccounts@2023-05-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2026-09-01' = {
   name: 'toylaunchstorage'
-  location: 'westus3'
+  location: 'eastus'
   sku: {
     name: 'Standard_LRS'
   }
@@ -29,7 +29,7 @@ Let's look closely at some key parts of this resource definition:
 
 - The `resource` keyword at the start tells Bicep that you're about to define a resource.
 - Next, you give the resource a _symbolic name_. In this example, that name is `storageAccount`. Use it in Bicep expressions to refer to the resource. It's distinct from the Azure resource name assigned through the `name` property.
-- `Microsoft.Storage/storageAccounts@2023-05-01` specifies the _resource type_ and _API version_. `Microsoft.Storage/storageAccounts` declares an Azure storage account. `2023-05-01` selects the resource provider's management API version used for that resource deployment.
+- `Microsoft.Storage/storageAccounts@2026-09-01` specifies the _resource type_ and _API version_. `Microsoft.Storage/storageAccounts` declares an Azure storage account. `2026-09-01` selects the resource provider's management API version used for that resource deployment.
 
   > [!TIP]
   > The Bicep extension for Visual Studio Code helps you find the resource types and API versions for the resources you create. If you're familiar with ARM templates, note that the API version matches the version you'd use there too.
@@ -51,23 +51,23 @@ A Bicep file usually includes several resources. Often, you need a resource to d
 You'll need to deploy an App Service app for the Bicep file that'll help launch the toy product, but to create an App Service app, you first need to create an App Service plan. The App Service plan represents the server-hosting resources, and it's declared like this example:
 
 ```bicep
-resource appServicePlan 'Microsoft.Web/serverFarms@2023-12-01' = {
+resource appServicePlan 'Microsoft.Web/serverfarms@2025-03-01' = {
   name: 'toy-product-launch-plan'
-  location: 'westus3'
+  location: 'eastus'
   sku: {
     name: 'F1'
   }
 }
 ```
 
-This resource definition is telling Bicep you want to deploy an App Service plan that has the resource type `Microsoft.Web/serverFarms`. The plan resource is named `toy-product-launch-plan`, and it's deployed into the West US 3 region. It uses a pricing SKU of F1, which is App Service's free tier.
+This resource definition is telling Bicep you want to deploy an App Service plan that has the resource type `Microsoft.Web/serverfarms`. The plan resource is named `toy-product-launch-plan`, and it's deployed into the East US region. It uses a pricing SKU of F1, which is App Service's free tier.
 
 Now that you've declared the App Service plan, the next step is to declare the app:
 
 ```bicep
-resource appServiceApp 'Microsoft.Web/sites@2023-12-01' = {
+resource appServiceApp 'Microsoft.Web/sites@2025-03-01' = {
   name: 'toy-product-launch-1'
-  location: 'westus3'
+  location: 'eastus'
   properties: {
     serverFarmId: appServicePlan.id
     httpsOnly: true
@@ -80,4 +80,4 @@ This Bicep file instructs Azure to host the app on the plan you created. In the 
 > [!TIP]
 > An Azure resource ID identifies a resource and its scope. For the resource-group-scoped resources in this module, the ID includes the subscription ID, resource-group name, resource provider namespace, resource type, and resource name. Resources at other scopes use different ID formats. Reference a resource's `id` property, such as `appServicePlan.id`, rather than constructing its ID yourself. For more information, see Bicep resource-ID functions in the More info section of the Summary unit.
 
-By declaring the app resource with a property that references the plan's symbolic name, Azure understands the _implicit dependency_ between the App Service app and the plan. When it deploys the resources, Azure ensures it fully deploys the plan before it starts to deploy the app.
+By declaring the app resource with a property that references the plan's symbolic name, Bicep understands the _implicit dependency_ between the App Service app and the plan. When Resource Manager deploys the resources, it ensures it fully deploys the plan before it starts to deploy the app.

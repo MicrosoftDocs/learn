@@ -1,5 +1,5 @@
 param addressPrefix string = '10.10.0.0/16'
-param subnets array = [
+param subnets { name: string, ipAddressRange: string }[] = [
   {
     name: 'frontend'
     ipAddressRange: '10.10.0.0/24'
@@ -17,7 +17,7 @@ var subnetsProperty = [for subnet in subnets: {
   }
 }]
 
-resource virtualNetwork 'Microsoft.Network/virtualNetworks@2024-05-01' = {
+resource virtualNetwork 'Microsoft.Network/virtualNetworks@2026-05-01' = {
   name: 'teddybear'
   location: resourceGroup().location
   properties:{

@@ -33,11 +33,14 @@ During the process, you'll do the following tasks:
    > [!TIP]
    > The `uniqueString()` function is useful for creating globally unique resource names. It returns a string that's the same on every deployment to the same resource group, but different when you deploy to different resource groups or subscriptions.
 
+   > [!NOTE]
+   > The default value of the `location` parameter is `westus3`. In a later exercise, you'll add an Azure SQL logical server to this Bicep file. Azure SQL Database doesn't accept new logical servers in every region for every subscription, especially for free trial subscriptions. If you want to use a different region, make sure that your subscription can create App Service plans and Azure SQL logical servers there, and change the default value before you deploy.
+
    You're also defining variables that construct the names of the Azure App Service plan and App Service app. Their values include some of the parameters you've specified. Parameter values can be overridden by the user who executes the deployment, but the values of the variables can't be overridden.
 
 1. In the _main.bicep_ file in Visual Studio Code, add the following code to the bottom of the file:
 
-   :::code language="bicep" source="code/3-template.bicep" range="31-49" :::
+   :::code language="bicep" source="code/3-template.bicep" range="31-48" :::
 
    Notice that the resources use the values of the parameters you defined.
 
@@ -99,10 +102,10 @@ If it doesn't, either copy the example or adjust your template to match the exam
 
 ### Deploy the template to Azure by using the Azure CLI
 
-Run the following code from the terminal in Visual Studio Code to deploy the Bicep template to Azure. You don't need to specify the parameter values because they have default values specified. This process can take a minute or two to complete, and then you'll see a successful deployment.
+Run the following code from the terminal in Visual Studio Code to deploy the Bicep file to Azure. Replace `YOUR_RESOURCE_GROUP_NAME` with the name of the resource group that you selected or created at the beginning of this exercise. You don't need to specify the parameter values because they have default values specified. This process can take a minute or two to complete, and then you'll see a successful deployment.
 
 ```azurecli
-az deployment group create --name main --template-file main.bicep
+az deployment group create --resource-group YOUR_RESOURCE_GROUP_NAME --name main --template-file main.bicep
 ```
 
 You'll see ```Running...``` in the terminal.
@@ -115,10 +118,10 @@ You'll see ```Running...``` in the terminal.
 
 ### Deploy the template to Azure by using PowerShell
 
-Deploy the template to Azure by using the following Azure PowerShell command in the terminal. You don't need to specify the parameter values because they have default values specified. This process can take a minute or two to complete, and then you'll see a successful deployment.
+Deploy the Bicep file to Azure by using the following Azure PowerShell command in the terminal. Replace `YOUR_RESOURCE_GROUP_NAME` with the name of the resource group that you selected or created at the beginning of this exercise. You don't need to specify the parameter values because they have default values specified. This process can take a minute or two to complete, and then you'll see a successful deployment.
 
 ```azurepowershell
-New-AzResourceGroupDeployment -Name main -TemplateFile main.bicep
+New-AzResourceGroupDeployment -ResourceGroupName YOUR_RESOURCE_GROUP_NAME -Name main -TemplateFile main.bicep
 ```
 
 ::: zone-end

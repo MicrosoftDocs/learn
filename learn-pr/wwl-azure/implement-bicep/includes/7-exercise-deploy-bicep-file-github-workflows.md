@@ -12,7 +12,7 @@ To deploy your resources to **Azure**, you'll need to create a **service princip
 
 ```bash
 az login
-az ad sp create-for-rbac --name myApp --role contributor --scopes /subscriptions/{subscription-id}/resourceGroups/Bicep --sdk-auth
+az ad sp create-for-rbac --name myApp --role contributor --scopes /subscriptions/{subscription-id}/resourceGroups/Bicep --json-auth
 ```
 
 > [!NOTE]
@@ -20,11 +20,11 @@ az ad sp create-for-rbac --name myApp --role contributor --scopes /subscriptions
 
 ### Understanding the command
 
-- **az ad sp create-for-rbac:** Creates a service principal for role-based access control.
+- `az ad sp create-for-rbac`: Creates a service principal for role-based access control.
 - **--name:** Name of the service principal.
 - **--role:** Assigns the `contributor` role, allowing full management of resources.
 - **--scopes:** Limits access to a specific resource group.
-- **--sdk-auth:** Outputs credentials in a format suitable for SDK authentication.
+- **--json-auth:** Outputs the credentials and cloud endpoints in **JSON** format, which the **Azure** login action can use.
 
 When the operation succeeds, it should output a **JSON** object that contains your `tenantId`, `subscriptionId`, `clientId`, `clientSecret`, and a few more properties, such as the following:
 
@@ -42,7 +42,7 @@ Note this object since you'll need to add it to your **GitHub** secrets.
 
 ## Creating a GitHub secret
 
-In your **GitHub** repository, navigate to **Settings** > **Secrets** > **Actions**. Create a new secret called `AZURE_CREDENTIALS` and paste the entire **JSON** object you got from the previous step.
+In your **GitHub** repository, navigate to **Settings** > **Secrets and variables** > **Actions**. Create a new secret called `AZURE_CREDENTIALS` and paste the entire **JSON** object you got from the previous step.
 
 Create another secret for the name of the resource group with a name such as `AZURE_RG` and one for the subscription ID named `AZURE_SUBSCRIPTION`.
 
@@ -54,7 +54,7 @@ Create another secret for the name of the resource group with a name such as `AZ
 
 - **Encrypted:** Stored securely in **GitHub**.
 - **Not visible in logs:** Masked in workflow run logs.
-- **Accessible in workflows:** Available as environment variables during workflow execution.
+- **Accessible in workflows:** Available through the `secrets` context, which you use to pass them to actions as inputs or environment variables.
 
 ## Creating a GitHub action
 
@@ -90,11 +90,11 @@ Create another secret for the name of the resource group with a name such as `AZ
               subscriptionId: ${{ secrets.AZURE_SUBSCRIPTION }}
               resourceGroupName: ${{ secrets.AZURE_RG }}
               template: ./main.bicep
-              parameters: storagePrefix=stg
+              parameters: location=eastus
               failOnStdErr: false
     ```
 
-    Feel free to replace the `storagePrefix` parameter value with your own.
+    Feel free to replace the `location` parameter value with your own.
 
 ### Understanding the workflow
 
@@ -106,11 +106,11 @@ This **GitHub Action** workflow performs the following:
 
   - **Checkout code:** Uses `actions/checkout@main` to check out the repository code.
   - **Log into Azure:** Uses `azure/login@v1` to authenticate with **Azure** using the `AZURE_CREDENTIALS` secret.
-  - **Deploy Bicep file:** Uses `azure/arm-deploy@v1` to deploy the **Bicep** template:
+  - **Deploy Bicep file:** Uses `azure/arm-deploy@v1` to deploy the **Bicep** file:
     - `subscriptionId`: **Azure** subscription ID from secrets.
     - `resourceGroupName`: Resource group name from secrets.
     - `template`: Path to the **Bicep** file.
-    - `parameters`: Parameters passed to the **Bicep** template.
+    - `parameters`: Parameters passed to the **Bicep** file.
     - `failOnStdErr`: Set to `false` to not fail on standard error output.
 
   > [!NOTE]
@@ -118,7 +118,7 @@ This **GitHub Action** workflow performs the following:
 
 ### Commit the workflow
 
-3. Select **Start commit**, and enter a title and a description in the pop-up dialog. Then select **Commit directly to the main branch**, followed by **Commit new file**.
+3. Select **Commit changes...**, and enter a commit message and a description in the dialog. Then select **Commit directly to the main branch**, followed by **Commit changes**.
 
    :::image type="content" source="../media/github-commit-action-ee701105.jpg" alt-text="Screenshot of GitHub commits a new file to the main branch.":::
 

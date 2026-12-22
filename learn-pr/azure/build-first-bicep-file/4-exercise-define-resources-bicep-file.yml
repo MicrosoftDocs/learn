@@ -6,7 +6,7 @@ metadata:
   unitType: exercise
   title: Exercise - Define Resources in a Bicep File
   description: Learn how to define resources in Bicep and understand how Bicep treats dependencies between resources.
-  ms.date: 10/25/2026
+  ms.date: 12/16/2026
   author: Orin-Thomas
   ms.author: orthomas
   ms.topic: unit

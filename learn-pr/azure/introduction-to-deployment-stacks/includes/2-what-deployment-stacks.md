@@ -44,7 +44,7 @@ Consider the example from earlier. By deploying your application and its resourc
 
 ### Using deployment stacks
 
-What operations can be performed on deployment stacks? You're able to create, list, update, and delete deployment stacks. For resources, you're able the view the resources in the stack, add and remove resources within the stack, and protect the stack and its resources from deletion.
+What operations can be performed on deployment stacks? You're able to create, list, update, and delete deployment stacks. For resources, you're able to view the resources in the stack, add and remove resources within the stack, and protect the stack and its resources from deletion.
 
 Creating and deploying a deployment stack and its resources is nearly identical to a standard Azure deployment and it uses the same ARM JSON templates, Bicep files, or template specs you're used to. For example:
 
@@ -67,7 +67,7 @@ az stack group create \
     --deny-settings-mode none
 ```
 
-Deployment stacks allow for efficient environment cleanup. Deployment stacks allow you to delete the stack and all of its resources through a single API call, without needing to understand dependencies. This feature simplifies the removal of the resources in a reliable way, it improves the speed of resource removal. For example:
+Deployment Stacks allows for efficient environment cleanup. Deployment Stacks allows you to delete the stack and all of its resources through a single API call, without needing to understand dependencies. This feature simplifies the removal of the resources in a reliable way, and it improves the speed of resource removal. For example:
 
 The Azure CLI command to delete a deployment stack at the resource group scope along with its resources is:
 
@@ -75,8 +75,10 @@ The Azure CLI command to delete a deployment stack at the resource group scope a
 az stack group delete \
     --name stack-deposits \
     --resource-group rg-depositsApplication \
-    --action-on-unmanage detachAll
+    --action-on-unmanage deleteAll
 ```
+
+The `deleteAll` value deletes the managed resources. If you use `detachAll` instead, Azure deletes the stack but keeps its resources.
 
 > [!NOTE]
 > You may already use complete mode deployments as part of an existing deployment strategy. If you do, consider deployment stacks to be the next evolution, as well as a safer option.
@@ -85,8 +87,8 @@ az stack group delete \
 
 When you submit a Bicep file, ARM JSON template, or template spec to a deployment stack, the stack becomes responsible for the management of the resources described in the file. Resources managed by the stack are known as *managed resources*, but those resources are still modified through the original template files.
 
-If a resource no longer needs to be managed by the deployment stack, you can modify the stack to no longer include the resource. The *action on unmanage* behavior of a deployment stack determines what happens to a resource that is removed from the deployment stack's definition. This behavior, discussed later in the unit, determines if a resource, resource group, or management groups is detached or deleted from the stack.
+If a resource no longer needs to be managed by the deployment stack, you can modify the stack to no longer include the resource. The *action on unmanage* behavior of a deployment stack determines what happens to a resource that is removed from the deployment stack's definition. This behavior, discussed later in the module, determines if a resource, resource group, or management group is detached or deleted from the stack.
 
 ### Deny settings
 
-Additionally, you're able to configure a "deny setting" to the stack and its resources that prevent unauthorized changes. These deny assignments are customizable. You're able to set the mode to either no flag, deny delete, or deny write and delete, which may sound similar to Azure locks. Additionally, you can exclude specific actions or service principals from the deny assignments. Consider deny settings an extra layer of protection against accidental modification and deletions.
+Additionally, you're able to configure a "deny setting" to the stack and its resources that prevent unauthorized changes. These deny assignments are customizable. You're able to set the mode to either none, deny delete, or deny write and delete, which may sound similar to Azure locks. Additionally, you can exclude specific actions or principals, such as users or service principals, from the deny assignments. Consider deny settings an extra layer of protection against accidental modification and deletions.
