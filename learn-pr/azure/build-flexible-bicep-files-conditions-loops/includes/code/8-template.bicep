@@ -1,8 +1,8 @@
 @description('The Azure regions into which the resources should be deployed.')
-param locations array = [
-  'westeurope'
-  'eastus2'
-  'eastasia'
+param locations string[] = [
+  'westus3'
+  'swedencentral'
+  'australiaeast'
 ]
 
 @secure()
@@ -17,7 +17,7 @@ param sqlServerAdministratorLoginPassword string
 param virtualNetworkAddressPrefix string = '10.10.0.0/16'
 
 @description('The name and IP address range for each subnet in the virtual networks.')
-param subnets array = [
+param subnets { name: string, ipAddressRange: string }[] = [
   {
     name: 'frontend'
     ipAddressRange: '10.10.5.0/24'
@@ -44,7 +44,7 @@ module databases 'modules/database.bicep' = [for location in locations: {
   }
 }]
 
-resource virtualNetworks 'Microsoft.Network/virtualNetworks@2024-05-01' = [for location in locations: {
+resource virtualNetworks 'Microsoft.Network/virtualNetworks@2026-05-01' = [for location in locations: {
   name: 'teddybear-${location}'
   location: location
   properties:{
@@ -57,7 +57,7 @@ resource virtualNetworks 'Microsoft.Network/virtualNetworks@2024-05-01' = [for l
   }
 }]
 
-output serverInfo array = [for i in range(0, length(locations)): {
+output serverInfo { name: string, location: string, fullyQualifiedDomainName: string }[] = [for i in range(0, length(locations)): {
   name: databases[i].outputs.serverName
   location: databases[i].outputs.location
   fullyQualifiedDomainName: databases[i].outputs.serverFullyQualifiedDomainName

@@ -7,4 +7,4 @@ ms.author: jgao
 
 ### Install the Bicep CLI
 
-To use Bicep from Azure PowerShell, [install the Bicep CLI](/azure/azure-resource-manager/templates/bicep-install?tabs=azure-powershell#azure-powershell).
+To use Bicep from Azure PowerShell, [install the Bicep CLI](/azure/azure-resource-manager/bicep/install#azure-powershell).

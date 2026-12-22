@@ -1,6 +1,6 @@
 Changes continue with the deposits application. The team decided to remove resources from the application. Some of the resources need to continue to exist in Azure, while others are safe to delete. You need to learn more about how Azure handles resources that a deployment stack no longer manages.
 
-In this unit, you learn how to use control how Azure handles resources detached from a deployment stack using the _action on unmanage_ parameter.
+In this unit, you learn how to control how Azure handles resources detached from a deployment stack using the _action on unmanage_ parameter.
 
 [!INCLUDE [Note - don't run commands](../../../includes/dont-run-commands.md)]
 
@@ -30,12 +30,12 @@ There are three possible values for the `-ActionOnUnmanage` parameter:
 
 ## Detach a managed resource
 
-A detached resource, also known as an unmanaged resource, is a resource that is no longer tracked or managed by a deployment stack, but the resource still exists in Azure. The default behavior of deployment stacks is to detach resources rather than delete. For example, you might need to keep the resource so that you can use it in another deployment stack in the future, or you might need to manually verify that its data is safe to delete. 
+A detached resource, also known as an unmanaged resource, is a resource that is no longer tracked or managed by a deployment stack, but the resource still exists in Azure. Detaching resources rather than deleting them is the safer choice. For example, you might need to keep the resource so that you can use it in another deployment stack in the future, or you might need to manually verify that its data is safe to delete. 
 
-There are two values of the _action on unmanage_ parameter that set resources, resource groups, and management groups to detach when the deployment stack no longer manages them.
+There are two values of the _action on unmanage_ parameter that detach resources, resource groups, or management groups when the deployment stack no longer manages them.
 
 ::: zone pivot="cli"
-Deployment stacks can't delete Key vault secrets. If you're removing key vault secrets from a template, make sure to also execute the deployment stack update/delete command with detach mode.
+
 - `deleteResources` - deletes resources, but detaches resource groups and management groups
 - `detachAll` - detaches all resources, resource groups, and management groups
 
@@ -52,7 +52,10 @@ Using either `DeleteResources` or `DetachAll` when creating, modifying, or delet
 
 ::: zone-end
 
-Let's consider our Bicep file from the last unit. The template file defines an app service plan, a web app, an Azure SQL server and database, a Log Analytics workspace, and an Application Insights instance. Let's say that we need to remove the Log Analytics workspace and Application Insights instance we created in the last unit. We edit our Bicep file, removing the highlighted code that references our web app.
+> [!NOTE]
+> Deployment Stacks can't delete Key Vault secrets. To learn how to remove them from a deployment stack, see [Known limitations](/azure/azure-resource-manager/bicep/deployment-stacks-known-issues#known-limitations).
+
+Let's consider our Bicep file from the last unit. The file defines an app service plan, a web app, an Azure SQL server and database, a Log Analytics workspace, and an Application Insights instance. Let's say that we need to remove the Log Analytics workspace and Application Insights instance we created in the last unit. We edit our Bicep file, removing the highlighted code.
 
 :::code language="bicep" source="code/1b-template.bicep" range="1-100" highlight="22-23,28-29,47-54,79-100":::
 
@@ -112,7 +115,7 @@ Consider our deposits application. Let's say that the development team decides t
 
 ::: zone-end
 
-Let's consider our Bicep file from the previous section. The template file defines an app service plan, a web app, and an Azure SQL server and database. Let's say that we need to remove the Azure SQL server and database. We edit our Bicep file, removing the highlighted code that references our web app.
+Let's consider our Bicep file from the previous section. The file defines an app service plan, a web app, and an Azure SQL server and database. Let's say that we need to remove the Azure SQL server and database. We edit our Bicep file, removing the highlighted code.
 
 :::code language="bicep" source="code/1a-template.bicep" range="1-63" highlight="5-16,44-63":::
 
@@ -122,7 +125,7 @@ We're left with the following code in our file:
 
 ::: zone pivot="cli"
 
-To apply the changes, we need to update the deployment stack. To update a deployment stack using Azure CLI, use the `az stack group create` command. This time, we use `--action-on-unmanage deleteAll` instead of `--action-on-unmanage detachAll`
+To apply the changes, we need to update the deployment stack. To update a deployment stack using Azure CLI, use the `az stack group create` command. This time, we use `--action-on-unmanage deleteAll` instead of `--action-on-unmanage detachAll`.
 
 ```azurecli
 az stack group create \

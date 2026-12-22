@@ -17,18 +17,18 @@ param solutionName string = 'toyhr${uniqueString(resourceGroup().id)}'
 param appServicePlanInstanceCount int = 1
 
 @description('The name and tier of the App Service plan SKU.')
-param appServicePlanSku object = {
+param appServicePlanSku { name: string, tier: string } = {
   name: 'F1'
   tier: 'Free'
 }
 
 @description('The Azure region into which the resources should be deployed.')
-param location string = 'eastus'
+param location string = 'westus3'
 
 var appServicePlanName = '${environmentName}-${solutionName}-plan'
 var appServiceAppName = '${environmentName}-${solutionName}-app'
 
-resource appServicePlan 'Microsoft.Web/serverfarms@2024-04-01' = {
+resource appServicePlan 'Microsoft.Web/serverfarms@2025-03-01' = {
   name: appServicePlanName
   location: location
   sku: {
@@ -38,7 +38,7 @@ resource appServicePlan 'Microsoft.Web/serverfarms@2024-04-01' = {
   }
 }
 
-resource appServiceApp 'Microsoft.Web/sites@2024-04-01' = {
+resource appServiceApp 'Microsoft.Web/sites@2025-03-01' = {
   name: appServiceAppName
   location: location
   properties: {

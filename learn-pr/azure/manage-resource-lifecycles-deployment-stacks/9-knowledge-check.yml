@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: Knowledge check.
-  ms.date: 08/01/2023
+  ms.date: 12/16/2026
   author: joshuawaddell
   ms.author: jowaddel
   ms.topic: unit
@@ -35,7 +35,7 @@ quiz:
     - content: Deleted resource
       isCorrect: false
       explanation: A deleted resource is a resource that is deleted from Azure.
-  - content: When using _action on unmanage_ parameter, which option deletes resources, but detach resource groups and management groups?
+  - content: When using _action on unmanage_ parameter, which option deletes resources, but detaches resource groups and management groups?
     choices:
     - content: Delete all
       isCorrect: false

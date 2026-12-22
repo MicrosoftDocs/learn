@@ -24,7 +24,7 @@ metadata:
   title: Fundamentals of Bicep
   description: Learn how Bicep enables you to manage infrastructure deployments on Azure.
   brand: azure
-  ms.date: 12/03/2021
+  ms.date: 12/16/2026
   author: johndowns
   ms.author: jodowns
   ms.topic: learning-path
@@ -39,7 +39,7 @@ summary: |
 
   Take this learning path to get started with Bicep. In it, you'll:
 
-  * Decide whether Bicep is the right choice for your deployments to Azure.
+  * Learn what Bicep is and how it relates to Azure Resource Manager templates.
   * Understand Bicep's declarative syntax and the structure of a Bicep file.
   * Apply Bicep features such as parameters, conditions, and loops to control how your infrastructure is deployed.
   * Define modules that break down complex deployments into smaller and more reusable components.
@@ -47,9 +47,7 @@ summary: |
   Each module in this learning path provides options for use with the Azure CLI and with Azure PowerShell. You'll use Visual Studio Code to write and validate your Bicep code.
 
   > [!TIP]
-  > Want to learn Bicep live from subject matter experts? [Follow on-demand Learn Live sessions with our experts.](/events/learntv/learnlive-iac-and-bicep/)
-
-  [!include[](../../includes/bicep-paths.md)]
+  > For quickstarts and the full language reference, see the [Bicep documentation](/azure/azure-resource-manager/bicep/). After you finish this path, continue with [Introduction to deployment stacks](/training/modules/introduction-to-deployment-stacks/) to learn how to manage a group of Azure resources as a single unit.
 prerequisites: Familiarity with Azure Resource Manager and Azure resource groups is recommended but not required.
 iconUrl: /training/achievements/bicep/fundamentals-bicep.svg
 levels:

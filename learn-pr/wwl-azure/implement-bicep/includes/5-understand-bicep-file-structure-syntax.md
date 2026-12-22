@@ -56,7 +56,7 @@ The **scope** defines the subscription or management level that you're deploying
 
 ## Parameters
 
-**Parameters** are used to make templates more reusable by supplying values during deployment. If you look at the sample file, you'll find `storagePrefix`, `storageSKU`, and `location`, all of which are used later in the file.
+**Parameters** are used to make **Bicep** files more reusable by supplying values during deployment. If you look at the sample file, you'll find `storagePrefix`, `storageSKU`, and `location`, all of which are used later in the file.
 
 **Parameters** can have default values to simplify the process. In the sample file, the `location` defaults to the location of the target resource group.
 
@@ -78,17 +78,17 @@ Like any other programming language, **variables** are also supported in **Bicep
 
 **Variables** help:
 
-- Avoid repetition in templates.
+- Avoid repetition in **Bicep** files.
 - Calculate values based on parameters.
-- Improve template readability.
+- Improve **Bicep** file readability.
 
 ## Resources
 
-Now comes the essential part of the template: the **resource**. This is where you define the **Azure** resources to be deployed or modified as part of the deployment process. In the sample file, the resource block deploys a **storage account** with **file services** and a **file share** as child resources.
+Now comes the essential part of the **Bicep** file: the **resource**. This is where you define the **Azure** resources to be deployed or modified as part of the deployment process. In the sample file, the resource block deploys a **storage account** with **file services** and a **file share** as child resources.
 
 ### Parent-child relationships
 
-With child resources being displayed differently from the **JSON** templates, it becomes easier to understand the parent-child relationships in the resource groups and deployment. In the sample template, you can see that the **file service** and **file share** are defined as children of the **storage account**, creating a clear hierarchy.
+With child resources being displayed differently from the **JSON** templates, it becomes easier to understand the parent-child relationships in the resource groups and deployment. In the sample file, you can see that the **file service** and **file share** are defined as children of the **storage account**, creating a clear hierarchy.
 
 **Child resource syntax:**
 
@@ -116,7 +116,7 @@ resource conditionalResource 'type@version' = if (condition) {
 
 ## Modules
 
-To improve code reusability and manageability, you can refer to another **Bicep** template as a **module**. Just like any other resource, you can add a condition to a **module**, which will evaluate to true before deploying it.
+To improve code reusability and manageability, you can refer to another **Bicep** file as a **module**. Just like any other resource, you can add a condition to a **module**, which will evaluate to true before deploying it.
 
 > [!NOTE] 
 > **Modules** allow you to reuse code from a **Bicep** file in other **Bicep** files. A **module** is a **Bicep** file that's deployed from another **Bicep** file.
@@ -134,7 +134,7 @@ module moduleName 'path/to/module.bicep' = {
 
 **Benefits of modules:**
 
-- Code reuse across multiple templates.
+- Code reuse across multiple **Bicep** files.
 - Simplified maintenance and updates.
 - Logical separation of infrastructure components.
 - Easier testing and validation.
@@ -158,7 +158,7 @@ output outputName string = resourceName.properties.hostname
 
 ## Using modules in practice
 
-If you want truly reusable templates, you can't avoid using a **module**. **Modules** enable you to reuse a **Bicep** file in other **Bicep** files. In a **module**, you define what you need to deploy and any parameters needed. When you reuse it in another file, all you need to do is reference the file and provide the parameters. The rest is taken care of by **Azure Bicep**.
+If you want truly reusable **Bicep** files, you can't avoid using a **module**. **Modules** enable you to reuse a **Bicep** file in other **Bicep** files. In a **module**, you define what you need to deploy and any parameters needed. When you reuse it in another file, all you need to do is reference the file and provide the parameters. The rest is taken care of by **Azure Bicep**.
 
 In the sample file, you're using a **module** that presumably is deploying a web app (`webModule`). The **module** references `./webApp.bicep` and passes parameters like `skuName` and `location`.
 
@@ -186,7 +186,7 @@ There are many other features available within a **Bicep** file such as:
 - **Conditional deployment:** Deploy resources based on conditions.
 - **Multiline strings:** Define long strings across multiple lines.
 - **Existing resources:** Reference existing **Azure** resources.
-- **Functions:** Any valid function within an **ARM template** is also valid within a **Bicep** file.
+- **Functions:** Most functions that are valid within an **ARM template** are also valid within a **Bicep** file. For the functions that you can use, see [Bicep functions](/azure/azure-resource-manager/bicep/bicep-functions).
 
 ## Next steps
 

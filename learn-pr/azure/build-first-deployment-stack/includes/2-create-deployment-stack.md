@@ -8,9 +8,9 @@ In this unit, you learn how to create a deployment stack, verify its deployment,
 
 ## Deployment stacks revisited
 
-Deployment stacks change how you think about resource organization across resource groups and subscriptions. A deployment stack allows you to group all the resources that make up your application, regardless of where they're in your Azure resource organizational hierarchy. You can manage them as a single unit. With deployment stacks, you're able to perform lifecycle operations on the collection of resources that make up the stack.
+Deployment Stacks changes how you think about resource organization across resource groups and subscriptions. A deployment stack allows you to group all the resources that make up your application, regardless of where they are in your Azure resource organizational hierarchy. You can manage them as a single unit. With Deployment Stacks, you're able to perform lifecycle operations on the collection of resources that make up the stack.
 
-![A graphic representing an application and its managed by a resource group scoped deployment stack.](../media/depolyment-stack-resource-group-scope.png)
+![A graphic representing an application and its resources managed by a resource group scoped deployment stack.](../media/depolyment-stack-resource-group-scope.png)
 
 Think of deployment stacks as a series of pointers that groups your application's resources into a single unit. Deployment stacks can be created at different scopes, such as resource groups, subscriptions, and management groups.
 
@@ -85,50 +85,6 @@ Notice that the only change in the command is the word `stack`, and differences 
 
 ::: zone-end
 
-Now, lets take a look at creating a deployment stack at the resource group scope.
-
-::: zone pivot="cli"
-
-To create a deployment stack using Azure CLI, use the `az stack group create` command. The following commands first create a resource group called `rg-depositsApplication` then creates the deployment stack at the scope of the resource group.
-
-```azurecli
-az group create \
-    --name rg-depositsApplication \
-    --location eastus
-```
-
-```azurecli
-az stack group create \
-    --name stack-deposits \
-    --resource-group rg-depositsApplication \
-    --template-file ./main.bicep \
-    --action-on-unmanage detachAll \
-    --deny-settings-mode none
-```
-
-::: zone-end
-
-::: zone pivot="powershell"
-
-To create a deployment stack using Azure PowerShell, use the `New-AzResourceGroupDeploymentStack` command. The following commands first create a resource group called `rg-depositsApplication` then creates the deployment stack at the scope of the resource group.
-
-```azurepowershell
-New-AzResourceGroup `
-    -Name rg-depositsApplication `
-    -Location eastus
-```
-
-```azurepowershell
-New-AzResourceGroupDeploymentStack `
-    -Name stack-deposits `
-    -ResourceGroupName rg-depositsApplication `
-    -TemplateFile ./main.bicep `
-    -ActionOnUnmanage DetachAll `
-    -DenySettingsMode None
-```
-
-::: zone-end
-
 ## Showing deployment stacks
 
 Resource groups may have multiple deployment stacks scoped to them. You can show details about a specific deployment stack scoped to a resource group.
@@ -145,7 +101,7 @@ az stack group show \
 
 The results include the properties of the deployment stack and the status of the managed resources. The output should appear familiar to the following section:
 
-:::code language="json" source="code/2-json.json" range="1-27, 40-43, 56-81":::
+:::code language="json" source="code/2-json.json" range="1-32, 47-50, 71-105":::
 
 Take notice of the resources section of the output. For each resource, it shows its status as `managed`, its resource group, its resource ID, and its deny settings.
 

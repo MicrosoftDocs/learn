@@ -179,7 +179,7 @@ Next, you can create variables that determine the SKUs to use for the storage ac
 
 ```bicep
 var storageAccountSkuName = (environmentType == 'prod') ? 'Standard_GRS' : 'Standard_LRS'
-var appServicePlanSkuName = (environmentType == 'prod') ? 'P2V3' : 'F1'
+var appServicePlanSkuName = (environmentType == 'prod') ? 'P2v3' : 'F1'
 ```
 
 Notice some new syntax here, too. Let's break it down:
@@ -190,7 +190,7 @@ Notice some new syntax here, too. Let's break it down:
 We can translate these rules to:
 
 - For the `storageAccountSkuName` variable, if the `environmentType` parameter is set to `prod`, then use the `Standard_GRS` SKU. Otherwise, use the `Standard_LRS` SKU.
-- For the `appServicePlanSkuName` variable, if the `environmentType` parameter is set to `prod`, then use the `P2V3` SKU and the `PremiumV3` tier. Otherwise, use the `F1` SKU.
+- For the `appServicePlanSkuName` variable, if the `environmentType` parameter is set to `prod`, then use the `P2v3` SKU, which is in the PremiumV3 tier. Otherwise, use the `F1` SKU.
 
 > [!NOTE]
 > These expressions select the resource SKUs; they don't create a separate environment by themselves. In this example, changing only `environmentType` doesn't change resource names. With the same resource group and resource names, a deployment updates the existing resources. To keep production and non-production environments separate, use a dedicated resource group for each environment and available resource names. Continue using the same group for successive deployments of that environment.

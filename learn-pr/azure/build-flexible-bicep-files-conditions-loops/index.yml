@@ -26,7 +26,7 @@ metadata:
   description: Build advanced Bicep files by using conditions to conditionally deploy resources and using loops to deploy multiple instances of resources.
   ms.service: azure-resource-manager
   manager: jasongroce
-  ms.date: 04/18/2025
+  ms.date: 12/16/2026
   author: mumian
   ms.author: lumac
   ms.topic: module

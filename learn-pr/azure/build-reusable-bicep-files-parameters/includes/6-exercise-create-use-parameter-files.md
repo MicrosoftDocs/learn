@@ -51,7 +51,7 @@ After you've completed all of the preceding changes, your Bicep file should look
 
 :::code language="bicep" source="code/6-template.bicep" :::
 
-If it doesn't, either copy the example or adjust your template to match the example.
+If it doesn't, either copy the example or adjust your Bicep file to match the example. If you changed the default value of the `location` parameter in the previous exercise, keep your value.
 
 ## Create a parameters file
 
@@ -67,10 +67,11 @@ If it doesn't, either copy the example or adjust your template to match the exam
 
 ::: zone pivot="cli"
 
-Run the following Azure CLI command in the terminal. Notice that you're providing a parameters file for the deployment.
+Run the following Azure CLI command in the terminal. Notice that you're providing a parameters file for the deployment. Replace `YOUR_RESOURCE_GROUP_NAME` with the name of your resource group.
 
 ```azurecli
 az deployment group create \
+  --resource-group YOUR_RESOURCE_GROUP_NAME \
   --name main \
   --template-file main.bicep \
   --parameters main.parameters.dev.json
@@ -80,10 +81,11 @@ az deployment group create \
 
 ::: zone pivot="powershell"
 
-Run the following Azure PowerShell command in the terminal. Notice that you're providing a parameters file for the deployment.
+Run the following Azure PowerShell command in the terminal. Notice that you're providing a parameters file for the deployment. Replace `YOUR_RESOURCE_GROUP_NAME` with the name of your resource group.
 
 ```azurepowershell
 New-AzResourceGroupDeployment `
+  -ResourceGroupName YOUR_RESOURCE_GROUP_NAME `
   -Name main `
   -TemplateFile main.bicep `
   -TemplateParameterFile main.parameters.dev.json
@@ -105,11 +107,14 @@ You're prompted to enter the values for `sqlServerAdministratorLogin` and `sqlSe
 
 The deployment might take a couple of minutes to finish.
 
+> [!NOTE]
+> If the deployment fails with an error that says the location isn't accepting creation of new Azure SQL Database servers, your subscription can't create a logical server in that region. Create a new resource group, change the default value of the `location` parameter in _main.bicep_ to a region where you can create Azure SQL logical servers, and then deploy to the new resource group. Use the new resource group for the rest of this exercise. You need a new resource group because Azure won't create a server with the same name in a different region of the original one, even though the first attempt failed.
+
 ## Create a key vault and secrets
 
 Your toy company already has a key vault with the secrets it needs for its deployments. To simulate this scenario, you'll create a new key vault and add some secrets to use.
 
-In the terminal, execute the following commands to create the key vault and secrets. Update the variable values before you execute these commands. Key vault names must be a globally unique string of 3 to 24 characters that can contain only uppercase and lowercase letters, hyphens (`-`), and numbers. For example, _demo-kv-1234567abcdefg_.
+In the terminal, execute the following commands to create the key vault and secrets. Update the variable values before you execute these commands. Key vault names must be a globally unique string of 3 to 24 characters that starts with a letter and can contain only uppercase and lowercase letters, hyphens (`-`), and numbers. For example, _demo-kv-1234567abcdefg_.
 
 > [!CAUTION]
 > Make sure you use the same login and password that you used in the previous step. If you don't, the next deployment won't complete successfully.
@@ -123,22 +128,35 @@ To protect the variable values in your Bash terminal session, be aware of the fo
 - Variable values aren't stored as a secure string and can be displayed by entering a command like `$yourVariableName` on the command line or with the `echo` command. In this exercise, after your vault secrets are created, you can remove each variable's existing value by running the `read` commands without inputting a value.
 - The `az keyvault secret set` uses the `--value` parameter to create a secret's value. The command's output displays a property named `value` that contains the secret's value. You can suppress the command's entire output with the parameter `--output none` as shown in the example.
 
-To create the `keyVaultName`, `login`, and `password` variables, run each command separately. Then you can run the block of commands to create the key vault and secrets.
+To create the `keyVaultName`, `login`, and `password` variables, run each command separately.
 
 ```azurecli
 keyVaultName='YOUR-KEY-VAULT-NAME'
 read -s -p "Enter the login name: " login
 read -s -p "Enter the password: " password
+```
 
-az keyvault create --name $keyVaultName --location eastus --enabled-for-template-deployment true
-az keyvault secret set --vault-name $keyVaultName --name "sqlServerAdministratorLogin" --value $login --output none
-az keyvault secret set --vault-name $keyVaultName --name "sqlServerAdministratorPassword" --value $password --output none
+Next, run the following commands to create the key vault and give yourself permission to manage its secrets. Replace `YOUR_RESOURCE_GROUP_NAME` with the name of your resource group. For more information about key vault permissions, see [Grant direct secret access](/azure/azure-resource-manager/bicep/key-vault-parameter#grant-direct-secret-access).
+
+```azurecli
+az keyvault create --name $keyVaultName --resource-group YOUR_RESOURCE_GROUP_NAME --location eastus --enabled-for-template-deployment true
+userObjectId=$(az ad signed-in-user show --query id --output tsv)
+az keyvault show --name $keyVaultName --query id --output tsv | az role assignment create --role "Key Vault Secrets Officer" --assignee-object-id "$userObjectId" --assignee-principal-type User --scope @-
+```
+
+In the last command, `--scope @-` reads the key vault's resource ID from the pipe (`|`).
+
+A new role assignment can take a few minutes to take effect. Wait a minute or two, and then run the following commands to add the secrets. If a command returns a permissions error, wait a little longer and run it again.
+
+```azurecli
+az keyvault secret set --vault-name $keyVaultName --name "sqlServerAdministratorLogin" --value "$login" --output none
+az keyvault secret set --vault-name $keyVaultName --name "sqlServerAdministratorPassword" --value "$password" --output none
 ```
 
 > [!NOTE]
 > You're setting the `--enabled-for-template-deployment` setting on the vault so that Azure can use the secrets from your vault during deployments. If you don't set this setting then, by default, your deployments can't access secrets in your vault.
 >
-> Also, whoever executes the deployment must also have permission to access the vault. Because you created the key vault, you're the owner, so you won't have to explicitly grant the permission in this exercise. For your own vaults, [you need to grant access to the secrets](/azure/azure-resource-manager/templates/key-vault-parameter#grant-access-to-the-secrets).
+> Also, whoever executes the deployment must have permission to use the vault in deployments. The Owner and Contributor roles include this permission, so you don't need to grant it in this exercise. For your own vaults, [you need to grant access to the secrets](/azure/azure-resource-manager/bicep/key-vault-parameter#grant-access-to-the-secrets).
 
 ::: zone-end
 
@@ -146,14 +164,24 @@ az keyvault secret set --vault-name $keyVaultName --name "sqlServerAdministrator
 
 For the `keyVaultName` replace `YOUR-KEY-VAULT-NAME` with a name for your key vault. The `Read-Host` commands for the `login` and `password` variables will prompt you for values. As you type, the values aren't displayed in the terminal and aren't saved in your command history. The values are stored as a secure string.
 
-To create the `keyVaultName`, `login`, and `password` variables, run each command separately. Then you can run the block of commands to create the key vault and secrets.
+To create the `keyVaultName`, `login`, and `password` variables, run each command separately.
 
 ```azurepowershell
 $keyVaultName = 'YOUR-KEY-VAULT-NAME'
 $login = Read-Host "Enter the login name" -AsSecureString
 $password = Read-Host "Enter the password" -AsSecureString
+```
 
-New-AzKeyVault -VaultName $keyVaultName -Location eastus -EnabledForTemplateDeployment
+Next, run the following commands to create the key vault and give yourself permission to manage its secrets. Replace `YOUR_RESOURCE_GROUP_NAME` with the name of your resource group. For more information about key vault permissions, see [Grant direct secret access](/azure/azure-resource-manager/bicep/key-vault-parameter#grant-direct-secret-access).
+
+```azurepowershell
+New-AzKeyVault -VaultName $keyVaultName -ResourceGroupName YOUR_RESOURCE_GROUP_NAME -Location eastus -EnabledForTemplateDeployment
+New-AzRoleAssignment -RoleDefinitionName 'Key Vault Secrets Officer' -ObjectId (Get-AzADUser -SignedIn).Id -Scope (Get-AzKeyVault -VaultName $keyVaultName).ResourceId
+```
+
+A new role assignment can take a few minutes to take effect. Wait a minute or two, and then run the following commands to add the secrets. If a command returns a permissions error, wait a little longer and run it again.
+
+```azurepowershell
 Set-AzKeyVaultSecret -VaultName $keyVaultName -Name 'sqlServerAdministratorLogin' -SecretValue $login
 Set-AzKeyVaultSecret -VaultName $keyVaultName -Name 'sqlServerAdministratorPassword' -SecretValue $password
 ```
@@ -161,7 +189,7 @@ Set-AzKeyVaultSecret -VaultName $keyVaultName -Name 'sqlServerAdministratorPassw
 > [!NOTE]
 > You're setting the `-EnabledForTemplateDeployment` setting on the vault so that Azure can use the secrets from your vault during deployments. If you don't set this setting then, by default, your deployments can't access secrets in your vault.
 >
-> Also, whoever executes the deployment must also have permission to access the vault. Because you created the key vault, you're the owner, so you won't have to explicitly grant the permission in this exercise. For your own vaults, [you need to grant access to the secrets](/azure/azure-resource-manager/templates/key-vault-parameter#grant-access-to-the-secrets).
+> Also, whoever executes the deployment must have permission to use the vault in deployments. The Owner and Contributor roles include this permission, so you don't need to grant it in this exercise. For your own vaults, [you need to grant access to the secrets](/azure/azure-resource-manager/bicep/key-vault-parameter#grant-access-to-the-secrets).
 
 ::: zone-end
 
@@ -205,10 +233,11 @@ Copy the resource ID. You'll use it in the next step.
 
 ::: zone pivot="cli"
 
-Run the following Azure CLI command in the terminal. You're providing a parameters file along with a Bicep file.
+Run the following Azure CLI command in the terminal. You're providing a parameters file along with a Bicep file. Replace `YOUR_RESOURCE_GROUP_NAME` with the name of your resource group.
 
 ```azurecli
 az deployment group create \
+  --resource-group YOUR_RESOURCE_GROUP_NAME \
   --name main \
   --template-file main.bicep \
   --parameters main.parameters.dev.json
@@ -218,10 +247,11 @@ az deployment group create \
 
 ::: zone pivot="powershell"
 
-Run the following Azure PowerShell command in the terminal. You're providing a parameters file along with a Bicep file.
+Run the following Azure PowerShell command in the terminal. You're providing a parameters file along with a Bicep file. Replace `YOUR_RESOURCE_GROUP_NAME` with the name of your resource group.
 
 ```azurepowershell
 New-AzResourceGroupDeployment `
+  -ResourceGroupName YOUR_RESOURCE_GROUP_NAME `
   -Name main `
   -TemplateFile main.bicep `
   -TemplateParameterFile main.parameters.dev.json

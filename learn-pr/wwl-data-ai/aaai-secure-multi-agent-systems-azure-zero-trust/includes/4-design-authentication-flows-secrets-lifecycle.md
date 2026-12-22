@@ -9,17 +9,23 @@
 
 ::: zone pivot="text"
 
-Microsoft Entra ID supports four authentication flows for multi-agent systems—managed identity, on-behalf-of, OAuth2 with PKCE, and key-based fallback—each suited to a different agent-to-resource relationship. Azure Key Vault manages the secrets, certificates, and cryptographic keys these flows depend on. In this unit, you select the right authentication pattern for each scenario and design a secrets lifecycle that prevents credential exposure.
+This unit compares four authentication patterns for multi-agent scenarios:
+- managed identity
+- delegated on-behalf-of access
+- interactive OAuth2 with PKCE
+- API-key fallback
+
+These are scenario patterns, not an exhaustive list of Microsoft Entra ID protocols; third-party API keys aren't Entra authentication flows. Azure Key Vault manages the secrets, certificates, and cryptographic keys these patterns might require.
 
 ## Agent authentication flow taxonomy
 
-Four flows cover the authentication scenarios that multi-agent systems encounter. The selection table at the end of this section provides a decision framework for choosing the right pattern.
+The following four patterns provide a decision framework for common agent-to-resource relationships. Choose a flow supported by the actual client, identity provider, and downstream API; don't assume Microsoft Entra Agent ID natively supports every third-party interactive flow described here.
 
 ### Service-to-service: managed identity
 
-Managed identity is the baseline pattern for agent-to-Azure-service connections. The agent's Azure compute resource (Container App, AKS pod, Azure Function) receives a system-assigned identity from Entra ID. The agent requests access tokens from the Azure Instance Metadata Service (IMDS) without handling credentials. Azure rotates the tokens automatically.
+Managed identity is the baseline pattern for supported agent-to-Azure-service connections. Token acquisition depends on the host: Azure VMs use IMDS; Container Apps exposes a local identity endpoint using `IDENTITY_ENDPOINT` and `IDENTITY_HEADER`; AKS workload identity exchanges a projected Kubernetes service account token through a federated credential, typically for a user-assigned managed identity. Use the supported Azure Identity SDK to select the host mechanism and cache and refresh access tokens. Not every host assigns a system identity or uses IMDS.
 
-You already configured this pattern in Unit 2 (per-agent managed identities). The key principle: use managed identity for all agent connections to Azure services (Cosmos DB, Microsoft Foundry, Azure Storage, Key Vault). Managed identity eliminates credentials from code and satisfies the zero-trust requirement for cryptographic identity proof on every connection.
+You already configured identity separation in Unit 2. Prefer managed identity where both host and target support it, and grant the required resource permissions explicitly. Authentication doesn't replace authorization or tenant-boundary checks.
 
 For service-to-service scenarios, the agent's identity is the *service identity*, not any individual user's identity. This is appropriate for:
 - Agent connections to internal Azure resources (databases, AI endpoints, storage).
@@ -34,7 +40,9 @@ The on-behalf-of token exchange enables an agent to act as a specific user when 
 
 1. User authenticates to the calling application and receives an access token (`token_A`) scoped to your application.
 2. Your orchestrator agent exchanges `token_A` for a new token (`token_B`) scoped to the downstream resource (for example, Microsoft Graph), using the Entra ID OBO flow.
-3. The agent uses `token_B` to call the downstream resource. The resource sees the call as coming from the *user*, not from the service. The user's permissions are enforced.
+3. The agent uses `token_B` to call the downstream resource. The token represents delegated access by the application for the user; the API enforces the application's delegated permissions and the user's access.
+
+Validate `token_A` for this middle-tier API before exchange, including signature, issuer, audience, expiry, and authorization for the requested operation. An app-only token isn't a user assertion for OBO. Preconfigure downstream delegated permissions and required consent.
 
 ```python
 from azure.identity import OnBehalfOfCredential
@@ -60,21 +68,21 @@ obo_token = get_obo_credential(
 )
 ```
 
-OBO requires your application to be registered with the delegated permissions for the downstream resource. The user must have granted consent (either at sign-in or through admin pre-consent). OBO is appropriate for:
+OBO requires your application to be registered with the delegated permissions for the downstream resource. The user must have granted consent (either at sign-in or through admin preconsent). OBO is appropriate for:
 - Agents that access user-specific cloud resources (SharePoint, OneDrive, Azure DevOps, Exchange).
 - Scenarios where audit logs must show the *user* as the actor, not the service.
 - Compliance requirements that demand user-level permission enforcement on downstream resources.
 
 ### User-delegated: OAuth2 authorization code flow with PKCE
 
-For interactive scenarios where a user must explicitly grant the agent permission to access a third-party resource (not a Microsoft resource), use the OAuth2 authorization code flow with PKCE (Proof Key for Code Exchange). Unlike OBO (which exchanges an existing token), this flow requires user interaction to obtain initial consent:
+For interactive scenarios where a user grants access to a third-party resource through that provider's authorization server, use its supported OAuth2 authorization code flow with PKCE (Proof Key for Code Exchange). A user-facing client handles the interactive steps; this isn't a claim that a native Entra agent identity implements that provider's protocol. Unlike OBO, initial authorization requires user interaction:
 
-1. The agent constructs an authorization URL and redirects the user to the resource provider's consent screen.
+1. The user-facing client constructs an authorization URL and redirects the user to the provider's consent screen.
 2. The user grants consent and is redirected back with an authorization code.
-3. The agent exchanges the code (plus PKCE verifier) for an access token.
-4. The agent stores the refresh token securely (in Key Vault) for subsequent calls without user interaction.
+3. The authorized client exchanges the code and PKCE verifier for an access token.
+4. If the provider issues a refresh token, the application stores it securely in Key Vault for subsequent authorized calls.
 
-Use this flow for third-party API integrations where the provider uses their own identity platform (GitHub, Google Workspace, Salesforce, other SaaS platforms that don't accept Entra ID tokens). PKCE is mandatory for public clients and recommended for all authorization code flows to prevent authorization code interception attacks.
+Use this pattern for providers such as GitHub, Google Workspace, or Salesforce, following their client-specific requirements. For the Microsoft identity platform, PKCE is required for single-page applications using the authorization code flow and recommended for all client types. Use PKCE wherever supported; don't treat every provider and public client as having identical requirements. See [authorization code flow and PKCE](/entra/identity-platform/v2-oauth2-auth-code-flow).
 
 Store refresh tokens in Azure Key Vault, never in application code or environment variables. Refresh tokens are long-lived credentials equivalent in sensitivity to passwords.
 
@@ -83,7 +91,7 @@ Store refresh tokens in Azure Key Vault, never in application code or environmen
 When managed identity and OAuth2 are unavailable—typically for third-party APIs or legacy systems that only accept API keys—use key-based authentication. Three disciplines make key-based authentication acceptable in a zero-trust architecture:
 
 1. **Store keys exclusively in Azure Key Vault.** Never in environment variables, container images, configuration files, or source code. Retrieve at startup via managed identity access to Key Vault.
-2. **Rotate on a defined schedule.** Key Vault rotation policies can automate rotation for supported resources. For manually rotated keys: quarterly rotation minimum; immediate rotation on any suspected compromise.
+2. **Rotate according to risk and policy.** Set intervals using credential sensitivity, provider capabilities, organizational policy, and applicable requirements; there isn't a universal quarterly minimum. Rotate immediately on suspected compromise. Key Vault key rotation policies rotate supported cryptographic keys; rotating an external API credential stored as a secret requires provider-specific automation.
 3. **Use separate keys per environment and per downstream service.** A breach of one key limits blast radius to one environment and one service, not the entire agent ecosystem.
 
 ### Authentication flow selection criteria
@@ -104,52 +112,23 @@ Authentication flows require secrets: client secrets for OBO flows, refresh toke
 
 Azure Key Vault stores three types of secrets objects with different lifecycle management:
 
-- **Secrets** (plain-text strings)—API keys, connection strings, OAuth2 client secrets. Manually rotated or rotated via Key Vault rotation policies with custom rotation functions. Lowest overhead, lowest cryptographic strength.
-- **Keys** (asymmetric or symmetric cryptographic keys)—used for data encryption, digital signing, and envelope encryption. Key Vault HSM-backed keys never leave the HSM. Rotatable via Key Vault key rotation policies. Use for any encryption operation rather than deriving keys from secrets.
-- **Certificates** (X.509 certificates with integrated private keys)—used for TLS/mTLS mutual authentication (Unit 5's service mesh). Key Vault manages certificate issuance through integrated CAs (DigiCert, GlobalSign), renewal 30-90 days before expiry, and private key storage. Use certificates rather than shared secrets for service-to-service mutual authentication where both parties need cryptographic proof of identity.
+- **Secrets** (strings protected at rest in the vault): API keys, connection strings, and OAuth2 client secrets. Rotate manually or through custom automation that updates both the provider and the vault; a key rotation policy doesn't rotate arbitrary secrets.
+- **Keys** (cryptographic key objects): used for encryption, signing, and envelope encryption. HSM-backed keys are ordinarily nonexportable. Managed HSM also supports explicitly configured secure key release to attested confidential-computing environments; this isn't unrestricted export. Use supported key rotation policies and restrict release policies. See [HSM key management](/azure/key-vault/managed-hsm/key-management).
+- **Certificates** (X.509 certificates with associated keys): used for TLS/mTLS. For integrated issuers such as DigiCert and GlobalSign, configure automatic renewal by lifetime percentage or days before expiry; the default lifetime action is at 80% of certificate lifetime, not a universal 30-90-day window. Private-key exportability depends on policy and key type.
 
-Choose certificates over secrets for service-to-service authentication when the protocol supports it—certificates provide non-repudiation (the private key never leaves Key Vault) and automatic renewal.
+Choose certificate-based authentication when the protocol supports it and manage the private-key lifecycle explicitly. A certificate stored in Key Vault doesn't by itself guarantee nonrepudiation or that its private key never leaves the vault. See [certificate rotation policies](/azure/key-vault/certificates/tutorial-rotate-certificates).
 
 ### Automated key rotation
 
-Key Vault rotation policies define automatic rotation behavior:
+Distinguish cryptographic key rotation policies from custom rotation of external credentials stored as secrets. For a provider that supports two simultaneously valid credentials, a blue-green rotation workflow can reduce downtime:
 
-```python
-from azure.keyvault.secrets import SecretClient
-from azure.identity import DefaultAzureCredential
+1. Trigger a provider-specific rotation function on a schedule or Key Vault Event Grid notification.
+2. Create or regenerate the inactive credential at the provider while the current credential remains valid.
+3. Store the new credential as a new Key Vault secret version and validate it against the provider.
+4. Switch consumers to the validated version, refresh caches explicitly, and verify successful calls.
+5. Revoke the old credential at the provider after the overlap window, then disable its vault version.
 
-# Configure rotation policy (via ARM template or Bicep in production)
-# This shows the rotation notification pattern in application code
-class KeyVaultSecretManager:
-    """Manages secrets with blue-green rotation support."""
-    
-    def __init__(self, vault_url: str):
-        self.client = SecretClient(vault_url=vault_url, credential=DefaultAzureCredential())
-    
-    def get_current_api_key(self, secret_name: str) -> str:
-        """Get the current active API key, supporting blue-green rotation."""
-        # Primary key: current version
-        try:
-            primary = self.client.get_secret(f"{secret_name}-primary")
-            if primary.properties.enabled:
-                return primary.value
-        except Exception:
-            pass
-        
-        # Fallback to secondary during rotation transition
-        secondary = self.client.get_secret(f"{secret_name}-secondary")
-        return secondary.value
-    
-    def handle_rotation_event(self, secret_name: str) -> None:
-        """Called when Key Vault rotation event fires—refresh cached credentials."""
-        # Invalidate any in-memory cache of this secret
-        self._invalidate_cache(secret_name)
-        # Re-fetch from Key Vault on next use
-```
-
-**Blue-green secret rotation** prevents downtime during rotation: Key Vault creates a new secret version (blue) while the old version (green) remains active. Your application uses the blue-green retrieval pattern to try the primary version first and fall back to secondary during the brief window when the external system is being updated. After confirming the new key works, disable the old version.
-
-For external APIs that don't support Key Vault rotation policies, implement rotation via Azure Functions triggered by a Key Vault expiry notification event. The rotation function: calls the external API to provision a new key, stores it in Key Vault as the new primary, tests connectivity, then disables the old primary and updates the secondary.
+Key Vault doesn't create a working external API key merely by storing a new secret version. Report provider, vault, and consumer-update failures explicitly; don't silently fall back after any exception or revoke the working credential before validating the replacement. Providers without overlapping credentials require a different coordinated procedure. See [secure secrets and rotation](/azure/key-vault/secrets/secure-secrets).
 
 ### RBAC granularity for Key Vault access
 
@@ -166,18 +145,18 @@ Use Azure RBAC (not legacy Key Vault access policies) for all permission grants�
 Data encryption in transit (TLS 1.2+, mTLS for inter-agent) is mandatory and covered in Unit 5. For data at rest, three encryption tiers address different regulatory requirements:
 
 - **Microsoft-managed keys (MMK)**—Azure manages key rotation automatically. Meets most regulatory frameworks. Default for all Azure services.
-- **Customer-managed keys (CMK)**—customer controls key rotation and revocation. Revoke the CMK and all encrypted data becomes inaccessible immediately—the "crypto-shred" capability required by EU data privacy regulations for erasure requests on data that can't be physically deleted (backup copies). Required for HIPAA and EU AI Act high-risk classifications in some interpretations.
-- **Double encryption**—encrypt data with CMK, then encrypt the CMK with a Microsoft-managed HSM key. Required for specific government and high-security regulated workloads. Higher cost and operational overhead.
+- **Customer-managed keys (CMK)**: customers control key access, rotation, and revocation for supported services. Disabling a key or revoking access can make protected data unavailable, but timing depends on the service and cached key material. Evaluate service-specific behavior, backups, recovery, and retention.
+- **Double encryption**: supported services encrypt data at two independent layers with separate key hierarchies. Verify which layers and key choices the service supports and whether your requirements justify the overhead. See [Azure double encryption](/azure/security/fundamentals/double-encryption).
 
-For Fabrikam's EU data privacy compliance, CMK is recommended for the Cosmos DB multitenant storage (enables crypto-shred for erasure requests) and optional for Azure AI Search indexes (data is already minimized and pseudonymized at ingestion).
+For Fabrikam, evaluate CMK separately for Cosmos DB and Azure AI Search using customer contracts, the threat model, and each service's encryption and revocation behavior. Keep explicit deletion and retention workflows; key revocation alone doesn't establish regulatory compliance.
 
 ## Key takeaways
 
 - **Authentication flow taxonomy** covers four patterns: managed identity (service-to-Azure-service, baseline), on-behalf-of (service accesses user's resources respecting user permissions), user-delegated OAuth2 + PKCE (third-party resource with initial user consent), and key-based fallback (APIs that don't support Entra ID—always paired with Key Vault storage and rotation).
 - **Managed identity isn't sufficient** when user-level permission enforcement on downstream resources is required—OBO flow enforces user permissions and records the user as the actor in audit logs.
 - **Key-based authentication** is acceptable in zero-trust architectures only when paired with Key Vault storage (never environment variables), scheduled rotation, and per-service key isolation.
-- **Secrets lifecycle design** chooses between secrets, keys, and certificates based on cryptographic strength requirements—certificates provide non-repudiation and automated renewal; secrets are simplest but provide no cryptographic identity proof.
-- **Blue-green rotation** prevents downtime by maintaining primary and secondary versions during the rotation window; rotation event handlers refresh in-memory caches to prevent stale credential failures.
-- **CMK encryption** enables crypto-shred for EU data privacy erasure compliance on data that can't be physically deleted (backup copies, immutable storage); configure at the storage-service level using Azure RBAC-governed Key Vault key access.
+- **Secrets lifecycle design** distinguishes external secret rotation, cryptographic key rotation, and configurable certificate renewal and export policies.
+- **Blue-green rotation** can reduce downtime when the provider supports overlapping credentials and consumers verify the replacement before old credentials are revoked.
+- **CMK and double encryption** are service-specific controls, not automatic guarantees of immediate erasure or compliance. Validate independent encryption layers, key access, caching, deletion, and recovery requirements.
 
 ::: zone-end

@@ -25,7 +25,7 @@ metadata:
   title: Build Your First Bicep File
   description: Learn how to create Bicep files and create reusable infrastructure as code.
   ms.service: azure-resource-manager
-  ms.date: 10/25/2026
+  ms.date: 12/16/2026
   author: Orin-Thomas
   ms.author: orthomas
   ms.topic: module
@@ -53,7 +53,7 @@ prerequisites: |
     > You can use either the Azure CLI or Azure PowerShell to complete this module. If you're not sure which to choose, we recommend you use the Azure CLI.
 
     > [!NOTE]
-    > Azure CLI automatically installs the Bicep CLI. Azure PowerShell requires a manual installation. For installation links, see the More info section of the Summary unit.
+    > Azure CLI automatically installs the Bicep CLI. Azure PowerShell requires a manual installation. The Azure CLI exercise steps use Bash syntax, so on Windows, you also need a Bash shell such as Git Bash. For installation links, see the More info section of the Summary unit.
 
   > [!IMPORTANT]
   > To complete the optional exercises in this module, you need to use your own subscription, which might incur charges. If you want to follow along, you can use a trial subscription or a subscription that you already have access to. You'll find the trial subscription link in the More info section of the Summary unit.

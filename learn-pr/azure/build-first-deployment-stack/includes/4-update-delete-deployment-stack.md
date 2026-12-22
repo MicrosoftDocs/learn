@@ -1,6 +1,6 @@
-Deployment stacks enable you to manage your Azure resources using standard processes and templates. As your application changes, so does the resources that make up the application. Adding and removing managed resources is a critical part of lifecycle management.
+Deployment Stacks enables you to manage your Azure resources using standard processes and templates. As your application changes, so do the resources that make up the application. Adding and removing managed resources is a critical part of lifecycle management.
 
-You completed sprint 1 and the initial deployment of the deposits application using deployment stacks. Now, you need to prepare for sprint 2 introduces new services to the application. You want to learn more about how to update and delete deployment stacks and managed resources.
+You completed sprint 1 and the initial deployment of the deposits application using Deployment Stacks. Now, you need to prepare for sprint 2, which introduces new services to the application. You want to learn more about how to update and delete deployment stacks and managed resources.
 
 In this unit, you learn how to update a deployment stack by adding resources to your Bicep file. Additionally, you learn how to delete a deployment stack and its managed resources.
 
@@ -8,7 +8,7 @@ In this unit, you learn how to update a deployment stack by adding resources to 
 
 ## Updating a deployment stack
 
-As an application evolves, so does its resources. How do we update a deployment stack and its managed resources when new services and features are added? What situations require us to update a deployment stack? Adding a new resource or changing the property of an existing managed resource would require that we update the deployment stack.
+As an application evolves, so do its resources. How do we update a deployment stack and its managed resources when new services and features are added? What situations require us to update a deployment stack? Adding a new resource or changing the property of an existing managed resource would require that we update the deployment stack.
 
 Updating a stack means updating the resources defined in our ARM JSON template, Bicep file, or template spec. Once the change is made to the template file, we update the deployment stack using the appropriate command.
 
@@ -34,7 +34,7 @@ az stack group create \
 > [!NOTE]
 > Azure CLI does not have a dedicated command to update a deployment stack. Use the create command to update the stack.
 
-When performing an update on the stack, you receive a message stating that the stack already exists in the current subscription. If the value of the _action on unmanage_ parameter changes, the warning alerts you of the new values.
+When performing an update on the stack, you receive a message stating that the stack already exists in the current resource group. The message lists the action on unmanage values that the update applies to any resources the stack no longer manages, and asks you to confirm.
 
 :::image type="content" source="../media/stack-exists-cli.png" alt-text="A screenshot showing the Azure CLI command line warning that the deployment stack already exists.":::
 
@@ -42,11 +42,11 @@ To verify that the stack is managing the new resources, use the `az stack group 
 
 ```azurecli
 az stack group show \
-    --resource-group rg-depositsApplication
+    --resource-group rg-depositsApplication \
     --name stack-deposits
 ```
 
-:::code language="json" source="code/2-json.json" range="1-81" highlight="44-55":::
+:::code language="json" source="code/2-json.json" range="1-105" highlight="51-70":::
 
 The highlighted code shows the new Azure SQL server and Azure SQL database as managed by the deployment stack.
 

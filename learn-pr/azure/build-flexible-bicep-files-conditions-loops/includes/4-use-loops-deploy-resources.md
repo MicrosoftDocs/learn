@@ -14,7 +14,7 @@ When you define a resource or a module in a Bicep file, you can use the `for` ke
 
 ::: code language="bicep" source="code/4-loop-simple.bicep" highlight="7-8, 14" :::
 
-In this example, the loop iterates through each item in the `storageAccountNames` array. Each time Bicep goes through the loop, it puts the current value into a special variable called `storageAccountName`, and it's used as the value of the `name` property. Notice that Bicep requires you put an opening bracket (`[`) character before the `for` keyword, and a closing bracket (`]`) character after the resource definition.
+In this example, the loop iterates through each item in the `storageAccountNames` array. Each time Bicep goes through the loop, it puts the current value into a special variable called `storageAccountName`, and it's used as the value of the `name` property. Notice that Bicep requires you to put an opening bracket (`[`) character before the `for` keyword, and a closing bracket (`]`) character after the resource definition.
 
 If you deployed this Bicep file, you'd see that three storage accounts were created, with their names specified by the corresponding items in the `storageAccountNames` array.
 

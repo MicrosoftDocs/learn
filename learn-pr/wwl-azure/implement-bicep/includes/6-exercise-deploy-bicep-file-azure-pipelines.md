@@ -6,7 +6,7 @@ You'll need an Azure Subscription, if you don't have one, [create a free account
 
 You also need an **Azure DevOps** organization. Similarly, if you don't have one, [create one for free](/azure/devops/pipelines/get-started/pipelines-sign-up/).
 
-You'll need to have a configured [service connection](/azure/devops/pipelines/library/connect-to-azure/) in your project that is linked to your **Azure** subscription. Don't worry if you haven't done this before—we'll show you an easy way to do it when you're creating your pipeline.
+You'll need to have a configured [service connection](/azure/devops/pipelines/library/connect-to-azure/) in your project that is linked to your **Azure** subscription. If you don't have one yet, [create an Azure Resource Manager service connection that uses workload identity federation](/azure/devops/pipelines/library/connect-to-azure#create-an-app-registration-with-workload-identity-federation-automatic). Workload identity federation is the recommended option because it doesn't use secrets.
 
 You also need to have that **Bicep** file you created earlier pushed into the **Azure Repository** of your project.
 
@@ -71,7 +71,7 @@ This **YAML** pipeline performs the following:
 
   - `az --version`: Verifies **Azure CLI** version.
   - `az group create`: Creates the resource group.
-  - `az deployment group create`: Deploys the **Bicep** template.
+  - `az deployment group create`: Deploys the **Bicep** file.
 
   > [!NOTE]
   > Don't forget to replace the `azureServiceConnection` value with your service connection name.

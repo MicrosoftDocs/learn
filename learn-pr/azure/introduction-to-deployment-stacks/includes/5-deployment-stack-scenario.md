@@ -16,7 +16,7 @@ The team first creates a new resource group in the application subscription for 
 
 ![A diagram showing a deployment stack, which manages Front Door resources in the networking subscription and application resources in the other subscription.](../media/deployment-stacks-scenario-2-and-5.png)
 
-The deployment stack is created or modified with deny settings that prevent any unauthorized changes to the managed resources in the stack. For example, let's say that one of the members of the deposits application team attempts to modify one of the app service's app settings. The modification is blocked dues to the `--denyWriteAndDelete` deny setting applied to the stack.
+The deployment stack is created or modified with deny settings that prevent any unauthorized changes to the managed resources in the stack. For example, let's say that one of the members of the deposits application team attempts to modify one of the app service's app settings. The modification is blocked due to the `denyWriteAndDelete` deny settings mode applied to the stack.
 
 ![A diagram showing a user attempting to modify the app settings of an app service app, but the operation is denied due to the deployment stack's deny settings.](../media/deployment-stacks-scenario-3.png)
 
@@ -24,6 +24,6 @@ The loans application, similar to the deposits application, is composed of an Ap
 
 ![A diagram showing two deployment stacks, each representing separate applications.](../media/deployment-stacks-scenario-4.png)
 
-After testing is complete, the loans application team removes the deployment stack for the test version of the application. When the stack is removed, it removes resources and resource groups defined in the `actionOnUnmanage` property of the stack.
+After testing is complete, the loans application team removes the deployment stack for the test version of the application. When the stack is removed, the `actionOnUnmanage` setting of the stack determines whether its resources and resource groups are deleted or detached.
 
 ![A diagram showing the first deployment stack after the removal of the second deployment stack and its managed resources.](../media/deployment-stacks-scenario-2-and-5.png)

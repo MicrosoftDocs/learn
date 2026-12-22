@@ -52,20 +52,20 @@ If it doesn't, either copy the example or adjust your Bicep file to match the ex
 
 ::: zone pivot="cli"
 
-In the Visual Studio Code terminal, deploy the Bicep file to Azure by running the following code:
+In the Visual Studio Code terminal, deploy the Bicep file to Azure by running the following code. Replace `YOUR_RESOURCE_GROUP_NAME` with the name of your resource group.
 
 ```azurecli
-az deployment group create --name main --template-file main.bicep
+az deployment group create --resource-group YOUR_RESOURCE_GROUP_NAME --name main --template-file main.bicep
 ```
 
 ::: zone-end
 
 ::: zone pivot="powershell"
 
-In the Visual Studio Code terminal, deploy the Bicep file to Azure by running the following Azure PowerShell command:
+In the Visual Studio Code terminal, deploy the Bicep file to Azure by running the following Azure PowerShell command. Replace `YOUR_RESOURCE_GROUP_NAME` with the name of your resource group.
 
 ```azurepowershell
-New-AzResourceGroupDeployment -Name main -TemplateFile main.bicep
+New-AzResourceGroupDeployment -ResourceGroupName YOUR_RESOURCE_GROUP_NAME -Name main -TemplateFile main.bicep
 ```
 
 ::: zone-end
@@ -75,15 +75,18 @@ New-AzResourceGroupDeployment -Name main -TemplateFile main.bicep
 
 Wait for the deployment to finish.
 
+> [!NOTE]
+> If the deployment fails with an error that says a location isn't accepting creation of new Windows Azure SQL Database servers, your subscription can't create a logical server in that region. Replace that location in the `locations` parameter's default value with a different region that isn't already in the list, and then deploy the file again. Use the new region in place of the original one for the rest of this module.
+
 ## Verify the deployment
 
 After the deployment is finished, you want to verify that the new logical server and database are deployed and that they're located in the correct Azure regions.
 
-1. Go to the [Azure portal](https://portal.azure.com?azure-portal=true), and make sure that you're in the sandbox subscription.
+1. Go to the [Azure portal](https://portal.azure.com?azure-portal=true) and make sure you're in the correct subscription.
 
 1. Select your resource group name.
 
-1. Verify that new logical server and database are located in the East US 2 region, which you specified in the `locations` parameter's default value.
+1. Verify that the new logical server and database are located in the Sweden Central region, which you specified in the `locations` parameter's default value.
 
     :::image type="content" source="../media/5-loop-deployment.png" alt-text="Screenshot of the Azure portal, showing the deployment of the logical servers and databases in various locations." border="true":::
 
@@ -91,7 +94,7 @@ After the deployment is finished, you want to verify that the new logical server
 
 ## Update and redeploy the Bicep file to Azure with an additional location for a logical server
 
-The teddy bear toy team is about to launch again, this time into Asia. The team is asking you to deploy a new server and database in the East Asia region. To do so, you need to update your Bicep parameter and redeploy your Bicep file.
+The teddy bear toy team is about to launch again, this time into Australia. The team is asking you to deploy a new server and database in the Australia East region. To do so, you need to update your Bicep parameter and redeploy your Bicep file.
 
 ::: zone pivot="cli"
 
@@ -101,10 +104,10 @@ The teddy bear toy team is about to launch again, this time into Asia. The team 
 
 1. Save the changes to the file.
 
-1. In the Visual Studio Code terminal, redeploy the file by running the following code:
+1. In the Visual Studio Code terminal, redeploy the file by running the following code. Replace `YOUR_RESOURCE_GROUP_NAME` with the name of your resource group.
 
     ```azurecli
-    az deployment group create --name main --template-file main.bicep
+    az deployment group create --resource-group YOUR_RESOURCE_GROUP_NAME --name main --template-file main.bicep
     ```
 
 ::: zone-end
@@ -117,10 +120,10 @@ The teddy bear toy team is about to launch again, this time into Asia. The team 
 
 1. Save the changes to the file.
 
-1. In the Visual Studio Code terminal, redeploy the file by running the following code:
+1. In the Visual Studio Code terminal, redeploy the file by running the following code. Replace `YOUR_RESOURCE_GROUP_NAME` with the name of your resource group.
 
     ```azurepowershell
-    New-AzResourceGroupDeployment -Name main -TemplateFile main.bicep
+    New-AzResourceGroupDeployment -ResourceGroupName YOUR_RESOURCE_GROUP_NAME -Name main -TemplateFile main.bicep
     ```
 
 ::: zone-end
@@ -132,10 +135,10 @@ Wait for the deployment to finish.
 
 ## Verify the redeployment
 
-Now that you've redeployed the resources, you want to verify that the additional logical server and database resources have been created in the East Asia region.
+Now that you've redeployed the resources, you want to verify that the additional logical server and database resources have been created in the Australia East region.
 
 1. Return to the [Azure portal](https://portal.azure.com?azure-portal=true) and select your resource group. If necessary, select **Refresh** to see the newly deployed resources.
 
-1. Verify that the new logical server and database have been deployed in the East Asia region.
+1. Verify that the new logical server and database have been deployed in the Australia East region.
 
     :::image type="content" source="../media/5-loop-redeployment.png" alt-text="Screenshot of the Azure portal, showing the deployment of a logical server and database in an additional region." border="true":::

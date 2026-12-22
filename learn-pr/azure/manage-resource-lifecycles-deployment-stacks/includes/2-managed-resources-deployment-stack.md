@@ -6,9 +6,9 @@ In this unit, you learn about managed resources and the _action on unmanage_ par
 
 ## Understand managed resources
 
-Before we get into updating deployment stacks, let's take a look at how a stack manages resources. When you create a deployment stack, the stack becomes responsible for managing the resources described in the template file. These resources are known as managed resources. As long as a resource is defined in a deployment stack's template file, it's considered a managed resource. Think of deployment stacks as a series of pointers that groups your application's resources into a single logical unit, regardless of where those resources might be deployed.
+Before we get into updating deployment stacks, let's take a look at how a stack manages resources. When you create a deployment stack, the stack becomes responsible for managing the resources described in the template file. These resources are known as managed resources. As long as a resource is defined in a deployment stack's template file, it's considered a managed resource. The stack doesn't manage resources that Azure implicitly creates without being defined in your Bicep file, such as the `master` database of an Azure SQL server or the alert rule for an Application Insights instance. Think of deployment stacks as a series of pointers that groups your application's resources into a single logical unit, regardless of where those resources might be deployed.
 
-Deployment stacks can be created at different scopes, such as resource groups, subscriptions, and management groups. The resources that a deployment stack can manage depends on the scope where the stack is created. For example, if you deploy a stack at the scope of a subscription, then the stack can manage resource groups within the subscription, as well as resources in any resource group inside that same subscription.
+Deployment stacks can be created at different scopes, such as resource groups, subscriptions, and management groups. The resources that a deployment stack can manage depend on the scope where the stack is created. For example, if you deploy a stack at the scope of a subscription, then the stack can manage resource groups within the subscription, as well as resources in any resource group inside that same subscription.
 
 ![A graphic representing a deployment stack and managed resources.](../media/deployment-stacks-scenario-2-and-5.png)
 
@@ -22,7 +22,7 @@ All three operations have the ability to set the behavior of the _action on unma
 
 ::: zone pivot="cli"
 
-For example, if a deployment stack is created with the parameter set as `--action-on-unmanage detachAll`, Azure detaches any resources no longer managed by the stack. If a subsequent update operation is run and the parameter is set as `--action-on-unmanage deleteAll`, the behavior defaults to `deleteAll`.
+For example, if a deployment stack is created with the parameter set as `--action-on-unmanage detachAll`, Azure detaches any resources no longer managed by the stack. If a subsequent update operation is run and the parameter is set as `--action-on-unmanage deleteAll`, the behavior changes to `deleteAll`.
 
 There are three possible values for the `--action-on-unmanage` parameter:
 
@@ -69,7 +69,7 @@ Let's take a look at the JSON output when using the Azure CLI `az stack group sh
 
 ::: zone pivot="powershell"
 
-For example, if a deployment stack is created with the parameter set as `-ActionOnUnmanage DetachAll`, Azure detaches any resources no longer managed by the stack. If a subsequent update operation is run and the parameter is set as `-ActionOnUnmanage DeleteAll`, the behavior defaults to `DeleteAll`.
+For example, if a deployment stack is created with the parameter set as `-ActionOnUnmanage DetachAll`, Azure detaches any resources no longer managed by the stack. If a subsequent update operation is run and the parameter is set as `-ActionOnUnmanage DeleteAll`, the behavior changes to `DeleteAll`.
 
 There are three possible values for the `-ActionOnUnmanage` parameter:
 
@@ -80,7 +80,7 @@ There are three possible values for the `-ActionOnUnmanage` parameter:
 > [!NOTE]
 > In this module, we are working with resource group scoped deployment stacks. In this situation, the resource group is not managed by the stack. The 'delete all' value for the _action on unmanage_ parameter doesn't delete the resource group where the stack exists. It's necessary to delete the resource group after the stack and its resources are deleted.
 
-Let's take a look at the json output when using the Azure PowerShell `Get-AzResourceGroupDeploymentStack` command with values set for the `-ActionOnUnmanage` parameter. Notice the behavior for resources, resource groups, and management groups.
+Let's take a look at the output when using the Azure PowerShell `Get-AzResourceGroupDeploymentStack` command with values set for the `-ActionOnUnmanage` parameter. Notice the behavior for resources, resource groups, and management groups.
 
 1. `-ActionOnUnmanage DeleteAll`
 

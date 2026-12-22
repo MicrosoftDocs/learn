@@ -202,7 +202,7 @@ Your template should look like:
 
 ::: zone pivot="bicepcli,biceppowershell"
 
-:::code language="bicep" source="code/3-template-with-deploymentscript.bicep" highlight="3-6, 44-86" :::
+:::code language="bicep" source="code/3-template-with-deploymentscript.bicep" highlight="3-6, 45-87" :::
 
 ::: zone-end
 

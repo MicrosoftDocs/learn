@@ -54,7 +54,7 @@ During the process, you'll:
 1. At the bottom of the file, add the following output loop:
 
    ```bicep
-   output serverInfo array = [for i in range(0, length(locations)): {
+   output serverInfo { name: string, location: string, fullyQualifiedDomainName: string }[] = [for i in range(0, length(locations)): {
      name: databases[i].outputs.serverName
      location: databases[i].outputs.location
      fullyQualifiedDomainName: databases[i].outputs.serverFullyQualifiedDomainName
@@ -71,7 +71,7 @@ After you've completed all of the preceding changes, your *main.bicep* file shou
 
 Your *database.bicep* file should look like this example:
 
-::: code language="bicep" source="code/8-database.bicep" highlight="68-70" :::
+::: code language="bicep" source="code/8-database.bicep" highlight="69-71" :::
 
 If they don't, either copy the examples or adjust your Bicep files to match the examples.
 
@@ -79,20 +79,20 @@ If they don't, either copy the examples or adjust your Bicep files to match the 
 
 ::: zone pivot="cli"
 
-In the Visual Studio Code terminal, deploy the Bicep file to Azure by running the following code. This process can take a couple of minutes to finish, and then you'll have a successful deployment.
+In the Visual Studio Code terminal, deploy the Bicep file to Azure by running the following code. Replace `YOUR_RESOURCE_GROUP_NAME` with the name of your resource group. This process can take a couple of minutes to finish, and then you'll have a successful deployment.
 
 ```azurecli
-az deployment group create --name main --template-file main.bicep
+az deployment group create --resource-group YOUR_RESOURCE_GROUP_NAME --name main --template-file main.bicep
 ```
 
 ::: zone-end
 
 ::: zone pivot="powershell"
 
-In the Visual Studio Code terminal, deploy the Bicep file to Azure by running the following Azure PowerShell command. This process can take a couple of minutes to finish, and then you'll have a successful deployment.
+In the Visual Studio Code terminal, deploy the Bicep file to Azure by running the following Azure PowerShell command. Replace `YOUR_RESOURCE_GROUP_NAME` with the name of your resource group. This process can take a couple of minutes to finish, and then you'll have a successful deployment.
 
 ```azurepowershell
-New-AzResourceGroupDeployment -Name main -TemplateFile main.bicep
+New-AzResourceGroupDeployment -ResourceGroupName YOUR_RESOURCE_GROUP_NAME -Name main -TemplateFile main.bicep
 ```
 
 ::: zone-end
@@ -108,7 +108,7 @@ After the deployment is finished, you want to verify that new virtual networks a
 
 ::: zone pivot="cli"
 
-1. Go to the [Azure portal](https://portal.azure.com?azure-portal=true) and make sure that you're in the sandbox subscription.
+1. Go to the [Azure portal](https://portal.azure.com?azure-portal=true) and make sure you're in the correct subscription.
 
 1. Select your resource group name.
 
@@ -116,7 +116,7 @@ After the deployment is finished, you want to verify that new virtual networks a
 
    :::image type="content" source="../media/8-varloop-deployment-vnets.png" alt-text="Screenshot of the Azure portal, showing a list of virtual networks after deployment." border="true":::
 
-1. Select the virtual network named `teddybear-eastasia`.
+1. Select the virtual network named `teddybear-australiaeast`.
 
 1. In the search bar, enter **Subnets**. Under **Settings**, select **Subnets**.
 
@@ -134,7 +134,7 @@ After the deployment is finished, you want to verify that new virtual networks a
 
 ::: zone pivot="powershell"
 
-1. Go to the [Azure portal](https://portal.azure.com?azure-portal=true) and make sure that you're in the sandbox subscription.
+1. Go to the [Azure portal](https://portal.azure.com?azure-portal=true) and make sure you're in the correct subscription.
 
 1. Select your resource group name.
 
@@ -142,7 +142,7 @@ After the deployment is finished, you want to verify that new virtual networks a
 
    :::image type="content" source="../media/8-varloop-deployment-vnets.png" alt-text="Screenshot of the Azure portal, showing a list of virtual networks after deployment." border="true":::
 
-1. Select the virtual network named `teddybear-eastasia`.
+1. Select the virtual network named `teddybear-australiaeast`.
 
 1. In the search bar, enter **Subnets**. Under **Settings**, select **Subnets**.
 

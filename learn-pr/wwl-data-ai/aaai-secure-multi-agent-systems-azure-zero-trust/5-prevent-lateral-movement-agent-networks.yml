@@ -5,7 +5,7 @@ metadata:
   zone_pivot_groups: video-or-text
   title: Prevent Lateral Movement in Agent Networks
   description: "Prevent lateral movement in agent networks."
-  ms.date: 8/3/2026
+  ms.date: 12/22/2026
   author: petender
   ms.author: petender
   ms.topic: unit
