@@ -1,0 +1,88 @@
+### YamlMime:ModuleUnit
+uid: learn.dpu.create-images-cocreator-paint.knowledge-check
+title: Knowledge check
+metadata:
+  title: Knowledge Check
+  description: This content is part of the "Create AI-powered images with Cocreator in Paint on a Copilot+ PC" module.
+  ms.date: 12/22/2026
+  author: hhreyes21
+  ms.author: v-homerreyes
+  ms.topic: unit
+durationInMinutes: 5
+quiz:
+  title: Check your knowledge
+  questions:
+    - content: "What does Cocreator use together to help generate an image?"
+      choices:
+        - content: "A prompt and a sketch"
+          isCorrect: true
+          explanation: "Correct. Cocreator combines your text description with a drawing on the Paint canvas to generate artwork."
+        - content: "A prompt and an existing photograph"
+          isCorrect: false
+          explanation: "Cocreator uses a text prompt and a drawing created on the Paint canvas, rather than requiring an existing photograph."
+        - content: "A sketch and a presentation template"
+          isCorrect: false
+          explanation: "Cocreator uses your drawing and a text prompt to guide the generated artwork. A presentation template isn't required."
+        - content: "A photograph and a color palette"
+          isCorrect: false
+          explanation: "Colors can help guide the artwork, but Cocreator combines a text prompt with a sketch created on the Paint canvas."
+
+    - content: "What is the main purpose of adding details such as a table and large windows to a prompt?"
+      choices:
+        - content: "To determine where every element must appear on the canvas"
+          isCorrect: false
+          explanation: "A prompt describes the scene, while your sketch helps provide visual direction for the arrangement of elements."
+        - content: "To provide visible details that help describe the scene"
+          isCorrect: true
+          explanation: "Correct. Adding descriptive details helps communicate the elements you want Cocreator to include in the generated artwork."
+        - content: "To replace the need for a sketch"
+          isCorrect: false
+          explanation: "Cocreator uses both your prompt and sketch. Adding details to the prompt doesn't replace the drawing."
+        - content: "To control the Creativity setting automatically"
+          isCorrect: false
+          explanation: "The Creativity level is adjusted separately using the slider. Prompt details help describe the artwork you want to create."
+
+    - content: "Your generated image includes the right people and setting, but the elements aren't arranged as intended. What should you adjust first?"
+      choices:
+        - content: "The Microsoft account used to sign in"
+          isCorrect: false
+          explanation: "Your Microsoft account is used to access Cocreator, but it doesn't determine how elements are arranged in the generated artwork."
+        - content: "The Creativity setting"
+          isCorrect: false
+          explanation: "The Creativity slider influences how closely Cocreator follows your sketch. To change the arrangement of elements, start by adjusting your drawing."
+        - content: "The sketch"
+          isCorrect: true
+          explanation: "Correct. Your sketch provides visual direction, including the placement of elements. Adjusting it can help guide Cocreator toward your intended composition."
+        - content: "The Paint canvas size"
+          isCorrect: false
+          explanation: "Changing the canvas size doesn't directly communicate where you want individual elements to appear. Adjust your sketch to provide clearer visual direction."
+
+    - content: "Why should you change one input at a time when refining an image in Cocreator?"
+      choices:
+        - content: "To prevent Cocreator from changing the composition"
+          isCorrect: false
+          explanation: "Changing one input at a time doesn't prevent changes to the composition. It helps you compare how individual adjustments influence the result."
+        - content: "To make the sketch more detailed"
+          isCorrect: false
+          explanation: "Changing one input at a time doesn't automatically add detail to your sketch. It helps you observe the effect of each adjustment."
+        - content: "To keep the Creativity setting at the same level"
+          isCorrect: false
+          explanation: "You can still adjust the Creativity level. Changing one input at a time helps you understand how each adjustment influences the artwork."
+        - content: "To better understand how each change affects the generated image"
+          isCorrect: true
+          explanation: "Correct. Adjusting one input at a time makes it easier to compare results and understand how your prompt, sketch, Creativity level, or Style influences the artwork."
+
+    - content: "What should you consider before using or sharing an image created with Cocreator for work?"
+      choices:
+        - content: "Whether the image follows your organization's policies and is appropriate to use or share"
+          isCorrect: true
+          explanation: "Correct. Review AI-generated artwork for appropriate use, respect for others' rights and privacy, and alignment with your organization's policies before sharing it."
+        - content: "Whether the image uses every detail included in the original sketch"
+          isCorrect: false
+          explanation: "The generated artwork doesn't need to reproduce every detail of your sketch. Focus on whether the result is appropriate and meets the intended purpose."
+        - content: "Whether the Creativity setting was adjusted more than once"
+          isCorrect: false
+          explanation: "The number of Creativity adjustments doesn't determine whether an image is suitable to share. Review the content and applicable policies."
+        - content: "Whether the prompt contains as many visual details as possible"
+          isCorrect: false
+          explanation: "Descriptive prompts can help guide Cocreator, but the amount of detail doesn't determine whether an image is appropriate for work."

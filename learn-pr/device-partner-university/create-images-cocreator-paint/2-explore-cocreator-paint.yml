@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.dpu.create-images-cocreator-paint.explore-cocreator-paint
+title: Explore Cocreator in Microsoft Paint
+metadata:
+  title: Explore Cocreator In Microsoft Paint
+  description: This content is part of the "Create AI-powered images with Cocreator in Paint on a Copilot+ PC" module.
+  ms.date: 12/22/2026
+  author: hhreyes21
+  ms.author: v-homerreyes
+  ms.topic: unit
+durationInMinutes: 4
+content: |
+  [!include[](includes/2-explore-cocreator-paint.md)]

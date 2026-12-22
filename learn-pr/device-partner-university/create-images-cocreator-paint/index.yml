@@ -1,0 +1,39 @@
+### YamlMime:Module
+uid: learn.dpu.create-images-cocreator-paint
+title: Create AI-powered images with Cocreator in Paint on a Copilot+ PC
+metadata:
+  title: Create AI-Powered Images With Cocreator In Paint On A Copilot+ PC
+  description: Create and refine AI-generated images with Cocreator in Microsoft Paint. Learn how to write effective prompts, use simple sketches to guide image composition, adjust creativity, and review generated images for responsible use.
+  ms.date: 12/22/2026
+  author: hhreyes21
+  ms.author: v-homerreyes
+  ms.topic: module-standard-task-based
+  ms.service: windows-11
+summary: >
+  Create and refine AI-generated images with Cocreator in Microsoft Paint. Learn how to write effective prompts, use simple sketches to guide image composition, adjust creativity, and review generated images for responsible use.
+abstract: |2+
+
+prerequisites: |
+  - None
+iconUrl: /training/achievements/create-images-cocreator-paint.svg
+ratingEnabled: false
+levels:
+  - beginner
+roles:
+  - administrator
+  - business-leader
+  - business-owner
+  - business-user
+  - technology-manager
+products:
+  - windows-11
+units:
+  - learn.dpu.create-images-cocreator-paint.introduction
+  - learn.dpu.create-images-cocreator-paint.explore-cocreator-paint
+  - learn.dpu.create-images-cocreator-paint.start-clear-idea
+  - learn.dpu.create-images-cocreator-paint.guide-results-sketch
+  - learn.dpu.create-images-cocreator-paint.complete-visual
+  - learn.dpu.create-images-cocreator-paint.knowledge-check
+  - learn.dpu.create-images-cocreator-paint.summary
+badge:
+  uid: learn.dpu.create-images-cocreator-paint.badge
