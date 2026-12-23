@@ -1,0 +1,88 @@
+### YamlMime:ModuleUnit
+uid: learn.dpu.surface-laptop-ultra-creative.knowledge-check
+title: Knowledge check
+metadata:
+  title: Knowledge Check
+  description: This content is part of the "Explore creative workflows with Surface Laptop Ultra" module.
+  ms.date: 12/18/2026
+  author: ozahran7
+  ms.author: v-zahranomar
+  ms.topic: unit
+durationInMinutes: 5
+quiz:
+  title: Check your knowledge
+  questions:
+  - content: "A video editor regularly works with high-resolution footage and wants to improve processing efficiency in a supported editing application. Which Surface Laptop Ultra capability is most directly relevant?"
+    choices:
+      - content: "PixelSense Ultra touchscreen for navigating project materials."
+        isCorrect: false
+        explanation: "Incorrect. The touchscreen can help with navigation and interaction, but it doesn't directly accelerate video processing."
+      - content: "Hardware-accelerated video encoding and decoding."
+        isCorrect: true
+        explanation: "Correct. Hardware acceleration can improve video processing efficiency by using dedicated hardware for supported encoding and decoding tasks."
+      - content: "SD card reader for transferring footage from cameras."
+        isCorrect: false
+        explanation: "Incorrect. An SD card reader helps transfer media files but doesn't directly improve video encoding or decoding performance."
+      - content: "Peak HDR brightness for reviewing highlights."
+        isCorrect: false
+        explanation: "Incorrect. HDR brightness can support visual review, but it doesn't accelerate video processing."
+
+  - content: "A 3D artist works with complex scenes while simultaneously using a compatible local AI application. Why might unified memory capacity be important for this workflow?"
+    choices:
+      - content: "It eliminates the need to verify application compatibility."
+        isCorrect: false
+        explanation: "Incorrect. Memory capacity doesn't determine whether an application is compatible with the device."
+      - content: "It guarantees consistent performance regardless of project complexity."
+        isCorrect: false
+        explanation: "Incorrect. Performance also depends on application requirements, project complexity, and available processing resources."
+      - content: "It replaces the need for dedicated storage for large project files."
+        isCorrect: false
+        explanation: "Incorrect. Unified memory supports active workloads, while storage is still needed to save project files and other data."
+      - content: "It provides shared memory capacity for processing, graphics, and AI workloads."
+        isCorrect: true
+        explanation: "Correct. Unified memory provides shared capacity for processing, graphics, and AI workloads, which can be valuable when running demanding creative applications simultaneously."
+
+  - content: "A photographer needs to evaluate color reproduction accurately when reviewing images. Which statement correctly explains the difference between display color gamut and calibration?"
+    choices:
+      - content: "Color gamut describes the range of reproducible colors, while calibration helps align display output with intended color targets."
+        isCorrect: true
+        explanation: "Correct. Color gamut defines the range of colors a display can reproduce, while calibration helps improve accuracy by aligning its output with intended color targets."
+      - content: "Color gamut determines whether creative applications can use GPU acceleration."
+        isCorrect: false
+        explanation: "Incorrect. Color gamut describes display color capabilities, not whether an application supports GPU acceleration."
+      - content: "Calibration determines the amount of unified memory available for image processing."
+        isCorrect: false
+        explanation: "Incorrect. Display calibration adjusts color output and doesn't affect the amount of unified memory available."
+      - content: "Wide color gamut guarantees accurate color reproduction regardless of application settings or viewing conditions."
+        isCorrect: false
+        explanation: "Incorrect. A wide color gamut supports a broader range of colors, but accurate reproduction also depends on calibration, application settings, and viewing conditions."
+
+  - content: "A creative professional uses specialized audio equipment that requires a kernel-mode driver. What should be verified before recommending Surface Laptop Ultra?"
+    choices:
+      - content: "Whether enabling HDR can resolve potential driver compatibility issues."
+        isCorrect: false
+        explanation: "Incorrect. HDR is a display capability and doesn't resolve compatibility issues with audio equipment drivers."
+      - content: "Whether additional unified memory allows Windows to emulate the peripheral's driver."
+        isCorrect: false
+        explanation: "Incorrect. Additional memory doesn't enable Windows to emulate an incompatible kernel-mode driver."
+      - content: "Whether an Arm64-compatible driver is available for the peripheral."
+        isCorrect: true
+        explanation: "Correct. Kernel-mode drivers must be compatible with the device's architecture. Verify that an Arm64-compatible driver is available before recommending the device."
+      - content: "Whether x64 application emulation automatically provides compatibility with the peripheral."
+        isCorrect: false
+        explanation: "Incorrect. x64 application emulation doesn't automatically provide compatibility for kernel-mode drivers."
+
+  - content: "A production agency needs a device for high-resolution video editing, AI-assisted design, and client presentations. However, the agency hasn't specified its application versions, project sizes, or performance requirements. What should you do before recommending a Surface Laptop Ultra configuration?"
+    choices:
+      - content: "Recommend the configuration with the largest available memory capacity to accommodate all creative workloads."
+        isCorrect: false
+        explanation: "Incorrect. More memory may benefit demanding workloads, but the appropriate configuration depends on the agency's applications, project requirements, and compatibility needs."
+      - content: "Verify application and peripheral compatibility, then evaluate representative projects against the agency's requirements."
+        isCorrect: true
+        explanation: "Correct. Confirming compatibility and testing representative workloads helps determine whether the device and configuration meet the agency's creative and performance requirements."
+      - content: "Prioritize display brightness because it is the most important consideration for creative professionals."
+        isCorrect: false
+        explanation: "Incorrect. Display brightness may be important for some workflows, but it shouldn't take priority over application compatibility and overall workload requirements."
+      - content: "Assume all AI-assisted applications will run locally because the device supports NVIDIA CUDA."
+        isCorrect: false
+        explanation: "Incorrect. CUDA support doesn't guarantee that every AI-assisted application can run locally. Application compatibility, hardware requirements, and supported features must still be verified."
