@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.dpu.surface-laptop-ultra-creative.identify-capabilities-creative-workflow
+title: Identify the right capabilities for a creative workflow
+metadata:
+  title: Identify The Right Capabilities For A Creative Workflow
+  description: This content is part of the "Explore creative workflows with Surface Laptop Ultra" module.
+  ms.date: 12/18/2026
+  author: ozahran7
+  ms.author: v-zahranomar
+  ms.topic: unit
+durationInMinutes: 4
+content: |
+  [!include[](includes/5-identify-capabilities-creative-workflow.md)]
