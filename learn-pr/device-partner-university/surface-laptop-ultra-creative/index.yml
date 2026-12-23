@@ -1,0 +1,45 @@
+### YamlMime:Module
+uid: learn.dpu.surface-laptop-ultra-creative
+title: Explore creative workflows with Surface Laptop Ultra
+metadata:
+  title: Explore Creative Workflows with Surface Laptop Ultra
+  description: 'Explore how Surface Laptop Ultra supports professional creative workflows through NVIDIA RTX graphics, unified memory, display capabilities, and connectivity. Learn how to match device capabilities to creative requirements and identify important application compatibility considerations.'
+  ms.date: 12/18/2026
+  author: ozahran7
+  ms.author: v-zahranomar
+  ms.topic: module
+  ms.service: surface
+summary: >
+  Learn how Surface Laptop Ultra supports video production, 3D rendering, and AI-assisted creation. Explore how processing power, unified memory, display features, and connectivity contribute to creative workflows, and evaluate device capabilities against professional requirements.
+
+abstract: |
+  By the end of this module, you'll be able to:
+  - Identify the hardware requirements of common professional creative workflows.
+  - Explain how NVIDIA RTX graphics, unified memory, display capabilities, and connectivity support creative workflows.
+  - Describe how display, input, and connectivity features support creative production.
+  - Evaluate creative workflow requirements against Surface Laptop Ultra capabilities and identify necessary compatibility checks.
+
+prerequisites: |
+  - None
+iconUrl: /training/achievements/surface-laptop-ultra-creative-badge.svg
+ratingEnabled: false
+levels:
+  - beginner
+roles:
+  - administrator
+  - business-leader
+  - business-owner
+  - business-user
+  - technology-manager
+products:
+  - surface
+units:
+  - learn.dpu.surface-laptop-ultra-creative.introduction
+  - learn.dpu.surface-laptop-ultra-creative.support-creative-workloads
+  - learn.dpu.surface-laptop-ultra-creative.review-refine-creative-work
+  - learn.dpu.surface-laptop-ultra-creative.connect-tools-throughout-production
+  - learn.dpu.surface-laptop-ultra-creative.identify-capabilities-creative-workflow
+  - learn.dpu.surface-laptop-ultra-creative.knowledge-check
+  - learn.dpu.surface-laptop-ultra-creative.summary
+badge:
+  uid: learn.dpu.surface-laptop-ultra-creative.badge
