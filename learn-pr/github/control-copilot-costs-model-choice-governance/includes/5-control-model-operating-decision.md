@@ -156,31 +156,9 @@ Committing additions or changes to any of these files requires write access.
 
 Keep a writing guide, glossary, or report template in the repository and name its path in the instructions, so the guidance lives in one place and Copilot can open it while it works.
 
-### Keep the plan in a Copilot Space
+### Keep the plan in the repository
 
-For work that continues across chats, keep one checked plan, such as plan.md, in the repository. Record decisions, approved sources, file limits, and open questions. Saving it requires write access. Add the plan to a Copilot Space so each new chat can use the maintained version.
-
-A Copilot Space keeps a set of sources for your chats. You can add repositories, files, issues, pull requests, notes, and uploads. Files from GitHub stay up to date in the Space as they change, so when you commit plan.md to the repository, the Space keeps it current.
-
-Anyone with a Copilot license can use Spaces, and organizations can share their Spaces using GitHub permissions. Chatting in a Space still uses AI credits.
-
-To set up a Space, follow this quarterly-report example shown in the screenshot:
-
-1. Go to **github.com/copilot/spaces** and select **Create space**.
-
-1. Enter a name, such as "Q3 board summary," and select **Create space**.
-
-1. Select **Add sources** > **Link files, pull requests, and issues**.
-
-1. Paste the address of each source, and select **Add another** between them: plan.md, data/q3-figures.csv, report/q3-summary.md, and issue #1. Then select **Add**.
-
-    ![Screenshot of Copilot Spaces on GitHub.com. This Q3 work Space includes the plan, figures, summary, and task as sources. ](../media/github-copilot-space-context.png)
-
-1. Type your next instruction in the chat box at the top of the Space.
-
-When the report owner adds an open question to `plan.md`, it becomes available as context in the next chat in the Space, and no one needs to upload anything. A teammate who opens the shared Space starts from the same plan.
-
-A chat can use only the sources included in the Space, so verify that `plan.md` is current before relying on it.
+For work that continues across chats, keep a reviewed plan, such as `plan.md`, in the repository. Record decisions, approved sources, file limits, and open questions. When you start a new chat for the same work, use an `@` mention to attach the current plan so Copilot has the latest context.
 
 ### Give each kind of work its own agent
 

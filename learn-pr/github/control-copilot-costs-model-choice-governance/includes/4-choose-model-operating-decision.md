@@ -132,7 +132,7 @@ In the table, **Auto or Copilot Fusion** means Auto on **Balance** or Copilot Fu
 
 1. After you select **Auto**, select the tier name in the **Auto** row. Under **Optimized for**, choose **Efficiency**, **Balance**, or **Intelligence**.
 
-1. Before you send, check the context: select **+** to see the attachment options, including **Files and folders**, **Upload from computer**, **Repository**, and **Space**. Select only the sources the task needs.
+1. Before you send, check the context: select **+** to see attachment options such as **Files and folders**, **Upload from computer**, and **Repository**. Select only the sources the task needs.
 
 To work in one repository, select the **Chat** button below the prompt. It shows the chat's scope, for example **Chat (Personal)**. Under **Work in a repository**, select the repository the task needs.
 

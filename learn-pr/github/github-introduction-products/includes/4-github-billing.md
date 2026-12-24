@@ -28,7 +28,6 @@ Each assigned Copilot license contributes included AI credits to a shared pool a
 * Copilot Chat
 * Copilot CLI
 * Copilot cloud agent
-* Copilot Spaces
 * Copilot Spark
 * Supported third-party coding agents
 
