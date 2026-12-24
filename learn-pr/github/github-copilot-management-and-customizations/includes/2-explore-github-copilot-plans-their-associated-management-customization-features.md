@@ -31,7 +31,6 @@ In this unit, you learn about:
 | Organization custom instructions    |     ❌     |     ✅     |     ✅     |
 | Prompt files    |     ✅     |     ✅     |     ✅     |
 | Model Context Protocol (MCP)    |     ✅     |     ✅     |     ✅     |
-| Copilot Spaces    |     ✅     |     ✅     |     ✅     |
 
 *Individual plans are Copilot Free, Copilot Student, Copilot Pro, Copilot Pro+, and Copilot Max. Copilot Free has usage limitations.
 

@@ -58,17 +58,6 @@ Next to the editor and pull requests, the terminal is the place where developers
 - interact with GitHub.com, for example to create a pull request
 - generate and improve projects from the CLI
 
-### Copilot Spaces
-
-Copilot Spaces provide a dedicated place to collaborate with AI on a project. In Spaces, you can:
-
-- explore project structure
-- ask high‑level planning questions
-- refine requirements
-- iterate on designs
-
-Spaces offer a context‑rich environment where Copilot retains knowledge of your repository and workflow.
-
 ### Copilot in the cloud
 
 When you run Copilot in the cloud, it acts as an autonomous AI assistant. It performs multi-step coding tasks based on your instructions. You can ask it to:
