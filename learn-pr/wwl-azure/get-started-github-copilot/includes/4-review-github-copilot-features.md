@@ -57,10 +57,6 @@ Enhance GitHub Copilot responses by providing contextual details on your prefere
 
 GitHub Copilot can deduce and store useful information about a repository. Copilot in the cloud and Copilot code review can use these repository memories to improve the relevance of their work. Memory can also remember your personal preferences across supported sessions and clients. It's available on paid Copilot plans; whether it's used depends on your plan settings, repository access, and the Copilot experience you're using.
 
-### GitHub Copilot Spaces
-
-Organize and centralize relevant content, like code, docs, specs, and more, into Spaces that ground GitHub Copilot's responses in the right context for a specific task.
-
 ### GitHub Copilot in GitHub Desktop
 
 Automatically generate commit messages and descriptions with GitHub Copilot in GitHub Desktop based on the changes you make to your project.
