@@ -48,6 +48,7 @@ exceptions
 | where timestamp > ago(24h)
 | join kind=inner (
     requests
+    | where timestamp > ago(24h)
     | project requestName = name, requestDuration = duration, operation_Id, requestRoleName = cloud_RoleName
 ) on operation_Id
 | project timestamp, exceptionType = type, exceptionMessage = outerMessage,
