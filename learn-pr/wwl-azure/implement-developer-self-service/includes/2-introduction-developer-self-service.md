@@ -6,7 +6,7 @@ Enhancing developer self-service capabilities is a foundational challenge to add
 
 In addition to speeding up workflows, self-service promotes innovation by giving developers the freedom to experiment with new ideas and technologies without having to wait for administrative intervention. Another benefit is reduction of bottlenecks and administrative overhead, enabling teams to focus on core development tasks.
 
-Furthermore, self-service aligns with the principles of **DevOps** and **Continuous Integration/Continuous Deployment (CI/CD)**, emphasizing the automation of provisioning and deployment processes. Tools such as **Azure Deployment Environments** allow developers to provision pre-configured environments that adhere to organizational policies, while solutions like **Microsoft Dev Box** streamline the setup of cloud-hosted, ready-to-code developer workstations.
+Furthermore, self-service aligns with the principles of **DevOps** and **Continuous Integration/Continuous Deployment (CI/CD)**, emphasizing the automation of provisioning and deployment processes. Platform engineering teams can use tools such as templates, CI/CD pipelines, and managed cloud workstations to provide preconfigured environments that enforce organizational policies. Evaluate the lifecycle and support status of each platform service before adopting it in a new solution.
 
 ### The Balance Between Self-Service and Governance
 

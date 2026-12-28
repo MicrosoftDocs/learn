@@ -9,7 +9,7 @@
 
 ::: zone pivot="text"
 
-Application Insights collects distributed trace data across every span in a multi-agent pipeline, giving engineers the observability foundation needed to perform systematic root cause analysis. KQL queries against this trace data reconstruct the precise sequence of agent calls, model responses, and tool interactions that connect an underlying change to a customer-visible failure.
+Application Insights can collect instrumented distributed trace data from a multi-agent pipeline, giving engineers an observability foundation for systematic root cause analysis. The available spans and details depend on instrumentation and sampling. KQL queries can help investigate the recorded agent calls and tool interactions involved in a customer-visible failure.
 
 Root cause analysis in multi-agent systems requires structured, systematic investigation rather than intuition-driven guessing. When Adventure Works' checkout completion rate dropped 15%, the immediate symptom—customers abandoning at payment step—pointed to the payment agent. But investigating the payment agent in isolation revealed nothing wrong. The actual root cause was three services upstream. The pricing agent had been updated with a new model deployment that occasionally returned prices formatted with currency symbols ("$99.99" instead of "99.99"). The payment processing API rejected these non-numeric values, causing silent failures that only surfaced when customers attempted checkout. Finding this causal chain required systematic hypothesis testing across the entire agent ecosystem rather than focusing on the obvious failure point.
 
@@ -27,7 +27,7 @@ Adventure Works' debugging framework enforces the symptom vs. root cause distinc
 
 Adventure Works trains their on-call engineers to approach each incident with a structured hypothesis framework that tests likely failure modes systematically before investigating exotic theories. The framework prioritizes hypotheses by frequency—most production incidents fall into a few common categories, so testing those first accelerates time-to-resolution.
 
-**Hypothesis 1: Model deployment change** tests whether a model version update caused the failure. Query deployment logs for model deployment changes in the 24 hours before the incident. If the pricing agent was updated from gpt-4o-2024-11-20 to gpt-4o-2025-01-21, that's a high-probability root cause. To test, run the failing request against both model versions in replay mode and compare outputs. If the new version produces different formatting, the hypothesis is confirmed. To fix, either revert the deployment or update the downstream consumer (payment agent) to handle both formats.
+**Hypothesis 1: Model deployment change** tests whether a model version update caused the failure. Query deployment logs for model deployment changes in the 24 hours before the incident. If the pricing agent was updated from gpt-4o-2024-11-20 to gpt-4o-2025-01-21, that change is a hypothesis to investigate. To test, run the failing request against both model versions in replay mode and compare outputs. Different formatting warrants further controlled testing; a single divergent output doesn't establish the cause. A confirmed issue might be addressed by reverting the deployment or updating the downstream consumer (payment agent) to handle both formats.
 
 **Hypothesis 2: Prompt regression** examines whether a system prompt update changed agent behavior in unintended ways. Query version control for prompt file changes in the past week. If the pricing agent's prompt was updated to "always include currency context for clarity" without specifying format, the agent might interpret that as permission to add dollar signs. To test, load the previous prompt version into replay and check if outputs match the expected format. To fix, revert the prompt or refine it with explicit formatting constraints ("return prices as numeric values only, without currency symbols").
 
@@ -55,6 +55,8 @@ Timeline reconstruction queries Application Insights for all checkout transactio
 
 The timeline correlates with deployment logs: pricing agent model deployment to gpt-4o-2025-01-21 completed at 3:15 AM. The new model interacts poorly with the pricing agent's system prompt, producing verbose explanations that exceed the prompt's expected token budget, causing context truncation that corrupts price formatting. The causal chain: model deployment (3:15 AM) → verbose pricing explanations → context truncation → malformed price values → payment API rejections → checkout failures (3:17-4:00 AM, 15% of traffic).
 
+The following illustrative query uses Application Insights' `operation_Id` to correlate requests and dependencies. It assumes the application records the example request and dependency names, and that each checkout request is correlated with the relevant pricing spans. Adapt the query to your instrumentation and sampling configuration.
+
 ```kql
 // Application Insights KQL query to reconstruct incident timeline
 let incident_start = datetime(2026-04-07 03:00:00);
@@ -64,27 +66,26 @@ let incident_end = datetime(2026-04-07 04:00:00);
 let checkout_traces = requests
 | where timestamp between (incident_start .. incident_end)
 | where name == "POST /checkout/complete"
-| extend trace_id = tostring(customDimensions.trace_id)
-| extend success = success == true
-| project timestamp, trace_id, success, duration;
+| where isnotempty(operation_Id) and isnotnull(success)
+| project operation_Id, checkout_success = success;
 
 // Get pricing agent spans for failed vs. successful checkouts
 let pricing_spans = dependencies
 | where timestamp between (incident_start .. incident_end)
 | where name == "pricing_agent.calculate_total"
-| extend trace_id = tostring(customDimensions.trace_id)
-| project timestamp, trace_id, duration, success, resultCode;
+| where isnotempty(operation_Id) and isnotnull(success)
+| project operation_Id, pricing_duration = duration, pricing_success = success;
 
 // Join to compare pricing behavior in failed vs. successful traces
 checkout_traces
-| join kind=inner pricing_spans on trace_id
+| join kind=inner pricing_spans on operation_Id
 | summarize 
-    avg_pricing_duration = avg(duration1),
-    pricing_error_rate = countif(success1 == false) * 100.0 / count(),
+    avg_pricing_duration = avg(pricing_duration),
+    pricing_error_rate = countif(pricing_success == false) * 100.0 / count(),
     sample_count = count()
-    by success
+    by checkout_success
 | project 
-    checkout_outcome = iff(success, "successful", "failed"),
+    checkout_outcome = iff(checkout_success, "successful", "failed"),
     avg_pricing_duration_ms = round(avg_pricing_duration, 0),
     pricing_error_rate_pct = round(pricing_error_rate, 2),
     sample_count
@@ -92,10 +93,10 @@ checkout_traces
 // Output:
 // checkout_outcome  | avg_pricing_duration_ms | pricing_error_rate_pct | sample_count
 // successful        | 450                      | 1.2                    | 8234
-// failed            | 3200                     | 34.5                   | 1456
+// failed            | 3200                     | 34.48                  | 1456
 ```
 
-The KQL analysis confirms the hypothesis: failed checkouts have 7x longer pricing duration and 30x higher pricing error rate compared to successful checkouts. This differential is the smoking gun.
+In the example output, failed checkouts have about seven times longer pricing duration and a higher pricing error rate than successful checkouts. This correlation points investigators toward pricing but doesn't by itself establish the cause. Multiple pricing spans per checkout contribute multiple rows to the summary.
 
 ## Canary analysis and failure correlation
 

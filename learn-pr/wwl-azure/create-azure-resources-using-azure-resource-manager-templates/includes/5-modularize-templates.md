@@ -143,8 +143,8 @@
 
 **Important limitations:**
 
-> [!NOTE] 
-> **Nested template scope:** Nested templates can only use parameters and variables from the main template. You cannot define new parameters or variables within the nested template itself.
+> [!NOTE]
+> **Nested template scope:** A nested template can define its own parameters and variables. By default, template expressions in a nested template resolve in the nested scope. Set `expressionEvaluationOptions.scope` to `inner` when you want nested template expressions to use only the nested template's parameters and variables.
 
 **Linked vs. Nested templates:**
 
@@ -153,8 +153,8 @@
 | **Location**        | External file (URI)              | Inline within main template        |
 | **Reusability**     | High - use across projects       | Low - tied to main template        |
 | **Maintainability** | Easy - separate files            | Harder - embedded in main file     |
-| **Parameters**      | Can define own parameters        | Uses main template parameters only |
-| **Variables**       | Can define own variables         | Uses main template variables only  |
+| **Parameters**   | Can define own parameters | Can define own parameters |
+| **Variables**    | Can define own variables  | Can define own variables |
 | **Size**            | No impact on main template       | Increases main template size       |
 | **Best for**        | Production modular architectures | Simple, one-off components         |
 
@@ -296,14 +296,15 @@ New-AzResourceGroupDeployment `
 
 - **Azure Blob Storage:** Public or private with SAS tokens.
 - **GitHub:** Public repositories or private with access tokens.
-- **HTTPS endpoints:** Any publicly accessible HTTPS URL.
+- **HTTP or HTTPS endpoints:** A URI that Azure Resource Manager can download.
+- **HTTPS endpoints:** An encrypted public or authenticated HTTPS endpoint.
 - **Azure Container Instances:** Hosting template files in containers.
 
 **What doesn't work:**
 
 - **Local files:** Files on your computer or local network.
 - **File:// protocol:** Local file system paths.
-- **HTTP (non-secure):** Only HTTPS is supported.
+- **Local files and local-network-only files:** Resource Manager can't access files outside a location it can download during deployment.
 
 ### Using templateLink and parametersLink
 

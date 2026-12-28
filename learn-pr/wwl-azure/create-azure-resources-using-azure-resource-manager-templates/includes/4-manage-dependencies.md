@@ -2,7 +2,7 @@
 
 ## Why dependencies matter
 
-**Real-world scenario:** You cannot create a SQL Database without first having a SQL Server to host it. Similarly, a virtual machine requires a virtual network, network interface, and storage account to exist first.
+**Real-world scenario:** You cannot create a SQL Database without first having a SQL Server to host it. Similarly, a virtual machine generally requires its virtual network and network interface to be available, and some disks or data sources might require other resources. Modern virtual machines use managed disks, so a separate storage account doesn't need to exist before the VM is created.
 
 **Azure Resource Manager** automatically handles deployment ordering when you define dependencies properly. This prevents deployment failures and ensures your infrastructure is created in a logical sequence.
 
@@ -43,8 +43,7 @@ The **dependsOn element** explicitly defines dependencies between resources. It 
   "name": "[variables('vmName')]",
   "location": "[parameters('location')]",
   "dependsOn": [
-    "[resourceId('Microsoft.Network/networkInterfaces', variables('nicName'))]",
-    "[resourceId('Microsoft.Storage/storageAccounts', variables('storageAccountName'))]"
+    "[resourceId('Microsoft.Network/networkInterfaces', variables('nicName'))]"
   ],
   "properties": {
     ...
@@ -54,7 +53,7 @@ The **dependsOn element** explicitly defines dependencies between resources. It 
 
 **What happens here:**
 
-- The virtual machine won't start deploying until both the network interface and storage account are created.
+- The virtual machine won't start deploying until the network interface is created.
 - Resource Manager waits for the dependencies to complete before proceeding.
 - If dependencies fail, the VM deployment is skipped.
 
@@ -179,4 +178,4 @@ Split the template into multiple linked templates and deploy them sequentially.
 
 - Design your architecture with clear dependency hierarchies (avoid bidirectional dependencies).
 - Use deployment scripts or extensions for post-deployment configuration instead of complex dependencies.
-- Validate templates locally using `az deployment group validate` before actual deployment.
+- Use `az deployment group validate` for Azure preflight validation before actual deployment.
