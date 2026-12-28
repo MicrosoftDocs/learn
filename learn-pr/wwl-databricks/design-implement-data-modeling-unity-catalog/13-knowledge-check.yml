@@ -39,16 +39,17 @@ quiz:
       isCorrect: false
       explanation: "Incorrect. Delta Lake uses Parquet for data storage, so data type support is determined by the Parquet format."
   - content: "When is data partitioning recommended for Delta Lake tables?"
+  - content: "When should you consider partitioning a Delta Lake table instead of using liquid clustering?"
     choices:
     - content: "For all tables to ensure consistent query performance"
       isCorrect: false
       explanation: "Incorrect. Databricks recommends not partitioning tables containing less than 1 TB of data, as the overhead of managing partition metadata can outweigh performance benefits."
-    - content: "When the table contains more than 1 TB of data and query filters align with partition columns"
+    - content: "For a table with at least 100 TB of data, after testing shows partitioning improves performance"
       isCorrect: true
-      explanation: "Correct. Partitioning becomes valuable when tables exceed 1 TB and queries frequently filter on the partition columns, enabling partition pruning to reduce data scans."
-    - content: "Only for tables with high-cardinality columns like customer ID"
+      explanation: "Correct. For tables at least 100 TB, partitioning might improve performance, but Databricks recommends evaluating liquid clustering first and verifying the results. Plan for at least 1 GB of data in each partition."
+    - content: "For tables from 1 TB to 100 TB when queries filter on partition columns"
       isCorrect: false
-      explanation: "Incorrect. High-cardinality columns make poor partition keys because they create too many small partitions, which degrades rather than improves performance."
+      explanation: "Incorrect. For tables from 1 TB to 100 TB, Databricks recommends liquid clustering instead of partitioning because partitioning is more likely to hurt performance than help."
   - content: "Which SCD type should be selected when historical accuracy is required for sales attribution by customer region?"
     choices:
     - content: "SCD Type 1"
