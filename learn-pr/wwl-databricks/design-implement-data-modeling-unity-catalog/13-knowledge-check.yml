@@ -38,7 +38,6 @@ quiz:
     - content: "Delta Lake supports a wider variety of data types than Parquet"
       isCorrect: false
       explanation: "Incorrect. Delta Lake uses Parquet for data storage, so data type support is determined by the Parquet format."
-  - content: "When is data partitioning recommended for Delta Lake tables?"
   - content: "When should you consider partitioning a Delta Lake table instead of using liquid clustering?"
     choices:
     - content: "For all tables to ensure consistent query performance"
