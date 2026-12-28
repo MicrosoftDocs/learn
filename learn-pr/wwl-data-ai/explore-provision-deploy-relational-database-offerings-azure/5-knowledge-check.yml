@@ -2,10 +2,11 @@
 uid: learn.wwl.explore-provision-deploy-relational-database-offerings-azure.knowledge-check
 title: Module assessment
 metadata:
+  hidden_question_numbers: ["BA04866A_42","BA04866A_55","BA04866A_132"]
   ai_generated_module_assessment: true
   title: Module assessment
   description: "Knowledge check"
-  ms.date: 10/12/2026
+  ms.date: 10/28/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit
