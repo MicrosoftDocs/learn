@@ -2,6 +2,9 @@
 
 ## Scenario
 
+> [!IMPORTANT]
+> Microsoft Dev Box retirement is scheduled for September 18, 2028. Verify the service lifecycle and availability before creating new lab or training dependencies. For migration guidance, see [Transition from Microsoft Dev Box to Windows 365](/windows-365/enterprise/devbox-transition-to-w365).
+
 In this lab, you learn about Microsoft Dev Box, a self-service developer environment provisioning service that enables developers to create and manage their development environments. You implement a Microsoft Dev Box environment and customize it to meet the needs of your development team.
 
 ## Objectives

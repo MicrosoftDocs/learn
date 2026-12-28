@@ -4,13 +4,13 @@ Governance frameworks ensure developers can operate within predefined boundaries
 
 ### Cloud Service Selection
 
-In public clouds, you can choose from SaaS, PaaS, or IaaS, each offering different levels of control and ease of use. PaaS services provide streamlined development experiences but are more prescriptive, requiring a trade-off between ease of use and flexibility. When designing your platform, it's essential to evaluate your organization's service needs, such as whether to use Azure Kubernetes Service (AKS) for more control or Azure Container Apps (ACA) for simplicity. Emerging app models like the OSS Radius incubation project aim to strike a balance between the two but are less mature than established cloud services. The right choice depends on your service requirements and your team's existing skill set.
+In public clouds, you can choose from SaaS, PaaS, or IaaS, each offering different levels of control and ease of use. PaaS services provide streamlined development experiences but are more prescriptive, requiring a trade-off between ease of use and flexibility. When designing your platform, it's essential to evaluate your organization's service needs, such as whether to use Azure Kubernetes Service (AKS) for more control or Azure Container Apps (ACA) for simplicity. Emerging app models such as the open-source Radius project aim to strike a balance between the two. Evaluate maturity, community support, and organizational fit rather than assuming that a platform is either inherently mature or immature.
 
 ### Standardization
 
 Infrastructure as Code (IaC) and automation tools can be combined with templates to streamline and standardize infrastructure and application deployment. By abstracting platform-specific details into relatable categories (for example, sizes such as small, medium, and large), templates can simplify the process for development teams, allowing them to get started quickly with minimal configuration. However, there may be situations where custom configurations are needed, in which case platform or operations teams can create one-off configurations and decide whether to integrate them into the template.
 
-Tools like Terraform and cloud-native IaC solutions (for example, Cluster API, Crossplane) can track changes through drift detection, with the ability to automatically remediate drift. Additionally, cloud configuration tools, such as Azure Resource Graph, can help monitor and review changes to resources. To ensure flexibility, tolerances can be set within deployments to allow for predefined limits, such as using Azure Policy to control the number of Kubernetes nodes in a deployment.
+Terraform and cloud-native IaC solutions can detect configuration drift, but remediation behavior varies by tool and deployment workflow. Azure Resource Graph can help inventory and monitor resource state, while policy services can define tolerances or prevent changes outside approved configurations.
 
 ### Resource Sharing
 
@@ -36,7 +36,7 @@ From the strategy standpoint, governance can be divided into two stages:
 1. **Initial Deployment Compliance (Start Right)**: This is achieved through standardized IaC templates, catalogs, and permission management policies to ensure that only authorized resources and configurations are deployed.
 1. **Maintaining Compliance (Stay Right)**: Policy-based tools help monitor and prevent unauthorized resource changes. These tools extend beyond core infrastructure, supporting compliance within resources like Kubernetes, containers or VMs, and a range of security tools.
 
-The tools to maintain compliance should provide auditing, reporting, and remediation capabilities. Azure Policy, for instance, offers this support through various modes such as Audit, Deny, and DeployIfNotExists. However, these policies can sometimes inadvertently disrupt applications, making the transition to Policy as Code (PaC) beneficial, especially for large-scale environments. PaC enables centrally managed standards, version control for policies, automated testing and validation, and faster rollout with continuous deployment, ensuring a more streamlined and reliable approach to managing compliance.
+The tools to maintain compliance should provide auditing, reporting, and remediation capabilities. Azure Policy provides effects such as `Audit`, `Deny`, and `DeployIfNotExists`, along with policy modes that determine the resources a definition evaluates. However, these policies can sometimes inadvertently disrupt applications, making the transition to Policy as Code (PaC) beneficial, especially for large-scale environments. PaC enables centrally managed standards, version control for policies, automated testing and validation, and faster rollout with continuous deployment, ensuring a more streamlined and reliable approach to managing compliance.
 
 ### Security
 
@@ -60,6 +60,9 @@ Once roles are defined, the next step is to create and enforce role policies tha
 
 #### Governance and Security in Azure Deployment Environments (ADE)
 
+> [!IMPORTANT]
+> Azure Deployment Environments is scheduled for retirement on February 22, 2027. Verify the current lifecycle and migration guidance before using ADE in a new solution.
+
 Azure Deployment Environments (ADE) enhances self-service governance by providing pre-configured environments aligned with organizational standards. Governance is achieved by using **templates** that standardize deployments, ensuring resources are provisioned securely and in compliance with policies.
 
 In ADE, RBAC policies control who can provision environments and what configurations they can use, providing well-defined boundaries. Security features such as **Microsoft Entra ID integration** and **Managed Identities** enable secure access to resources without requiring explicit credential management.
@@ -70,8 +73,8 @@ Additionally, ADE supports monitoring and logging through **Azure Monitor**, hel
 
 #### Governance and Security in Azure Dev Box
 
-Azure Dev Box provides built-in controls for setting up RBAC, enforcing resource limits, and applying cost-management policies, which align with the principles of secure self-service. Security provisions include integration with tools like **Microsoft Entra ID** to manage user authentication and authorization. Microsoft Entra ID ensures only approved individuals can access and provision Dev Boxes, and RBAC policies limit users' capabilities based on their roles. Additionally, integration with **Microsoft Sentinel** helps enhance monitoring and auditing of Dev Box provisioning and usage to detect anomalies and enforce compliance.
+Azure Dev Box provides built-in controls for setting up RBAC, enforcing resource limits, and applying cost-management policies, which align with the principles of secure self-service. Security provisions include integration with tools like **Microsoft Entra ID** to manage user authentication and authorization. Microsoft Entra ID ensures only approved individuals can access and provision Dev Boxes, and RBAC policies limit users' capabilities based on their roles. Monitoring and auditing can be implemented with Azure Monitor and a Log Analytics workspace. Logs can be routed to Microsoft Sentinel as part of a separately configured security monitoring solution.
 
 Dev Box environments are highly customizable, and RBAC can ensure that only authorized developers can create or modify their own workstations. For example, a developer in a junior role may only have the ability to provision a Dev Box with limited resources, while a senior developer might have broader permissions to adjust configurations or install other software.
 
-Azure Dev Box supports tagging strategies and cost management to track and optimize resource usage. Organizations can implement **Azure Policy** to enforce governance standards, such as requiring certain configurations for Dev Boxes, ensuring consistency and security across environments.
+Azure Dev Box supports tagging strategies and cost management to track and optimize resource usage. For Dev Box resources, use project policies to control allowed images, networks, and SKUs; use Microsoft Intune for device configuration and conditional access as applicable.

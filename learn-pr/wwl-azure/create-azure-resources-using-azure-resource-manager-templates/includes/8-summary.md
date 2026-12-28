@@ -9,7 +9,7 @@ You now understand how to:
 - **Manage resource dependencies:** Use `dependsOn` elements and `reference()` functions to ensure correct deployment ordering and avoid circular dependencies.
 - **Organize and modularize templates:** Break large templates into linked and nested components for better maintainability and reusability.
 - **Secure sensitive data:** Integrate Azure Key Vault to pass passwords, API keys, and certificates securely without exposing them in code or logs.
-- **Choose deployment modes:** Apply incremental mode for adding resources or complete mode for achieving idempotency in production environments.
+- **Choose deployment modes:** Use incremental mode for most deployments. Understand complete mode and deployment stacks before choosing a resource lifecycle strategy.
 
 ## Key concepts recap
 
@@ -34,7 +34,7 @@ You now understand how to:
 - Use **Bicep** for new projects (cleaner syntax than JSON).
 - Store secrets in **Azure Key Vault**, never in templates.
 - Use **linked templates** for modular, maintainable architectures.
-- Apply **complete mode** in production for idempotency.
+- Use complete mode only after carefully reviewing resource deletion behavior; ARM templates are declarative and generally idempotent in incremental mode.
 - Validate templates before deployment with `az deployment group validate`.
 
 ## Next steps

@@ -21,7 +21,7 @@ Production incidents should trigger automated alerts that page on-call engineers
 - **Threshold** alerts fire when metrics breach predefined critical values — for example, when checkout error rate exceeds 5%.
 - **Pattern** alerts fire when specific failure signatures are detected, such as payment gateway timeouts clustered in time.
 
-Each alert tier has different urgency and response requirements. **P1 alerts** indicate customer-impacting outages requiring immediate response (checkout completely blocked, authentication failing, data loss detected). P1 alerts page on-call engineers via PagerDuty with 5-minute acknowledgment SLA. **P2 alerts** indicate degraded service that's still functional (checkout latency increased 50%, recommendation quality dropped, cache hit rate collapsed). P2 engineers are notified via Slack with 30-minute acknowledgment SLA. **P3 alerts** indicate warning conditions that haven't yet impacted customers (disk space growing, tool call error rate increasing, model confidence scores trending down). P3 alerts create tickets for business-hours review.
+Each alert tier has different urgency and response requirements. These P1–P3 labels and response targets are Adventure Works' incident conventions; Azure Monitor alert severity uses levels 0 through 4. **P1 alerts** indicate customer-impacting outages requiring immediate response (checkout completely blocked, authentication failing, data loss detected). P1 alerts page on-call engineers via PagerDuty with a 5-minute acknowledgment target. **P2 alerts** indicate degraded service that's still functional (checkout latency increased 50%, recommendation quality dropped, cache hit rate collapsed). P2 engineers are notified via Slack with a 30-minute acknowledgment target. **P3 alerts** indicate warning conditions that haven't yet impacted customers (disk space growing, tool call error rate increasing, model confidence scores trending down). P3 alerts create tickets for business-hours review.
 
 The alert configuration balances sensitivity and specificity. Too sensitive (alerting on every minor fluctuation) creates alert fatigue where engineers ignore notifications. Too insensitive (alerting only on catastrophic failures) means customers detect issues before monitoring does. Adventure Works targets a signal-to-noise ratio of 80%—80% of alerts represent genuine incidents requiring investigation, 20% are false positives that resolve automatically. Monthly alert review analyzes alert accuracy and adjusts thresholds to maintain the target ratio.
 
@@ -36,7 +36,7 @@ Adventure Works implements automated remediation using Azure Automation runbooks
 3. Verifies remediation success by checking that the metric recovered.
 4. Reports the outcome to on-call engineers as either a success notification or an escalation if remediation failed.
 
-Automated remediation requires careful safety constraints. Runbooks should be idempotent (running twice produces the same result as running once), time-limited (timeout after 5 minutes to prevent hanging), rate-limited (don't restart services more than 3 times per hour), and logged comprehensively (every action recorded to audit trail). The most important safety rule: automated remediation only applies to known failure modes with proven safe remediation steps. Novel failures always require human judgment.
+Automated remediation requires careful safety constraints. Runbooks should be idempotent (running twice produces the same result as running once), time-limited (timeout after 5 minutes to prevent hanging), rate-limited (don't restart services more than 3 times per hour), and logged comprehensively (every action recorded to audit trail). The most important safety rule: automated remediation only applies to known failure modes with proven safe remediation steps. Novel failures always require human judgment. The following example doesn't implement authentication or these safeguards. Implement and test them in an isolated environment before using a runbook with real services.
 
 ```python
 # Azure Automation runbook for payment gateway failover
@@ -86,7 +86,7 @@ def verify_failover_success(backup_url: str, test_transaction: dict) -> bool:
         return False
 ```
 
-The `main` function is the runbook entry point that Azure Monitor triggers when gateway health check alerts fire. It follows a four-step sequence: verify the primary gateway is truly unhealthy, confirm the backup gateway is available, execute the failover, and verify the backup processes transactions correctly.
+The following illustrative `main` function follows four steps: verify the primary gateway is unhealthy, confirm the backup gateway is available, execute the failover, and verify the backup processes transactions correctly. Configure an Azure Monitor action group and an appropriate Automation runbook integration separately. The sample returns status and action values; it doesn't send notifications or implement the escalation and retry policy.
 
 ```python
 def main():
@@ -97,7 +97,7 @@ def main():
     # Configuration (loaded from Azure Automation variables)
     PRIMARY_GATEWAY = "https://payment-gateway-primary.example.com"
     BACKUP_GATEWAY = "https://payment-gateway-backup.example.com"
-    CONFIG_ENDPOINT = "https://config-service.adventureworks.com"
+    CONFIG_ENDPOINT = "https://config-service.example.com"
     MAX_HEALTH_CHECK_ATTEMPTS = 3
     
     print(f"[{datetime.utcnow().isoformat()}] Payment gateway remediation runbook started")
@@ -193,7 +193,7 @@ The circuit breaker pattern prevents cascading failures—without circuit breaki
 
 ## Escalation paths when automation fails
 
-Automated remediation doesn't always work. The runbook times out, the backup service is also failing, or the remediation succeeds but the underlying issue persists. Adventure Works defines escalation paths that trigger when automation fails: the runbook attempts remediation 3 times; if all attempts fail or time out, it alerts the L1 on-call engineer via PagerDuty. The L1 engineer acknowledges within 5 minutes for P1 alerts or 30 minutes for P2 alerts, or the alert autoescalates to L2. The L2 engineer acknowledges within 15 minutes or escalates to the service owner, who engages vendor support or executive leadership as needed.
+Automated remediation doesn't always work. The runbook times out, the backup service is also failing, or the remediation succeeds but the underlying issue persists. Adventure Works designs an escalation policy in which an orchestrator attempts remediation three times and alerts the L1 on-call engineer via PagerDuty if attempts fail or time out. The example code doesn't implement this policy. The L1 engineer acknowledges within 5 minutes for P1 alerts or 30 minutes for P2 alerts, or the alert autoescalates to L2. The L2 engineer acknowledges within 15 minutes or escalates to the service owner, who engages vendor support or executive leadership as needed.
 
 Each escalation tier has explicit responsibilities and authority levels. L1 engineers can restart services, adjust configuration, and execute runbooks. L2 engineers can roll back deployments, disable features, and make architectural changes. Service owners can declare major incidents, request emergency vendor support, and authorize cost overruns for rapid remediation (spin up 10x capacity to handle load spike).
 
@@ -206,8 +206,8 @@ Automated detection and remediation handle the failures that engineers have alre
 The alerting thresholds and metrics in this unit operate within a hierarchy of service commitment vocabulary. Understanding this hierarchy aligns Adventure Works' monitoring strategy with the operational vocabulary that service owners and customers use:
 
 - **SLI (Service Level Indicator)**—the specific metric that measures a dimension of service quality. In multi-agent systems: P95 response latency, error rate per 1,000 requests, MTBF (mean time between failures), and MTTR (mean time to recovery). SLIs are the raw measurements Adventure Works' OpenTelemetry instrumentation produces.
-- **SLO (Service Level Objective)**—the target value for an SLI that the team commits to internally. "P95 latency below 2 seconds, measured over a rolling 7-day window" is an SLO. SLOs are the thresholds configured in Azure Monitor alert rules. When an SLI breaches an SLO, the P2 alert fires.
-- **SLA (Service Level Agreement)**—the externally committed service level that creates contractual or reputational obligations. SLAs are typically more conservative than SLOs (Adventure Works commits to 99.5% availability externally while its internal SLO targets 99.9%) to provide an error budget. **SLA adherence** is the operational outcome: is the team meeting the commitments made to customers?
+- **SLO (Service Level Objective)**—a target for an SLI. "P95 latency below 2 seconds, measured over a rolling 7-day window" is an SLO. Alert thresholds can be based on an SLO or warn of a risk to it; they don't have to be identical to the SLO.
+- **SLA (Service Level Agreement)**—an externally committed service level that creates contractual obligations. In this example, Adventure Works commits to 99.5% availability externally while its internal SLO targets 99.9%, leaving a margin between the two targets. **SLA adherence** is the operational outcome: is the team meeting the commitments made to customers?
 
 The multi-tier alerting (P1-P3) in this unit implements SLO-based alerting:
 
@@ -215,7 +215,7 @@ The multi-tier alerting (P1-P3) in this unit implements SLO-based alerting:
 - **P2 alerts** fire when SLOs are at risk but SLA compliance isn't yet in danger.
 - **P3 alerts** provide early warning before SLO thresholds are reached.
 
-MTTR and MTBF are the SLIs that measure Adventure Works' incident-response effectiveness—they feed the SLA adherence calculation directly.
+MTTR and MTBF help Adventure Works assess incident-response effectiveness and reliability. Whether they affect SLA adherence depends on the measures and terms defined in the agreement.
 
 ## Key takeaways
 

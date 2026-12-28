@@ -4,7 +4,7 @@ title: Manage dependencies
 metadata:
   title: Manage dependencies
   description: "Learn how to define and manage resource dependencies using dependsOn element and reference functions, and avoid circular dependencies."
-  ms.date: 10/24/2025
+  ms.date: 12/28/2026
   author: petender
   ms.author: petender
   ms.topic: unit

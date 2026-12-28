@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Module assessment."
-  ms.date: 8/5/2026
+  ms.date: 12/28/2026
   author: petender
   ms.author: petender
   ms.topic: unit
@@ -17,18 +17,18 @@ quiz:
     choices:
     - content: "The replay captured incorrect inputs—the production and replay inputs must be different, causing the output divergence."
       isCorrect: false
-      explanation: "The scenario states the replay uses exact same customer input. Before attributing divergence to input capture issues, investigate what else could cause nondeterminism. The more likely cause in a well-designed replay system is a model configuration difference."
-    - content: "The agent behavior is nondeterministic, possibly because one of the model deployments used a different version or temperature setting in production versus the replay environment."
+      explanation: "The scenario states the replay uses the same customer input. Investigate other inputs and configuration, but note that a new model call can also produce a different output even when settings match."
+    - content: "The outputs diverged. Investigate model variability and possible differences in deployment settings, prompts, or tool responses."
       isCorrect: true
-      explanation: "Identical inputs producing different outputs between production and replay indicate a nondeterminism source: different model deployment versions, different temperature settings, or different tool versions. This is exactly the type of insight replay debugging is designed to surface. The next step is to verify which component versions differ between the production snapshot and the replay environment."
+      explanation: "Different outputs can reflect model variability or differences in deployment versions, settings, or tool responses. Compare the captured context and settings, but don't assume a configuration difference is necessary for outputs to diverge."
     - content: "The replay produced the correct response, and the production output was a bug. The replay can replace production to fix the issue."
       isCorrect: false
-      explanation: "Replay is a diagnostic tool, not a production replacement. Determining which output is 'correct' requires reviewing both against the business case. The discovery of divergence identifies that a nondeterminism source exists—the investigation then determines what changed and why."
+      explanation: "Replay is a diagnostic tool, not a production replacement. Determining which output is 'correct' requires reviewing both against the business case. Investigate model variability and differences in captured context and settings to understand the divergence."
   - content: "At 2:15 AM, Adventure Works' order management agent begins returning errors for 12% of checkout requests. The distributed traces show the errors start consistently 47 ms into the order validation tool call. A deployment change was made to the validation service at 2:00 AM. Which root cause analysis (RCA) hypothesis should be tested first?"
     choices:
     - content: "Model degradation hypothesis: the language model possibly received a bad update that affects order interpretation."
       isCorrect: false
-      explanation: "The specific timing pattern—failures starting at 2:00 AM, errors occurring consistently at the tool call boundary at 47ms—is a strong signal pointing to the tool/external API hypothesis. Test the most specific and evidence-supported hypothesis first. Model degradation would typically produce gradual quality drift, not a sharp error rate spike at a specific operation timing."
+      explanation: "The specific timing pattern—failures starting at 2:15 AM after the 2:00 AM deployment, with errors consistently occurring at the tool call boundary at 47 ms—is a strong signal pointing to the tool/external API hypothesis. Test the most specific and evidence-supported hypothesis first. Model degradation would typically produce gradual quality drift, not a sharp error rate spike at a specific operation timing."
     - content: "Tool failure hypothesis: a deployment to the order validation service at 2:00 AM likely introduced a bug that causes the 12% error rate, correlating with the timing and the 47 ms error location in the trace."
       isCorrect: true
       explanation: "The three signals—deployment at 2:00 AM, errors beginning shortly after, and consistent failure at the same point in the tool call—all converge on the tool failure hypothesis. Testing this first means: verify whether the order validation service returns errors on direct API calls, check the deployment change log, and run the predeployment validation against the new deployment."
