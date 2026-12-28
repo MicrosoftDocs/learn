@@ -46,9 +46,11 @@ Lakeflow Connect supports both **scheduled** ingestion (hourly, daily, weekly) a
 
 ## Query-based connectors
 
-Query-based connectors are a lightweight alternative to CDC database connectors for scheduled ingestion from relational databases. Instead of reading transaction logs, they query the source table directly using a **cursor column** — a monotonically increasing timestamp or integer that tracks which rows are new or updated since the last pipeline run.
+Query-based connectors are a lightweight alternative to CDC database connectors for scheduled ingestion from relational databases. Instead of reading transaction logs, they query the source table directly using a **cursor column** whose values increase monotonically, such as a timestamp or integer.
 
-Because they query the source directly, query-based connectors don't require an ingestion gateway or staging storage. On each scheduled run, the connector retrieves all rows with a cursor column value greater than the high-water mark from the previous run, then writes results to streaming tables in Unity Catalog.
+Timestamp columns such as `updated_at` can track new and updated rows when the timestamp changes whenever a row changes. Integer IDs such as `row_id` track new rows only when the source is append-only. They don't detect updates to existing rows when the ID remains unchanged.
+
+Because they query the source directly, query-based connectors don't require an ingestion gateway or staging storage. On each scheduled run, the connector retrieves rows with a cursor column value greater than the high-water mark from the previous run, then writes results to streaming tables in Unity Catalog.
 
 Supported sources include Oracle, Teradata, SQL Server, MySQL, MariaDB, PostgreSQL, and all Lakehouse Federation data sources.
 

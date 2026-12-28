@@ -143,7 +143,7 @@ Deletion vectors are applied physically when the data files are rewritten during
 - Auto-compaction triggers
 - A `REORG TABLE ... APPLY (PURGE)` operation
 
-For compliance scenarios where you need to ensure deleted data is **physically removed**, run a `REORG` operation followed by `VACUUM`:
+For compliance scenarios where you need to ensure deleted data is **physically removed**, run `REORG TABLE ... APPLY (PURGE)` to rewrite the current data files. Older table versions can still reference the previous files, so run `VACUUM` only after the configured data-file retention period has elapsed since `REORG` completes. The default retention period is seven days, so an immediate `VACUUM` doesn't remove those files.
 
 ```sql
 REORG TABLE sales.transactions APPLY (PURGE);

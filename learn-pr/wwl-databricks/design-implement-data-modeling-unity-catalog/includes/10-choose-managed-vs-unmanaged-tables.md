@@ -32,7 +32,7 @@ Managed tables always use Delta Lake or Apache Iceberg format, ensuring ACID tra
 
 This separation means that when you drop an external table, Unity Catalog removes the metadata but leaves the data files intact in your storage location. You remain responsible for managing those files directly through your cloud provider.
 
-External tables support a broader range of file formats beyond Delta Lake and Iceberg, including CSV, JSON, Avro, Parquet, ORC, and text files.
+External tables support Delta Lake, CSV, JSON, Avro, Parquet, ORC, and text files. Unlike managed tables, they don't support Apache Iceberg.
 
 ## Compare key characteristics
 
