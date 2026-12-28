@@ -17,18 +17,13 @@ Consider a retail company processing millions of daily sales transactions. Analy
 
 Databricks recommends that you don't partition tables containing less than **1 TB** of data. For smaller tables, the overhead of managing partition metadata and the potential for creating many small files outweighs any query performance benefits. Unpartitioned Delta tables in recent Databricks Runtime versions automatically benefit from **ingestion time clustering**, which provides similar query advantages without explicit configuration.
 
-When your tables exceed **1 TB**, partitioning becomes a valuable optimization technique. At this scale, the benefits of reading only relevant data segments significantly offset the costs of partition management. Partitioning also enables parallel processing, as Spark can distribute different partitions across cluster nodes for concurrent execution.
-
-> [!IMPORTANT]
-> Each partition should contain at least **1 GB** of data. This guideline helps you avoid over-partitioning, which creates excessive small files and degrades query performance.
+For tables from **1 TB to 100 TB**, Databricks recommends liquid clustering instead of partitioning because partitioning is more likely to hurt performance than help. For tables at least **100 TB**, partitioning might improve performance, but evaluate liquid clustering first and verify the results. If you use custom partitioning, plan for at least **1 GB** of data in each partition.
 
 :::image type="content" source="../media/5-determine-when-partitioning-applies.png" alt-text="Diagram helping you to determine when partitioning applies." border="false" lightbox="../media/5-determine-when-partitioning-applies.png":::
 
-For very large tables in the hundreds of terabytes range, partitioning delivers even greater benefits. At this scale, partition pruning dramatically reduces the amount of data the query engine needs to process, improving both performance and cost efficiency.
-
 ## Choose effective partition keys
 
-Partition key selection requires you to understand your data characteristics and query patterns. Effective partition keys share common traits that maximize performance benefits while avoiding common pitfalls.
+If workload testing shows that custom partitioning improves performance, choose keys based on your data characteristics and query patterns. Effective partition keys maximize pruning benefits while avoiding common pitfalls.
 
 ### Low cardinality columns work best
 
@@ -52,7 +47,7 @@ Also consider data distribution across partitions. Severely uneven partition siz
 
 ## Implement partitions in Azure Databricks
 
-You define partitions when creating a table using the `PARTITIONED BY` clause in SQL or the `partitionBy` method in PySpark. Once you establish partitions, Azure Databricks automatically routes incoming data to the appropriate partition directories based on column values.
+When workload testing justifies custom partitioning, define partitions when creating a table using the `PARTITIONED BY` clause in SQL or the `partitionBy` method in PySpark. Azure Databricks routes incoming data to the appropriate partition directories based on column values.
 
 ### Create a partitioned table with SQL
 
@@ -154,7 +149,7 @@ When you encounter partitioning challenges—especially with **high-cardinality 
 - Automatic maintenance as tables grow
 - Reduced partition management overhead
 
-Liquid clustering is the **recommended approach** for new tables where partitioning constraints would limit performance or create excessive maintenance burden. It's particularly effective for tables that exceed 1 TB and require filtering on columns that would create too many partitions using traditional approaches.
+Databricks recommends liquid clustering instead of partitioning for new tables. Consider custom partitioning only when workload testing shows that it outperforms liquid clustering and the default data layout. Liquid clustering is particularly effective when query patterns change or partition keys would create too many partitions.
 
 > [!NOTE]
 > Liquid clustering is not compatible with partitioned tables. Choose one approach based on your requirements when designing new tables.
