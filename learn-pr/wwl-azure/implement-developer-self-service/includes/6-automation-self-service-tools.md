@@ -10,9 +10,9 @@ By integrating IaC into CI/CD pipelines using **Azure DevOps** or **GitHub Actio
 
 ### Self-Service Platforms and Tools
 
-Self-service platforms are critical enablers of automation, allowing developers to provision resources efficiently while adhering to governance standards. Azure tools such as **Azure Deployment Environments (ADE)** and **Azure Dev Box** offer pre-configured environments that developers can easily provision. These platforms ensure that resources are consistent, compliant, and secure while reducing the need for manual intervention from IT teams.
+Self-service platforms are critical enablers of automation, allowing developers to provision resources efficiently while adhering to governance standards. Azure platform options can provide preconfigured environments for developers. Choose services based on current support, lifecycle, governance, and integration requirements rather than assuming that every service that provides automation is appropriate for a new implementation.
 
-ADE automates environment provisioning using IaC templates, ensuring that environments are built consistently across teams. Automation in Dev Box allows developers to quickly spin up or tear down their development workstations, integrating with tools like Microsoft Entra ID for identity management and **Microsoft Intune** for policy enforcement. ADE and Dev Box integrate seamlessly with CI/CD pipelines, enabling developers to provision infrastructure directly as part of their development or deployment processes.
+Automation tools can provision infrastructure or workstations from version-controlled templates and integrate with CI/CD pipelines and identity services. For example, a platform can use IaC templates for environment provisioning and Microsoft Entra ID for access control. Evaluate current Microsoft lifecycle guidance before selecting a managed environment or workstation service.
 
 In addition to self-service portals, methodologies like **GitOps** enable developers to manage infrastructure by applying changes to a Git repository, which, in turn, trigger automated workflows to update target resources. The choice between a pull-based (GitOps) deployment and a push-based approach for managing infrastructure and deployments depends on your team's IaC skills and the characteristics of your target application platform.
 
