@@ -341,21 +341,29 @@ New-AzResourceGroupDeployment `
 - **Centralized management:** Update secrets in Key Vault without changing templates.
 - **Compliance:** Meets security requirements for password management.
 
-### Dynamic ID reference (alternative approach)
+### Dynamic Key Vault resource ID
 
-Instead of hardcoding the Key Vault resource ID, you can build it dynamically using template functions:
+Template expressions aren't allowed in an ARM parameter file. To generate a Key Vault resource ID dynamically, pass vault name and resource group parameters to a linked or nested template. Inside that template, use `resourceId()` to construct the Key Vault ID and pass the secret reference to the nested deployment.
 
 ```json
-"adminPassword": {
-  "reference": {
-    "keyVault": {
-      "id": "[resourceId(subscription().subscriptionId, parameters('keyVaultResourceGroup'), 'Microsoft.KeyVault/vaults', parameters('keyVaultName'))]"
-    },
-    "secretName": "sqlAdminPassword"
+"parameters": {
+  "vaultSubscription": { "type": "string" },
+  "vaultResourceGroup": { "type": "string" },
+  "vaultName": { "type": "string" },
+  "secretName": { "type": "string" }
+},
+"properties": {
+  "parameters": {
+    "adminPassword": {
+      "reference": {
+        "keyVault": {
+          "id": "[resourceId(parameters('vaultSubscription'), parameters('vaultResourceGroup'), 'Microsoft.KeyVault/vaults', parameters('vaultName'))]"
+        },
+        "secretName": "[parameters('secretName')]"
+      }
+    }
   }
 }
 ```
-
-This approach requires additional parameters for `keyVaultResourceGroup` and `keyVaultName`, but provides more flexibility for multi-environment deployments.
 
 **For more information:** See [Azure Key Vault to pass secure parameter values during deployment](/azure/azure-resource-manager/templates/key-vault-parameter) for advanced scenarios including dynamic IDs and cross-subscription references.

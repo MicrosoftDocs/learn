@@ -4,7 +4,7 @@ title: Summary
 metadata:
   title: Summary
   description: "Review key concepts about ARM templates, their components, dependencies, modularization, and secrets management for infrastructure as code."
-  ms.date: 10/24/2025
+  ms.date: 12/28/2026
   author: petender
   ms.author: petender
   ms.topic: unit
