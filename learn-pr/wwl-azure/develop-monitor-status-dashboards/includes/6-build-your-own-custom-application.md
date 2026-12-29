@@ -51,11 +51,7 @@ Access both **metrics and logs** through standardized REST endpoints using any H
 - **Use case:** Automated scripts, background services, CI/CD pipelines
 - **Setup:** Create App Registration in Microsoft Entra ID → Grant permissions → Use client credentials flow
 
-**API keys (Application Insights):**
-
-- **Use case:** Simpler authentication for Application Insights-specific queries
-- **Setup:** Generate API key in Application Insights blade → Include in API request header
-- **Limitation:** Less secure than Microsoft Entra ID, limited to Application Insights
+Use Microsoft Entra authentication for Application Insights queries and grant the identity only the access it needs.
 
 ### Building custom dashboards and applications
 

@@ -4,7 +4,7 @@ title: Optimize pipelines for cost, time, performance, and reliability
 metadata:
   title: Optimize Pipelines for Cost, Time, Performance, and Reliability
   description: "Learn data-driven strategies to optimize CI/CD pipelines across multiple dimensions: reduce costs through efficient resource usage, minimize execution time with parallelization, improve performance with caching and incremental builds, and enhance reliability through retry logic and stability patterns. Discover balancing trade-offs between competing optimization goals."
-  ms.date: 10/20/2025
+  ms.date: 12/29/2026
   author: petender
   ms.author: petender
   ms.topic: unit

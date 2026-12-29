@@ -18,8 +18,8 @@ Throughout this module, you gained hands-on understanding of the complete monito
 - **Tile-based visualization:** Creating custom views combining metrics, logs, and ARM resources
 - **Role-Based Access Control (RBAC):** Sharing dashboards securely within organizations
 - **Automatic refresh:** Keeping monitoring data current without manual intervention
-- **Layouts and parameters:** Building flexible dashboards that adapt to different contexts
-- **Limitations:** Understanding 30-day retention, limited interactivity, and visualization constraints
+- **Layouts and tile settings:** Building flexible dashboards for different contexts
+- **Limitations:** Understanding data-source retention, chart time-range limits, limited interactivity, and visualization constraints
 
 **Azure Monitor Workbooks:**
 
@@ -40,7 +40,7 @@ Throughout this module, you gained hands-on understanding of the complete monito
 **Custom monitoring applications:**
 
 - **REST API integration:** Accessing Azure Monitor, Logs, Application Insights, and Azure DevOps APIs
-- **Authentication approaches:** Implementing Microsoft Entra ID, service principals, and API key authentication
+- **Authentication approaches:** Implementing Microsoft Entra ID authentication with user or application identities
 - **Building custom dashboards:** Creating web, mobile, desktop, and real-time monitoring solutions
 - **Common patterns:** Aggregation layers, custom alerting, multi-tenancy, customer-facing dashboards
 - **Build vs. buy:** Understanding when custom development justifies the engineering investment

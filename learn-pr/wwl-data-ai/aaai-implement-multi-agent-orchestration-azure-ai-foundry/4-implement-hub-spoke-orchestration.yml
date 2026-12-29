@@ -5,7 +5,7 @@ metadata:
   zone_pivot_groups: video-or-text
   title: Implement Hub-and-Spoke Orchestration
   description: "Implement hub-and-spoke orchestration."
-  ms.date: 7/28/2026
+  ms.date: 12/29/2026
   author: petender
   ms.author: petender
   ms.topic: unit

@@ -274,6 +274,8 @@ policies/
 
 **Policy deployment pipeline:**
 
+This example checks JSON syntax and selected required fields before deployment; it doesn't validate every policy rule. The deployment step sends the extracted rule and parameter definitions to Azure Policy.
+
 ```yaml
 # Azure Pipelines - Policy deployment
 trigger:
@@ -289,16 +291,22 @@ pool:
 
 steps:
   - task: AzureCLI@2
-    displayName: "Validate policy definitions"
+    displayName: "Check policy definition files"
     inputs:
       azureSubscription: "Policy-Management-Connection"
       scriptType: "bash"
       scriptLocation: "inlineScript"
       inlineScript: |
-        # Validate JSON syntax
-        for policy in policies/custom/**/*.json; do
-          echo "Validating $policy..."
-          az policy definition validate --rules $policy
+        set -euo pipefail
+        shopt -s globstar nullglob
+        policies=(policies/custom/**/*.json)
+        if [ ${#policies[@]} -eq 0 ]; then
+          echo "No policy definition files found" >&2
+          exit 1
+        fi
+        for policy in "${policies[@]}"; do
+          echo "Checking $policy..."
+          jq -e '(.properties.policyRule | type == "object" and has("if") and has("then")) and (.properties.mode | type == "string")' "$policy" > /dev/null
         done
 
   - task: AzureCLI@2
@@ -308,17 +316,24 @@ steps:
       scriptType: "bash"
       scriptLocation: "inlineScript"
       inlineScript: |
-        # Deploy custom policies
-        for policy in policies/custom/**/*.json; do
-          policy_name=$(basename $policy .json)
+        set -euo pipefail
+        shopt -s globstar nullglob
+        policies=(policies/custom/**/*.json)
+        if [ ${#policies[@]} -eq 0 ]; then
+          echo "No policy definition files found" >&2
+          exit 1
+        fi
+        for policy in "${policies[@]}"; do
+          policy_name=$(basename "$policy" .json)
           echo "Deploying policy: $policy_name..."
           
           az policy definition create \
-            --name $policy_name \
-            --display-name "$(jq -r '.properties.displayName' $policy)" \
-            --description "$(jq -r '.properties.description' $policy)" \
-            --rules $policy \
-            --mode $(jq -r '.properties.mode' $policy)
+            --name "$policy_name" \
+            --display-name "$(jq -r '.properties.displayName' "$policy")" \
+            --description "$(jq -r '.properties.description' "$policy")" \
+            --rules "$(jq -c '.properties.policyRule' "$policy")" \
+            --params "$(jq -c '.properties.parameters // {}' "$policy")" \
+            --mode "$(jq -r '.properties.mode' "$policy")"
         done
 
   - task: AzureCLI@2

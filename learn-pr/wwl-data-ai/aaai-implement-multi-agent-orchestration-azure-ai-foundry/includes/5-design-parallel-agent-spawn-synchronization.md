@@ -19,101 +19,98 @@ The implementation pattern is fan-out and fan-in. Fan-out spawns multiple agent 
 
 ## Fan-out pattern implementation
 
-Python's `asyncio` library provides native support for concurrent task execution. You spawn multiple agent runs concurrently using `asyncio.create_task` for each agent, then await their completion together. Foundry Agent Service supports concurrent API calls—you can create multiple agent runs simultaneously without blocking.
+Python's `asyncio` library provides native support for concurrent task execution. Use the current Microsoft Agent Framework Foundry integration to connect to service-managed agents, then schedule independent requests concurrently. Configure the Prompt Agents in Foundry before running this example; each agent name and version identifies a server-side definition.
 
 ```python
 import asyncio
-from azure.ai.projects import AIProjectClient
-from azure.identity import DefaultAzureCredential
 import os
 
-client = AIProjectClient(
-    endpoint=os.environ["PROJECT_ENDPOINT"],
-    credential=DefaultAzureCredential(),
+from agent_framework.foundry import FoundryAgent
+from azure.identity import AzureCliCredential
+
+project_endpoint = os.environ["PROJECT_ENDPOINT"]
+credential = AzureCliCredential()
+
+market_agent = FoundryAgent(
+    project_endpoint=project_endpoint,
+    agent_name=os.environ["MARKET_AGENT_NAME"],
+    agent_version=os.environ["MARKET_AGENT_VERSION"],
+    credential=credential,
+)
+risk_agent = FoundryAgent(
+    project_endpoint=project_endpoint,
+    agent_name=os.environ["RISK_AGENT_NAME"],
+    agent_version=os.environ["RISK_AGENT_VERSION"],
+    credential=credential,
+)
+esg_agent = FoundryAgent(
+    project_endpoint=project_endpoint,
+    agent_name=os.environ["ESG_AGENT_NAME"],
+    agent_version=os.environ["ESG_AGENT_VERSION"],
+    credential=credential,
 )
 
-async def run_agent(agent_id: str, user_input: str, timeout: float = 30.0) -> dict:
-    """Run a single agent and return its result with status."""
-    try:
-        thread = client.agents.threads.create()
-        client.agents.messages.create(
-            thread_id=thread.id, 
-            role="user", 
-            content=user_input
-        )
-        
-        run = client.agents.runs.create(
-            thread_id=thread.id,
-            agent_id=agent_id
-        )
-        
-        # Poll for completion with timeout
-        deadline = asyncio.get_event_loop().time() + timeout
-        while run.status in ["queued", "in_progress"]:
-            if asyncio.get_event_loop().time() > deadline:
-                return {"status": "timeout", "agent_id": agent_id, "result": None}
-            
-            await asyncio.sleep(0.5)
-            run = client.agents.runs.get(
-                thread_id=thread.id,
-                run_id=run.id
-            )
-        
-        if run.status == "completed":
-            messages = list(client.agents.messages.list(
-                thread_id=thread.id
-            ))
-            assistant_msg = next(
-                (msg for msg in reversed(messages) if msg.role == "assistant"), None
-            )
-            return {
-                "status": "success", 
-                "agent_id": agent_id,
-                "result": assistant_msg.content[0].text.value if assistant_msg else ""
-            }
-        else:
-            return {"status": "error", "agent_id": agent_id, "result": None}
-    
-    except Exception as e:
-        return {"status": "exception", "agent_id": agent_id, "error": str(e)}
 
-async def parallel_research_agents(market_agent_id: str, risk_agent_id: str, esg_agent_id: str):
-    """Execute three research agents in parallel with minimum quorum requirement."""
-    
-    # Fan-out: spawn all agents concurrently
-    market_task = asyncio.create_task(
-        run_agent(market_agent_id, "Analyze current equity market conditions", timeout=15.0)
+async def run_agent(agent: FoundryAgent, agent_id: str, user_input: str, timeout: float = 30.0) -> dict:
+    """Run one Foundry agent with a caller-selected deadline."""
+    try:
+        async with asyncio.timeout(timeout):
+            response = await agent.run(user_input)
+        return {"status": "success", "agent_id": agent_id, "result": response.text}
+    except TimeoutError:
+        return {"status": "timeout", "agent_id": agent_id, "result": None}
+    except Exception as error:
+        return {
+            "status": "error",
+            "agent_id": agent_id,
+            "result": None,
+            "error": str(error),
+        }
+
+
+async def parallel_research_agents() -> dict:
+    """Run independent Foundry agents concurrently and apply a 2-of-3 quorum."""
+    agent_ids = [
+        os.environ["MARKET_AGENT_NAME"],
+        os.environ["RISK_AGENT_NAME"],
+        os.environ["ESG_AGENT_NAME"],
+    ]
+    raw_results = await asyncio.gather(
+        run_agent(market_agent, agent_ids[0], "Analyze current equity market conditions", timeout=15.0),
+        run_agent(risk_agent, agent_ids[1], "Assess portfolio risk exposure", timeout=15.0),
+        run_agent(esg_agent, agent_ids[2], "Evaluate ESG compliance", timeout=20.0),
+        return_exceptions=True,
     )
-    risk_task = asyncio.create_task(
-        run_agent(risk_agent_id, "Assess portfolio risk exposure", timeout=15.0)
-    )
-    esg_task = asyncio.create_task(
-        run_agent(esg_agent_id, "Evaluate ESG compliance", timeout=20.0)
-    )
-    
-    # Fan-in: wait for all agents with individual timeouts
-    results = await asyncio.gather(market_task, risk_task, esg_task, return_exceptions=True)
-    
-    # Apply minimum-quorum policy
-    successful_results = [r for r in results if isinstance(r, dict) and r["status"] == "success"]
-    
+    results = [
+        result if isinstance(result, dict) else {
+            "status": "exception",
+            "agent_id": agent_id,
+            "result": None,
+            "error": str(result),
+        }
+        for agent_id, result in zip(agent_ids, raw_results)
+    ]
+
+    successful_results = [
+        result for result in results if result["status"] == "success"
+    ]
     if len(successful_results) < 2:
-        # Fail: need at least 2 of 3 agents to succeed
         return {
             "status": "insufficient_quorum",
             "successful_count": len(successful_results),
-            "required_count": 2
+            "required_count": 2,
         }
-    
+
+    by_agent = {result["agent_id"]: result["result"] for result in successful_results}
     return {
         "status": "success",
-        "market_analysis": next((r["result"] for r in results if r.get("agent_id") == market_agent_id and r["status"] == "success"), None),
-        "risk_assessment": next((r["result"] for r in results if r.get("agent_id") == risk_agent_id and r["status"] == "success"), None),
-        "esg_evaluation": next((r["result"] for r in results if r.get("agent_id") == esg_agent_id and r["status"] == "success"), None)
+        "market_analysis": by_agent.get(agent_ids[0]),
+        "risk_assessment": by_agent.get(agent_ids[1]),
+        "esg_evaluation": by_agent.get(agent_ids[2]),
     }
 ```
 
-The fan-out pattern creates three concurrent tasks, each running an independent agent. `asyncio.gather` implements the synchronization barrier—it blocks until all tasks complete (or raise exceptions). The `return_exceptions=True` parameter prevents one agent failure from canceling other agents—instead, exceptions are returned as results that you can handle individually.
+This sample uses `asyncio.timeout` (Python 3.11+) to bound each client request. The quorum and per-agent timeout values are application policy; they aren't Foundry defaults. The result normalization also ensures that an exception returned by `asyncio.gather` becomes a failed result rather than being treated like a dictionary.
 
 ## Synchronization barriers and partial results
 
@@ -134,12 +131,14 @@ Queue-based merge eliminates concurrent writes entirely. Each agent writes to is
 If you need real-time updates as agents complete, implement write serialization with locks. Python's `asyncio.Lock` provides mutual exclusion—only one coroutine holds the lock at a time. Agents acquire the lock before writing, ensuring sequential writes even when agents complete at different times.
 
 ```python
+from datetime import datetime
+
 document_lock = asyncio.Lock()
 shared_document = {"sections": []}
 
-async def agent_with_document_write(agent_id: str, section_content: str):
+async def agent_with_document_write(agent: FoundryAgent, agent_id: str, section_content: str):
     """Agent that writes to shared document with lock protection."""
-    result = await run_agent(agent_id, "Generate analysis")
+    result = await run_agent(agent, agent_id, "Generate analysis")
     
     # Acquire lock before writing
     async with document_lock:
@@ -156,11 +155,11 @@ The lock prevents interleaved writes, but it serializes write operations even th
 
 ## Timeout and deadline propagation
 
-Each parallel agent needs an individual timeout to prevent indefinite waiting. If you have a 60-second deadline for the entire workflow and run four agents in parallel, each agent gets a per-agent timeout that ensures the workflow completes within the deadline.
+Each parallel agent can have an individual client-side timeout to bound how long the workflow waits for its response. If you have a 60-second deadline for the entire workflow and run four agents in rounds, allocate a per-agent timeout that leaves time for later rounds and orchestration overhead.
 
 The calculation depends on whether agents run in rounds or fully in parallel. For one parallel round, divide the total deadline by the number of sequential rounds plus buffer. For two rounds (first round has two parallel agents, second round has one dependent agent), and a 60-second deadline: first round agents get 25 seconds each, second round gets 25 seconds, leaving 10 seconds for orchestration overhead.
 
-You pass the timeout parameter to each `run_agent` call. The agent's polling loop compares current time against the deadline and returns a timeout status if the deadline passes. Downstream code treats timeouts as partial failures subject to your quorum policy.
+Pass a timeout to each `run_agent` call. When the client-side deadline expires, return a timeout status and let the orchestration policy decide whether the result counts as a partial failure. Cancellation of a client request does not by itself guarantee that remote service work stops.
 
 ## Handling partial failures with quorum policies
 
@@ -181,20 +180,20 @@ Parallel execution improves latency but increases infrastructure load. Running f
 Monitor deployment utilization and set concurrency limits based on quota. If your deployment handles 1,000 tokens per minute and each agent uses 500 tokens, you can safely run two concurrent agents but four would risk throttling. Implement a semaphore to limit concurrent agent tasks.
 
 ```python
-semaphore = asyncio.Semaphore(2)  # Limit to 2 concurrent agents
+semaphore = asyncio.Semaphore(2)  # Application-selected concurrency limit
 
-async def run_agent_with_limit(agent_id: str, input: str):
+async def run_agent_with_limit(agent: FoundryAgent, agent_id: str, user_input: str):
     async with semaphore:
-        return await run_agent(agent_id, input)
+        return await run_agent(agent, agent_id, user_input)
 ```
 
-The semaphore ensures that at most two agents run concurrently, even if you spawn four tasks. The third and fourth tasks wait until one of the first two completes and releases the semaphore.
+The semaphore ensures that at most two agent requests run concurrently, even if you spawn four tasks. The third and fourth tasks wait until one of the first two completes and releases the semaphore; choose the limit from current deployment quotas and observed throttling.
 
 The core orchestration patterns are implemented. What varies across teams is which framework makes them easiest to express—and the trade-offs between Azure ecosystem integration and control flow explicitness are the subject of the next unit.
 
 ## Key points
 
-- **Fan-out/fan-in** is the core parallel pattern—spawn concurrent agent tasks with `asyncio.create_task`, synchronize at a barrier with `asyncio.gather`, then process collected results.
+- **Fan-out/fan-in** is the core parallel pattern—schedule independent agent coroutines with `asyncio.gather`, then process the collected results.
 - **Quorum policies** define failure tolerance—fail-fast aborts on any failure, best-effort proceeds with available results, and minimum-quorum requires a configurable threshold of successful agents.
 - **Race condition prevention** uses queue-based merge (each agent writes to isolated storage, merge after barrier) or `asyncio.Lock` for real-time shared document updates.
 - **Timeout and deadline propagation** divides total workflow deadlines across sequential rounds plus orchestration buffer, ensuring individual agent timeouts fit within the overall constraint.
