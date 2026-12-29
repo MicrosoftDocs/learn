@@ -7,7 +7,7 @@ There are eight shared resource categories:
 - **Schedules:** Define one-time or recurring schedules to automatically execute runbooks at specific times.
 - **Modules:** Contains **Azure PowerShell modules** that provide cmdlets for managing **Azure resources**.
 - **Modules gallery:** Allows you to identify and import **PowerShell modules** into your **Azure Automation account**.
-- **Python packages:** Import **Python** packages by uploading **.whl** or **tar.gz** packages for use in **Python runbooks**.
+- **Python packages:** Import **Python** packages for use in **Python runbooks**. Python 3.10 uses **.whl** files; the legacy Python 3.8 runtime accepts **.whl** or **.tar.gz** files. Python 3.8 is no longer supported by the Python platform. See [Manage Python 3 packages in Azure Automation](/azure/automation/python-3-packages) for details.
 - **Credentials:** Create username and password credentials to securely authenticate against **Azure** or external services.
 - **Connections:** Specify **Azure**, **Azure classic certificate**, or **Azure Service Principal** connections for resource authentication.
 - **Certificates:** Upload certificates in **.cer** or **.pfx** format for secure authentication and encryption.

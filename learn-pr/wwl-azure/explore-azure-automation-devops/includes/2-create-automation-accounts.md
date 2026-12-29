@@ -1,18 +1,14 @@
-To start using **Azure Automation**, you must create an [Automation account](/azure/automation/quickstarts/create-azure-automation-account-portal) from within the **Azure portal**.
-
-Steps to create an **Azure Automation account** are available on the [Create an Azure Automation account](/azure/automation/quickstarts/create-azure-automation-account-portal) page.
+To start using **Azure Automation**, you need an **Automation account**. You can create one in the **Azure portal** or by using other methods, such as Terraform. For portal steps, see [Create an Azure Automation account](/azure/automation/quickstarts/create-azure-automation-account-portal).
 
 **Automation accounts** are similar to **Azure Storage accounts**, serving as a container to store automation artifacts. These artifacts include all your **runbooks**, runbook executions (**jobs**), and the assets on which your runbooks depend.
 
-An **Automation account** allows you to manage all **Azure resources** via an API. To safeguard it, the **Automation account** creation requires subscription-owner access.
-
-:::image type="content" source="../media/create-run-account.png" alt-text="Screenshot of the Add Automation Account blade, with the Yes button for create an Azure Automation account highlighted.":::
+An **Automation account** can run automation that manages **Azure resources**.
 
 ## Permissions and requirements
 
-You must be a subscription owner to create the **Run As accounts** that the service creates. If you don't have the proper subscription privileges, you'll see the following warning:
+To create an Automation account, you need a role with permissions equivalent to the Owner role for `Microsoft.Automation` resources. For details, see [Create a standalone Azure Automation account](/azure/automation/automation-create-standalone-account#permissions-required-to-create-an-automation-account).
 
-:::image type="content" source="../media/1-2-2-warning-no-permissions-create-azure-run-512ead44.png" alt-text="Screenshot of a warning box alerting the user that they don't have permissions to create an Azure Run As account. The warning includes a link for more information.":::
+A system-assigned managed identity is enabled by default when you create an account. You can disable it or configure an identity later. To access target resources, assign the identity the appropriate permissions. For more information, see [Migrate from an existing Run As account to managed identities](/azure/automation/migrate-run-as-accounts-managed-identity).
 
 ## Best practices for Automation accounts
 
@@ -24,4 +20,4 @@ You'll need at least one **Azure Automation account** to use **Azure Automation*
 - **Production account:** Used for running production workloads.
 - **On-premises account:** Used for managing on-premises resources through **Hybrid Runbook Workers**.
 
-You can have up to 30 **Automation accounts** per **Azure subscription**.
+The number of active Automation accounts you can create depends on your subscription type and region. See [Azure Automation limits and quotas](/azure/automation/automation-subscription-limits-faq) for current limits and quota guidance.
