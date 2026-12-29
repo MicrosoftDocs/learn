@@ -5,7 +5,7 @@ metadata:
   zone_pivot_groups: video-or-text
   title: Design Synthetic Test Datasets for Multi-Agent Evaluation
   description: "Design synthetic test datasets for multi-agent evaluation."
-  ms.date: 8/5/2026
+  ms.date: 12/29/2026
   author: petender
   ms.author: petender
   ms.topic: unit
