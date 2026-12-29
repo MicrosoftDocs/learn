@@ -98,67 +98,34 @@ To gain **observability** across your entire environment, you need to enable mon
 
 ### Application monitoring approaches
 
-**1. Rapid deployment with Azure DevOps Projects**
+**1. Getting started with Azure Developer CLI**
 
-[Azure DevOps Projects](/azure/devops-project/overview) provides a **simplified experience** for getting started with CI/CD and monitoring:
-
-- **Bring your code:** Connect your existing code and Git repository
-- **Use samples:** Choose from sample applications to create a complete pipeline
-- **Automatic setup:** CI/CD pipeline to Azure with monitoring pre-configured
-- **Monitoring included:** Application Insights integrated from day one
-
-This approach is ideal for teams wanting to quickly establish best practices without extensive configuration.
+[Azure Developer CLI](/azure/developer/azure-developer-cli/overview) is an optional tool for provisioning and deploying an application to Azure. Depending on the template and configuration, you can configure a CI/CD pipeline and monitoring. Review the template and enable Application Insights as needed.
 
 **2. Pipeline integration with continuous monitoring**
 
-[Continuous monitoring in your DevOps release pipeline](/azure/application-insights/app-insights-vsts-continuous-monitoring) allows you to **gate or roll back** your deployment based on monitoring data:
+[Release pipeline gates](/azure/devops/pipelines/release/approvals/gates) can query Azure Monitor alerts and hold or reject promotion when configured conditions aren't met. Gates don't automatically roll back an already deployed release; rollback requires separate deployment-specific automation.
 
-- **Quality gates:** Define thresholds for performance and reliability metrics
-- **Automated decisions:** Allow or block deployments based on telemetry
-- **Progressive exposure:** Use monitoring data to control rollout percentage
-- **Automated rollback:** Revert deployments that exceed error thresholds
+For example, configure an alert for an elevated error rate and a gate that checks for active alerts before promoting a release.
 
-Example scenario: A deployment is automatically rolled back when error rate exceeds 1% or response time increases by 50% compared to previous version.
+**3. Runtime instrumentation**
 
-**3. Runtime instrumentation with Status Monitor**
-
-[Status Monitor](/azure/application-insights/app-insights-monitor-performance-live-website-now) allows you to **instrument a live .NET app** on Windows with Azure Application Insights without modifying or redeploying your code:
-
-- **Zero code changes:** No application modifications required
-- **No redeployment:** Enable monitoring on running applications
-- **Immediate insights:** Start collecting telemetry instantly
-- **Production safe:** Non-invasive instrumentation approach
-
-This approach is valuable for monitoring legacy applications or production systems where code changes are risky or time-consuming.
+For supported platforms, [Application Insights autoinstrumentation](/azure/azure-monitor/app/codeless-overview) collects application telemetry without code changes. Availability and configuration depend on the hosting environment and language.
 
 **4. SDK-based comprehensive monitoring**
 
-If you have access to the code for your application, enable **complete monitoring** with [Application Insights](/azure/application-insights/app-insights-overview) by installing the Azure Monitor Application Insights SDK:
-
-**Supported languages and platforms:**
-
-- **[.NET](/azure/application-insights/quick-monitor-portal):** ASP.NET, ASP.NET Core, console apps
-- **[Java](/azure/application-insights/app-insights-java-quick-start):** Spring Boot, Jakarta EE, servlets
-- **[Node.js](/azure/application-insights/app-insights-nodejs-quick-start):** Express, Koa, HTTP servers
-- **[Other languages](/azure/application-insights/app-insights-platforms):** Python, PHP, Ruby, Go
+If you have access to the application code, use the [supported OpenTelemetry instrumentation](/azure/azure-monitor/app/opentelemetry-enable) to send telemetry to Application Insights. The documented options include .NET, Java, Node.js, and Python. Browser applications can use the [Application Insights JavaScript SDK](/azure/azure-monitor/app/javascript-sdk).
 
 **SDK capabilities:**
 
 - **Custom events:** Track business-specific activities (purchase completed, user registered)
 - **Custom metrics:** Measure application-specific values (items in cart, processing queue length)
-- **Page views:** Monitor user navigation and engagement patterns
+- **Page views:** Monitor browser navigation with client-side instrumentation
 - **Dependencies:** Automatically track calls to databases, APIs, and external services
 - **Exceptions:** Capture and analyze application errors with full stack traces
 - **Performance counters:** Monitor CPU, memory, and resource utilization
 
-Example custom telemetry:
-
-```csharp
-// Track a custom business event
-telemetryClient.TrackEvent("OrderPlaced",
-    properties: new Dictionary<string, string> { {"Category", "Electronics"} },
-    metrics: new Dictionary<string, double> { {"OrderValue", 599.99} });
-```
+For custom telemetry, follow the instrumentation guidance for your language and SDK.
 
 ## Enable monitoring for your entire infrastructure
 
@@ -249,9 +216,9 @@ Enable **deeper monitoring for AKS clusters** with [Azure Monitor for containers
 **Monitoring scope:**
 
 - AKS (Azure Kubernetes Service)
-- Azure Container Instances
-- Self-managed Kubernetes clusters
-- Azure Arc-enabled Kubernetes
+- Azure Arc-enabled Kubernetes, including connected self-managed clusters
+
+[Azure Container Instances monitoring](/azure/container-instances/monitor-azure-container-instances) uses a separate Azure Monitor path.
 
 **4. Specialized monitoring solutions**
 
@@ -268,7 +235,7 @@ Add [monitoring solutions](/azure/azure-monitor/insights/solutions-inventory) fo
 
 Each solution provides pre-built dashboards, queries, and alerts tailored to specific resource types.
 
-### Infrastructure as Code for monitoring
+### Infrastructure as code for monitoring
 
 [Infrastructure as code](/azure/devops/learn/what-is-infrastructure-as-code) manages infrastructure in a **descriptive model**, using the same versioning as DevOps teams use for source code. This approach adds reliability and scalability to your environment and allows you to apply similar processes used to manage applications to your infrastructure and monitoring configurations.
 
@@ -316,9 +283,9 @@ Use [Azure Policy](/azure/governance/policy/overview) to **enforce rules** over 
 - **Deploy if not exists:** Automatically configure monitoring for resources
 - **Modify:** Change resource properties to comply with standards
 
-Example policy: Automatically deploy the Log Analytics agent to all VMs and configure them to send logs to a central workspace.
+Example policy: Deploy Azure Monitor Agent to VMs and associate a data collection rule that sends selected logs to a workspace.
 
-## Combine resources in Azure Resource Groups
+## Combine resources in Azure resource groups
 
 Today, a typical application on Azure includes **multiple resources** working together as a distributed system. Understanding these resources as a cohesive unit rather than individual components is essential for effective monitoring.
 
@@ -395,7 +362,7 @@ These applications frequently use **complex dependencies** where failures in one
 - **Pre-deployment checks:** Validate target environment health before deploying
 - **Post-deployment verification:** Confirm deployment didn't degrade performance
 - **Progressive rollout:** Use monitoring data to gradually increase exposure
-- **Automated rollback:** Revert deployments that violate quality thresholds
+- **Release gates:** Hold or reject progression when configured health checks fail
 
 ### Azure Pipelines for continuous deployment
 
@@ -429,7 +396,7 @@ Use [Azure Pipelines](/azure/devops/pipelines) to **implement Continuous Deploym
 - **Pre-deployment gate:** Verify no active incidents in production
 - Deploy to subset of production (canary deployment)
 - **Post-deployment gate:** Monitor telemetry for 15-30 minutes
-- Automated approval or rollback based on monitoring data
+- Continue or reject promotion based on configured monitoring checks
 - Gradual rollout to remaining production instances
 
 ### Quality gates for monitoring-driven deployment
@@ -468,7 +435,7 @@ Post-deployment gate (evaluate for 20 minutes):
   - No increase in exceptions compared to previous version
   - At least 100 requests processed (minimum sample size)
 
-If gates fail: Automatic rollback to previous version
+If gates fail: Reject promotion; rollback requires separate deployment automation
 ```
 
 **Handling environment differences:**
@@ -613,14 +580,13 @@ Define **actions for alerts** to use the most effective means of notifying your 
 
 ### Integration actions
 
-Use more advanced actions to [connect to your ITSM tool](/azure/azure-monitor/platform/itsmc-overview) or other alert management systems through [webhooks](/azure/azure-monitor/platform/activity-log-alerts-webhook):
+Use more advanced actions to [connect to your ITSM tool](/azure/azure-monitor/alerts/itsmc-overview) or other alert management systems through [webhooks](/azure/azure-monitor/platform/activity-log-alerts-webhook):
 
 **ITSM integration capabilities:**
 
-- **ServiceNow:** Automatically create incidents with alert details
-- **BMC Remedy:** Create work items with full alert context
-- **Provance:** Track alerts in ITSM workflow
-- **Cherwell:** Generate tickets linked to Azure resources
+- **ServiceNow ITOM:** Send events through a secure webhook
+- **BMC Helix:** Send alerts through a secure webhook
+- **Other systems:** Use a webhook or another integration workflow as appropriate
 
 **Webhook integration scenarios:**
 
@@ -834,7 +800,7 @@ Prepare [Workbooks](/azure/application-insights/app-insights-usage-workbooks) to
 
 Monitoring is one of the **fundamental aspects** of the popular **Build-Measure-Learn** philosophy, which recommends continuously tracking your KPIs and user behavior metrics and optimizing them through planning iterations. Continuous optimization means you don't just monitor to maintain current performance—you monitor to identify opportunities for improvement.
 
-### The Build-Measure-Learn cycle
+### The build-measure-learn cycle
 
 **Build:** Develop and deploy features based on hypotheses
 

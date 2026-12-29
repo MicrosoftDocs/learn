@@ -9,13 +9,13 @@ You install a small **instrumentation package** in your application and set up a
 **1. Create Application Insights resource:**
 
 - Navigate to Azure portal and create an Application Insights resource
-- Obtain the **Instrumentation Key** or **Connection String**
-- Resource can be standalone or linked to a Log Analytics workspace
+- Obtain the **connection string** from the resource
+- The workspace-based resource sends telemetry to a linked Log Analytics workspace
 
 **2. Add instrumentation to your application:**
 
 - Install the Application Insights SDK for your platform (.NET, Java, Node.js, Python)
-- Configure the instrumentation key in your application
+- Configure the connection string in your application; its instrumentation key identifies the Application Insights resource
 - Optionally enable advanced features (profiling, snapshot debugging)
 
 **3. Deploy instrumented application:**
@@ -47,17 +47,15 @@ You can instrument **multiple application components** for complete visibility:
 - Measures client-side performance (page load time, rendering)
 - Monitors single-page applications (React, Angular, Vue)
 
-:::image type="content" source="../media/application-insights-a2f02f4e.png" alt-text="Diagram showing the Application Insights and telemetry for alerts, Power BI, Visual Studio, Rest API and Continuous Export.":::
-
 ### Comprehensive telemetry collection
 
 Application Insights provides **multiple telemetry sources** for complete observability:
 
 **Host environment integration:**
 
-- Pull in telemetry from **host environments** such as performance counters, Azure diagnostics, or Docker logs
-- Correlate infrastructure metrics with application performance
-- Understand if issues are application-level or infrastructure-level
+- Collect supported application telemetry and performance counters with the appropriate instrumentation
+- Collect container and infrastructure logs separately through Azure Monitor or App Service
+- Analyze application and infrastructure data together to investigate issues
 
 **Synthetic monitoring:**
 
@@ -153,9 +151,8 @@ Application Insights is **aimed at the development team** to help you understand
 
 **Host diagnostics:**
 
-- Monitor Docker containers and Azure resources
-- Track resource utilization per container
-- Understand infrastructure health alongside application health
+- Use Azure Monitor or App Service to collect container and resource logs separately
+- Analyze infrastructure health alongside application telemetry
 
 ### Diagnostic capabilities
 
@@ -194,7 +191,7 @@ You can also [set manual alerts](/azure/azure-monitor/app/alerts) on levels of c
 
 :::image type="content" source="../media/set-alerts-52c42e8d.png" alt-text="Screenshot of set alerts showing an abnormal rise in failed request rate in the app fabrikamprod.":::
 
-### Application Map
+### Application map
 
 Visualize **the components of your app** with key metrics and alerts. The application map automatically discovers:
 
@@ -208,7 +205,7 @@ Visualize **the components of your app** with key metrics and alerts. The applic
 
 :::image type="content" source="../media/application-map-2e670a1b.png" alt-text="Screenshot of the application map with the components of the app, key metrics, and alerts.":::
 
-### Application Insights Profiler
+### Application Insights profiler
 
 **Inspect the execution profiles** of sampled requests to identify performance bottlenecks:
 
@@ -221,7 +218,7 @@ Visualize **the components of your app** with key metrics and alerts. The applic
 
 :::image type="content" source="../media/profiler-3aa6ca54.png" alt-text="Screenshot of the Profiler. Inspect the execution profiles of sampled requests.":::
 
-### Usage Analysis
+### Usage analysis
 
 **Analyze user segmentation and retention** to understand how users interact with your application:
 
@@ -235,7 +232,7 @@ Visualize **the components of your app** with key metrics and alerts. The applic
 
 :::image type="content" source="../media/usage-analysis-f7bcbb7e.png" alt-text="Screenshot of usage analysis with user segmentation and retention.":::
 
-### Diagnostic Search
+### Diagnostic search
 
 **Search and filter events** for detailed investigation:
 
@@ -248,7 +245,7 @@ Visualize **the components of your app** with key metrics and alerts. The applic
 
 :::image type="content" source="../media/search-filter-7cc4a795.png" alt-text="Screenshot of the search and filter events such as requests, exceptions, dependency calls, log traces, and page views.":::
 
-### Metrics Explorer
+### Metrics explorer
 
 **Explore, filter, and segment aggregated data:**
 
@@ -275,7 +272,7 @@ Visualize **the components of your app** with key metrics and alerts. The applic
 
 :::image type="content" source="../media/dashboards-e8b9e1b6.png" alt-text="Screenshot of Dashboards from multiple resources great for multi-component applications and continuous display in the team room.":::
 
-### Live Metrics Stream
+### Live metrics stream
 
 **Watch near-real-time performance indicators:**
 
@@ -289,7 +286,7 @@ Visualize **the components of your app** with key metrics and alerts. The applic
 
 :::image type="content" source="../media/live-metrics-stream-3e84bf0a.png" alt-text="Screenshot of Live Metrics Stream with near-real-time performance indicators.":::
 
-### Analytics (KQL Queries)
+### Analytics (KQL queries)
 
 **Answer challenging questions** about your app's performance and usage by using this powerful query language:
 
@@ -303,7 +300,7 @@ Visualize **the components of your app** with key metrics and alerts. The applic
 
 :::image type="content" source="../media/analytics-3ad60c81.png" alt-text="Screenshot of Analytics showing the answer challenging questions about app's performance and usage by using this powerful query language.":::
 
-### Visual Studio Integration
+### Visual Studio integration
 
 **See performance data in the code:**
 
@@ -316,7 +313,7 @@ Visualize **the components of your app** with key metrics and alerts. The applic
 
 :::image type="content" source="../media/visual-studio-ff251df7.png" alt-text="Screenshot of Visual Studio showing the performance data in the code.":::
 
-### Snapshot Debugger
+### Snapshot debugger
 
 **Debug snapshots sampled from live operations:**
 
@@ -330,7 +327,7 @@ Visualize **the components of your app** with key metrics and alerts. The applic
 
 :::image type="content" source="../media/snapshot-debugger-59ccb22c.png" alt-text="Screenshot of Snapshot debugger. Debug snapshots sampled from live operations, with parameter values.":::
 
-### Power BI Integration
+### Power BI integration
 
 **Integrate usage metrics with other business intelligence:**
 
@@ -356,16 +353,6 @@ Visualize **the components of your app** with key metrics and alerts. The applic
 
 :::image type="content" source="../media/rest-api-93d6f73b.png" alt-text="Screenshot of REST API. Write code to run queries over your metrics and raw data.":::
 
-### Continuous Export
+### Export telemetry
 
-**Bulk export of raw data** to storage as soon as it arrives:
-
-- **Azure Storage:** Export to Blob Storage for long-term retention
-- **Event Hubs:** Stream to real-time processing systems
-- **Data Lake:** Integrate with big data analytics platforms
-- **Compliance:** Meet data residency and retention requirements
-- **Cost optimization:** Store data in cheaper storage tiers
-
-**Use cases:** Long-term archiving, feeding data warehouses, compliance requirements, custom analysis at scale.
-
-:::image type="content" source="../media/bulk-export-ae4fafd3.png" alt-text="Screenshot of Bulk export. Bulk export of raw data to storage as soon as it arrives.":::
+For workspace-based Application Insights resources, use [diagnostic settings](/azure/azure-monitor/essentials/diagnostic-settings) to export supported telemetry to destinations such as Azure Storage or Event Hubs. Legacy Continuous Export isn't supported for workspace-based resources. Configure the destination and categories for your retention or downstream processing needs.
