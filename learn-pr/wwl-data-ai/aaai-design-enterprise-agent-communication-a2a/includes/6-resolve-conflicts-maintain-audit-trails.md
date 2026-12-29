@@ -9,7 +9,7 @@
 
 ::: zone pivot="text"
 
-Azure AI Foundry Agent Service coordinates conflict resolution by routing contradictory agent outputs through priority rules, consensus checks, or a synthesis agent depending on the conflict type. Azure Cosmos DB stores the complete audit trail for every conflict and resolution decision, providing the accountability record that regulated financial platforms require.
+Your orchestration logic resolves conflicts by routing contradictory outputs from agents, such as those in Microsoft Foundry Agent Service, through priority rules, consensus checks, or a synthesis agent, depending on the conflict type. Your application writes a record of every conflict and resolution decision to Azure Cosmos DB, providing the accountability record that regulated financial platforms require. If regulations require immutability, also retain the records in [immutable (WORM) storage](/azure/storage/blobs/immutable-storage-overview).
 
 ## Apply resolution strategies by conflict type
 
@@ -48,9 +48,9 @@ class ConflictResolver:
         agent_a_id = conflict_report["agentA"]
         agent_b_id = conflict_report["agentB"]
         
-        # Determine agent types from IDs
-        agent_a_type = self._extract_agent_type(agent_a_id)
-        agent_b_type = self._extract_agent_type(agent_b_id)
+        # Agent types are explicit metadata; treat agent IDs as opaque
+        agent_a_type = conflict_report["agentAType"]
+        agent_b_type = conflict_report["agentBType"]
         
         # Priority-based resolution
         if agent_a_type in self.priority_map and agent_b_type in self.priority_map:
@@ -88,11 +88,6 @@ class ConflictResolver:
             "conflictDetails": conflict_report
         }
     
-    def _extract_agent_type(self, agent_id: str) -> str:
-        """Extract agent type from agent identifier."""
-        # Example: "market-analysis-v2-eastus" -> "market-analysis"
-        return agent_id.split("-v")[0]
-    
     def _escalate_for_synthesis(
         self,
         conflict_report: dict,
@@ -119,7 +114,7 @@ CONTOSO_AGENT_PRIORITY = {
 }
 ```
 
-The resolver applies these strategies automatically, producing either a unified output or an escalation ticket when conflicts exceed automatic resolution capabilities. Every resolution gets logged to the conflict audit trail.
+The resolver applies priority-based resolution and escalates other cases. Your application logs every resolution to the conflict audit trail.
 
 ## Maintain conflict resolution audit trails
 
@@ -140,12 +135,12 @@ When conflicts escalate to human review, the audit trail links the automated det
 
 The complete conflict lifecycle—detection, classification, resolution, and audit—gives your multi-agent architecture the reliability it needs in production: contradictory outputs become a managed condition with a documented resolution trail.
 
-With enterprise-scale discovery, distributed state management, context isolation, and conflict resolution in place, you have the architectural patterns to operate agent ecosystems serving hundreds of clients across dozens of specialized agents. These patterns represent the design direction for Contoso Capital's platform. Because Foundry A2A features are currently in preview and not recommended for production workloads, verify current GA status and any feature constraints before deploying these patterns to production financial services infrastructure.
+With enterprise-scale discovery, distributed state management, context isolation, and conflict resolution in place, you have the architectural patterns to operate agent ecosystems serving hundreds of clients across dozens of specialized agents. These patterns represent the design direction for Contoso Capital's platform. Because some Foundry A2A features remain in preview, verify the status and constraints of the features you use before deploying to production financial services infrastructure.
 
 ## Key takeaways
 
 - **Resolution strategies vary by conflict type**: priority-based resolution selects the highest-authority agent's output, consensus-based resolution aggregates multiple agent judgments, and orchestrator synthesis generates a unified recommendation when neither approach is sufficient.
-- **Confidence-weighted resolution** selects the higher-confidence output when analytical perspectives conflict, with explicit justification logging for transparency.
+- **Confidence scores** help route ambiguous conflicts to human review.
 - **Audit trails** log every conflict detection, resolution strategy applied, winning/losing outputs, and justification—creating a complete accountability record for regulatory review and system improvement.
 
 ::: zone-end
