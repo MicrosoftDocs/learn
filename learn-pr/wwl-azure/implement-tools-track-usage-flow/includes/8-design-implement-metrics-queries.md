@@ -51,7 +51,8 @@ Both **GitHub and Azure DevOps** include support for collecting and analyzing pr
 - Fewer predefined metrics for agile project management
 - Basic visualization capabilities
 - Limited custom reporting options
-- No built-in integration with Azure Monitor
+
+Application Insights can create GitHub issues from transaction telemetry; this work item integration is separate from project-metrics analytics.
 
 ### Azure DevOps project tracking capabilities
 
@@ -79,7 +80,7 @@ In addition to the **telemetry functionality built into GitHub and Azure DevOps*
 - **Azure DevOps:** Offers **richer and more streamlined integration** than GitHub
 - **Native connectors:** Azure DevOps pipelines natively integrate with Application Insights
 - **Release annotations:** Automatic correlation of deployments with performance metrics
-- **Work item integration:** Create work items directly from Application Insights alerts
+- **Work item integration:** Create work items from Application Insights transaction details
 - **Unified dashboards:** Combine project metrics with application telemetry
 
 ## Using GitHub built-in project tracking
@@ -96,7 +97,7 @@ In GitHub projects, **tracking progress** involves monitoring key development me
 
 These metrics offer **insights into project health, team efficiency, and code quality**, helping identify areas for improvement.
 
-### GitHub Insights
+### GitHub insights
 
 The **simplest way to review metrics** is using the **Insights functionality**:
 
@@ -113,20 +114,15 @@ Create **custom GitHub Actions workflows** that automate metric collection:
 - **Scheduled:** Run on cron schedules for periodic reporting
 - **Actions:** Collect and analyze metrics, generate reports, post to dashboards
 
-### Programmatic access with REST API
+### Connect application telemetry to GitHub
 
-Leverage **GitHub REST API** to access project data programmatically:
-
-- Issue and pull request metrics
-- Contributor statistics
-- Repository activity data
-- Build custom dashboards or reports using analytics tools
+[Application Insights work item integration](/azure/azure-monitor/app/work-item-integration) lets you create a GitHub issue from transaction details and include contextual telemetry.
 
 ## Using Azure DevOps built-in project tracking
 
 Azure DevOps offers a **large number of built-in metrics** that reflect various aspects of project management: cycle time, lead time, workflow efficiency, and backlog health. These metrics can be grouped into several categories:
 
-### Work Item Metrics
+### Work item metrics
 
 - **Count of Work Items:** Monitor the total number of work items created, completed, or in progress over time
 - **Work Item Age:** Track the age of open work items to identify overdue tasks
@@ -134,7 +130,7 @@ Azure DevOps offers a **large number of built-in metrics** that reflect various 
 - **Backlog growth:** Monitor rate of new work item creation vs. completion
 - **Work item distribution:** Track types of work items (bugs, features, tasks)
 
-### Build and Release Metrics
+### Build and release metrics
 
 - **Build Success Rate:** Monitor the percentage of successful builds versus failed builds
 - **Release Deployment Frequency:** Track how frequently releases are deployed to production or other environments
@@ -142,7 +138,7 @@ Azure DevOps offers a **large number of built-in metrics** that reflect various 
 - **Build duration:** Track time to complete builds
 - **Deployment lead time:** Time from commit to production
 
-### Test Metrics
+### Test metrics
 
 - **Test Case Pass Rate:** Monitor the percentage of passed test cases versus failed test cases
 - **Test Case Execution Time:** Track the time taken to execute test cases to identify performance bottlenecks
@@ -150,14 +146,14 @@ Azure DevOps offers a **large number of built-in metrics** that reflect various 
 - **Test coverage:** Percentage of code covered by tests
 - **Flaky test detection:** Identify unreliable tests
 
-### Code Metrics
+### Code metrics
 
 - **Code Churn:** Measure the amount of code added, modified, or deleted over time
 - **Code Quality Metrics:** Monitor code coverage, cyclomatic complexity, and maintainability index
 - **Pull request metrics:** Time to review, approval rates
 - **Code review comments:** Frequency and types of feedback
 
-### Team Performance Metrics
+### Team performance metrics
 
 - **Sprint Burndown:** Track the progress of sprint goals by monitoring remaining work versus time
 - **Team Velocity:** Measure the average amount of work completed by the team in each sprint
@@ -222,7 +218,7 @@ With **continuous monitoring**, release pipelines can incorporate monitoring dat
 
 **Quality gates based on telemetry:**
 
-- An **Application Insights alert can block or rollback** a gated deployment until the alert is resolved
+- A gate can query **Azure Monitor alerts** and hold or reject promotion when the configured checks fail
 - Monitor metrics like error rate, response time, exception count during deployment
 - Prevent bad deployments from reaching production
 - Conversely, if **monitoring checks pass**, deployments can **proceed automatically** without manual intervention
@@ -263,14 +259,14 @@ Performance metrics chart shows response time spike. Release annotation reveals 
 **Advanced fields:**
 
 - Populate assignee, projects, or milestones automatically
-- Set priority based on alert severity
+- Set default work item properties in the template
 - Tag with affected components or services
 - Link to related work items
 
 **Multiple configurations:**
 
 - Support for any number of repositories or work item types
-- Different configurations for different alert types
+- Different configurations for different tracking workflows
 - Environment-specific work item templates
 
 **Pre-built and customizable KQL queries:**
@@ -289,13 +285,7 @@ Performance metrics chart shows response time spike. Release annotation reveals 
 
 **Example workflow:**
 
-1. Application Insights detects elevated exception rate
-2. Alert fires automatically
-3. Work item created in Azure DevOps with:
-   - Title: "High exception rate in ProductService"
-   - Description: KQL query results showing top exceptions
-   - Assignee: On-call engineer from service team
-   - Priority: High (based on user impact)
-   - Attachments: Last 100 exception stack traces
-   - Links: Related Application Insights queries, deployment annotation
-4. Engineer receives notification and has all diagnostic info immediately
+1. An engineer investigates a failed operation in Application Insights and opens **End-to-end transaction details**.
+2. The engineer selects **Create work item** and chooses a configured template.
+3. Application Insights prepopulates contextual data, such as exception details and a link to the transaction.
+4. The tracking system opens in a new tab, where the engineer reviews and creates the Azure DevOps work item or GitHub issue.

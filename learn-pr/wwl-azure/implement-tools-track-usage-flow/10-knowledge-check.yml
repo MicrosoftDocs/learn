@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Test your understanding of continuous monitoring tools, Azure Monitor, Log Analytics, KQL, and Application Insights concepts."
-  ms.date: 12/02/2026
+  ms.date: 12/28/2026
   author: petender
   ms.author: petender
   ms.topic: unit
@@ -39,14 +39,14 @@ quiz:
         - content: "Xpath."
           isCorrect: false
           explanation: "Incorrect. Kusto is the primary way to query Log Analytics. It provides both a query language and a set of control commands."
-    - content: "Which of the following choices is the unique key configured by Application Insights used by the Application Insights SDK?"
+    - content: "What does the instrumentation key in an Application Insights connection string identify?"
       choices:
-        - content: "ApplicationInsights Key."
-          isCorrect: false
-          explanation: "Incorrect. Application Insights configures a unique key called AppInsights Key in your application. The Application Insights SDK uses this key to identify the Azure App Insights workspace the telemetry data needs to be uploaded."
-        - content: "AppInsightsSDK Key."
-          isCorrect: false
-          explanation: "Incorrect. Application Insights configures a unique key called AppInsights Key in your application. The Application Insights SDK uses this key to identify the Azure App Insights workspace the telemetry data needs to be uploaded."
-        - content: "AppInsights Key."
+        - content: "The Application Insights resource."
           isCorrect: true
-          explanation: "Correct. Application Insights configures a unique key called AppInsights Key in your application. The Application Insights SDK uses this key to identify the Azure App Insights workspace the telemetry data needs to be uploaded."
+          explanation: "Correct. The instrumentation key identifies the Application Insights resource to which telemetry is associated."
+        - content: "The Log Analytics workspace directly."
+          isCorrect: false
+          explanation: "Incorrect. The instrumentation key identifies the Application Insights resource, not the workspace directly."
+        - content: "The user's authentication credential."
+          isCorrect: false
+          explanation: "Incorrect. An instrumentation key is a resource identifier, not an authentication credential."

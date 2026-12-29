@@ -45,21 +45,13 @@
 - Supports creating dashboards and parameterized queries
 - Ideal for complex analysis and data exploration
 
-**3. Azure Data Studio:**
-
-- Azure Data Studio offers a **Kusto query experience** with extensions
-- Supports the creation of **Jupyter-style notebooks** for Kusto queries
-- Combine KQL queries with markdown documentation
-- Create reproducible analysis workflows
-- Share notebooks with team members
-
-**4. Visual Studio Code:**
+**3. Visual Studio Code:**
 
 - Extensions available for KQL syntax highlighting
 - Connect to Log Analytics workspaces
 - Development environment for complex queries
 
-**5. PowerShell and CLI:**
+**4. PowerShell and CLI:**
 
 - Execute KQL queries programmatically
 - Integrate query results into automation workflows
@@ -71,25 +63,25 @@ For comprehensive documentation on KQL syntax, operators, and functions, see [Ge
 
 **Learning path:**
 
-1. **Basic filtering:** Learn `where`, `take`, `project` operators
-2. **Aggregation:** Master `summarize`, `count`, `avg`, `max` functions
-3. **Time operations:** Work with `ago()`, `bin()`, `startofday()`
-4. **Visualization:** Create charts with `render` operator
-5. **Advanced analysis:** Joins, unions, time-series functions, machine learning operators
+- **Basic filtering:** Learn `where`, `take`, `project` operators
+- **Aggregation:** Master `summarize`, `count`, `avg`, `max` functions
+- **Time operations:** Work with `ago()`, `bin()`, `startofday()`
+- **Visualization:** Create charts with `render` operator
+- **Advanced analysis:** Joins, unions, time-series functions, machine learning operators
 
 ## Hands-on walkthrough: Querying telemetry with KQL
 
-**Note:** This walkthrough continues from the previous unit on Azure Log Analytics. Ensure you've completed the previous exercise where you created a workspace, connected VMs, configured performance counters, and generated test load with HeavyLoad.
+> [!NOTE]
+> This walkthrough continues from the previous unit. Use the workspace and VM configured with Azure Monitor Agent and a data collection rule for performance counters.
 
 ### Prerequisites for this walkthrough
 
 Before starting, verify:
 
-- **Log Analytics workspace created:** From the previous exercise
-- **VM connected:** Microsoft Monitoring Agent installed and sending data
-- **Performance counters configured:** System, process, and SQL Server counters collecting
-- **Test data generated:** HeavyLoad executed to create performance variations
-- **Data latency elapsed:** Wait 10-15 minutes after generating load for data to appear
+- **Log Analytics workspace:** The workspace selected in the previous unit
+- **VM connected:** Azure Monitor Agent installed with an associated data collection rule
+- **Performance counters configured:** Processor and Process counters sent to the workspace
+- **Data available:** Verify that Heartbeat and Perf records have arrived; collection and ingestion latency can vary
 
 ### Opening the Log Analytics query interface
 
@@ -130,7 +122,7 @@ Heartbeat
 
 **`Heartbeat` table:**
 
-- Automatically populated by the Microsoft Monitoring Agent
+- Populated by Azure Monitor Agent for connected machines
 - Agent sends heartbeat every minute to confirm connectivity
 - Contains computer name, OS type, IP address, resource information
 
@@ -197,14 +189,14 @@ Perf
 
 **Understanding the results:**
 
-**Object categories you'll see:**
+**Object categories that might appear if configured:**
 
 - **Processor:** CPU-related metrics (% Processor Time, % Idle Time)
 - **Memory:** Memory metrics (Available MBytes, Pages/sec)
 - **LogicalDisk:** Disk I/O metrics (Disk Reads/sec, % Free Space)
 - **Network Adapter:** Network metrics (Bytes Received/sec, Bytes Sent/sec)
 - **Process:** Per-process metrics (% Processor Time by process)
-- **SQL Server:** Database-specific counters (if SQL Server is installed)
+- **SQL Server:** Database-specific counters (if configured for collection)
 
 **Why this query is useful:**
 
@@ -215,9 +207,9 @@ Perf
 
 **Expected results:**
 
-- Dozens to hundreds of rows depending on configuration
+- Rows for the counters configured in the data collection rule
 - Each row shows one ObjectName and CounterName combination
-- Results sorted alphabetically by default
+- Add an `order by` operator if you need the results sorted
 
 ### Query 3: Measuring data collection volume
 
@@ -248,7 +240,7 @@ Perf
 
 **Interpreting the results:**
 
-The result shows that we have **88 million data points** (your number will vary based on:
+In the example screenshot, the result shows **88 million data points**. Your count varies based on:
 
 - Number of connected machines
 - Number of performance counters configured
@@ -286,21 +278,22 @@ To estimate expected data volume:
 
 **Objective:** Create a time-series visualization of CPU usage to identify performance patterns and anomalies.
 
-Run the following query to generate the **max CPU utilization trend** over the last 24 hours, aggregated at a granularity of 1 minute:
+Set the query time range to the last 24 hours, then run the following query to generate the **max CPU utilization trend**, aggregated at a granularity of 1 minute:
 
 ```kusto
 Perf
-| where ObjectName == "Processor" and InstanceName == "_Total"
+| where ObjectName == "Processor" and InstanceName == "_Total" and CounterName == "% Processor Time"
 | summarize max(CounterValue) by Computer, bin(TimeGenerated, 1m)
 | render timechart
 ```
 
 **Query explanation:**
 
-**`where ObjectName == "Processor" and InstanceName == "_Total"`:**
+**CPU counter filter:**
 
 - **ObjectName == "Processor":** Filter to only CPU performance counters
 - **InstanceName == "\_Total":** Get aggregate across all CPU cores (vs. per-core metrics)
+- **CounterName == "% Processor Time":** Select the CPU utilization counter
 - Multiple conditions combined with `and` operator
 
 **`summarize max(CounterValue) by Computer, bin(TimeGenerated, 1m)`:**
@@ -330,7 +323,7 @@ Perf
 - **Spikes:** Short bursts of high CPU (might be scheduled tasks, backups)
 - **Sustained high load:** Prolonged periods above 80% (potential capacity issue)
 - **Cyclic patterns:** Daily/weekly patterns (business hours vs. off-hours)
-- **Test load impact:** Visible spike when HeavyLoad was running
+- **Workload impact:** Compare utilization before and during an authorized test workload
 
 **Advanced variations of this query:**
 
@@ -338,7 +331,7 @@ Perf
 
 ```kusto
 Perf
-| where ObjectName == "Processor" and InstanceName == "_Total"
+| where ObjectName == "Processor" and InstanceName == "_Total" and CounterName == "% Processor Time"
 | where TimeGenerated > ago(2h)  // Last 2 hours for detailed view
 | summarize max(CounterValue) by Computer, bin(TimeGenerated, 10s)
 | render timechart
@@ -348,7 +341,7 @@ Perf
 
 ```kusto
 Perf
-| where ObjectName == "Processor" and InstanceName == "_Total"
+| where ObjectName == "Processor" and InstanceName == "_Total" and CounterName == "% Processor Time"
 | summarize avg(CounterValue) by Computer, bin(TimeGenerated, 5m)
 | render timechart
 ```
@@ -357,7 +350,7 @@ Perf
 
 ```kusto
 Perf
-| where ObjectName == "Processor" and InstanceName == "_Total"
+| where ObjectName == "Processor" and InstanceName == "_Total" and CounterName == "% Processor Time"
 | summarize percentile(CounterValue, 50), percentile(CounterValue, 95), percentile(CounterValue, 99) by bin(TimeGenerated, 5m)
 | render timechart
 ```
@@ -418,7 +411,7 @@ Perf
 
 **What you'll typically see:**
 
-- **HeavyLoad.exe:** Large slice if load test is running
+- **Test workload:** A larger slice might appear if a load test is running
 - **sqlservr.exe:** Database process consuming CPU (if SQL Server installed)
 - **w3wp.exe:** IIS worker process (if web server)
 - **System:** Kernel-mode CPU time
@@ -463,7 +456,7 @@ Perf
 | where ObjectName contains "process"
         and InstanceName !in ("_Total", "Idle")
         and CounterName == "% Processor Time"
-| where InstanceName in ("sqlservr", "w3wp", "HeavyLoad")  // Focus on specific processes
+| where InstanceName in ("sqlservr", "w3wp")  // Focus on specific processes
 | summarize avg(CounterValue) by InstanceName, bin(TimeGenerated, 1m)
 | render timechart
 ```
@@ -511,7 +504,7 @@ This unit has introduced the **basic concepts of Kusto Query Language (KQL)** an
 ### KQL operators you've used
 
 | Operator    | Purpose                        | Example                           |
-| ----------- | ------------------------------ | --------------------------------- | ------ |
+| ----------- | ------------------------------ | --------------------------------- |
 | `where`     | Filter rows based on condition | `where ObjectName == "Processor"` |
 | `summarize` | Aggregate data with grouping   | `summarize avg(CPU) by Computer`  |
 | `bin()`     | Round timestamps to intervals  | `bin(TimeGenerated, 1m)`          |
@@ -519,7 +512,7 @@ This unit has introduced the **basic concepts of Kusto Query Language (KQL)** an
 | `render`    | Create visualizations          | `render timechart`                |
 | `contains`  | Substring match                | `where name contains "sql"`       |
 | `!in`       | Exclusion filter               | `where process !in ("Idle")`      |
-| `count`     | Count rows                     | `                                 | count` |
+| `count`     | Count rows                     | `count`                           |
 
 ### Beyond the basics
 
@@ -564,11 +557,11 @@ We strongly encourage you to **explore the advanced tutorials** available for Lo
 
 **Recommended learning paths:**
 
-1. **Write your first Log Analytics query:** Introduction tutorial
-2. **Advanced KQL for Azure Monitor:** Deep dive into complex queries
-3. **Create visualizations with KQL:** Charts, dashboards, and reports
-4. **Build alerts from queries:** Convert queries into monitoring alerts
-5. **Optimize query performance:** Best practices for large-scale data
+- **Write your first Log Analytics query:** Introduction tutorial
+- **Advanced KQL for Azure Monitor:** Deep dive into complex queries
+- **Create visualizations with KQL:** Charts, dashboards, and reports
+- **Build alerts from queries:** Convert queries into monitoring alerts
+- **Optimize query performance:** Best practices for large-scale data
 
 **Practice exercises:**
 
