@@ -191,10 +191,10 @@ Azure Policy provides hundreds of **built-in policy definitions** covering commo
 
 **Security policies:**
 
-- **Require secure transfer for storage accounts:** Ensures all storage accounts enforce HTTPS-only access.
-- **Deploy Advanced Threat Protection on storage accounts:** Automatically enables Defender for Storage.
-- **Require encryption of SQL databases:** Enforces Transparent Data Encryption (TDE) for SQL databases.
-- **Require MFA for accounts with write permissions:** Audits subscriptions without MFA enforcement for privileged accounts.
+- **Secure transfer to storage accounts should be enabled:** Audits storage accounts that don't require secure transfer.
+- **Configure Microsoft Defender for Storage to be enabled:** Configures Defender for Storage at the assigned scope.
+- **Transparent Data Encryption on SQL databases should be enabled:** Audits SQL databases for Transparent Data Encryption (TDE).
+- **Users must authenticate with multi-factor authentication to create or update resources:** Audits or denies applicable requests without MFA, depending on the configured effect.
 
 **Cost management policies:**
 
@@ -343,15 +343,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
 
       - name: Azure Login
-        uses: azure/login@v1
+        uses: azure/login@v2
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
 
       - name: Validate infrastructure against policies
-        uses: azure/arm-deploy@v1
+        uses: azure/arm-deploy@v2
         with:
           scope: resourcegroup
           resourceGroupName: production-rg
@@ -377,7 +377,7 @@ jobs:
 
       - name: Deploy infrastructure
         if: success()
-        uses: azure/arm-deploy@v1
+        uses: azure/arm-deploy@v2
         with:
           scope: resourcegroup
           resourceGroupName: production-rg
@@ -386,11 +386,13 @@ jobs:
           deploymentMode: Incremental
 ```
 
+The compliance scan reports the state of existing resources; it doesn't evaluate the proposed template as deployed resources. Template validation and the compliance scan serve different purposes.
+
 **Pipeline benefits:**
 
-- **Early detection:** Policy violations detected before deployment, reducing remediation costs.
+- **Early detection:** Template validation can identify errors before deployment; the scan checks existing resource compliance.
 - **Fast feedback:** Developers receive immediate feedback on governance violations.
-- **Compliance enforcement:** Non-compliant infrastructure cannot reach production.
+- **Compliance checks:** The pipeline can stop when the scan finds existing noncompliant resources; policy assignments enforce their configured effects during deployment.
 - **Audit trail:** All policy validation attempts logged for compliance auditing.
 
 ## Policy-driven governance scenarios

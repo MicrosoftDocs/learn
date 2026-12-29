@@ -4,7 +4,7 @@ title: Understand policies
 metadata:
   title: Understand Policies
   description: "Understand custom policy authoring including policy structure, parameters, testing, deployment, remediation tasks, versioning, and CI/CD integration for governance automation."
-  ms.date: 10/28/2025
+  ms.date: 12/29/2026
   author: petender
   ms.author: petender
   ms.topic: unit

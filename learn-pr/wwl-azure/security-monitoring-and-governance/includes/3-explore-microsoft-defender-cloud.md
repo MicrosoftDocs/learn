@@ -12,7 +12,7 @@ Defender for Cloud continuously assesses Azure resources, hybrid workloads, and 
 
 - **Secure Score:** Centralized security posture metric quantifying organizational security health (0-100 score).
 - **Security recommendations:** Prioritized list of configuration issues with remediation steps and Azure Policy integration.
-- **Regulatory compliance dashboard:** Track compliance with standards including Azure Security Benchmark, PCI DSS, ISO 27001, HIPAA, SOC 2, and NIST.
+- **Regulatory compliance dashboard:** Track compliance with standards including the Microsoft cloud security benchmark, PCI DSS, ISO 27001, HIPAA, SOC 2, and NIST.
 - **Asset inventory:** Comprehensive view of all Azure resources with security status, vulnerabilities, and recommendations.
 - **Attack path analysis:** Identify choke points where attackers could pivot between resources to reach high-value targets.
 - **Cloud security graph:** Visualize relationships between resources, identities, and security controls to understand attack surface.
@@ -62,18 +62,18 @@ Defender for Cloud operates through a combination of **Azure platform services**
 
 **Automatic provisioning:**
 
-Defender for Cloud automatically provisions required agents when Defender plans are enabled:
+Provisioning depends on the selected plan, its configuration, supported platforms, and prerequisites. Review each plan's deployment guidance and verify coverage after enablement.
 
 **Azure Monitor Agent (AMA):**
 
 - **Purpose:** Collect security events, file integrity monitoring data, and system logs from VMs.
-- **Supported platforms:** Windows Server 2012+, Linux (various distributions).
-- **Automatic deployment:** Enabled by default when Defender for Servers is activated.
+- **Supported platforms:** Check the Azure Monitor Agent documentation for supported Windows and Linux versions.
+- **Deployment:** Configure the agent where it's required by the features you use.
 
 **Defender for Endpoint integration:**
 
 - **Purpose:** Advanced endpoint detection and response (EDR) capabilities including behavioral analysis, threat intelligence, and automated investigation.
-- **Integration:** Defender for Cloud automatically onboards VMs to Microsoft Defender for Endpoint when Defender for Servers Plan 2 is enabled.
+- **Integration:** With automatic provisioning enabled, Defender for Servers can provision the Defender for Endpoint sensor on supported servers when prerequisites are met.
 - **Unified experience:** Security alerts from Defender for Endpoint surface in Defender for Cloud dashboard.
 
 **Agentless scanning:**
@@ -86,13 +86,13 @@ Defender for Cloud automatically provisions required agents when Defender plans 
 
 **Defender for Cloud Foundational CSPM:**
 
-**Foundational CSPM** (formerly Free tier) is automatically enabled for all Azure subscriptions at no cost, providing basic security posture assessment and recommendations.
+**Foundational CSPM** (formerly Free tier) provides basic security posture assessment and recommendations at no cost. Enable Defender for Cloud for the subscription to access these capabilities.
 
 **Foundational CSPM includes:**
 
 - **Secure Score:** Basic security posture measurement.
 - **Security recommendations:** Configuration issues and best practice violations.
-- **Azure Security Benchmark:** Compliance assessment against Microsoft's security baseline.
+- **Microsoft cloud security benchmark:** Compliance assessment against Microsoft's cloud security baseline.
 - **Asset inventory:** List of Azure resources with basic security status.
 
 **Enable Defender plans:**
@@ -108,34 +108,26 @@ Defender for Cloud automatically provisions required agents when Defender plans 
 5. **Enable desired plans:**
    - Toggle specific plans (Servers, Containers, App Service, Storage, SQL, etc.) to **On**.
    - Configure plan settings (monitoring coverage, agent provisioning, data retention).
-6. **Configure automatic provisioning:**
-   - Click "Auto provisioning" tab.
-   - Enable **Azure Monitor Agent** for VM data collection.
-   - Enable **Defender for Endpoint** integration for advanced threat detection.
-   - Enable **Vulnerability assessment** for automatic vulnerability scanning.
+6. **Configure coverage:** Review the settings and prerequisites for the selected plans, including any required monitoring components.
 7. **Click "Save"** to apply configuration.
 
 **Pricing considerations:**
 
 - **Foundational CSPM:** Free for all Azure subscriptions.
 - **Defender plans:** Priced per resource (VMs, storage accounts, SQL databases, etc.) with consumption-based billing.
-- **Free trial:** 30-day free trial available for all Defender plans when first enabled.
+- **Free trial:** Azure plans can have a 30-day trial, subject to plan usage limits and exclusions. Malware scanning in Defender for Storage is charged from the first day.
 
-## Secure Score
+## Secure score
 
 **Secure Score** is a centralized security posture measurement that quantifies organizational security health as a numerical score (0-100), with higher scores indicating better security posture.
 
 **Score calculation:**
 
-Secure Score is calculated based on the percentage of security recommendations successfully remediated:
-
-$$
-\text{Secure Score} = \frac{\text{Healthy Resources}}{\text{Total Resources}} \times \text{Recommendation Points}
-$$
+Secure Score combines scores for security controls. Each control's contribution depends on its maximum score and its healthy and unhealthy resources. Scores across multiple subscriptions and connectors are weighted; preview recommendations aren't included.
 
 **Recommendation priority:**
 
-Each recommendation contributes points to Secure Score based on its security impact:
+Controls have different maximum scores that reflect their relative significance:
 
 - **High impact:** Recommendations addressing critical security risks (public-facing VM without NSG, storage account allowing anonymous access).
 - **Medium impact:** Recommendations addressing important security improvements (missing OS patches, insecure TLS configuration).
@@ -152,7 +144,7 @@ Each recommendation contributes points to Secure Score based on its security imp
    - **Manual remediation:** Follow step-by-step guidance in recommendation details.
    - **Quick fix:** Click "Quick fix" button to automatically remediate with Azure Policy or automation script.
    - **Bulk remediation:** Apply remediation to multiple resources simultaneously.
-5. **Monitor score changes:** Secure Score updates reflect successful remediation (may take up to 24 hours).
+5. **Monitor score changes:** Recommendations and controls update on different schedules. Defender for Cloud calculates each control every eight hours.
 
 **Score tracking:**
 
@@ -214,10 +206,10 @@ Automated remediation for supported recommendations:
 1. **Click recommendation** with Azure Policy integration.
 2. **Click "View policy definition"** to see underlying Azure Policy.
 3. **Assign policy** at subscription or resource group scope.
-4. **Configure effect:**
+4. **Configure an effect supported by the policy definition:**
    - **Audit:** Log violations but don't prevent deployment.
    - **Deny:** Block deployment of non-compliant resources.
-   - **DeployIfNotExists:** Automatically remediate during deployment.
+   - **DeployIfNotExists:** Deploy a related resource when the condition is met after a create or update. The assignment requires a managed identity; existing resources can require a remediation task.
 
 ## Security alerts and threat detection
 
@@ -282,7 +274,7 @@ Automated remediation for supported recommendations:
 5. **Configure JIT policy:**
    - **Ports:** RDP (3389), SSH (22), WinRM (5985, 5986).
    - **Allowed source IPs:** Specific IP addresses or ranges authorized to request access.
-   - **Maximum access duration:** Time limit for access (1-24 hours).
+   - **Maximum request time:** Set a time limit for the port. The default configuration from the VM page allows three hours.
 6. **Enable JIT policy** to apply NSG rules.
 
 **Request JIT access:**
@@ -303,7 +295,7 @@ Users request temporary access through Defender for Cloud or Azure portal:
 
 ## Regulatory compliance
 
-**Regulatory compliance dashboard** provides continuous compliance assessment against industry standards and regulatory frameworks including Azure Security Benchmark, PCI DSS, ISO 27001, HIPAA, SOC 2, and NIST.
+**Regulatory compliance dashboard** provides continuous compliance assessment against industry standards and regulatory frameworks including the Microsoft cloud security benchmark, PCI DSS, ISO 27001, HIPAA, SOC 2, and NIST.
 
 **Compliance assessment:**
 
@@ -323,7 +315,7 @@ Defender for Cloud maps security recommendations to compliance controls, showing
 2. **Click "Manage compliance policies"**.
 3. **Select subscription**.
 4. **Enable compliance standards:**
-   - **Azure Security Benchmark:** Microsoft's security baseline (enabled by default).
+   - **Microsoft cloud security benchmark:** Microsoft's cloud security baseline, automatically applied when Defender for Cloud is enabled.
    - **PCI DSS v3.2.1:** Payment card industry compliance.
    - **ISO 27001:2013:** Information security management.
    - **HIPAA / HITRUST:** Healthcare data protection.

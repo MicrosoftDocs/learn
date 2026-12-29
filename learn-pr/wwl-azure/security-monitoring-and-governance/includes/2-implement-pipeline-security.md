@@ -32,8 +32,7 @@ steps:
 
   - script: |
       echo "Connecting to database..."
-      # Database password is available as $(DatabasePassword)
-      # API key is available as $(ApiKey)
+      # Deployment commands can read DB_PASSWORD and API_KEY from their environment.
     displayName: "Deploy application with secrets from Key Vault"
     env:
       DB_PASSWORD: $(DatabasePassword)
@@ -50,7 +49,7 @@ steps:
 
 **Pipeline variable security:**
 
-**Secure variables** in Azure Pipelines encrypt secret values and prevent them from appearing in logs.
+**Secret variables** in Azure Pipelines are encrypted at rest. Azure Pipelines attempts to mask secret values in logs, but masking isn't guaranteed and doesn't mask substrings. Never echo secrets or pass them on a command line; explicitly map them to environment variables for tasks that need them.
 
 ```yaml
 variables:
@@ -61,14 +60,16 @@ variables:
 steps:
   - script: |
       echo "Build configuration: $(BuildConfiguration)"
-      # Secure variable $(ProductionApiKey) won't be logged
-      curl -H "Authorization: Bearer $(ProductionApiKey)" https://api.contoso.com/deploy
+      # Your deployment script reads PRODUCTION_API_KEY from its environment.
+      ./deploy
     displayName: "Deploy with secure variables"
+    env:
+      PRODUCTION_API_KEY: $(ProductionApiKey)
 ```
 
 **Secure variable best practices:**
 
-- **Mark secrets as secret:** Configure variables as secret in Azure Pipelines to prevent logging.
+- **Mark secrets as secret:** Configure variables as secret and avoid writing their values to logs.
 - **Use variable groups:** Organize related secrets into variable groups for easier management.
 - **Restrict access:** Limit variable group access to specific pipelines and users with role-based permissions.
 - **Rotate regularly:** Implement regular secret rotation schedules for all credentials.
@@ -76,7 +77,7 @@ steps:
 
 **GitHub Secrets:**
 
-**GitHub Actions** provides encrypted secrets at repository, environment, and organization levels.
+**GitHub Actions** provides encrypted secrets at repository, environment, and organization levels. The following example passes secrets to a deployment script through environment variables; configure any required Azure authentication separately.
 
 ```yaml
 # GitHub Actions - Secrets usage
@@ -98,10 +99,8 @@ jobs:
         env:
           DATABASE_PASSWORD: ${{ secrets.DATABASE_PASSWORD }}
           API_KEY: ${{ secrets.API_KEY }}
-          AZURE_CREDENTIALS: ${{ secrets.AZURE_CREDENTIALS }}
         run: |
           echo "Deploying with secure credentials..."
-          az login --service-principal -u $CLIENT_ID -p $CLIENT_SECRET --tenant $TENANT_ID
           ./deploy.sh
 ```
 
@@ -156,12 +155,13 @@ az ad sp create-for-rbac \
 
 Implement **role-based access control (RBAC)** to restrict who can create, edit, view, and execute pipelines.
 
-**Azure Pipelines permissions:**
+**Azure Pipelines security groups:**
 
-- **Reader:** View pipeline runs and history but cannot edit or queue pipelines.
-- **Contributor:** Create and edit pipelines, queue builds, manage pipeline variables.
-- **Administrator:** Full control including deleting pipelines and managing permissions.
-- **Build administrator:** Manage build pipelines, retention policies, and agent pools.
+- **Readers:** View pipelines and builds.
+- **Contributors:** Manage pipelines and builds, but not build queues.
+- **Build Administrators and Project Administrators:** Manage pipelines and builds and administer build permissions.
+
+These are default permissions. Review inherited and object-level permissions for the specific pipeline and its resources.
 
 **Pipeline security configuration:**
 
@@ -226,7 +226,7 @@ steps:
 **Microsoft-hosted agents:**
 
 - **Managed by Microsoft:** Automatically updated with latest tools, patches, and security updates.
-- **Ephemeral:** Fresh virtual machine for each pipeline run, reducing persistent threat risk.
+- **Ephemeral:** Fresh virtual machine for each job, discarded after the job completes.
 - **Limited customization:** Standard tool set may not support all organizational requirements.
 - **Best for:** Standard builds and deployments without specialized software or networking requirements.
 
@@ -393,13 +393,15 @@ Enable comprehensive logging for all pipeline activities including:
 
 **Enable auditing:**
 
+Azure DevOps Services auditing is in public preview and requires a Microsoft Entra-backed organization and appropriate permissions.
+
 1. **Navigate to Organization Settings** in Azure DevOps.
-2. **Click Auditing** under Security.
-3. **Download audit logs** for security analysis and compliance reporting.
+2. Under **Security**, select **Policies** and turn on **Log Audit Events**.
+3. Refresh the page, select **Auditing**, and download the audit events needed for analysis.
 
 **Audit log contents:**
 
-- User authentication and authorization events.
+- Permission changes; use Microsoft Entra sign-in logs for sign-in events.
 - Pipeline creation, modification, and deletion.
 - Service connection changes.
 - Variable group access and modifications.
