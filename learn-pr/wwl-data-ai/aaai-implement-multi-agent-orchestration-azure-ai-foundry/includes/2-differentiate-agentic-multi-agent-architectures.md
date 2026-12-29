@@ -32,9 +32,9 @@ Critically, **agentic doesn't mean multi-agent.** A single agent with a strong r
 
 **Multi-agent AI** adds a second defining property on top of agentic: **multiplicity with interaction**. Two or more agents—each with its own role, context, identity, and reasoning loop—coordinate to complete work that no single agent owns end-to-end. The agents may collaborate, hand off, debate, supervise each other, or run in parallel, but the *interaction itself* is doing essential architectural work.
 
-The new ingredients that multi-agent introduces—and that single-agent agentic systems don't need—span multiple topic areas in advanced multi-agent training:
+Multi-agent architectures introduce additional coordination concerns—and can amplify concerns that also exist in single-agent systems—across multiple topic areas in advanced multi-agent training:
 
-| New concern that multi-agent introduces | Related topic area |
+| Additional concern as agents coordinate | Related topic area |
 |---|---|
 | Pattern selection (hub-and-spoke, hierarchical, supervisor) | Unit 3 of this module |
 | Inter-agent message protocols and handoff payloads | Agent collaboration and handoffs |
@@ -45,7 +45,7 @@ The new ingredients that multi-agent introduces—and that single-agent agentic 
 | Per-agent cost attribution and chargeback | Multi-agent performance and cost optimization |
 | Multi-intervention guardrails on every agent and every handoff edge | Evaluation and responsible AI |
 
-Notice the asymmetry: a single-agent system needs none of these. The decision to go multi-agent therefore commits you to building, operating, and certifying every column in that table.
+Some concerns in the table also apply to single-agent systems. Multiplicity adds cross-agent coordination and can make identity, correlated tracing, compatibility, cost attribution, and guardrail coverage more complex. Choosing a multi-agent design therefore means accounting for these coordination costs across the agents and handoffs in scope.
 
 ## The relationship: multi-agent is a subset of agentic
 
@@ -97,7 +97,7 @@ Now that you can distinguish agentic from multi-agent and decide deliberately wh
 
 - **Agentic AI** is any system with an autonomous reasoning loop, dynamic tool use, accumulated context, and runtime adaptation—one agent or many.
 - **Multi-agent AI** is the strict subset where two or more agents with distinct roles, contexts, and identities coordinate, and the interaction itself does essential architectural work.
-- **The subset relationship matters**: every multi-agent system is agentic, but committing to multi-agent commits you to coordination patterns, distributed observability, per-agent identity, coordinated release, and per-agent cost attribution—none of which a single-agent system needs.
+- **The subset relationship matters**: every multi-agent system is agentic, and multiple interacting agents add coordination, cross-agent observability, identity, release compatibility, and cost-attribution work; the specific requirements depend on the architecture.
 - **The litmus test**—*would removing the second agent break the architecture?*—separates real multi-agent commitments from stylistic uses of multiple agents.
 - **Multi-agent earns its complexity** when specialization quality, parallel execution, separation of duties, security boundaries, or independent team evolution justify the coordination cost—otherwise consolidate.
 - **The rest of this module** teaches the patterns that manage multi-agent complexity—recognize when those patterns are the answer and when consolidation is.

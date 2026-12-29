@@ -62,32 +62,9 @@ Immediate actions to stop attack progression and prevent further damage.
 
 **Containment actions:**
 
-```azurecli
-# Block malicious IP address at network level
-az network nsg rule create \
-  --resource-group production-rg \
-  --nsg-name sql-nsg \
-  --name BlockMaliciousIP \
-  --priority 100 \
-  --direction Inbound \
-  --access Deny \
-  --source-address-prefixes 203.0.113.45 \
-  --destination-port-ranges 1433 \
-  --protocol Tcp
-
-# Disable compromised SQL login
-az sql server ad-admin delete \
-  --resource-group production-rg \
-  --server-name contoso-sql-server
-
-# Enable SQL Database Advanced Threat Protection if not already enabled
-az sql db threat-policy update \
-  --resource-group production-rg \
-  --server contoso-sql-server \
-  --database contoso-prod-sqldb \
-  --state Enabled \
-  --email-account-admins Enabled
-```
+- Restrict network access to trusted paths. Azure SQL firewall rules are allow rules; remove broad or untrusted rules and restrict public access where possible.
+- Contain the compromised identity using the controls appropriate to its authentication method, and terminate affected sessions after blocking reconnection.
+- Preserve incident evidence and follow the organization's response procedures. See [Azure SQL containment guidance](/azure/azure-sql/database/ransomware-recovery-contain).
 
 **Post-incident review:**
 
@@ -204,7 +181,7 @@ done
 
 After remediation, compliance score improves from `68%` to `94%`, with remaining 6% representing accepted risk exceptions documented and approved by security team.
 
-## Secure Score improvement campaigns
+## Secure score improvement campaigns
 
 Organizations run **Secure Score improvement campaigns** to systematically enhance security posture across Azure environments.
 
@@ -398,7 +375,7 @@ kubectl logs payment-service-7d8f9c-abcd -n production
 # Terminate compromised pod
 kubectl delete pod payment-service-7d8f9c-abcd -n production
 
-# Scan container image for malware
+# List container image tags for investigation
 az acr repository show-tags \
   --name contosoregistry \
   --repository payment-service \
@@ -407,27 +384,7 @@ az acr repository show-tags \
 
 **Kubernetes admission control:**
 
-Enforce security policies preventing deployment of vulnerable or non-compliant containers:
-
-```yaml
-# Azure Policy - Deny deployment of container images with high-severity vulnerabilities
-apiVersion: constraints.gatekeeper.sh/v1beta1
-kind: K8sAzureContainerAllowedImages
-metadata:
-  name: deny-vulnerable-images
-spec:
-  enforcementAction: deny
-  match:
-    kinds:
-      - apiGroups: [""]
-        kinds: ["Pod"]
-    namespaces:
-      - production
-  parameters:
-    allowedRegistries:
-      - contosoregistry.azurecr.io
-    maxSeverity: "Medium" # Block images with High or Critical vulnerabilities
-```
+Use Defender for Containers gated deployment rules to evaluate image vulnerability findings before admission. Start with an audit rule, review its impact, and apply a narrowly scoped deny rule when appropriate. The feature requires supported clusters and registries, available scan results, and the required Defender components. See [configure gated deployment rules](/azure/defender-for-cloud/enablement-guide-runtime-gated).
 
 ## DevSecOps pipeline integration
 
@@ -441,6 +398,8 @@ Development team deploys infrastructure using ARM templates in Azure Pipelines.
 
 **Azure Pipeline with Defender for Cloud IaC scanning:**
 
+Install the Microsoft Security DevOps extension in the Azure DevOps organization before running this pipeline.
+
 ```yaml
 trigger:
   - main
@@ -449,31 +408,12 @@ pool:
   vmImage: "ubuntu-latest"
 
 steps:
-  - task: AzureCLI@2
-    displayName: "Install Microsoft Security DevOps"
-    inputs:
-      azureSubscription: "DevSecOps-Service-Connection"
-      scriptType: "bash"
-      scriptLocation: "inlineScript"
-      inlineScript: |
-        # Install Microsoft Security DevOps CLI
-        dotnet tool install -g microsoft.security.devops.cli
-
   - task: MicrosoftSecurityDevOps@1
     displayName: "Run Security DevOps Analysis"
     inputs:
-      categories: "IaC,secrets,dependencies"
-
-  - task: PublishSecurityAnalysisLogs@3
-    displayName: "Publish security scan results"
-    inputs:
-      ArtifactName: "CodeAnalysisLogs"
-
-  - task: PostAnalysis@2
-    displayName: "Post-analysis"
-    inputs:
-      GdnBreakAllTools: false
-      GdnBreakGdnToolMicrosoftSecurityDevOps: true # Break build on security issues
+      categories: "IaC"
+      break: true
+      artifactName: "CodeAnalysisLogs"
 
   - task: AzureResourceManagerTemplateDeployment@3
     condition: succeeded() # Only deploy if security scan passes
@@ -495,7 +435,7 @@ Pipeline detects security issues in ARM template before deployment:
 - **Finding 2:** SQL Database firewall allows access from all Azure IPs (Medium severity).
 - **Finding 3:** Key Vault soft delete not enabled (Medium severity).
 
-**Pipeline result:** Build **fails** due to high-severity security finding, preventing deployment of insecure infrastructure.
+**Pipeline result:** The security analysis step **fails** when it finds high-severity results, preventing the deployment step from running.
 
 **Remediation in template:**
 
@@ -533,7 +473,7 @@ Organization has 200 VMs requiring continuous vulnerability scanning.
 
 **Enable vulnerability assessment:**
 
-Defender for Cloud automatically deploys **Microsoft Defender Vulnerability Management** agent to VMs when Defender for Servers is enabled.
+Defender for Servers Plans 1 and 2 include agent-based vulnerability assessment through the Microsoft Defender for Endpoint sensor. Plan 2 also supports agentless vulnerability scanning. Coverage depends on the plan, configuration, and machine prerequisites.
 
 **Vulnerability findings:**
 
@@ -546,40 +486,12 @@ Defender for Cloud identifies vulnerabilities across VM estate:
 
 **Vulnerability details:**
 
-- **CVE-2024-98765:** Windows Remote Desktop Services Remote Code Execution (RCE) vulnerability (CVSS 9.8).
+- **Example finding:** A critical remote code execution vulnerability affecting Windows Server.
 - **Affected VMs:** 5 Windows Server 2019 VMs.
-- **Remediation:** Install security update KB5044553.
+- **Remediation:** Install the applicable security update identified in the vulnerability recommendation.
 
 **Automated remediation:**
 
-```yaml
-# Azure Automation - Automated vulnerability patching
-workflow AutomatedVulnerabilityPatching {
-  param(
-    [string]$ResourceGroupName,
-    [string]$VMName,
-    [string]$UpdateKB
-  )
-
-  # Connect to Azure
-  $connection = Get-AutomationConnection -Name AzureRunAsConnection
-  Connect-AzAccount -ServicePrincipal `
-    -Tenant $connection.TenantID `
-    -ApplicationId $connection.ApplicationID `
-    -CertificateThumbprint $connection.CertificateThumbprint
-
-  # Get VM
-  $vm = Get-AzVM -ResourceGroupName $ResourceGroupName -Name $VMName
-
-  # Install Windows Update
-  Invoke-AzVMRunCommand `
-    -ResourceGroupName $ResourceGroupName `
-    -VMName $VMName `
-    -CommandId 'RunPowerShellScript' `
-    -ScriptString "Install-WindowsUpdate -KBArticleID $UpdateKB -AcceptAll -AutoReboot"
-
-  Write-Output "Successfully installed update $UpdateKB on VM $VMName"
-}
-```
+Use Azure Update Manager to assess and schedule updates for supported machines, and verify remediation after installation. For Azure Automation runbooks, use a managed identity with appropriate permissions instead of a retired Run As account.
 
 Microsoft Defender for Cloud provides versatile security capabilities applicable to incident response, compliance monitoring, security posture improvement, container security, DevSecOps integration, and vulnerability management. By applying Defender for Cloud to these practical scenarios, organizations achieve comprehensive security visibility, automated threat detection, and continuous compliance across Azure environments. The next unit explores Azure Policy for governance enforcement and compliance automation.

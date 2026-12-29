@@ -35,27 +35,27 @@
 
 **Azure Monitor Log Analytics integration:**
 
-You can **[import log query results](/azure/log-analytics/log-analytics-powerbi)** into Power BI datasets to leverage Power BI's advanced visualization and sharing capabilities:
+You can **[connect Log Analytics queries to Power BI](/azure/azure-monitor/logs/log-powerbi)** to use Power BI's visualization and sharing capabilities:
 
 **Integration methods:**
 
-**Direct import:**
+**Export a query:**
 
-- **Process:** Export Log Analytics query results to Power BI dataset
-- **Benefit:** Simple one-time data transfer for historical analysis
-- **Limitation:** Static snapshot—requires manual refresh for updated data
+- **Process:** Export an M query for Power BI Desktop or create a dataset in the Power BI service
+- **Benefit:** Build a report from Log Analytics query results
+- **Consideration:** Configure refresh to retrieve updated data
 
 **Scheduled refresh:**
 
-- **Process:** Configure Power BI to re-run Log Analytics queries on schedule (hourly, daily, weekly)
+- **Process:** Configure a supported schedule to refresh the semantic model
 - **Benefit:** Automatic data updates without manual intervention
-- **Requirement:** Power BI Pro or Premium license
+- **Licensing:** Free users can schedule refresh in My workspace for personal use; sharing and other features depend on license and capacity
 
-**Power BI connector for Azure Monitor:**
+**Power BI dataflows:**
 
-- **Process:** Use native connector to link Power BI directly to Log Analytics workspaces
-- **Benefit:** Simplified setup, automatic schema discovery
-- **Configuration:** Provide workspace ID and authentication credentials
+- **Process:** Add an Azure Log Analytics connector to a dataflow
+- **Benefit:** Reuse prepared data across multiple semantic models
+- **Consideration:** Check permissions, licensing, and refresh requirements for the chosen approach
 
 **Azure DevOps integration:**
 
@@ -69,7 +69,7 @@ You can **[import log query results](/azure/log-analytics/log-analytics-powerbi)
 - **Power BI connector:** Direct connection to Application Insights resources
 - **Analytics API:** REST API calls from Power BI for custom data retrieval
 
-:::image type="content" source="../media/power-bi-dataset-535454fb.png" alt-text="Screenshot of a Power BI report for IT Operations showing interactive visualizations with CPU utilization metrics, charts, and cross-filtering capabilities demonstrating Power BI's rich data exploration features.":::
+:::image type="content" source="../media/power-bi-dataset-535454fb.png" alt-text="Screenshot of a Power BI report for IT operations with CPU utilization metrics, interactive charts, and cross-filtering.":::
 
 ## Key advantages of Power BI
 
@@ -113,38 +113,37 @@ You can **[import log query results](/azure/log-analytics/log-analytics-powerbi)
 
 ## Limitations to consider
 
-**Logs only, no native metrics support:**
+**Data source and latency considerations:**
 
-- **Restriction:** Power BI works with **log data** (discrete events) but does not natively support **real-time metrics** (time-series)
-- **Workaround:** Export metrics to logs via diagnostic settings, or query metrics via REST API and import
-- **Impact:** Real-time infrastructure monitoring more challenging than with Dashboards/Workbooks
+- **Data sources:** Power BI can visualize time-series and streaming data, but connectivity and latency depend on the source and mode.
+- **Azure Monitor:** Check the supported connection or export approach for the particular logs or metrics you need.
+- **Streaming lifecycle:** Creation of new real-time streaming semantic models is scheduled to retire on October 31, 2027; see [real-time streaming in Power BI](/power-bi/connect-data/service-real-time-streaming).
 
 **No Azure Resource Manager integration:**
 
-- **Restriction:** Power BI reports are **not managed as Azure resources**—cannot deploy via ARM templates, Bicep, or Terraform
-- **Impact:** Cannot include Power BI in Infrastructure as Code (IaC) deployments
-- **Management:** Reports managed within Power BI Service, separate from Azure resource lifecycle
+- **Management:** Reports are managed in the Power BI service, separately from Azure resource lifecycle.
+- **Deployment:** Use [deployment pipelines and APIs](/fabric/cicd/deployment-pipelines/pipeline-automation) to automate Power BI content deployment alongside Azure infrastructure deployments.
 - **Access control:** Uses Power BI workspace permissions, not Azure RBAC
 
 **Import model requirements and limitations:**
 
-**Data import required:**
+**Connectivity modes:**
 
-- **Process:** Must import query results into Power BI dataset before visualization
-- **Cannot:** Directly query Log Analytics in real-time (DirectQuery not supported for most Azure data sources)
-- **Impact:** Adds complexity and potential latency to data pipeline
+- **Log Analytics:** Export a query as an M query or create a dataset in the Power BI service.
+- **Other sources:** Supported sources can offer DirectQuery as an alternative to import. For example, [Azure Data Explorer](/azure/data-explorer/power-bi-data-connector) supports both modes.
+- **Impact:** Choose the mode based on the specific connector, latency, and performance requirements.
 
 **Result size limits:**
 
-- **Dataset size:** Power BI shared capacity has 1 GB limit per dataset (Premium capacity: up to 400 GB)
-- **Query row limits:** Log Analytics exports limited to 500,000 rows per query
+- **Semantic model size:** The default limit is 1 GB; supported capacities can use large semantic model storage, subject to capacity and administrator limits.
+- **Query limits:** Log Analytics exports are subject to Query API limits and can return partial results when limits are exceeded.
 - **Mitigation:** Use aggregation, time-based filtering, or incremental refresh for large datasets
 
 **Refresh limitations:**
 
-- **Shared capacity:** Maximum 8 refreshes per day
-- **Pro:** Maximum 8 refreshes per day
-- **Premium:** Unlimited refreshes (within performance constraints)
+- **Pro:** Up to 8 scheduled refreshes per day
+- **Premium per user and Premium/Fabric capacity:** Up to 48 scheduled refreshes per day
+- **Other refreshes:** On-demand or API refreshes consume resources and have separate limits
 - **Refresh duration:** Queries must complete within timeout limits (typically 2 hours)
 - **Impact:** May not be suitable for scenarios requiring minute-by-minute updates
 

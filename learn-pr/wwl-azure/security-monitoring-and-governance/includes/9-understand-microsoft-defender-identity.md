@@ -16,12 +16,14 @@ Identity-based attacks represent primary attack vector for modern cyber threats.
 **Deployment prerequisites:**
 
 - **Active Directory environment:** On-premises Active Directory Domain Services (AD DS).
-- **Domain controllers:** Windows Server 2012 or later for sensor installation.
+- **Domain controllers:** Check the requirements for your sensor version. Sensor v2.x supports Windows Server 2016; sensor v3.x requires Windows Server 2019 or later and the applicable updates. Existing sensors on Windows Server 2012 and 2012 R2 continue to report, but these operating systems are out of extended support.
 - **Network connectivity:** Domain controllers require outbound HTTPS (port 443) connectivity to Defender for Identity cloud service.
 - **Licensing:** Microsoft Defender for Identity licenses (included in Microsoft 365 E5, Enterprise Mobility + Security E5, or standalone).
-- **Permissions:** Domain Administrator or Enterprise Administrator rights for sensor installation.
+- **Permissions:** Workspace setup requires a Security Administrator or equivalent documented role. Sensor v2.x installation requires running the installer with elevated privileges; check the requirements for your deployment method.
 
-**Install Defender for Identity sensor:**
+**Install Defender for Identity sensor v2.x:**
+
+For eligible servers running Windows Server 2019 or later, follow the [sensor v3.x deployment guidance](/defender-for-identity/deploy/deploy-sensor-v3). The following steps summarize a v2.x installation:
 
 1. **Download sensor installer** from Defender for Identity portal.
 2. **Copy installer** to domain controller.

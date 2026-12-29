@@ -8,16 +8,16 @@ Organizations implementing DevSecOps practices require security controls embedde
 
 **Public repositories:**
 
-GitHub Advanced Security features **permanently enabled** for all public repositories on GitHub.com without requiring licenses. Features cannot be disabled for public repositories.
+Some GitHub Advanced Security features are available free for public repositories. Availability and enablement depend on the feature.
 
 **Private repositories:**
 
-GitHub Advanced Security features require **GitHub Advanced Security licenses** for private repositories. Licenses are sold per **active committer** (unique users pushing code within trailing 90 days).
+For private repositories, advanced features require the appropriate **GitHub Code Security** or **GitHub Secret Protection** license. License usage is based on unique active committers to repositories where the corresponding features are enabled.
 
 **Licensing model:**
 
-- **Per-committer pricing:** Pay for active contributors, not repository count.
-- **Organization-level purchase:** Licenses apply to all private repositories in organization.
+- **Active committers:** GitHub considers a committer active when their commit was pushed to an enabled repository in the last 90 days, subject to the documented eligibility rules.
+- **Products:** GitHub Code Security and GitHub Secret Protection can be enabled independently.
 - **Usage monitoring:** Track active committers in organization settings.
 
 **Azure DevOps:**
@@ -64,7 +64,7 @@ Organization owners can enable GitHub Advanced Security for all private reposito
 
   - **Configuration required:** Requires `dependabot.yml` file in repositories.
 
-- **GitHub Advanced Security:** Master toggle enabling code scanning and secret scanning for private repositories.
+- **GitHub Code Security and GitHub Secret Protection:** Configure the products needed for private repositories.
 
   - **Private repositories:** Select **Enable all**.
   - Confirms GitHub Advanced Security license consumption.
@@ -74,8 +74,8 @@ Organization owners can enable GitHub Advanced Security for all private reposito
   - **All repositories with GitHub Advanced Security enabled:** Select **Enable all**.
   - **Push protection:** Optional toggle blocking pushes containing secrets.
 
-- **Code scanning:** Identifies code vulnerabilities using CodeQL.
-  - **Requires workflow configuration:** Enabled per repository with GitHub Actions workflow.
+- **Code scanning:** Identifies code vulnerabilities using CodeQL or supported third-party tools.
+  - **Setup options:** Use default or advanced setup, or run analysis in an external CI system and upload results.
 
 **4. Confirm license usage:**
 
@@ -93,7 +93,7 @@ Individual repository administrators can enable GitHub Advanced Security feature
 
 **2. Enable GitHub Advanced Security:**
 
-For private repositories, enable **GitHub Advanced Security** consuming license for active committers.
+For private repositories, enable the relevant **GitHub Code Security** or **GitHub Secret Protection** product, subject to licensing.
 
 **3. Configure individual features:**
 
@@ -102,7 +102,7 @@ For private repositories, enable **GitHub Advanced Security** consuming license 
 - **Dependabot security updates:** Enable automated security PRs.
 - **Secret scanning:** Enable detecting exposed secrets.
 - **Secret scanning push protection:** Enable blocking pushes with secrets.
-- **Code scanning:** Configure via GitHub Actions workflow (next section).
+- **Code scanning:** Choose an appropriate setup method (next section).
 
 ## Code scanning with CodeQL
 
@@ -112,20 +112,19 @@ For private repositories, enable **GitHub Advanced Security** consuming license 
 
 **Supported languages:**
 
-C/C++, C#, Go, Java, JavaScript/TypeScript, Python, Ruby, Swift, Kotlin.
+C/C++, C#, Go, Java/Kotlin, JavaScript/TypeScript, Python, Ruby, Rust, Swift, and GitHub Actions workflows.
 
 **Configuration workflow:**
 
-**1. Create CodeQL workflow:**
+**1. Set up CodeQL:**
 
-**Option A: Use GitHub template (recommended):**
+**Option A: Use default setup:**
 
-- Navigate to **Security** tab in repository.
-- Select **Set up code scanning**.
-- Select **Configure CodeQL alerts**.
-- GitHub creates `.github/workflows/codeql.yml` with default configuration.
+- Navigate to repository **Settings** > **Advanced Security**.
+- Under **CodeQL analysis**, select **Set up** > **Default**, review the configuration, and enable CodeQL.
+- GitHub configures scanning without requiring you to maintain a workflow file.
 
-**Option B: Manual workflow creation:**
+**Option B: Advanced setup:**
 
 Create `.github/workflows/codeql.yml`:
 
@@ -147,40 +146,31 @@ jobs:
     permissions:
       actions: read
       contents: read
-      security-events: write # Required for SARIF upload
+      security-events: write
 
     strategy:
       fail-fast: false
       matrix:
-        language: ["javascript", "python"]
-        # Supported: 'cpp', 'csharp', 'go', 'java', 'javascript', 'python', 'ruby', 'swift'
+        language: ["javascript-typescript", "python"]
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v2
+        uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
           # Optional: Custom queries
           # queries: security-extended,security-and-quality
 
-      # Autobuild for compiled languages (C/C++, C#, Java)
-      - name: Autobuild
-        uses: github/codeql-action/autobuild@v2
-
-      # Alternative: Manual build steps for complex projects
-      # - name: Build project
-      #   run: |
-      #     make bootstrap
-      #     make release
-
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v2
+        uses: github/codeql-action/analyze@v4
         with:
           category: "/language:${{ matrix.language }}"
 ```
+
+The example grants `security-events: write` for results upload. GitHub also permits code scanning uploads for workflows triggered by `pull_request` without that permission; other operations don't receive the permission through this exception.
 
 **2. Workflow triggers:**
 
@@ -190,19 +180,19 @@ jobs:
 
 **3. Language configuration:**
 
-**Interpreted languages (JavaScript, Python, Ruby, Go):**
+**Languages in this example (JavaScript/TypeScript and Python):**
 
 CodeQL analyzes source code directly without build requirements.
 
-**Compiled languages (C/C++, C#, Java):**
+**Compiled languages:**
 
-CodeQL requires building code to analyze compiled output:
+CodeQL supports `none`, `autobuild`, or manual build modes depending on the language. C/C++, C#, Java, and Rust can use `none`; Kotlin requires a build. A build can improve analysis of generated code.
 
 **Autobuild (simple projects):**
 
 ```yaml
 - name: Autobuild
-  uses: github/codeql-action/autobuild@v2
+  uses: github/codeql-action/autobuild@v4
 ```
 
 **Manual build (complex projects):**
@@ -220,9 +210,9 @@ Extend default queries with custom security patterns:
 
 ```yaml
 - name: Initialize CodeQL
-  uses: github/codeql-action/init@v2
+  uses: github/codeql-action/init@v4
   with:
-    languages: javascript
+    languages: javascript-typescript
     queries: security-extended,security-and-quality
     # Or path to custom query packs
     # packs: my-org/my-query-pack
@@ -304,11 +294,11 @@ Secret scanning detects over 200 credential patterns from providers including:
 
 **Secret scanning alerts:**
 
-When secret detected:
+When a supported secret is detected, the outcome depends on the enabled scanning features and secret type:
 
-1. **Alert generated** in repository Security tab.
-2. **Notification sent** to repository administrators and committers.
-3. **Partner notification:** Some providers (GitHub, Azure, AWS) automatically notified.
+1. **Repository alerts:** When repository secret scanning is enabled, supported findings create alerts in the repository Security tab.
+2. **Notifications:** Eligible recipients depend on repository access and notification settings.
+3. **Partner notification:** GitHub notifies participating providers when supported partner secrets are detected.
 
 **Managing secret alerts:**
 
@@ -342,7 +332,6 @@ remote:
 remote: This push has been blocked. To proceed:
 remote: 1. Remove the secret from your commit
 remote: 2. Store secret securely (Azure Key Vault, GitHub Secrets)
-remote: 3. Use --push-option=secret-scanning-bypass (not recommended)
 remote:
 To github.com:contoso/api-service.git
  ! [remote rejected] main -> main (secret scanning blocked)
@@ -364,13 +353,6 @@ git commit --amend
 git push origin main
 ```
 
-**Bypass push protection (emergency only):**
-
-```bash
-git push --push-option=secret-scanning-bypass
-# Requires justification in push
-```
-
 **Custom secret patterns:**
 
 Organizations can define custom patterns for proprietary credential formats:
@@ -389,7 +371,7 @@ Dependabot monitors dependencies for known vulnerabilities (CVEs) and outdated v
 
 **Enable Dependabot alerts:**
 
-Automatically enabled when dependency graph enabled (organization or repository settings).
+Enable Dependabot alerts in repository or organization security settings. Alerts use the dependency graph.
 
 **Dependabot security updates:**
 
@@ -486,7 +468,7 @@ updates:
 
 - **package-ecosystem:** npm, pip, maven, NuGet, docker, github-actions, terraform, etc.
 - **schedule:** daily, weekly, monthly.
-- **open-pull-requests-limit:** Maximum simultaneous PRs (default: 5).
+- **open-pull-requests-limit:** Maximum simultaneous version-update PRs (default: 5).
 - **reviewers/assignees:** Auto-assign PRs to teams/individuals.
 - **labels:** Categorize dependency PRs.
 - **versioning-strategy:** increase (minor/patch), increase-if-necessary (security only), widen (expand version range).
@@ -509,13 +491,13 @@ Automatically dismiss low-risk dependency alerts reducing alert fatigue.
 
 **Enable dependency review:**
 
-Automatically available when dependency graph enabled.
+The dependency review view becomes available when the dependency graph is enabled. Availability and licensing vary by repository; the dependency review action must be configured separately.
 
 **Pull request checks:**
 
 When PR modifies `package.json`, `requirements.txt`, or other manifest files:
 
-1. **Dependency review action** runs automatically.
+1. **Dependency review action** runs if configured in a workflow.
 2. **Changed dependencies** listed with:
    - Added packages.
    - Removed packages.
@@ -539,10 +521,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
 
       - name: Dependency Review
-        uses: actions/dependency-review-action@v3
+        uses: actions/dependency-review-action@v4
         with:
           fail-on-severity: moderate
           deny-licenses: GPL-2.0, LGPL-2.1
@@ -605,7 +587,7 @@ Expected timeline:
 
 **Private vulnerability reporting:**
 
-Enable in repository **Settings** > **Code security and analysis** > **Private vulnerability reporting**.
+For a public repository, enable it in repository **Settings** > **Advanced Security** > **Private vulnerability reporting**.
 
 Allows security researchers submitting vulnerabilities privately through GitHub interface instead of email.
 

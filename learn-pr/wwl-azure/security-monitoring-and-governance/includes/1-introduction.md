@@ -44,11 +44,11 @@ This module provides comprehensive coverage of security monitoring and governanc
 
 **Resource locks:** Understand how resource locks prevent accidental deletion or modification of critical Azure resources. Learn to implement CanNotDelete and ReadOnly locks, manage lock inheritance, and balance governance with operational flexibility.
 
-**Microsoft Defender for Identity:** Learn to deploy and configure Defender for Identity for identity threat detection. Understand suspicious activity detection including credential theft, lateral movement, domain dominance attacks, and compromised user investigation. Explore integration with Microsoft Defender XDR for unified security operations.
+**Microsoft Defender for Identity:** Learn to deploy and configure Defender for Identity for threat detection. Understand suspicious activity detection including credential theft, lateral movement, domain dominance attacks, and compromised user investigation. Explore integration with Microsoft Defender XDR for unified security operations.
 
 **GitHub Advanced Security and Microsoft Defender integration:** Learn to integrate GitHub Advanced Security with Microsoft Defender for Cloud, enabling unified security visibility across development and cloud operations. Understand how code scanning, secret scanning, and dependency scanning findings surface in Defender for Cloud dashboards.
 
-**Configuring GitHub Advanced Security:** Explore detailed configuration of GitHub Advanced Security features including enabling code scanning with CodeQL, configuring secret scanning patterns, implementing dependency scanning with Dependabot, managing security policies, and integrating security checks into pull request workflows.
+**Configuring GitHub Advanced Security:** Explore code scanning with CodeQL, secret scanning, dependency security, security policies, and pull request checks. GitHub uses Dependabot alerts for vulnerable dependencies; GitHub Advanced Security for Azure DevOps uses a dependency scanning task or default setup.
 
 ## Learning objectives
 

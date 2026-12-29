@@ -22,8 +22,8 @@ Defender for DevOps is component of Microsoft Defender for Cloud providing conti
 
 1. **GitHub Advanced Security** performs code scanning, secret scanning, dependency scanning in GitHub repositories.
 2. **GitHub connector** installed in Defender for Cloud authenticates with GitHub API.
-3. **Security findings** automatically synchronized from GitHub to Defender for Cloud.
-4. **Defender for Cloud** correlates code findings with infrastructure vulnerabilities and runtime threats.
+3. **Resource discovery and recommendations:** Defender for Cloud discovers connected resources and provides recommendations based on the configured features; findings and refresh intervals depend on the recommendation.
+4. **Code-to-runtime correlation:** Defender for Cloud can correlate supported GitHub security alerts with runtime vulnerabilities when the integration and its prerequisites are configured.
 5. **Unified dashboard** displays comprehensive security posture across development and cloud environments.
 6. **Recommendations** generated for remediation actions spanning code fixes and infrastructure changes.
 
@@ -31,55 +31,42 @@ Defender for DevOps is component of Microsoft Defender for Cloud providing conti
 
 **Prerequisites:**
 
-- **Azure subscription** with Microsoft Defender for Cloud enabled.
-- **Defender CSPM plan** enabled for DevOps security features.
-- **GitHub organization** admin permissions.
-- **GitHub Advanced Security** licenses for private repositories (public repositories have free access).
+- **Azure subscription** with Microsoft Defender for Cloud enabled and Contributor permission to create the connector.
+- **GitHub organization owner** access to install the Defender for Cloud GitHub application.
+- **Advanced integration:** For code-to-runtime GitHub Advanced Security integration, enable Defender CSPM and GitHub Advanced Security on the connected repositories, and meet the documented security permissions and cloud availability requirements.
 
 **Onboarding steps:**
 
-**1. Enable Defender CSPM in Azure subscription:**
+**1. Connect GitHub organization:**
 
-```bash
-# Enable Defender CSPM plan
-az security pricing create \
-  --name CloudPosture \
-  --tier Standard \
-  --subscription <subscription-id>
-```
+1. Navigate to **Azure portal** > **Microsoft Defender for Cloud**.
+2. Select **Environment settings** from left navigation.
+3. Select **Add environment** > **GitHub**.
+4. Enter **connector name** identifying GitHub organization.
+5. Select **Azure subscription** where connector metadata stored.
+6. Select **resource group** for connector.
+7. Select **region** for connector.
+8. Select **Next: Configure access**.
 
-**2. Connect GitHub organization:**
+**2. Authorize Azure to access GitHub:**
 
-- Navigate to **Azure portal** > **Microsoft Defender for Cloud**.
-- Select **Environment settings** from left navigation.
-- Select **Add environment** > **GitHub**.
-- Enter **connector name** identifying GitHub organization.
-- Select **Azure subscription** where connector metadata stored.
-- Select **resource group** for connector.
-- Select **region** for connector.
-- Enable **Defender CSPM** plan for advanced DevOps security features.
-- Select **Next: Configure access**.
+1. Select **Authorize** button redirecting to GitHub authorization page.
+2. Review the permissions requested on the authorization and GitHub App installation screens.
+3. Select **Authorize Microsoft Defender for Cloud**.
 
-**3. Authorize Azure to access GitHub:**
+**3. Install Defender for Cloud GitHub App:**
 
-- Select **Authorize** button redirecting to GitHub authorization page.
-- Review requested permissions:
-  - Read access to code, metadata, security events.
-  - Write access for status checks and security alerts.
-- Select **Authorize Microsoft Defender for Cloud**.
+1. After authorization, select **Install** on GitHub App installation page.
+2. Choose **All repositories** or **Select repositories** for Defender access.
+3. Select repositories requiring security monitoring.
+4. Select **Install** confirming installation.
 
-**4. Install Defender for Cloud GitHub App:**
+**4. Complete and verify connection:**
 
-- After authorization, select **Install** on GitHub App installation page.
-- Choose **All repositories** or **Select repositories** for Defender access.
-- Select repositories requiring security monitoring.
-- Select **Install** confirming installation.
-
-**5. Verify connection:**
-
-- Return to Azure portal Defender for Cloud Environment settings.
+- Return to Azure portal, review the configuration, and create the connector.
 - Verify GitHub connector appears with **Connected** status.
 - Defender for Cloud automatically discovers repositories in connected organization.
+- Allow time for discovery and configure any required scanning workflows. Review the current integration documentation for advanced feature prerequisites.
 
 **Discovery process:**
 
@@ -206,7 +193,7 @@ GitHub **secret scanning push protection** blocks commits containing secrets bef
 
 **Integration workflow:**
 
-1. **Dependabot** scans dependencies daily or when manifest files change.
+1. **Dependabot alerts** are generated when a new advisory matches a dependency or when the dependency graph changes.
 2. **Vulnerable dependencies** generate Dependabot alerts in GitHub Security tab.
 3. **Alerts synchronized** to Defender for Cloud.
 4. **Recommendation:** **"Vulnerable dependencies should be updated"** created.
@@ -260,17 +247,20 @@ jobs:
   security-scan:
     runs-on: ubuntu-latest
     permissions:
+      actions: read
+      contents: read
+      id-token: write
       security-events: write # For SARIF upload
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
 
       - name: Run Microsoft Security DevOps
-        uses: microsoft/security-devops-action@v1
+        uses: microsoft/security-devops-action@latest
         id: msdo
 
       - name: Upload results to Security tab
-        uses: github/codeql-action/upload-sarif@v2
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: ${{ steps.msdo.outputs.sarifFile }}
 ```
@@ -284,22 +274,7 @@ jobs:
 
 **Pipeline control:**
 
-Use MSDO results controlling pipeline execution:
-
-```yaml
-- name: Run Microsoft Security DevOps
-  uses: microsoft/security-devops-action@v1
-  id: msdo
-  continue-on-error: true
-
-- name: Check for critical vulnerabilities
-  run: |
-    # Parse SARIF results, fail if critical findings exist
-    if grep -q '"level": "error"' ${{ steps.msdo.outputs.sarifFile }}; then
-      echo "Critical vulnerabilities found!"
-      exit 1
-    fi
-```
+Use supported security checks and repository rules to control whether a pull request can be merged. Review findings and their severities before deployment.
 
 ## DevSecOps scenarios
 

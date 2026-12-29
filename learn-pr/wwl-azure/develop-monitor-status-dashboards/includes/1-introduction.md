@@ -27,8 +27,8 @@ This module covers a comprehensive range of monitoring and visualization approac
 
 - Create tile-based visualizations combining metrics, logs, and ARM resources
 - Configure automatic refresh and implement role-based access control (RBAC)
-- Design flexible layouts with parameters for different contexts
-- Understand limitations including 30-day retention and interactivity constraints
+- Design flexible layouts and configure tile settings for different contexts
+- Understand data-source retention, chart time-range limits, and interactivity constraints
 
 **Azure Monitor Workbooks:**
 
@@ -47,7 +47,7 @@ This module covers a comprehensive range of monitoring and visualization approac
 **Custom monitoring applications:**
 
 - Access Azure Monitor, Logs, Application Insights, and Azure DevOps REST APIs
-- Implement authentication with Microsoft Entra ID, service principals, and API keys
+- Implement authentication with Microsoft Entra ID and service principals
 - Build custom dashboards for web, mobile, desktop, and real-time scenarios
 - Evaluate when custom development justifies the engineering investment
 

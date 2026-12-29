@@ -2,9 +2,9 @@
 uid: learn.wwl.implement-multi-agent-orchestration-azure-ai-foundry.knowledge-check
 title: Module assessment
 metadata:
-  title: Module assessment
+  title: Module Assessment
   description: "Module assessment."
-  ms.date: 7/28/2026
+  ms.date: 12/29/2026
   author: petender
   ms.author: petender
   ms.topic: unit
@@ -33,7 +33,7 @@ quiz:
       explanation: "Incorrect. This approach serializes the optional agent with the required ones, losing the parallelization benefit. All four agents should run concurrently—the differentiation between required and optional is in result processing, not in execution strategy."
     - content: "Wrap all four agents in `asyncio.gather` with `return_exceptions=False` and catch the outer exception if any agent fails."
       isCorrect: false
-      explanation: "Incorrect. `return_exceptions=False` (the default) causes `asyncio.gather` to raise on the first exception, canceling the other running tasks. This means a failure in the optional agent would cancel the three required agents—exactly the wrong behavior."
+      explanation: "Incorrect. `return_exceptions=False` (the default) propagates the first exception to the awaiter, but `asyncio.gather` does not cancel the other submitted awaitables; they continue running. This short-circuits result collection, so use `return_exceptions=True` to inspect each outcome and apply the required-versus-optional policy."
   - content: "Your team needs to build a multi-agent code review system that must maintain strict, auditable control flow—different agents trigger based on specific code change types (security-sensitive files, test coverage issues, style violations). Which orchestration framework best fits this requirement?"
     choices:
     - content: "AutoGen, because its conversation-based model allows agents to discuss and critique code collaboratively."
