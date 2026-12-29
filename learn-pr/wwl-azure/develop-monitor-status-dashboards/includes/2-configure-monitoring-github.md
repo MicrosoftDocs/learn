@@ -10,7 +10,7 @@ GitHub provides **comprehensive native monitoring** capabilities that enable tea
 - **Security posture:** Track dependency vulnerabilities, secret scanning alerts, and code scanning findings
 
 **Access and permissions:**
-By default, monitoring data and charts are available to anyone with repository access. Repository administrators can configure granular permissions to control who can view insights, create custom charts, and access detailed analytics.
+Access depends on the feature and its permissions. Project charts are available to people who can view the project; project administrators manage project access. Repository and Actions insights have their own access requirements.
 
 ## GitHub monitoring categories
 
@@ -43,7 +43,7 @@ GitHub's monitoring ecosystem spans **multiple integrated categories,** each pro
 - **Historical trend analysis:** Track progress over time with burndown, burnup, and velocity charts
 - **Custom analytics:** Create specialized visualizations for team-specific metrics and KPIs
 
-## GitHub insights for Projects
+## Insights for GitHub Projects
 
 **GitHub Projects Insights** provide powerful built-in analytics for tracking work items, visualizing progress, and understanding team velocity. These insights integrate seamlessly with issues, pull requests, and milestones, offering both real-time snapshots and historical trend analysis.
 
@@ -99,13 +99,13 @@ The built-in Status chart displays the current total number of items in your pro
 
 **Remaining work visualization:**
 
-- **Filter:** Status: "To Do" OR "In Progress"
+- **Filter:** `status:"To Do","In Progress"`
 - **Purpose:** Focus on incomplete work, hiding completed items from view
 - **Use case:** Daily standup dashboards showing only active and pending work
 
 **High-priority items:**
 
-- **Filter:** Label: "priority: high" OR "priority: critical"
+- **Filter:** `label:"priority: high","priority: critical"`
 - **Purpose:** Surface urgent work requiring immediate attention
 - **Use case:** Leadership dashboards highlighting critical path items
 
@@ -117,7 +117,7 @@ The built-in Status chart displays the current total number of items in your pro
 
 **Label and assignee combination:**
 
-- **Filter:** Label: "frontend" AND Assignee: @frontend-team
+- **Filter:** `label:frontend assignee:@username`
 - **Purpose:** Segment work by both category and responsibility
 - **Use case:** Team-specific dashboards for specialized work streams
 
@@ -150,29 +150,29 @@ The built-in Burnup chart visualizes progress over time by showing two key metri
 **Issue closure rate:**
 
 - **Purpose:** Track how quickly issues are being resolved over time
-- **Configuration:** X-axis: Time, Y-axis: Count of items, Filter: Type: "Issue" AND Status: "Closed"
+- **Configuration:** X-axis: Time, Y-axis: Count of items, Filter: `is:issue is:closed`
 - **Benefits:** Measure responsiveness to bugs and user feedback, identify backlog health
 - **Example insight:** "Issue closure rate decreased 40% after product launch, indicating support burden"
 
 **Pull request merge patterns:**
 
 - **Purpose:** Visualize pull request throughput and merge frequency
-- **Configuration:** X-axis: Time, Y-axis: Count of items, Filter: Type: "Pull Request" AND Status: "Merged"
+- **Configuration:** X-axis: Time, Y-axis: Count of items, Filter: `is:pr is:merged`
 - **Benefits:** Understand code review effectiveness, identify merge bottlenecks
 - **Example insight:** "PRs taking 2+ days to merge increased from 20% to 60% over last month"
 
 **Work-not-planned closure:**
 
 - **Purpose:** Track items closed without completion (duplicate, won't fix, out of scope)
-- **Configuration:** X-axis: Time, Y-axis: Count of items, Filter: Closed as: "Not planned"
+- **Configuration:** X-axis: Time, Y-axis: Count of items, Filter: `reason:"not planned"`
 - **Benefits:** Identify scope refinement patterns, measure requirements quality
 - **Example insight:** "30% of items closed as not planned, suggesting upfront planning needs improvement"
 
-**Multi-series comparison:**
+**Category comparison:**
 
-- **Purpose:** Compare multiple categories on the same timeline
-- **Configuration:** X-axis: Time, Y-axis: Count, Group by: Label or Status
-- **Benefits:** Understand category relationships, spot shifting priorities
+- **Purpose:** Compare trends for different categories
+- **Configuration:** Create historical charts with X-axis set to Time and apply a label or status filter to each chart
+- **Benefits:** Compare category trends and spot shifting priorities
 - **Example insight:** "Bug work increased 3x while feature work decreased, confirming quality focus shift"
 
 **Important limitations:**
@@ -183,53 +183,11 @@ Historical charts do **not track** items that have been:
 - **Archived:** Removed from active view but retained in project history
 - **Deleted:** Permanently removed from the project
 
-**Rationale:** These items represent abandoned or canceled work that shouldn't influence velocity calculations or historical trends.
-
-**Workaround:** If you need to track canceled work separately, use a custom status like "Canceled" or "Won't Do" before archiving, so the historical chart captures the closure event.
+Archiving or deleting an item removes it from Insights tracking, regardless of its status. If canceled work needs to remain in a chart, retain it in the project and use the appropriate close reason or a custom status.
 
 ## Plan availability and limits
 
-**GitHub Insights availability** varies by plan tier, with different capabilities and limits based on your subscription level:
-
-**Historical charts requirements:**
-
-- **GitHub Team:** Historical charts available for organization accounts
-- **GitHub Enterprise Cloud:** Historical charts available for organization and enterprise accounts
-- **GitHub Free and Pro:** Historical charts NOT available for private projects
-- **Public projects:** Historical charts available to all users regardless of plan
-
-**Chart creation limits:**
-
-**Unlimited charts:**
-
-- **Private projects with GitHub Team or Enterprise Cloud** (organizations)
-- **Private projects with GitHub Pro** (individual users)
-- **All public projects** (any plan tier)
-
-**Limited charts:**
-
-- **Private projects with GitHub Free:** Maximum of 2 charts per project
-- **Recommendation:** Use the two slots for your most critical metrics (e.g., Status overview + Burnup)
-
-**Plan selection guidance:**
-
-**Choose GitHub Free if:**
-
-- You're working on public open-source projects (unlimited charts)
-- You need basic monitoring for small private projects (2 charts sufficient)
-- Budget constraints require free tier
-
-**Upgrade to GitHub Pro/Team if:**
-
-- You need historical trend analysis for private projects
-- You want more than 2 custom charts per private project
-- You need advanced collaboration features beyond monitoring
-
-**Choose GitHub Enterprise Cloud if:**
-
-- You need enterprise-scale monitoring across multiple organizations
-- You require advanced security, compliance, and audit logging
-- You need centralized billing and policy management
+GitHub Projects Insights provides both current and historical charts on all plans for public and private projects. When choosing a plan, consider your organization's broader collaboration, security, and administration requirements rather than assuming historical charts require a paid plan.
 
 ## Creating custom charts
 
@@ -335,9 +293,9 @@ Select **Configure** to modify the chart properties:
 - **Purpose:** Create historical chart showing data evolution over time
 - **Result:** Enables trend analysis, velocity tracking, and pattern identification
 - **Requirement:** Must use Time for historical charts
-- **Best combined with:** Status or Label grouping (to show trends by category)
+- **Filtering:** Use filters to focus a historical chart on a category
 
-**Group by options (optional secondary dimension):**
+**Group by options (optional secondary dimension for current charts):**
 
 **None:**
 
@@ -414,8 +372,8 @@ Above the chart configuration, you can enter **filter expressions** to scope the
 
 **Multiple conditions (OR logic):**
 
-- `status:"To Do" OR status:"In Progress"` - All incomplete work
-- `label:"bug" OR label:"security"` - All bugs and security issues
+- `status:"To Do","In Progress"` - Items in either status
+- `label:bug,security` - Items with either label
 
 **Exclusion (NOT logic):**
 
@@ -424,8 +382,10 @@ Above the chart configuration, you can enter **filter expressions** to scope the
 
 **Date-based filtering:**
 
-- `updated:>2024-01-01` - Items updated after January 1, 2024
-- `created:<2024-06-30` - Items created before June 30, 2024
+- `updated:@today` - Items updated today
+- `target-date:>=2024-06-01` - Items whose custom date field is on or after June 1, 2024
+
+The second example requires a project date field named `target-date`. Commas combine values of the same field; logical OR across different fields isn't supported.
 
 **Step 6: Save and share**
 
@@ -462,7 +422,7 @@ Above the chart configuration, you can enter **filter expressions** to scope the
 
 - Periodically assess which charts are actually used for decision-making
 - Archive or delete charts that no longer provide value
-- Free up chart slots (for GitHub Free users) by removing unused visualizations
+- Remove unused visualizations to keep insights focused
 
 ## GitHub Actions monitoring
 
@@ -488,9 +448,11 @@ Beyond project insights, **GitHub Actions** provides built-in monitoring for CI/
 **Accessing Actions analytics:**
 
 1. Navigate to your repository on **GitHub.com**
-2. Select the **Actions** tab
-3. Choose a specific workflow to view its runs
-4. Select **Insights** (if available for your plan) for detailed analytics
+2. Select the repository's **Insights** tab
+3. Select **Actions Usage Metrics** or **Actions Performance Metrics**
+4. Choose a period and the metrics to inspect
+
+You can also select the **Actions** tab to inspect individual workflow runs and jobs.
 
 **Actions monitoring use cases:**
 

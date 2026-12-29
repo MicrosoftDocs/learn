@@ -418,8 +418,7 @@ Azure Pipelines includes **native analytics and reporting** that automatically c
 **Limitations:**
 
 - **Fixed reports:** Cannot create custom visualizations or metrics
-- **Retention:** Limited historical data retention (typically 90 days)
-- **Single project:** Reports scoped to individual project, not organization-wide
+- **History and scope:** Available history and scope depend on the report. For example, the pool consumption report shows up to 30 days at either project or organization scope.
 
 ### Application Insights integration
 
@@ -527,10 +526,10 @@ stages:
 **Limitations:**
 
 - **Application-focused:** Primarily monitors deployed applications, not pipeline infrastructure itself
-- **Setup required:** Requires Application Insights instrumentation in applications
+- **Setup required:** Applications need telemetry collection; supported environments can use autoinstrumentation without code changes
 - **Cost:** Application Insights data ingestion has costs (though often negligible)
 
-### Azure DevOps Service Hooks
+### Azure DevOps service hooks
 
 **Overview:**
 Service Hooks enable **event-driven integration** between Azure DevOps and external services, triggering notifications or actions in response to pipeline events.
@@ -658,10 +657,10 @@ Enterprise organizations often have existing monitoring ecosystems. Third-party 
 
 **Disadvantages:**
 
-- **Additional cost:** Third-party tools require licenses beyond Azure costs
+- **Potential additional cost:** Licensing and other charges depend on the third-party tool
 - **Integration overhead:** Setup and maintenance of integrations
 - **Data egress:** Potential Azure data egress costs if large volumes exported
-- **Complexity:** More moving parts increases troubleshooting surface
+- **Complexity:** More moving parts increase the troubleshooting surface
 
 **Selection criteria:**
 

@@ -23,9 +23,9 @@ Don't optimize blindly—measure current state, identify bottlenecks, implement 
 
 **Reduce agent minutes:**
 
-- **Self-hosted agents:** For high-volume pipelines, self-hosted agents are cheaper than Microsoft-hosted
+- **Self-hosted agents:** Compare parallel-job licensing, infrastructure, and maintenance costs with Microsoft-hosted capacity for your workload
 - **Right-size agents:** Match agent specs to workload—don't overpay for unused capacity
-- **Scheduled builds:** Run non-urgent builds during off-peak hours with cheaper agents
+- **Scheduled builds:** Schedule non-urgent work to smooth demand when appropriate
 
 **Eliminate waste:**
 

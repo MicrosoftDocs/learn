@@ -46,9 +46,9 @@
 - **Example:** Document access patterns, change management activities, security control effectiveness
 - **Benefits:** Audit-ready documentation, automated compliance evidence collection
 
-:::image type="content" source="../media/workbooks-0b9dbd99.png" alt-text="Screenshot of Azure Monitor Workbooks interface showing interactive parameters, visualizations including charts and grids, and markdown text combining to create a comprehensive analytical document with dynamic filtering capabilities.":::
+:::image type="content" source="../media/workbooks-0b9dbd99.png" alt-text="Screenshot of an Azure Monitor workbook that combines interactive parameters, charts, grids, and markdown text with dynamic filtering.":::
 
-## Key advantages of Azure Monitor Workbooks
+## Key advantages of Azure Monitor workbooks
 
 Azure Monitor Workbooks provide **sophisticated analytical capabilities** that complement Azure Dashboards with deeper interactivity and richer reporting:
 
@@ -146,7 +146,7 @@ Workbooks excel at **parameters** that enable users to filter, customize, and ex
 ### Document-like narrative flow
 
 **Storytelling with data:**
-Workbooks follow a **vertical document structure** with sequential steps, enabling narrative storytelling that guides users through analysis.
+Traditional workbook views use sequential steps for narrative analysis. The [workbook dashboard preview](/azure/azure-monitor/visualize/workbooks-dashboard-preview) also provides a layout with movable, resizable items.
 
 **Content structure:**
 
@@ -197,32 +197,22 @@ Workbooks follow a **vertical document structure** with sequential steps, enabli
 - **Comparative analysis (queries):** Performance across regions, versions, or customer segments
 - **Optimization recommendations (markdown):** Specific actions to improve performance
 
-### Personal and shared workbooks
+### Saving and sharing workbooks
 
-**Visibility models:**
+**Saved workbooks:**
 
-**Personal workbooks:**
-
-- **Scope:** Private to creating user
-- **Storage:** User's Azure Monitor workspace
-- **Use case:** Individual analysis, experimentation, draft versions before sharing
-- **Advantage:** No permissions or resource group setup required
-
-**Shared workbooks:**
-
-- **Scope:** Published to Azure subscription/resource group, accessible to authorized users
-- **Storage:** Azure resource (can appear in Azure portal resource lists)
-- **Use case:** Team troubleshooting guides, standardized reporting, organizational dashboards
-- **RBAC:** Role-based access control determines who can view, edit, or delete
+- **Storage:** Workbooks are shared Azure resources saved in a subscription and resource group.
+- **Permissions:** Saving requires write access to the parent resource group. Readers also need access to referenced resources.
+- **Local autosaves:** Unsaved changes can be stored in browser local storage; these autosaves aren't Azure resources and aren't shared.
 
 **Workbook lifecycle:**
 
 **Development workflow:**
 
-1. **Create personal workbook:** Start with personal copy for experimentation
+1. **Create a workbook:** Start from a blank workbook or a template
 2. **Build content:** Add queries, parameters, visualizations, markdown
 3. **Test interactivity:** Validate parameters, selections, drill-down behavior
-4. **Share with team:** Publish to shared workbook in appropriate resource group
+4. **Save and share:** Save to an appropriate resource group and provide access to the workbook and its data sources
 5. **Gather feedback:** Team reviews and suggests improvements
 6. **Iterate:** Make updates (shared workbooks support versioning)
 7. **Establish as standard:** Document when/how to use workbook, link from dashboards or runbooks
@@ -286,7 +276,7 @@ Azure Monitor Workbooks provide an **intuitive, low-code authoring environment**
 **Advanced authoring (optional):**
 
 - **JSON editing:** Switch to JSON view for advanced customization
-- **Custom visualizations:** Integrate custom HTML/JavaScript for specialized needs
+- **Visualizations:** Configure supported charts, grids, text, and other visualizations
 - **API integration:** Call external APIs for data enrichment
 - **Advanced KQL:** Leverage full KQL power for complex analytics
 
@@ -332,7 +322,7 @@ Azure Monitor Workbooks benefit from a **rich ecosystem** of pre-built templates
 3. **Configure parameters:** Provide required inputs (subscriptions, resources, etc.)
 4. **View results:** Template populates with your data
 5. **Customize (optional):** Edit template to add organization-specific content
-6. **Save:** Save as personal or shared workbook for future use
+6. **Save:** Save the workbook to an appropriate resource group for future use
 
 **Template customization:**
 
@@ -353,22 +343,22 @@ Azure Monitor Workbooks benefit from a **rich ecosystem** of pre-built templates
 
 While Workbooks offer powerful analytical capabilities, recognizing their **limitations** helps you choose the appropriate tool for each monitoring scenario:
 
-### No automatic refresh
+### Auto-refresh considerations
 
-**Manual refresh requirement:**
+**Refresh behavior:**
 
-- **Behavior:** Workbooks do **not automatically refresh** data like Azure Dashboards
-- **User action required:** Users must manually refresh by clicking the **Refresh button** or re-opening the workbook
-- **Impact:** Not suitable for real-time monitoring or continuously displayed operational views
-- **Rationale:** Workbooks are designed for analytical sessions (investigation, reporting) rather than continuous monitoring
+- **Behavior:** Users can configure auto-refresh while viewing a workbook in read mode
+- **User action required:** Auto-refresh is off when a workbook opens and must be configured again; the setting isn't saved with the workbook
+- **Edit mode:** Auto-refresh doesn't run while the workbook is in edit mode
+- **Impact:** Choose an appropriate refresh interval and consider whether a dashboard better suits a continuously displayed operational view
 
 **When this matters:**
 
 **Real-time monitoring scenarios:**
 
 - **Use case:** NOC wall displays, always-on system health monitors
-- **Impact:** High—stale data defeats purpose of real-time monitoring
-- **Recommendation:** Use Azure Dashboards instead
+- **Impact:** Stale data can undermine operational monitoring
+- **Recommendation:** Consider Azure Dashboards for continuously displayed operational views, or configure and monitor workbook auto-refresh in read mode
 
 **Interactive investigation:**
 
@@ -382,7 +372,12 @@ While Workbooks offer powerful analytical capabilities, recognizing their **limi
 - **Impact:** Low—report represents specific point in time
 - **Recommendation:** Workbooks work well (refresh before saving/sharing)
 
-**Workarounds:**
+**Refresh options:**
+
+**Auto-refresh in read mode:**
+
+- **Approach:** Select **Auto refresh** and choose an interval while viewing the workbook
+- **Limitation:** Configure the interval again each time you open the workbook
 
 **Manual refresh during active use:**
 
@@ -390,34 +385,27 @@ While Workbooks offer powerful analytical capabilities, recognizing their **limi
 - **Best practice:** Refresh after each significant finding or when data seems outdated
 - **Keyboard shortcut:** May be available depending on browser
 
-**Scheduled report generation:**
-
-- **Approach:** Use Azure Logic Apps or Azure Functions to open workbook URL at scheduled intervals
-- **Save output:** Capture workbook state as PDF or image for distribution
-- **Distribution:** Email results to stakeholders
-
 **Combine with dashboards:**
 
 - **Dashboard:** Real-time monitoring and alerting
 - **Workbook:** Deep investigation when dashboard indicates issues
 - **Workflow:** Dashboard provides continuous monitoring → alerts on anomaly → user opens workbook for detailed analysis
 
-### No dense layout (not a "single pane of glass")
+### Layout considerations
 
-**Vertical document format:**
+**Traditional and dashboard layouts:**
 
-- **Design:** Workbooks use **vertical, scrollable** document structure
-- **Contrast:** Dashboards use **grid-based** layouts with all tiles visible simultaneously
-- **Impact:** Cannot see all metrics at once—must scroll through workbook
-- **Purpose:** Optimized for narrative flow and detailed analysis, not at-a-glance monitoring
+- **Traditional view:** Sequential steps support narrative analysis and can require scrolling.
+- **Dashboard preview:** Dashboard-style workbooks support movable, resizable items, with some functionality still in preview.
+- **Choice:** Select the layout based on the analysis and monitoring experience you need.
 
 **When this matters:**
 
 **At-a-glance monitoring:**
 
 - **Use case:** Operator needs to see all critical systems simultaneously
-- **Impact:** High—scrolling defeats purpose of quick status check
-- **Recommendation:** Use Azure Dashboards for operational monitoring
+- **Impact:** A long, sequential workbook can make quick status checks harder.
+- **Recommendation:** Consider Azure Dashboards or the workbook dashboard preview for an at-a-glance view.
 
 **Executive dashboards:**
 
@@ -442,7 +430,7 @@ While Workbooks offer powerful analytical capabilities, recognizing their **limi
 
 **Disadvantages:**
 
-- **No holistic view:** Cannot see all metrics simultaneously
+- **Screen space:** Long reports might not show every metric simultaneously
 - **Scrolling required:** May need to scroll extensively in long workbooks
 - **Comparison difficulty:** Harder to visually compare metrics displayed in different sections
 - **Context switching:** Scrolling between sections creates cognitive load
@@ -473,7 +461,7 @@ While Workbooks offer powerful analytical capabilities, recognizing their **limi
 - **Detailed sections below:** Deep dive details in subsequent sections
 - **Benefit:** Provides both at-a-glance and detailed views in same workbook
 
-## When to use Azure Monitor Workbooks
+## When to use Azure Monitor workbooks
 
 **Ideal scenarios:**
 
@@ -512,14 +500,14 @@ While Workbooks offer powerful analytical capabilities, recognizing their **limi
 **Continuous monitoring:**
 
 - **Need:** Always-on display of system health for rapid issue detection
-- **Why dashboards:** Automatic refresh, dense grid layout, full-screen mode
-- **Workbook limitation:** Manual refresh required
+- **Why dashboards:** Grid layout and full-screen mode can suit an operational display
+- **Workbook consideration:** Auto-refresh must be enabled again when the workbook is opened and only runs in read mode; the dashboard-style layout is in preview
 
 **At-a-glance status:**
 
 - **Need:** See all critical metrics simultaneously without scrolling
 - **Why dashboards:** Holistic view with all tiles visible
-- **Workbook limitation:** Vertical scroll format
+- **Workbook consideration:** Traditional sequential layouts can require scrolling; the dashboard layout is in preview.
 
 **Multiple simultaneous consumers:**
 

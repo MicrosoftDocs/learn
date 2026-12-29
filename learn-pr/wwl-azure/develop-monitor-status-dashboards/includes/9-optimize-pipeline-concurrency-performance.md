@@ -9,7 +9,7 @@ Concurrency optimization enables pipelines to execute multiple jobs simultaneous
 
 **Cost considerations:**
 
-- **Agent licensing:** Parallel jobs require additional parallel job licenses
+- **Parallel job capacity:** Azure DevOps Services includes free allocations; additional capacity may require paid parallel jobs
 - **Infrastructure costs:** More concurrent agents = higher compute costs
 - **Diminishing returns:** 2× agents doesn't always = 2× speed
 
@@ -40,15 +40,15 @@ Concurrency optimization enables pipelines to execute multiple jobs simultaneous
 **Scenario 1: Build without parallelism**
 
 - **Duration:** 30 minutes serial execution
-- **Cost:** 1 agent × 30 minutes = 30 agent-minutes
+- **Usage:** 1 agent × 30 minutes = 30 agent-minutes
 - **Feedback time:** 30 minutes
 
 **Scenario 2: Build with 3 parallel jobs**
 
 - **Duration:** 10 minutes (jobs run simultaneously)
-- **Cost:** 3 agents × 10 minutes = 30 agent-minutes
+- **Usage:** 3 agents × 10 minutes = 30 agent-minutes
 - **Feedback time:** 10 minutes
-- **Value:** 3× faster feedback, same cost
+- **Value:** 3× faster feedback with the same agent-minutes; actual cost depends on the hosting and parallel-job capacity model
 
 **Finding the balance:**
 
@@ -100,7 +100,7 @@ jobs:
 **Microsoft-hosted agents:**
 
 - **Standard:** 2 vCPU, 7 GB RAM—sufficient for most workloads
-- **Cost:** Pay per minute of usage
+- **Cost:** Azure DevOps Services charges for additional parallel-job capacity; applicable free-tier usage limits and infrastructure costs depend on the hosting model
 - **Pros:** Zero maintenance, automatic scaling
 - **Cons:** Limited customization, potential queue times
 
@@ -141,20 +141,20 @@ jobs:
 **Queue time:**
 
 - **Definition:** Time jobs wait for available agent
-- **Target:** < 1 minute for interactive builds
-- **Action if high:** Add more agents or parallel job licenses
+- **Target:** Set a goal based on team needs and observed workload
+- **Action if high:** Check agent availability and parallel-job capacity before adding either
 
 **Agent utilization:**
 
 - **Definition:** Percentage of time agents are busy vs. idle
-- **Target:** 60-80% utilization (allows burst capacity)
+- **Target:** Set a workload-specific target that leaves enough capacity for bursts
 - **Action if low:** Reduce agent pool size or consolidate pools
-- **Action if high:** Add more agents
+- **Action if high:** Check whether more agents or parallel-job capacity is needed
 
 **Concurrency efficiency:**
 
 - **Metric:** Total agent-minutes / (wall clock time × agent count)
-- **Target:** > 80% (indicates effective parallelization)
+- **Target:** Compare efficiency against your baseline and workload needs
 - **Low efficiency:** Jobs waiting on dependencies, poor parallelization
 
 **Dashboard metrics:**
@@ -173,8 +173,8 @@ jobs:
 
 **Step 2: Identify bottlenecks**
 
-- **Long queue times:** Need more agents
-- **Low utilization:** Too many agents
+- **Long queue times:** Check agent availability, demands, and parallel-job limits
+- **Low utilization:** Consider whether the pool is oversized for its workload
 - **Long durations:** Need parallelization or faster agents
 
 **Step 3: Implement changes**
@@ -203,5 +203,7 @@ jobs:
 
 **Parallel job licenses:**
 
-- **Microsoft-hosted:** Buy just enough for peak concurrent demand
-- **Self-hosted:** Unlimited parallelism included—no incremental cost
+- **Microsoft-hosted:** Check the available free allocation and purchase capacity when needed
+- **Self-hosted:** Check the free allocation for your organization and purchase additional capacity when needed; agent infrastructure also has costs
+
+These Azure DevOps Services allocations differ from Azure DevOps Server, where self-hosted concurrent jobs aren't charged separately and the number of agents limits concurrency. See [parallel job licensing](/azure/devops/pipelines/licensing/concurrent-jobs).
