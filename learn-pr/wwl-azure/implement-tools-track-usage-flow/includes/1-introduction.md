@@ -40,7 +40,7 @@ This module covers the complete **monitoring and observability** stack in Azure:
 ### Inner loop and outer loop
 
 - **Inner loop:** Fast feedback during local development
-- **Outer loop:** Comprehensive monitoring in production environments
+- **Outer loop:** Team integration, CI/CD validation, and deployment feedback, including production monitoring
 - **Feedback integration:** Route insights back to development teams
 
 By implementing **Application Insights** and **Azure Monitor**, you can:

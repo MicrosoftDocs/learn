@@ -11,7 +11,7 @@
 
 Microsoft Foundry provides multiple Azure OpenAI Service deployment tiers, from lightweight models for simple lookups to high-capability models for complex reasoning tasks. You can route requests to different tiers based on task complexity, matching cost to capability across your agent ecosystem.
 
-Organizations deploying multi-agent systems quickly discover that using the same model for every agent is the fastest path to cost overruns. Adventure Works' shipping status agent doesn't need GPT-4o to parse a tracking number and look up delivery information—but the return policy interpreter absolutely needs advanced reasoning to handle ambiguous edge cases. The difference in per-request cost between these models can be 10x, and at millions of daily requests, choosing the right model for each task determines whether the system is financially sustainable.
+Organizations deploying multi-agent systems quickly discover that using the same model for every agent is the fastest path to cost overruns. Adventure Works' shipping status agent doesn't need GPT-4o to parse a tracking number and look up delivery information—but the return policy interpreter absolutely needs advanced reasoning to handle ambiguous edge cases. The cost difference depends on the selected model versions, deployment type, region, and input/output token mix. At high request volumes, compare current rates for the actual workload before choosing a route.
 
 ## The multi-agent model routing problem
 
@@ -21,9 +21,9 @@ The shipping status lookup agent receives two types of requests: simple tracking
 
 | Request characteristic | Model tier needed | Cost implication |
 |------------------------|-------------------|------------------|
-| Structured data extraction | GPT-4o-mini | 5-10x cheaper |
-| Multi-step reasoning with ambiguity | GPT-4o | Baseline cost |
-| Complex policy interpretation | GPT-4o or o-series | 2-5x more expensive |
+| Structured data extraction | GPT-4o-mini | Compare current rates; savings depend on usage |
+| Multi-step reasoning with ambiguity | GPT-4o | Compare current rates |
+| Complex policy interpretation | GPT-4o or o-series | Compare current rates; higher capability can cost more |
 
 Effective routing requires classifying each request's complexity before invoking the model, then selecting the deployment that matches the requirement. The classification itself must be cheaper than the savings it produces—using GPT-4o to decide whether to use GPT-4o-mini defeats the purpose.
 
@@ -31,7 +31,7 @@ Effective routing requires classifying each request's complexity before invoking
 
 Adventure Works' platform engineering team defines three complexity tiers based on the cognitive demands of each request type. This classification drives routing decisions across all 14 agents.
 
-**Tier 1 (simple requests)** includes structured data lookups, status retrievals, factual single-turn questions, and catalog searches. These requests have deterministic answers that don't require reasoning or interpretation. The input-output mapping is essentially a lookup or simple transformation. Examples: "What's my order status for order #12345?" or "What are your store hours?" Route tier 1 requests to GPT-4o-mini or equivalent small models, achieving 5-10x cost reduction with no quality degradation.
+**Tier 1 (simple requests)** includes structured data lookups, status retrievals, factual single-turn questions, and catalog searches. These requests have deterministic answers that don't require reasoning or interpretation. The input-output mapping is essentially a lookup or simple transformation. Examples: "What's my order status for order #12345?" or "What are your store hours?" Route tier 1 requests to GPT-4o-mini or equivalent small models when they meet the quality target; measure quality on representative data and compare current prices before estimating savings.
 
 **Tier 2 (moderate complexity)** covers multi-step reasoning, intent classification with multiple overlapping categories, short-form generation that requires tone adaptation, and comparison tasks. These requests need some reasoning but not deep policy interpretation. Examples: "I need to return this product but I lost the receipt—what are my options?" or "Which of these three products best fits my needs?" Route tier 2 requests to GPT-4o, balancing quality and cost at the platform baseline.
 
@@ -43,25 +43,39 @@ The classification logic uses lightweight heuristics rather than model inference
 
 Once the system classifies request complexity, it selects the appropriate Microsoft Foundry deployment and invokes the routed model. But complexity classification isn't perfect—occasionally a request classified as tier 1 actually requires tier 2 reasoning, and the initial model fails to produce a quality response. Quality floor protection prevents these misclassifications from degrading customer experience.
 
-After each routed model invocation, a quality validator scores the response on a 0-100 scale using a lightweight evaluation model. The score checks for: response completeness (did the model answer the question?), factual consistency (does the response align with retrieved context?), and confidence indicators (did the model express uncertainty or provide hedged responses?). If the quality score falls below the tier's minimum threshold, the system automatically retries with the next tier up.
+After each routed model invocation, the sample applies an illustrative 0-100 heuristic score. It deducts points for uncertainty phrases, very short answers, and unusually long tier 1 responses; it does not verify factual consistency against retrieved context. For production, choose evaluation criteria and thresholds for the workload and validate them before using scores to gate retries. If the score falls below the tier's configured floor, this example retries with the next tier up.
 
-Tier 1 has a quality floor of 75—if a tier 1 response scores below 75, retry with tier 2. Tier 2 has a quality floor of 85—fall below 85 and escalate to tier 3. Tier 3 has no automatic escalation; failures at tier 3 trigger human review. This retry mechanism ensures that cost optimization never compromises customer experience at the expense of a few extra model calls.
+Tier 1 has a quality floor of 75—if a tier 1 response scores below 75, retry with tier 2. Tier 2 has a quality floor of 85—fall below 85 and escalate to tier 3. Tier 3 has no automatic escalation; failures at tier 3 trigger human review. This retry pattern can help respond to low heuristic scores, but it does not guarantee customer experience; validate the classifier, score, and thresholds with representative workloads.
+
+Configure each base URL in the following example as `https://<resource>.openai.azure.com/openai/v1/` and each deployment value as its exact Azure OpenAI deployment name. The OpenAI v1 endpoint does not require an `api-version` parameter.
 
 ```python
-from azure.ai.inference import ChatCompletionsClient
-from azure.identity import DefaultAzureCredential
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+from openai import OpenAI
 
 class ModelRouter:
     def __init__(self, config):
         self.tier_deployments = {
-            1: config["gpt_4o_mini_endpoint"],
-            2: config["gpt_4o_endpoint"],
-            3: config["gpt_4o_reasoning_endpoint"]
+            1: {
+                "base_url": config["gpt_4o_mini_base_url"],
+                "model": config["gpt_4o_mini_deployment"]
+            },
+            2: {
+                "base_url": config["gpt_4o_base_url"],
+                "model": config["gpt_4o_deployment"]
+            },
+            3: {
+                "base_url": config["gpt_4o_reasoning_base_url"],
+                "model": config["gpt_4o_reasoning_deployment"]
+            }
         }
         self.quality_floors = {1: 75, 2: 85, 3: 60}
+        token_provider = get_bearer_token_provider(
+            DefaultAzureCredential(), "https://ai.azure.com/.default"
+        )
         self.clients = {
-            tier: ChatCompletionsClient(endpoint, DefaultAzureCredential())
-            for tier, endpoint in self.tier_deployments.items()
+            tier: OpenAI(base_url=deployment["base_url"], api_key=token_provider)
+            for tier, deployment in self.tier_deployments.items()
         }
     
     def classify_complexity(self, request_text, context):
@@ -103,8 +117,11 @@ class ModelRouter:
         
         while tier <= max_tier:
             client = self.clients[tier]
-            response = client.complete(messages=[{"role": "user", "content": request_text}])
-            response_text = response.choices[0].message.content
+            response = client.chat.completions.create(
+                model=self.tier_deployments[tier]["model"],
+                messages=[{"role": "user", "content": request_text}]
+            )
+            response_text = response.choices[0].message.content or ""
             
             quality_score = self.evaluate_quality(response_text, tier)
             

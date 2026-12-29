@@ -34,7 +34,7 @@ After installing Application Insights in your app, set up [availability web test
 - Track performance regression across deployments
 - Prioritize optimization based on user impact
 
-### Validate deployments with Live Stream
+### Validate deployments with live stream
 
 **Watch [Live Stream](/azure/application-insights/app-insights-live-stream) when you deploy a new release:**
 
@@ -44,7 +44,7 @@ After installing Application Insights in your app, set up [availability web test
 - Track dependency failures
 - Validate performance before completing rollout
 
-## Detect, Diagnose: Rapid issue resolution
+## Detect, diagnose: Rapid issue resolution
 
 When you receive an alert or discover a problem, Application Insights provides comprehensive diagnostic capabilities:
 
@@ -113,7 +113,7 @@ requests
 - Search logs across distributed services
 - Filter by severity, time range, custom properties
 
-## Build, Measure, Learn: Data-driven development
+## Build, measure, learn: Data-driven development
 
 [Measure the effectiveness](/azure/application-insights/app-insights-usage-overview) of each new feature you deploy using a structured, data-driven approach:
 
@@ -247,24 +247,20 @@ There are **several ways to get started**. Begin with whichever works best for y
 
 **Requirements:**
 
-- **Admin access to your server:** Needed to install monitoring agent
-- **Supported platforms only:** Not all platforms support runtime instrumentation
+- **Permissions:** Depend on the hosting environment; self-managed servers might require administrator access
+- **Supported platforms only:** Check the [autoinstrumentation support matrix](/azure/azure-monitor/app/codeless-overview) for the language and environment
 
-**Supported platforms:**
+**Examples by environment:**
 
-**[IIS on-premises or on a VM](/azure/application-insights/app-insights-monitor-performance-live-website-now):**
+**Applications on IIS or VMs:**
 
-- Windows Server with IIS 7.5 or later
-- ASP.NET applications (Framework or Core)
-- Installs Status Monitor or Application Insights Agent
-- Automatically instruments without code changes
+- Check the current instrumentation guidance and prerequisites for the application runtime and hosting environment.
+- For applications on VMs, consider the documented [OpenTelemetry instrumentation](/azure/azure-monitor/app/opentelemetry-enable) appropriate to the language.
 
-**[Azure web app or VM](/azure/azure-monitor/app/azure-vm-vmss-apps):**
+**[Azure App Service](/azure/azure-monitor/app/codeless-overview):**
 
-- Enable Application Insights through Azure portal
-- One-click integration for Azure App Service
-- VM extension for Azure Virtual Machines
-- Automatic instrumentation with zero code changes
+- Enable autoinstrumentation for supported languages and hosting configurations.
+- Configure access and monitoring settings in the Azure portal.
 
 **[J2EE](/azure/application-insights/app-insights-java-live):**
 
@@ -294,7 +290,6 @@ There are **several ways to get started**. Begin with whichever works best for y
 
 **[Visual Studio (ASP.NET)](/azure/azure-monitor/app/asp-net):**
 
-- Visual Studio 2013 update 2 or later
 - NuGet package installation
 - Automatic instrumentation + custom telemetry
 - IntelliSense for telemetry APIs
@@ -313,12 +308,9 @@ There are **several ways to get started**. Begin with whichever works best for y
 - Automatic dependency tracking
 - Custom event and metric tracking
 
-**[Other platforms](/azure/application-insights/app-insights-platforms):**
+**Python:**
 
-- Python (Flask, Django)
-- Ruby (Rails, Sinatra)
-- PHP (Laravel, Symfony)
-- Go, Rust, and more community SDKs
+- Use the documented [OpenTelemetry instrumentation](/azure/azure-monitor/app/opentelemetry-enable) for Python applications.
 
 ### Client-side instrumentation
 
@@ -338,24 +330,6 @@ There are **several ways to get started**. Begin with whichever works best for y
 - Automatic page view tracking
 - Correlate client and server telemetry
 - Works with React, Angular, Vue frameworks
-
-### Mobile application monitoring
-
-**[Analyze mobile app usage](/azure/application-insights/app-insights-mobile-center-quickstart)** by integrating with Visual Studio App Center:
-
-**Mobile platform support:**
-
-- iOS (Swift, Objective-C)
-- Android (Java, Kotlin)
-- React Native
-- Xamarin, Flutter
-
-**Mobile-specific features:**
-
-- Crash reporting
-- Analytics (sessions, events, user properties)
-- Push notification tracking
-- Distribution and testing integration
 
 ### Synthetic monitoring
 
@@ -382,6 +356,5 @@ There are **several ways to get started**. Begin with whichever works best for y
 | New application development                | SDK integration at development time     |
 | Need custom business events                | SDK integration (required)              |
 | Web application only                       | Runtime instrumentation (easier)        |
-| Mobile application                         | Visual Studio App Center + App Insights |
 | Complete monitoring (server + client)      | SDK integration + JavaScript snippet    |
 | External availability only                 | Availability tests                      |

@@ -172,7 +172,7 @@ Teams can employ several strategies to optimize the inner loop for larger codeba
 
 **Cache build artifacts to speed up complete builds:**
 
-- **Local caching:** Store compiled objects and test results locally
+- **Local caching:** Store compiled build objects locally
 - **Distributed caching:** Share build artifacts across team members
 - **Remote execution:** Offload compilation to cloud build farms
 - **Tools:** Implement caching with systems like ccache, sccache, or cloud-based solutions
@@ -192,7 +192,8 @@ Teams can employ several strategies to optimize the inner loop for larger codeba
 - **Version packages:** Publish stable versions of internal libraries
 - **Manage dependencies:** Use package managers to consume stable versions
 
-**Caution:** This strategy can be a **double-edged sword** if done incorrectly (see Tangled Loops section below).
+> [!CAUTION]
+> This strategy can be a **double-edged sword** if done incorrectly (see Tangled Loops section below).
 
 **Benefits when done right:**
 
@@ -248,15 +249,15 @@ Consider this common scenario:
 
 **The pain point:** You must now **co-evolve code** in two separate repositories with a binary dependency between them.
 
-**What happens:**
+**What can happen when the application must consume a published package:**
 
 1. **Add method to framework:** Create new capability in framework repo
 2. **Go through outer loop:** Code review, tests, security scans, approval
 3. **Wait for package publish:** Framework package must be built and published
 4. **Update application:** Modify application to use new framework method
-5. **Repeat:** Every iteration requires full outer loop cycle
+5. **Repeat:** An iteration that depends on a new published package might wait for the configured checks and publication
 
-**The problem:** The original codebase's **inner loop** now **includes the outer loop** of the framework code.
+**The problem:** The application's **inner loop** can become dependent on the framework's outer loop when each change requires a published package.
 
 :::image type="content" source="../media/tangled-loops-02684f79.png" alt-text="Diagram showing code, build, test, commit and app loops to reference Tangled Loops.":::
 
@@ -272,18 +273,9 @@ The **outer loop includes significant tax**:
 
 **Impact:** You **don't want to pay this tax** every time you add a method to a class and want to use it immediately.
 
-### Developer workarounds
+### Local package testing
 
-What typically happens:
-
-**Local hacks:** Developers create workarounds to stitch inner loops together:
-
-- **Local package references:** Point to local filesystem instead of published package
-- **Git submodules:** Include framework source directly in application
-- **Sym links:** Create links between repositories
-- **Pre-release packages:** Publish to test feeds
-
-**Consequence:** These workarounds get **messy quickly** and still require paying outer loop tax eventually.
+A [local NuGet feed](/nuget/hosting-packages/local-feeds) is one option for testing a package from a local folder before publishing it to a shared feed. The team still needs to follow its normal review and release process when publishing the final package.
 
 ### The right way to modularize
 
@@ -373,12 +365,12 @@ What typically happens:
 
 **Remember these principles:**
 
-1. **No silver bullet:** There's no universal solution for inner loop optimization
-2. **Understand the problem:** Identify when slowdowns occur and their root causes
-3. **Measure everything:** Track metrics to understand impact of changes
-4. **Act proactively:** Address issues before they severely impact productivity
-5. **Balance trade-offs:** Every optimization has costs; choose wisely
-6. **Modularize carefully:** Split codebases based on technical boundaries, not convenience
-7. **Continuous improvement:** Inner loop optimization is ongoing work
+- **No silver bullet:** There's no universal solution for inner loop optimization
+- **Understand the problem:** Identify when slowdowns occur and their root causes
+- **Measure everything:** Track metrics to understand impact of changes
+- **Act proactively:** Address issues before they severely impact productivity
+- **Balance trade-offs:** Every optimization has costs; choose wisely
+- **Modularize carefully:** Split codebases based on technical boundaries, not convenience
+- **Continuous improvement:** Inner loop optimization is ongoing work
 
 **Architecture matters:** Decisions about how you **build**, **test**, and **debug** your applications will significantly impact developer productivity and happiness. Invest time in getting these fundamentals right.

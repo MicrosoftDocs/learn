@@ -123,42 +123,60 @@ Not every past conversation turn deserves retention. The `filter_important_turns
 
 ```python
     def assemble_context(self, conversation_history, digest, system_prompt, tool_results, token_budget):
-        """Assemble agent context within token budget using compression strategies."""
-        # Start with system prompt (always included, uses prompt caching)
+        """Assemble context within an estimated message-content token budget."""
+        # A stable system prefix can qualify for prompt caching when requirements are met.
         context_parts = [{"role": "system", "content": system_prompt}]
         tokens_used = self.count_tokens(system_prompt)
-        
-        # Add compressed digest
+
         digest_text = "Established facts: " + ", ".join(f"{k}={v}" for k, v in digest.items() if v)
-        context_parts.append({"role": "system", "content": digest_text})
-        tokens_used += self.count_tokens(digest_text)
-        
-        # Add tool results (extract only needed fields to reduce tokens)
+        fixed_parts = [{"role": "system", "content": digest_text}]
+
         if tool_results:
             compressed_tool_results = self.compress_tool_results(tool_results)
-            tool_text = f"Tool results: {compressed_tool_results}"
-            context_parts.append({"role": "system", "content": tool_text})
-            tokens_used += self.count_tokens(tool_text)
-        
-        # Add important turns from history
-        important_turns = self.filter_important_turns(conversation_history[:-6])  # Exclude recent window
+            fixed_parts.append({"role": "system", "content": f"Tool results: {compressed_tool_results}"})
+
+        for part in fixed_parts:
+            part_tokens = self.count_tokens(part["content"])
+            if tokens_used + part_tokens > token_budget:
+                raise ValueError("System prompt, digest, and tool results exceed token_budget.")
+            context_parts.append(part)
+            tokens_used += part_tokens
+
+        important_turns = self.filter_important_turns(conversation_history[:-6])
         for turn in important_turns:
-            if tokens_used + self.count_tokens(turn["content"]) > token_budget * 0.7:
-                break  # Reserve 30% for rolling window
-            context_parts.append(turn)
-            tokens_used += self.count_tokens(turn["content"])
-        
-        # Add rolling window (most recent 6 messages)
-        rolling_window = conversation_history[-6:]
-        for turn in rolling_window:
-            if tokens_used + self.count_tokens(turn["content"]) > token_budget:
-                # Emergency compression: summarize the turn
-                turn["content"] = turn["content"][:100] + "..."
-            context_parts.append(turn)
-            tokens_used += self.count_tokens(turn["content"])
-        
-        return context_parts, tokens_used
-    
+            turn_tokens = self.count_tokens(turn["content"])
+            if tokens_used + turn_tokens > token_budget * 0.7:
+                break
+            context_parts.append({"role": turn["role"], "content": turn["content"]})
+            tokens_used += turn_tokens
+
+        selected_recent_turns = []
+        for turn in reversed(conversation_history[-6:]):
+            available_tokens = token_budget - tokens_used
+            if available_tokens <= 0:
+                break
+
+            encoded = self.encoder.encode(turn["content"])
+            if len(encoded) > available_tokens:
+                encoded = encoded[:available_tokens]
+                content = self.encoder.decode(encoded)
+                while self.count_tokens(content) > available_tokens:
+                    encoded = encoded[:-1]
+                    content = self.encoder.decode(encoded)
+                selected_recent_turns.append({"role": turn["role"], "content": content})
+                tokens_used += self.count_tokens(content)
+                break
+
+            selected_recent_turns.append({"role": turn["role"], "content": turn["content"]})
+            tokens_used += len(encoded)
+
+        context_parts.extend(reversed(selected_recent_turns))
+        final_tokens = sum(self.count_tokens(part["content"]) for part in context_parts)
+        if final_tokens > token_budget:
+            raise ValueError("Assembled context exceeds token_budget.")
+
+        return context_parts, final_tokens
+
     def compress_tool_results(self, tool_results):
         """Extract only essential fields from tool results."""
         compressed = {}
@@ -184,19 +202,19 @@ Not every past conversation turn deserves retention. The `filter_important_turns
 
 ## Per-agent token budgets with enforcement
 
-Adventure Works assigns each agent an explicit token budget that defines the maximum context size it can consume per request. The budget allocation reflects the agent's task complexity: simple lookup agents get 2,000-token budgets, reasoning agents get 4,000-token budgets, and complex policy interpretation agents get 8,000-token budgets. When an agent's assembled context exceeds its budget, the context assembler applies aggressive compression before invocation.
+Adventure Works assigns each agent an example text-token budget based on task complexity: 2,000 tokens for simple lookups, 4,000 for reasoning, and 8,000 for complex policy interpretation. The sample assembler keeps counted message content within the requested budget or raises an error when required system, digest, and tool content alone exceeds it. Token counts here exclude API message overhead; production systems should reserve headroom and compare estimates with actual model usage.
 
-Budget enforcement works through priority-based pruning. The assembler categorizes context components by priority, and when the assembled context exceeds the budget, it removes or compresses the lowest-priority components first until the context fits within the limit.
+The sample applies a priority policy: it keeps the system prompt and digest, compresses tool results before adding them, reserves part of the budget for recent turns, and omits older important turns when needed. If the fixed system, digest, and compressed tool content exceed the budget, it raises an error rather than sending an oversized context.
 
-| Priority | Component | Pruning behavior |
+| Priority | Component | Sample behavior |
 |----------|-----------|-----------------|
-| 1 | System prompt | Never pruned |
-| 2 | Digest | Rarely pruned |
-| 3 | Tool results | Compressed first |
-| 4 | Important conversation turns | Pruned if necessary |
-| 5 | Rolling window turns | Summarized if budget is tight |
+| 1 | System prompt | Retained; fail if fixed content exceeds the budget |
+| 2 | Digest | Retained; fail if fixed content exceeds the budget |
+| 3 | Tool results | Compressed before inclusion; fail if fixed content still exceeds the budget |
+| 4 | Important conversation turns | Added only while preserving space for recent turns |
+| 5 | Rolling window turns | Recent turns are added first; the oldest included turn is truncated if needed |
 
-Logging budget violations helps identify optimization opportunities. Each time an agent exceeds its token budget and triggers compression, the system logs the violation with context about what was compressed and why. Monthly budget analysis reveals which agents consistently exceed their budgets—these agents either need larger budgets (reassess task complexity) or better-designed system prompts (remove verbose instructions). Adventure Works discovered that three agents regularly exceeded budgets because their system prompts included 800-token policy documents that could have been moved to retrieval tools, freeing budget for conversation context.
+Logging budget rejections and compression decisions helps identify optimization opportunities. Monthly analysis can reveal which agents frequently approach their budgets—these agents might need larger budgets after reassessing task complexity, or better-designed system prompts that move verbose policy material to retrieval tools. Adventure Works found that three agents regularly approached their budgets because their system prompts included 800-token policy documents that could have been moved to retrieval tools, freeing budget for conversation context.
 
 An agent that consistently exceeds its token budget because tool results inject full API responses is a good candidate for tool result schema redesign. Consider which fields the agent actually references in its decisions, and extract only those fields before injecting results into context.
 

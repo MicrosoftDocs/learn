@@ -10,9 +10,11 @@
 - **Azure DevOps (Git):** Use **Git** repositories in **Azure DevOps** for version control.
 - **Azure DevOps (TFVC):** Use **Team Foundation Version Control** for centralized version control.
 
-**Source control** allows you to push code from **Azure Automation** to source control or pull your runbooks from source control to **Azure Automation**. Source control sync jobs run under the user's **Automation Account** and are billed at the same rate as other **Automation jobs**.
+**Source control integration** synchronizes runbooks in one direction, from the repository to **Azure Automation**. Source control sync jobs run under the user's **Automation account** and are billed at the same rate as other **Automation jobs**.
 
 ## Integrating source control with Azure Automation
+
+Source control integration supports PowerShell 5.1 runbooks. The Automation account needs a system-assigned or user-assigned managed identity with the Contributor role on the Automation account. For details, see [Source control integration in Azure Automation](/azure/automation/source-control-integration).
 
 You integrate source control with **Azure Automation** using the following steps:
 
@@ -23,7 +25,7 @@ You integrate source control with **Azure Automation** using the following steps
    > [!NOTE]
    > You'll require a **GitHub** account to complete the next step.
 
-4. When the browser page opens, prompting you to authenticate to [https://www.github.com](https://www.github.com/), select **Authorize azureautomation** and enter your **GitHub** account password. If successful, you should receive an email notification from **GitHub** stating that a third-party **OAuth Application** (Automation Source Control) with repo scope was recently authorized to access your account.
+4. A browser window opens and prompts you to sign in to **GitHub**. Follow the prompts to complete authentication.
 
 ### Source control configuration
 
@@ -42,7 +44,7 @@ You integrate source control with **Azure Automation** using the following steps
 
 ### Syncing and verification
 
-If you set **Autosync** to **Yes**, full sync will start. If you set **Autosync** to **No**, open the **Source Control Summary** blade again by selecting your repository in **Azure Automation** and then selecting **Start Sync**.
+When **Autosync** is on, synchronization runs when a commit is made in the repository. To synchronize on demand, select the source control and select **Start Sync**.
 
 :::image type="content" source="../media/source-control-summary-4b83dab3.png" alt-text="Screenshot of the Source Control Summary blade containing fields, and details to be filled in.":::
 

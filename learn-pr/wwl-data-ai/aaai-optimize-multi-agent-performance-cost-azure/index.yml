@@ -31,7 +31,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/aaai-optimize-multi-agent-performance-cost-azure/index.yml
   title: Optimize Multi-Agent Performance and Cost in Microsoft Foundry
   description: "Optimize multi-agent performance and cost in Microsoft Foundry. Design model routing strategies across agent ecosystems, implement multi-level caching architectures, optimize token usage and context management across agent chains, and systematically analyze quality-cost-latency trade-offs."
-  ms.date: 8/5/2026
+  ms.date: 12/28/2026
   author: petender
   ms.author: petender
   ms.topic: module-standard-task-based
@@ -48,7 +48,7 @@ abstract: |
 prerequisites: |
   Before starting this module, you should have:
   - Experience building multi-agent systems with Microsoft Foundry Agent Service
-  - Familiarity with Azure Cache for Redis caching patterns
+  - Familiarity with Redis caching patterns, including Azure Managed Redis; existing Azure Cache for Redis workloads are on a retirement path
   - Understanding of token usage and cost monitoring in Microsoft Foundry
   - Experience with OpenTelemetry instrumentation for performance measurement
   - Proficiency in Python
