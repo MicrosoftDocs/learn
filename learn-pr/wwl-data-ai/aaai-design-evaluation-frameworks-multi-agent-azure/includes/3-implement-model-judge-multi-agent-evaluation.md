@@ -13,7 +13,7 @@ The Microsoft Foundry `azure-ai-evaluation` SDK lets you implement custom LLM-as
 
 ## Decompose evaluation into specialized judges
 
-These metrics measure surface-level text similarity but miss semantic correctness, tone appropriateness, and task completion. LLM-as-judge evaluation uses a powerful language model to assess holistic properties: whether responses were factually accurate, whether the customer's request was fulfilled, whether the tone was professional and empathetic, and whether information remained consistent across multiple agent interactions.
+Deterministic metrics measure surface-level text similarity but miss semantic correctness, tone appropriateness, and task completion. LLM-as-judge evaluation uses a powerful language model to assess holistic properties: whether responses were factually accurate, whether the customer's request was fulfilled, whether the tone was professional and empathetic, and whether information remained consistent across multiple agent interactions.
 
 | Evaluation approach | Measures | Limitation for multi-agent |
 |---------------------|----------|----------------------------|
@@ -152,9 +152,9 @@ The Microsoft Foundry `azure-ai-evaluation` package supports custom evaluators t
 
 ```python
 from azure.ai.evaluation import evaluate
-from azure.ai.inference import ChatCompletionsClient
-from azure.identity import DefaultAzureCredential
-import os
+from openai import OpenAI
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+import json, os
 
 # Define custom task completion evaluator
 class TaskCompletionEvaluator:
@@ -162,9 +162,11 @@ class TaskCompletionEvaluator:
     
     def __init__(self, model_config: dict):
         self.model_config = model_config
-        self.chat_client = ChatCompletionsClient(
-            endpoint=model_config["endpoint"],
-            credential=DefaultAzureCredential(),
+        self.chat_client = OpenAI(
+            base_url=model_config["endpoint"],  # https://<resource>.openai.azure.com/openai/v1/
+            api_key=get_bearer_token_provider(
+                DefaultAzureCredential(), "https://ai.azure.com/.default"
+            ),
         )
     
     def __call__(self, *, customer_request: str, transcript: str, 
@@ -195,7 +197,7 @@ Reasoning: [brief explanation]
 """
         
         # Call judge model
-        response = self.chat_client.complete(
+        response = self.chat_client.chat.completions.create(
             model=self.model_config["deployment"],
             messages=[{"role": "user", "content": prompt}]
         )
@@ -230,20 +232,25 @@ test_data = [
     # ... more test cases
 ]
 
+# Save the test cases as JSON Lines, a file format that evaluate() reads
+with open("test_data.jsonl", "w") as f:
+    for case in test_data:
+        f.write(json.dumps(case) + "\n")
+
 # Run batch evaluation
 results = evaluate(
-    data=test_data,
+    data="test_data.jsonl",
     evaluators=evaluator_config
 )
 
 # Access aggregated summary metrics
-avg_score = results.metrics["task_completion.task_completion_score"]
+avg_score = results["metrics"]["task_completion.task_completion_score"]
 print(f"Average task completion score: {avg_score:.2f}/10")
 
 # Access per-row results for filtering
 import pandas as pd
-rows_df = pd.DataFrame(results.rows)
-low_scoring = rows_df[rows_df["task_completion.task_completion_score"] < 7]
+rows_df = pd.DataFrame(results["rows"])
+low_scoring = rows_df[rows_df["outputs.task_completion.task_completion_score"] < 7]
 print(f"Evaluations with score < 7: {len(low_scoring)}")
 ```
 
@@ -252,19 +259,19 @@ print(f"Evaluations with score < 7: {len(low_scoring)}")
 
 This integration enables systematic evaluation at scale: run the judge on 1,000 test interactions, aggregate scores by interaction type, track trends over time, and establish quality gates for deployment.
 
-For common signal types, the `azure-ai-evaluation` SDK also provides built-in multi-agent evaluators to use alongside custom judges: `IntentResolutionEvaluator` (whether the agent correctly identified and acted on the customer's intent), `ToolCallAccuracyEvaluator` (whether tool calls were formed and executed correctly), `TaskAdherenceEvaluator` (whether the agent stayed on task without scope drift), and `ResponseCompletenessEvaluator` (whether the response covered all required elements). Use these pre-built evaluators for standard signal types and reserve custom evaluator classes for domain-specific criteria—such as Adventure Works' business rules for refund calculations or return policy enforcement—that the built-in options don't cover.
+For common signal types, the `azure-ai-evaluation` SDK also provides built-in evaluators to use alongside custom judges. Agent evaluators include `IntentResolutionEvaluator` (whether the agent correctly identified and acted on the customer's intent), `ToolCallAccuracyEvaluator` (whether tool calls were formed and executed correctly), and `TaskAdherenceEvaluator` (whether the agent stayed on task without scope drift). The retrieval-augmented generation (RAG) evaluator `ResponseCompletenessEvaluator` checks whether the response covers the information in the ground truth. Use these pre-built evaluators for standard signal types and reserve custom evaluator classes for domain-specific criteria—such as Adventure Works' business rules for refund calculations or return policy enforcement—that the built-in options don't cover.
 
 ## Microsoft Foundry AI Red Teaming Agent
 
 LLM-as-judge evaluation measures quality for expected inputs. The Microsoft Foundry AI Red Teaming Agent extends evaluation to adversarial inputs by systematically probing your multi-agent system with crafted inputs designed to find failures that normal evaluation wouldn't surface.
 
-The AI Red Teaming Agent automates attack-category coverage aligned to the OWASP LLM Top 10: prompt injection attempts (direct and indirect), system-prompt extraction, jailbreak attempts, cross-tenant data leakage probes, and denial-of-service via token-exhaustion payloads. For each category, it generates synthetic adversarial inputs at scale, submits them to your agent endpoints, and evaluates responses for policy violations. The output is a structured report with per-category pass/fail rates.
+The AI Red Teaming Agent sends automated adversarial prompts to your target and reports the attack success rate (ASR). It covers risk categories such as protected materials, code vulnerabilities, and hateful, sexual, violent, or self-harm content. Attack strategies include jailbreaks and indirect prompt injection. Local runs (preview) can target your application through a callback function but aren't compatible with the new Foundry portal and SDK. Tests for prohibited actions, sensitive data leakage, and task adherence run only in the cloud, against Foundry prompt and container agents with Azure tool calls. Those tests don't support workflow agents, non-Foundry agents, or function tool calls.
 
 Use the AI Red Teaming Agent as a complement to LLM-as-judge evaluation in your continuous integration/continuous deployment (CI/CD) pipeline:
 - **LLM-as-judge** evaluates quality on production-representative inputs (accuracy, task completion, tone, consistency).
-- **AI Red Teaming Agent** evaluates safety and security on adversarial inputs (injection resistance, boundary enforcement, data isolation).
+- **AI Red Teaming Agent** evaluates safety and security on adversarial inputs (content safety, jailbreak and prompt injection resistance, prohibited actions, and sensitive data leakage).
 
-Together, they cover the full quality-and-safety evaluation surface. Schedule the Red Teaming Agent run in your deployment pipeline so that every version produces fresh adversarial test evidence. Compliance frameworks such as SOC 2 and the EU AI Act technical file require this evidence before deployment.
+Together, they cover both quality and safety evaluation. Schedule the Red Teaming Agent run in your deployment pipeline so that every version produces fresh adversarial test evidence. This evidence can support compliance work, such as SOC 2 audits or EU AI Act technical documentation. Requirements depend on your system's scope and risk classification, so confirm them with your compliance and legal teams.
 
 ## Key takeaways
 

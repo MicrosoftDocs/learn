@@ -9,7 +9,7 @@
 
 ::: zone pivot="text"
 
-Microsoft Foundry's `azure-ai-inference` SDK provides the model access needed to generate synthetic test interactions at scale, giving you privacy-safe datasets with systematic scenario coverage. Real customer interactions contain personally identifiable information (PII) and are difficult to use repeatedly for testing—regulations restrict storage and sharing of customer data.
+Call models deployed in Microsoft Foundry with the OpenAI SDK to generate synthetic test interactions at scale and build privacy-safe datasets with systematic scenario coverage. Real customer interactions contain personally identifiable information (PII) and are difficult to use repeatedly for testing—regulations restrict storage and sharing of customer data.
 
 ## Build a scenario taxonomy
 
@@ -37,20 +37,22 @@ For Adventure Works, the product search category includes these scenarios:
 - Vague search: "something sweet for a gift" (adversarial: vague)
 - Contradictory search: "cheap luxury chocolates" (adversarial: contradictory requirements)
 
-Each scenario generates with both a regular customer persona and a premium tier persona, testing whether agents provide appropriate service level differentiation.
+Each scenario is generated with both a regular customer persona and a premium-tier persona, testing whether agents provide appropriate service-level differentiation.
 
 ## Generate synthetic interactions with an LLM
 
 Use a powerful LLM to generate realistic synthetic customer interactions based on scenario specifications. The generation prompt specifies the customer persona, the starting request, required conversation characteristics, and expected ground truth resolution.
 
 ```python
-from azure.ai.inference import ChatCompletionsClient
-from azure.identity import DefaultAzureCredential
+from openai import OpenAI
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 import json, os
 
-chat_client = ChatCompletionsClient(
-    endpoint=os.environ["AZURE_AI_SERVICES_ENDPOINT"],
-    credential=DefaultAzureCredential(),
+chat_client = OpenAI(
+    base_url=os.environ["AZURE_AI_SERVICES_ENDPOINT"],  # https://<resource>.openai.azure.com/openai/v1/
+    api_key=get_bearer_token_provider(
+        DefaultAzureCredential(), "https://ai.azure.com/.default"
+    ),
 )
 
 def generate_synthetic_interaction(scenario: dict, persona: dict, 
@@ -94,7 +96,7 @@ OUTPUT FORMAT (JSON):
 }}
 """
     
-    response = chat_client.complete(
+    response = chat_client.chat.completions.create(
         model=os.environ["MODEL_DEPLOYMENT_NAME"],
         messages=[{"role": "user", "content": generation_prompt}],
         temperature=0.8  # Higher temperature for variation

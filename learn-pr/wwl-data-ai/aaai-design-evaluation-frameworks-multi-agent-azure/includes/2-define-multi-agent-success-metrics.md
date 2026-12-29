@@ -19,12 +19,12 @@ Effective multi-agent evaluation addresses four targets, each with distinct meas
 |---|---|
 | **Memory evaluation** | Whether the agent recalls past context correctly. Measures whether memory injection improves accuracy and whether failure modes like sliding-window amnesia and summary drift reduce quality. |
 | **Knowledge evaluation** | Whether the retrieval-augmented generation (RAG) pipeline retrieves the right documents. Measured by nDCG, MRR, and downstream answer accuracy. |
-| **Tool evaluation** | Whether tools return correct results within SLA. Measured by tool result validation accuracy and circuit-breaker activation rates. |
+| **Tool evaluation** | Whether tools return correct results within the SLA. Measured by tool result validation accuracy and circuit-breaker activation rates. |
 | **Prompt evaluation** | Whether prompts produce consistent, high-quality outputs across input variations. Measured by A/B variant testing with semantic diff and regression stability. |
 
 System-level evaluation, the primary focus of this module, measures whether the combination of memory, knowledge, tools, and prompts produces correct end-to-end task completion. Individual-target evaluation identifies which layer is failing when system-level quality degrades.
 
-Microsoft Foundry provides the evaluation infrastructure to collect and aggregate quality signals across all layers of your multi-agent system. Evaluating individual agent correctness—"Did the orchestrator agent answer the question accurately?"—doesn't measure whether the customer's complete journey succeeded. A product search agent may return perfect product details while the orchestration layer routes to the wrong next agent, causing customer confusion despite technically correct individual responses. System-level metrics measure end-to-end outcomes rather than component performance.
+Evaluating individual agent correctness—"Did the orchestrator agent answer the question accurately?"—doesn't measure whether the customer's complete journey succeeded. A product search agent may return perfect product details while the orchestration layer routes to the wrong next agent, causing customer confusion despite technically correct individual responses. System-level metrics measure end-to-end outcomes rather than component performance.
 
 | Metric level | Question answered | Example |
 |--------------|-------------------|---------|
@@ -35,7 +35,7 @@ Microsoft Foundry provides the evaluation infrastructure to collect and aggregat
 
 Task completion rate serves as the primary system metric: was the customer's original intent fully accomplished by the end of the interaction? This metric requires defining task-specific success criteria for each interaction type Adventure Works supports.
 
-For product search interactions, task completion means the customer found relevant products matching their query. Success criteria: at least one product returned, products match the query category, and pricing information is current. For order placement interactions, task completion means the order entered the system with correct items, quantities, shipping address, and payment method. For returns processing, success means the return authorization generated with correct refund amount, return shipping label provided, and timeline expectations set.
+For product search interactions, task completion means the customer found relevant products matching their query. Success criteria: at least one product returned, products match the query category, and pricing information is current. For order placement interactions, task completion means the order entered the system with correct items, quantities, shipping address, and payment method. For returns processing, success means a return authorization is generated with the correct refund amount, a return shipping label is provided, and timeline expectations are set.
 
 Each interaction type needs explicit binary success criteria—either the task completed or it didn't. This binary assessment enables straightforward tracking: Adventure Works currently achieves 82% task completion across all interaction types, with product search at 94%, order placement at 89%, and complex multi-item modifications at 67%. The low completion rate for complex scenarios reveals where multi-agent coordination struggles.
 
@@ -91,7 +91,7 @@ Design the index with a 0-10 scale decomposed into weighted subgoals. For Advent
 
 A perfect interaction scores 10: all information accurate (3), transaction executed correctly (4), and customer effort minimal (3). A failed order with some correct product information but a payment processing error might score 5: partial information accuracy (2), failed transaction (0), and moderate customer effort (3). This granularity reveals improvement opportunities. If most failures score 6-7, small fixes could convert them to successes. If most failures score 1-2, fundamental capability gaps exist.
 
-Implement the goal achievement index as a weighted sum of sub-goal scores:
+Implement the goal achievement index as a weighted sum of subgoal scores:
 
 ```python
 def compute_goal_achievement(outcome: InteractionOutcome) -> float:
@@ -127,10 +127,9 @@ A minimal journey coherence scorer using an LLM-as-judge follows this pattern:
 
 ```python
 import json
-from azure.ai.inference import ChatCompletionsClient
-from azure.identity import DefaultAzureCredential
+from openai import OpenAI
 
-def score_journey_coherence(transcript: List[Dict], client: ChatCompletionsClient) -> float:
+def score_journey_coherence(transcript: List[Dict], client: OpenAI, deployment_name: str) -> float:
     """Score 0-10 journey coherence using LLM-as-judge."""
     rubric = (
         "Evaluate this multi-agent conversation transcript for logical consistency.\n"
@@ -142,7 +141,8 @@ def score_journey_coherence(transcript: List[Dict], client: ChatCompletionsClien
         "Return JSON: {\"score\": <int>, \"contradictions\": [<str>]}\n\n"
         f"Transcript:\n{json.dumps(transcript, indent=2)}"
     )
-    response = client.complete(
+    response = client.chat.completions.create(
+        model=deployment_name,
         messages=[{"role": "user", "content": rubric}],
         response_format={"type": "json_object"},
     )
