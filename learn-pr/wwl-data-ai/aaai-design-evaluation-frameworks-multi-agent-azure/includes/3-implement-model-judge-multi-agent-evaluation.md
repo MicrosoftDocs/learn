@@ -137,7 +137,7 @@ def multi_judge_consensus(customer_request: str, transcript: str,
 result = multi_judge_consensus(
     customer_request="Return damaged chocolate box and get refund",
     transcript="[Full interaction transcript]",
-    system_state="Return authorized, refund $45.99 initiated"
+    system_state="Return authorized, refund initiated"
 )
 
 print(f"Consensus score: {result['consensus_score']:.1f}/10")
@@ -261,7 +261,7 @@ This integration enables systematic evaluation at scale: run the judge on 1,000 
 
 For common signal types, the `azure-ai-evaluation` SDK also provides built-in evaluators to use alongside custom judges. Agent evaluators include `IntentResolutionEvaluator` (whether the agent correctly identified and acted on the customer's intent), `ToolCallAccuracyEvaluator` (whether tool calls were formed and executed correctly), and `TaskAdherenceEvaluator` (whether the agent stayed on task without scope drift). The retrieval-augmented generation (RAG) evaluator `ResponseCompletenessEvaluator` checks whether the response covers the information in the ground truth. Use these pre-built evaluators for standard signal types and reserve custom evaluator classes for domain-specific criteria—such as Adventure Works' business rules for refund calculations or return policy enforcement—that the built-in options don't cover.
 
-## Microsoft Foundry AI Red Teaming Agent
+## Test agents for safety risks
 
 LLM-as-judge evaluation measures quality for expected inputs. The Microsoft Foundry AI Red Teaming Agent extends evaluation to adversarial inputs by systematically probing your multi-agent system with crafted inputs designed to find failures that normal evaluation wouldn't surface.
 

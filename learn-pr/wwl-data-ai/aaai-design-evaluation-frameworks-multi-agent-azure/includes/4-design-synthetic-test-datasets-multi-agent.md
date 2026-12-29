@@ -33,7 +33,7 @@ Target coverage: 20 base scenarios × 5 complexity variants × 2 customer person
 For Adventure Works, the product search category includes these scenarios:
 
 - Simple product search: "chocolate truffles" (baseline)
-- Multi-attribute search: "sugar-free dark chocolate under $20" (complexity variant)
+- Multi-attribute search: "affordable sugar-free dark chocolate" (complexity variant)
 - Vague search: "something sweet for a gift" (adversarial: vague)
 - Contradictory search: "cheap luxury chocolates" (adversarial: contradictory requirements)
 
@@ -251,13 +251,13 @@ with open("synthetic_returns_test_suite.json", "w") as f:
 
 ## Maintain dataset freshness
 
-Synthetic datasets go stale when product catalogs, policies, or agent capabilities change. A test case expecting a 30-day return window fails incorrectly if Adventure Works updates its policy to 45 days. Design a quarterly review process to prevent dataset drift.
+Synthetic datasets go stale when product catalogs, policies, or agent capabilities change. A test case based on the previous return window fails incorrectly after Adventure Works updates its return policy. Design a quarterly review process to prevent dataset drift.
 
 **Review trigger conditions**: product catalog updates (new products, discontinued SKUs, pricing changes), policy modifications (return windows, shipping costs, refund methods), and agent capability changes (new agents added, existing agents deprecated, routing logic updated).
 
 **Review process**: Run the test suite against a reference multi-agent system, identify cases where the "correct" ground truth answer changed due to business rule updates, update ground truth annotations to reflect new policies or capabilities, and regenerate synthetic requests if product references are no longer valid (discontinued SKUs).
 
-For Adventure Works, the Q1 2026 review identified 23 test cases requiring updates: 12 cases referenced discontinued seasonal products (updated to current catalog), 8 cases used the old 30-day return window (updated to new 45-day policy), and 3 cases expected routing to the promotions agent (removed after that agent was deprecated).
+For Adventure Works, the Q1 2026 review identified 23 test cases requiring updates: 12 cases referenced discontinued seasonal products (updated to current catalog), 8 cases used the old return window (updated to the new return policy), and 3 cases expected routing to the promotions agent (removed after that agent was deprecated).
 
 This maintenance prevents false failures: tests failing not because the agent system regressed but because the test expectations no longer match current business rules.
 
