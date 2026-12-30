@@ -9,14 +9,16 @@
 
 ::: zone pivot="text"
 
-Azure Cosmos DB's tiered storage options let you move patient memories between hot, warm, and cold tiers as clinical activity and regulatory requirements change. Lifecycle management policies determine when memories get consolidated into compact semantic summaries, when they move to lower-cost storage, and when they get permanently deleted to satisfy HIPAA or patient-requested deletion requirements.
+Azure Cosmos DB gives you building blocks for a memory lifecycle: [time to live (TTL)](/azure/cosmos-db/time-to-live) deletes expired items, and the [change feed](/azure/cosmos-db/change-feed-design-patterns) lets your application copy data to a lower-cost store. It doesn't provide memory tiers or consolidation policies, so your application defines when memories get consolidated into compact semantic summaries, archived, or permanently deleted.
+
+The following lifecycle is an example. Your organization sets the actual thresholds based on its legal, clinical, and privacy requirements.
 
 | Lifecycle Stage | Trigger | Action | Compliance Rationale |
 |-----------------|---------|--------|----------------------|
 | Active retention | Patient has visits within 12 months | Retain all memories | Supports ongoing care continuity |
 | Consolidation | No visits for 12-24 months | Compress episodic to semantic | Reduce storage while preserving patterns |
-| Archive | No visits for 24+ months | Move to cold storage | Meet retention minimums at lower cost |
-| Expunge | Patient request or end of retention period | Permanent deletion with audit log | HIPAA right-to-deletion compliance |
+| Archive | No visits for 24+ months | Move to a lower-cost store | Keep records that policy requires at lower cost |
+| Expunge | Approved deletion request or end of retention period | Permanent deletion with audit log | Apply privacy and retention policy |
 
 ## Design tiered retention policies by patient activity
 
@@ -24,13 +26,18 @@ Active patients who visit regularly generate and benefit from detailed memories.
 
 - **Tier 1 (Active—visits within 6 months):** Retain all episodic and semantic memories at full detail. No compression or pruning. These patients benefit most from continuity, and the agent frequently retrieves their memories.
 - **Tier 2 (Semi-active—visits between 6–24 months ago):** Consolidate low-importance episodic memories into semantic summaries. Keep high-importance memories (clinical decisions, adverse reactions, critical preferences) at full detail. This substantially reduces storage while preserving clinically significant information.
-- **Tier 3 (Inactive—no visits for 24+ months):** Archive to cold storage tiers with longer retrieval latency. If the patient returns, restore memories to hot storage for that session. Most healthcare systems retain records for 6–7 years, so deletion isn't appropriate yet, but cold storage tiers reduce cost substantially.
-- **Tier 4 (Retention expired):** After the minimum retention period (typically 6–10 years depending on jurisdiction), memories become candidates for deletion unless the patient remains active or specific legal holds apply (ongoing litigation, research cohort, etc.).
+- **Tier 3 (Inactive—no visits for 24+ months):** Archive to a lower-cost store with longer retrieval latency. If the patient returns, restore memories to the memory container for that session. Retention requirements for medical records vary, so don't delete records until you confirm the requirements that apply.
+- **Tier 4 (Retention expired):** After your organization's required retention period ends, memories become candidates for deletion unless the patient remains active or specific legal holds apply (ongoing litigation, research cohort, etc.).
 
 ```python
 from datetime import datetime, timedelta
 from azure.cosmos import CosmosClient
 from azure.identity import DefaultAzureCredential
+
+# Example thresholds in months. Set them from your organization's retention policy.
+ACTIVE_MONTHS = 6
+SEMI_ACTIVE_MONTHS = 24
+RETENTION_MONTHS = 84
 
 def calculate_retention_tier(last_visit_date: datetime) -> str:
     """Determine retention tier based on patient activity."""
@@ -38,11 +45,11 @@ def calculate_retention_tier(last_visit_date: datetime) -> str:
     now = datetime.utcnow()
     months_inactive = (now - last_visit_date).days / 30.0
     
-    if months_inactive < 6:
+    if months_inactive < ACTIVE_MONTHS:
         return "active"
-    elif months_inactive < 24:
+    elif months_inactive < SEMI_ACTIVE_MONTHS:
         return "semi_active"
-    elif months_inactive < 84:  # 7 years
+    elif months_inactive < RETENTION_MONTHS:
         return "inactive"
     else:
         return "retention_expired"
@@ -88,10 +95,10 @@ def prune_expired_memories(patient_id: str, importance_threshold: float = 3.0) -
     
     # Query for memories below threshold (excluding critical memories)
     query = """
-        SELECT c.id, c.importance, c.timestamp, c.memory_type, c.content
+        SELECT c.id, c.importance, c.timestamp, c.memory_type, c.content, c.access_count
         FROM c
         WHERE c.patient_id = @patient_id
-            AND (c.critical IS NOT defined OR c.critical = false)
+            AND (NOT IS_DEFINED(c.critical) OR c.critical = false)
     """
     
     container = get_memory_container()
@@ -214,7 +221,7 @@ def extract_pattern_from_memories(memories: list[dict]) -> dict:
 Provide a single concise statement that captures the pattern across all observations.
 Focus on what remains consistent, not specific dates or one-time details."""
     
-    response = chat_client.complete(
+    response = openai_client.chat.completions.create(
         model="gpt-4o-mini",
         messages=[{"role": "user", "content": prompt}],
         temperature=0

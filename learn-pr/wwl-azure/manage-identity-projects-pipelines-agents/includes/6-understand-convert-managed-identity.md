@@ -37,16 +37,18 @@ Create your Managed Identity in Azure and assign the appropriate permissions to 
 
 ## Convert to a managed identity
 
-To convert an existing service connection to use a managed identity, follow these steps:
+If Azure DevOps flags an existing workload identity federation service connection because it uses the Azure DevOps issuer, convert the existing connection instead of recreating it. Open the service connection and select **Update**. Because the connection is reused, pipelines that reference it don't need changes. For more information, see [Convert service connections](/azure/devops/pipelines/release/convert-service-connections).
 
-1. Navigate to your Azure DevOps project, go to 'Project settings' and then 'Service connections.'
-2. Identify the service connection you want to convert to use a managed identity. Click on Edit and make a note of its settings, such as the scope and roles assigned to it. Also, make sure you know the pipelines using this service connection.
-3. Delete the existing service connection by clicking on the ellipsis (three dots) next to the service connection and selecting 'Delete.'
-4. Create a new service connection by clicking on 'New service connection' and selecting 'Azure Resource Manager' as the connection type (or choose the connection you need).
-5. In the 'Authentication method' section, select 'Managed identity.'
+To replace an existing service connection that uses a different authentication method with a service connection that uses a managed identity, follow these steps:
+
+1. Navigate to your Azure DevOps project, go to **Project settings** and then **Service connections**.
+2. Identify the service connection you want to convert to use a managed identity. Click on **Edit** and make a note of its settings, such as the scope and roles assigned to it. Also, make sure you know the pipelines using this service connection.
+3. Delete the existing service connection by clicking on the ellipsis (three dots) next to the service connection and selecting **Delete**.
+4. Create a new service connection by clicking on **New service connection** and selecting **Azure Resource Manager** as the connection type (or choose the connection you need).
+5. Select **Managed identity**.
 6. Configure the scope and permissions for the managed identity using the settings from your previous service connection. This ensures that the managed identity has the same access and functionality as the original service connection.
-7. Provide a name and description for the new service connection, and then click 'Save.'
-8. Update your pipeline to use the new service connection with the managed identity. To do this, locate the service connection reference in your pipeline YAML file and replace the old service connection name with the new one (if it has changed).
+7. Provide a name and description for the new service connection, and then click **Save**.
+8. Update your pipeline to use the new service connection with the managed identity. To do this, locate the service connection reference in your pipeline YAML file, such as the `azureSubscription` input, and replace the old service connection name with the new one (if it has changed).
 9. Save and commit the updated pipeline YAML file.
 
 ## Challenge yourself

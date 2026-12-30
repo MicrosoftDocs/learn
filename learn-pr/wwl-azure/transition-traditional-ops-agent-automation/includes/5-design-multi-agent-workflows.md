@@ -35,7 +35,7 @@ A well-designed agent has a **single responsibility**. It does one thing well an
 
 ## Step 3: Define the artifact contract
 
-Agents communicate through files, so define what each agent produces and what downstream agents expect. This is your artifact contract:
+In this workflow, agents communicate through files, so define what each agent produces and what downstream agents expect. This definition is your artifact contract. The following agent and file names are examples that you can adapt:
 
 | Pipeline stage | Agent | Input artifacts | Output artifacts |
 |---|---|---|---|
@@ -100,7 +100,7 @@ The same design principles apply: single responsibility per agent, artifact-base
 When designing multi-agent workflows for ops tasks, keep these guidelines in mind:
 
 - **Start small**: Begin with two or three agents for a well-understood workflow. Add agents as you identify clear boundaries.
-- **Make artifacts human-readable**: Use Markdown for intermediate results. When something goes wrong, you need to read and edit the artifacts manually.
+- **Make artifacts human-readable**: Consider Markdown for intermediate results that people review, so you can read and correct them when something goes wrong.
 - **Version your agent definitions**: Store agent files, skills, and instructions in version control alongside your infrastructure code. Changes to agent behavior should go through the same review process as code changes.
 - **Test individual agents first**: Before running the full pipeline, invoke each agent directly with sample inputs to verify its outputs meet your expectations.
 - **Plan for human-in-the-loop**: Not every step should be fully automated from day one. Design your pipeline so that a human can review artifacts between stages and approve before the next agent runs.
@@ -141,7 +141,7 @@ Run individual roles first, then the composed workflow. Evaluate output correctn
 
 For a **fictional** migration from manual triage, a team might require every critical boundary case to stop without a write and every accepted proposal to cite valid evidence. These are locally defined criteria, not a universal benchmark. Improved average speed cannot offset a critical authority violation.
 
-Keep a reviewed previous configuration for controlled rollback of agent behavior. Module 4.1's telemetry and feedback approach supports the ongoing scorecard; passing a small evaluation set doesn't establish safety for every production scenario.
+Keep a reviewed previous configuration for controlled rollback of agent behavior. Use telemetry and feedback to keep an ongoing scorecard; passing a small evaluation set doesn't establish safety for every production scenario.
 
 The transition from traditional ops to agentic workflows is incremental. You don't need to automate everything at once. Start with the workflows where you spend the most time coordinating between steps, and gradually expand as you build confidence in your agent definitions and skills.
 

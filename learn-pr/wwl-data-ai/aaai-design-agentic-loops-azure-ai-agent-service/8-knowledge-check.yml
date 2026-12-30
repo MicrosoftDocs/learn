@@ -2,9 +2,9 @@
 uid: learn.wwl.design-agentic-loops-microsoft-foundry-agent-service.knowledge-check
 title: Module assessment
 metadata:
-  title: Module assessment
+  title: Module Assessment
   description: "Knowledge check"
-  ms.date: 7/27/2026
+  ms.date: 12/30/2026
   author: petender
   ms.author: petender
   ms.topic: unit
@@ -41,26 +41,26 @@ quiz:
       explanation: "Incorrect. Starting independent agents from scratch duplicates the initial research work that led to the fork point. Duplicating work is wasteful and doesn't use the shared context the analyst built."
     - content: "Serialize the thread state at the divergence point as a checkpoint, restore it into two new threads, then run each with its diverging hypothesis instruction."
       isCorrect: true
-      explanation: "Correct. The fork-based session pattern creates a checkpoint at the point where the analysis diverges, then restores that checkpoint into two independent threads—one per hypothesis. Both forks begin with full research context and diverge only from that point forward."
+      explanation: "Correct. The fork-based session pattern creates a checkpoint at the point where the analysis diverges, then restores that checkpoint into two independent threads—one per hypothesis. Both forks begin with the same checkpointed research context and diverge only from that point forward."
     - content: "Add both hypothesis instructions as separate user messages in the same thread and run the agent once."
       isCorrect: false
       explanation: "Incorrect. Running both hypotheses in the same thread produces a single interleaved response that conflates both. The agent can't maintain distinct research paths in one continuous conversation—context from one hypothesis contaminates the other."
-  - content: "You call `responses.create()` in Agents v2 and the response contains one message item and two tool call items. What is the correct next step?"
+  - content: "You call `responses.create()` in Agents v2 and the response contains one message item and two `function_call` items. What is the correct next step?"
     choices:
     - content: "Check `response.status` for `requires_action`, retrieve the tool calls, and call `submit_tool_outputs_and_poll()` to resume the run."
       isCorrect: false
       explanation: "Incorrect. The `requires_action` status and `submit_tool_outputs_and_poll()` are Agents v1 constructs. Agents v2 responses don't have a `requires_action` status—tool calls are returned as typed items in `response.output` and don't block a run."
-    - content: "Iterate `response.output` to find tool call items, execute the functions locally, and call `responses.create()` again passing the results as input items."
+    - content: "Iterate `response.output` to find `function_call` items, execute the functions locally, and call `responses.create()` again passing the results as `function_call_output` items."
       isCorrect: true
-      explanation: "Correct. In Agents v2, tool calls appear as items in `response.output`. You execute them locally, package the results as tool_result input items, and submit them in a new `responses.create()` call. There's no polling loop or status check."
+      explanation: "Correct. In Agents v2, function calls appear as `function_call` items in `response.output`. You execute them locally, package each result as a `function_call_output` item with the matching `call_id`, and submit the items in a new `responses.create()` call that sets `previous_response_id`. Synchronous calls don't use a v1-style polling loop, but you still check the response status and handle `failed` or `incomplete` results."
     - content: "Display the message item to the user—tool calls in v2 execute server-side automatically without any client action."
       isCorrect: false
-      explanation: "Incorrect. Function tool calls in v2 aren't executed server-side. The agent generates tool call output items that indicate the functions that need to be called. Your code must execute the functions and return the results."
+      explanation: "Incorrect. Function tool calls in v2 aren't executed server-side. The agent generates `function_call` items that indicate the functions that need to be called. Your code must execute the functions and return the results."
   - content: "Which two changes are most significant when migrating from Agents v1 to Agents v2?"
     choices:
     - content: "Replace single `AgentsClient` with a split client (`AIProjectClient` + OpenAI client), and replace the run-polling loop with a synchronous `responses.create()` call that returns output items directly."
       isCorrect: true
-      explanation: "Correct. The split client architecture is the first code change, and eliminating the polling loop is the largest structural change. Every v1 agent has a polling loop with `AgentRunStatus` checks—in v2, `responses.create()` is synchronous, there's no status enum, and tool calls are output items rather than a blocking status."
+      explanation: "Correct. The split client architecture is the first code change, and eliminating the polling loop is the largest structural change. Agents v1 code polls runs and checks `RunStatus` values. In v2, synchronous `responses.create()` calls don't use that polling loop, but each response has its own status to inspect, and tool calls are output items rather than a blocking status."
     - content: "Rename `threads.create()` to `conversations.create()` and rename `runs.create()` to `responses.create()`—all other code remains identical."
       isCorrect: false
       explanation: "Incorrect. The API surface changes are more significant than naming. The client architecture splits into two clients, agents move from GUID-based IDs to named versioned assets, the polling loop is eliminated, and tool handling changes from requires_action to output item iteration."

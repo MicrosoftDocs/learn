@@ -9,30 +9,30 @@
 
 ::: zone pivot="text"
 
-Azure provides several hosting options for MCP servers—including Container Apps, App Service, Azure Functions, and AKS—each with different scaling, cost, and authentication characteristics. Selecting the right combination of hosting, authentication, versioning, and observability patterns determines whether your MCP server meets production reliability and compliance requirements.
+Azure provides several hosting options for MCP servers—including Container Apps, App Service, Azure Functions, and AKS—each with different scaling, cost, and authentication characteristics. Select hosting, authentication, versioning, and observability patterns to fit your workload's reliability and compliance requirements.
 
 | Design Decision | Impact | Healthcare Example |
 |----------------|--------|-------------------|
 | Hosting choice | Latency, cost, scalability | Container Apps for variable load, App Service for existing web apps, Functions for event-driven tools |
-| Authentication | Compliance, security | Managed Identity for HIPAA compliance, API keys for partner tools |
-| Versioning strategy | Breaking changes, rollback | Semantic versioning prevents agent breakage |
+| Authentication | Security and access control | Managed identity for Azure resource access, API keys for partner tools |
+| Versioning strategy | Compatibility impact | Semantic versioning communicates the impact of changes |
 | Observability | Debugging, SLA tracking | Correlation IDs link agent spans to tool invocations |
 
 ## Choose hosting options for MCP servers
 
 Your hosting choice determines latency characteristics, scaling behavior, and operational costs. Azure Container Apps provides serverless scaling with fast startup times, making it suitable for clinical tools with variable invocation patterns. When drug interaction lookups spike during morning rounds, Container Apps scales instances automatically. When usage drops in the evening, it scales to zero to minimize costs. For production MCP servers serving agents with latency requirements, scale-to-zero introduces cold-start delays that can break SLAs—set `--min-replicas 1` to keep at least one warm instance running.
 
-Azure Functions offers event-driven execution for stateless, independent tools with per-invocation pricing. The Azure Functions MCP extension maps function triggers directly to MCP tools and exposes them at `/runtime/webhooks/mcp`, making it the recommended hosting path when integrating MCP servers with Foundry Agent Service. For interactive clients with latency requirements, use a Flex Consumption or Premium plan rather than the standard Consumption plan to avoid cold-start delays. Azure Functions also supports a second, self-hosted approach—building MCP servers with the official MCP Python, TypeScript, C#, or Java SDKs and deploying them as Flex Consumption plan apps, where the endpoint is `/mcp` instead of `/runtime/webhooks/mcp`. This self-hosted SDK approach is currently in public preview; the MCP extension approach is the recommended GA path.
+Azure Functions offers event-driven execution for stateless, independent tools with per-invocation pricing. The Azure Functions MCP extension maps function triggers to MCP tools and exposes them at `/runtime/webhooks/mcp`. This is one supported hosting option for connecting MCP clients to function apps. Azure Functions also supports self-hosting an MCP server with an SDK and an app-defined endpoint such as `/mcp`; this approach is currently in public preview and supports stateless servers that use the Streamable HTTP transport on the Flex Consumption plan. For stateful servers, consider the MCP extension. Choose a hosting approach and plan according to your workload's requirements.
 
-Azure Kubernetes Service (AKS) is appropriate when your team already manages an AKS cluster and wants to colocate MCP servers with existing AI workloads, or when you need capabilities beyond managed container platforms—GPU node pools, custom Kubernetes networking (CNI, Istio service mesh), or fine-grained KEDA-based autoscaling. Container Apps with `--min-replicas 1` achieves warm-pod latency with significantly less operational overhead for most clinical tool scenarios.
+Azure Kubernetes Service (AKS) is appropriate when your team already manages an AKS cluster and wants to colocate MCP servers with existing AI workloads, or when you need capabilities beyond managed container platforms—GPU node pools, custom Kubernetes networking (CNI, Istio service mesh), or fine-grained KEDA-based autoscaling. Setting `--min-replicas 1` in Container Apps can avoid scale-to-zero cold starts; evaluate the cost and operational tradeoffs for your workload.
 
 Azure App Service provides code-based deployment without a Dockerfile or container registry, making it the lowest-friction path for teams adding MCP capabilities to an existing web application. Mount the FastMCP endpoint alongside your existing FastAPI or Flask routes and redeploy. App Service supports built-in Microsoft Entra ID authentication at the platform level, so token validation happens before requests reach your MCP code.
 
 ## Implement authentication patterns for MCP servers
 
-Managed Identity represents the recommended authentication pattern for MCP servers accessing Azure resources. The MCP server receives a system-assigned managed identity during deployment, and callers must present a valid Azure AD token to invoke tools. This approach eliminates credential management and meets healthcare compliance requirements for audit trails.
+Managed identity is one option for an MCP server to access Azure resources. The server can use its assigned identity to obtain Microsoft Entra tokens without managing credentials. This identity is separate from the identity of a client calling the MCP server. Configure and validate incoming-request authentication separately; using a managed identity doesn't by itself establish compliance.
 
-With Managed Identity, you configure authentication at the hosting platform level rather than writing token validation code in your MCP server. Azure Container Apps and Azure Functions both support built-in Entra ID authentication that validates the incoming bearer token—checking the issuer, audience, and cryptographic signature against your tenant's JWKS endpoint—before the request reaches your MCP handler. Your tool functions receive only pre-validated, authorized requests.
+Depending on the hosting platform and authentication flow, you can configure incoming-request authentication at the platform level rather than writing token-validation code in your MCP server. Verify the configured authentication behavior for your host and ensure the server receives only requests authorized for the intended tools.
 
 ```python
 from mcp.server.fastmcp import FastMCP
@@ -59,11 +59,11 @@ app = FastAPI()
 app.mount("/", mcp.streamable_http_app())
 ```
 
-API key authentication supports external and partner tools where managed identity isn't available. Store API keys in Azure Key Vault, not environment variables, and rotate them on a quarterly schedule. For Northwind Health's integration with third-party lab systems, the MCP server retrieves the lab API key from Key Vault at startup and caches it with a 4-hour expiration.
+API key authentication supports external and partner tools where managed identity isn't available. Store API keys in Azure Key Vault rather than in source code, and rotate them according to your organization's credential-management policy. For Northwind Health's integration with third-party lab systems, the MCP server retrieves the lab API key from Key Vault at startup and caches it for a configured period.
 
 OAuth 2.0 client credentials flows handle B2B tool integration where the tool provider requires their own authorization server. The MCP server acts as an OAuth client, requesting access tokens before forwarding tool invocations to the provider's API. This pattern maintains the provider's audit trail while abstracting OAuth complexity from agents.
 
-OAuth identity passthrough is a third authentication pattern supported by Foundry Agent Service when connecting to MCP servers. Unlike Managed Identity (which grants the agent or project identity uniform access) or client credentials (service-to-service), passthrough is per-user and interactive. The first time a specific user interacts with an agent that calls your MCP server, Foundry Agent Service generates a consent link. The user signs in through their Microsoft Entra credentials, and Foundry securely stores their token. All subsequent MCP invocations for that user use the stored token automatically. This makes the MCP server's downstream resources—patient portals, SharePoint, or line-of-business APIs—authorize based on the *calling user's* identity rather than the agent's identity. For healthcare scenarios where different clinicians have different access scopes, this satisfies both least-privilege and per-user audit requirements that Managed Identity alone can't provide. To configure OAuth identity passthrough, you supply the Client ID, Client Secret, Auth URL, Token URL, Refresh URL, and Scopes from the Entra app registration on your Azure Function or Container App.
+OAuth identity passthrough is a third authentication pattern supported by Foundry Agent Service when connecting to MCP servers. Unlike Managed Identity (which grants the agent or project identity uniform access) or client credentials (service-to-service), passthrough is per-user and interactive. The first time a specific user interacts with an agent that calls your MCP server, Foundry Agent Service generates a consent link. The user signs in through their Microsoft Entra credentials, and Foundry securely stores their token. All subsequent MCP invocations for that user use the stored token automatically. This allows downstream resources—such as patient portals, SharePoint, or line-of-business APIs—to authorize requests using the *calling user's* delegated identity rather than the agent's identity. Configure scopes and resource permissions to follow least-privilege principles, and implement and validate per-user audit logging and other applicable compliance controls separately; OAuth identity passthrough doesn't guarantee them. To configure OAuth identity passthrough, you supply the Client ID, Client Secret, Auth URL, Token URL, Refresh URL, and Scopes from the Entra app registration on your Azure Function or Container App.
 
 
 
@@ -106,7 +106,7 @@ app.mount("/v1", mcp_v1.streamable_http_app())
 app.mount("/v1.1", mcp_v1_1.streamable_http_app())
 ```
 
-Breaking changes require a major version increment and a deprecation period. When Northwind Health restructures the drug interaction response format from `{"severity": "moderate"}` to `{"severity": {"level": "moderate", "clinical_significance": "monitor"}}`, this constitutes a breaking change. Deploy version 2.0 with the new format while maintaining version 1.0 for six months, allowing agent teams time to update their response parsing logic.
+Changes that alter a contract element consumers rely on can be breaking. When Northwind Health restructures the drug interaction response format from `{"severity": "moderate"}` to `{"severity": {"level": "moderate", "clinical_significance": "monitor"}}`, consumers that parse `severity` as a string need to update. Deploy the new format under a major version and define a migration period for agent teams to update their response parsing logic.
 
 ## Implement structured logging for MCP servers
 
@@ -186,7 +186,7 @@ The four hosting options (Container Apps, App Service, Functions, AKS) cover mos
 - **Azure API Management (APIM)**—acts as a policy enforcement gateway in front of your MCP server fleet, applying rate limiting, IP filtering, and token validation at the edge before requests reach your server code. APIM isn't a hosting service. It proxies Container Apps, App Service, or AKS-hosted MCP servers. It can also expose existing REST APIs as MCP servers without rewriting them. Use it when you need per-partner API keys, quota enforcement, or centralized policy governance across multiple MCP servers.
 - **Azure Logic Apps**—provides a low-code option for simple tool wrappers around enterprise connectors (SharePoint, ServiceNow, SAP). If your MCP tool's only function is to read or write a SharePoint list, Logic Apps eliminates the need to write and host a Python MCP server. The tradeoff is reduced control over error handling and latency.
 
-## When to use MCP versus direct integration
+## When to use MCP vs. direct integration
 
 Not every tool needs an MCP server. Wrapping each integration in MCP adds architectural overhead—authentication, versioning, discovery—that delivers value when multiple agents share tools, when tools evolve independently of agents, or when governance requirements demand a structured tool registry. The decision framework:
 
@@ -205,9 +205,9 @@ Now that you understand production MCP server architecture—hosting choices, au
 ## Unit summary
 
 - **Hosting choice** determines latency and cost characteristics—Container Apps for variable-load tools (set `--min-replicas 1` in production), App Service for code-based deployment without containers, Functions for stateless event-driven tools and Foundry Agent Service integration, and AKS for teams with existing Kubernetes clusters or GPU requirements
-- **Managed Identity authentication** eliminates credential management and meets compliance requirements, while OAuth 2.0 client credentials handle B2B integrations with external tool providers
-- **Server-level versioning** (URL-prefix `/v1/`, `/v2/`) is preferred over individual tool versioning—deploy breaking changes as new versions alongside existing ones with deprecation periods
+- **Managed identity** lets a server access supported Azure resources without managing credentials; configure caller authentication and compliance controls separately
+- **Server-level versioning** (URL-prefix `/v1/`, `/v2/`) is one design choice—deploy breaking changes as new versions alongside existing ones for a defined migration period
 - **Structured JSON logging** with correlation IDs enables end-to-end distributed tracing from agent decision through MCP server to downstream API calls, supporting both debugging and SLA compliance dashboards
-- **Backward compatibility** is preserved by adding optional parameters rather than changing required ones—new capabilities extend the tool schema without breaking existing agent integrations
+- **Adding optional parameters** can preserve backward compatibility when existing consumers can ignore them; test integrations before releasing changes
 
 ::: zone-end

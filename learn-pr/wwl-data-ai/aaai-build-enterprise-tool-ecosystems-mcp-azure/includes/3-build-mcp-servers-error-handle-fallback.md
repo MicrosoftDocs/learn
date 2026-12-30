@@ -85,7 +85,7 @@ Maximum retry limits prevent infinite retry loops. Set the limit based on tool u
 
 Circuit breakers prevent cascading failures by detecting repeated failures and failing fast instead of waiting for timeout after timeout. The circuit breaker maintains three states: Closed (normal operation, requests flow through), Open (failing, reject requests immediately), and Half-Open (testing recovery with limited requests).
 
-Trip the circuit to Open state after N consecutive failures or when the error rate exceeds a threshold. For Northwind Health's drug interaction tool, open the circuit after 5 consecutive timeouts or when 30% of requests fail within a 60-second window. Opening the circuit returns structured errors immediately without attempting network calls, preventing agent threads from blocking on doomed requests.
+Trip the circuit to Open state after a configured number of consecutive failures. In this sample, the `CircuitBreakerConfig` opens the circuit after five consecutive failures. Opening the circuit returns structured errors immediately without attempting network calls, preventing agent threads from blocking on requests that are likely to fail.
 
 ```python
 import time
@@ -219,7 +219,7 @@ When a tool remains unavailable after retries and the circuit opens, return stru
 
 Fallback responses preserve workflow continuity while maintaining safety. The agent doesn't pretend no interaction exists (unsafe), nor does it refuse to assist entirely (poor user experience). Instead, it escalates to manual review—appropriate when automated checks fail. The `retry_after_seconds` field lets the agent provide specific guidance: "The interaction checker will be available again in approximately 25 seconds."
 
-Health check endpoints support proactive circuit management. Production MCP servers expose a `/health` endpoint that checks downstream dependencies before they fail. The health check connects to the drug interaction database, validates API keys, and tests downstream service availability with lightweight requests. Agent health monitoring polls this endpoint every 30 seconds to preemptively open circuit breakers before real tool invocations fail.
+An application can expose an optional `/health` endpoint to report the status of its downstream dependencies. The sample handler checks the drug interaction API and reports the circuit-breaker state; it doesn't validate API keys or change the circuit-breaker state. An external monitor can poll this endpoint at an interval selected for the workload.
 
 ```python
 from fastapi import FastAPI
@@ -255,7 +255,7 @@ async def health_check() -> Dict[str, str]:
     return health_status
 ```
 
-These health checks enable external monitoring systems to detect failures before they impact agent performance. When the drug interaction API health check fails three consecutive times, Azure Monitor sends alerts to the on-call engineer and automatically scales additional API instances. By the time the circuit breaker would have opened, the scaling response has already restored service capacity.
+An external monitoring system can use the health response to detect failures. Configure alerts or scaling actions separately; this handler doesn't configure Azure Monitor rules or automatically scale API instances.
 
 > [!TIP]
 > **Pause and reflect:** Your MCP server's drug interaction tool has a circuit breaker that opens after 5 consecutive failures with a 30-second recovery timeout. During a 10-minute network partition, the circuit keeps cycling between Open and Half-Open states. How would you adjust the circuit breaker configuration and fallback strategy to provide the best clinician experience during extended outages?
@@ -268,6 +268,6 @@ Now that you understand reliability patterns for individual tools—retry, circu
 - **Exponential backoff with jitter** prevents retry storms by spacing attempts with increasing delays and random offsets, distributing retry load across time when multiple agents fail simultaneously
 - **Circuit breakers** maintain three states (Closed, Open, Half-Open) to fail fast when services are down—open after N consecutive failures, test recovery after a timeout, and close after successful test requests
 - **Graceful degradation fallbacks** preserve workflow continuity by returning structured guidance (like "consult pharmacist") rather than generic errors, enabling agents to escalate appropriately when automated checks fail
-- **Health check endpoints** enable proactive circuit management by detecting dependency failures before real tool invocations fail, allowing monitoring systems to trigger scaling responses preemptively
+- **Optional health check endpoints** report dependency and circuit-breaker status; monitoring, alerting, and scaling actions require separate configuration
 
 ::: zone-end

@@ -6,7 +6,7 @@ Semantic memory implementation using Azure Cosmos DB's vector search capabilitie
 
 Context window optimization allocates limited token budget across system prompts, memories, documents, conversation history, and tool results. Query complexity classification determines how much context different interaction types need. Memory compression through summarization and distillation maximizes information density. Importance-based selection chooses which memories to inject when retrieval returns more candidates than fit in available context. Hybrid selection strategies balance recent information with historically important observations.
 
-Memory lifecycle management implements retention policies that adjust to patient activity levels, prune low-value memories automatically, consolidate episodic details into semantic patterns, and enforce compliance with healthcare privacy regulations. Patient data isolation through partition key design prevents cross-patient access. Audit logging provides the compliance trail required for healthcare systems. Together, these lifecycle policies balance care quality, operational efficiency, and regulatory requirements.
+Memory lifecycle management uses application-defined retention policies that adjust to patient activity levels, prune low-value memories automatically, and consolidate episodic details into semantic patterns to support your privacy obligations. Partition key design scopes queries to a patient, and application-level authorization prevents cross-patient access. Audit logging provides a trail that supports compliance reviews. Together, these lifecycle policies balance care quality, operational efficiency, and regulatory requirements.
 
 Memory architecture transforms agents from stateless question-answering systems into personalized clinical assistants that remember patient context, recognize patterns, and provide continuity across visits. The techniques in this module enable production deployment of memory-augmented agents in healthcare and other domains requiring privacy, compliance, and long-term interaction history.
 
@@ -19,7 +19,7 @@ Production clinical agents are built around four capability layers that together
 | **Reasoning** | Advanced prompting | Multi-turn reasoning chains, injection defenses, stable system prompts, prompt versioning |
 | **Tools** | MCP tool ecosystems | Drug interaction checker, dosing calculator, lab interpreter with auth and circuit breaking |
 | **Knowledge** | Advanced RAG | Hybrid search, re-ranking, dynamic routing across formulary, guidelines, and lab references |
-| **Memory** | Memory architectures | Patient-scoped semantic memory with importance scoring, lifecycle management, and privacy compliance |
+| **Memory** | Memory architectures | Patient-scoped semantic memory with importance scoring, lifecycle management, and privacy controls |
 
 Together, these four layers produce a clinical agent that reasons safely, acts through verified tools, retrieves the right knowledge, and remembers patient context across encounters—a production-grade system that delivers the continuity of care Northwind Health's clinicians and patients expect.
 

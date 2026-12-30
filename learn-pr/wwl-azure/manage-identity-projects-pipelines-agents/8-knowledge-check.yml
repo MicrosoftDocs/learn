@@ -2,9 +2,9 @@
 uid: learn.wwl.manage-identity-projects-pipelines-agents.knowledge-check
 title: Module assessment
 metadata:
-  title: Module assessment
+  title: Module Assessment
   description: "Knowledge check."
-  ms.date: 1/25/2023
+  ms.date: 12/30/2026
   author: petender
   ms.author: petender
   ms.topic: unit
@@ -13,7 +13,7 @@ durationInMinutes: 4
 content: |
 quiz:
   questions:
-  - content: "What are the two types of agents available in Azure Pipelines?"
+  - content: "Which choice lists two agent types that are available in Azure Pipelines?"
     choices:
     - content: "Microsoft-hosted agents and externally hosted agents"
       isCorrect: false

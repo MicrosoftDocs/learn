@@ -16,7 +16,7 @@ In this module, you learn to:
 - Implement reflection and planning cycles for multi-step reasoning
 - Architect session state persistence for long-lived workflows
 - Build fork-based session patterns for workflow branching
-- Describe the Agents v2 runtime model including agents, conversations, responses, and items
+- Describe the Agents v2 runtime model, including agents, conversations, and responses, and explain how items represent conversation input and output
 - Migrate stateful agentic loop code from Agents v1 to Agents v2 using the azure-ai-projects 2.x SDK
 
 To recap: in Agents v1, a thread holds conversation history and a run executes the agent. This module covers what happens between runs—run status handling, state persistence, session forking—and introduces the Agents v2 Responses API, where conversations and responses replace threads and runs. No prior experience with Agents v2 is required.

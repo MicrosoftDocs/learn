@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module assessment
   description: "Module assessment."
-  ms.date: 8/3/2026
+  ms.date: 12/30/2026
   author: petender
   ms.author: petender
   ms.topic: unit
@@ -42,7 +42,7 @@ quiz:
       explanation: "CMK encryption protects data from infrastructure-level access but doesn't prevent application-level cross-patient queries. The query still executes and returns data—it's just encrypted at rest. CMK doesn't validate the tenant context of the query itself."
     - content: "Use the patient ID as the Cosmos DB partition key and enforce a tenant boundary validator middleware that verifies the session's authorized patient scope before executing any memory query."
       isCorrect: true
-      explanation: "Partition key as patient ID ensures efficient data isolation and prevents cross-partition queries in normal operation. The middleware provides the application-level guard: it validates every query's patient ID against the session's authorized scope before allowing execution."
+      explanation: "The patient ID partition key scopes the query to that patient's data, but it doesn't authorize access. The middleware provides the application-level guard: it validates the requested patient ID against the session's authorized scope before allowing the query to run."
     - content: "Add a 'WHERE patient_id = :id' filter to all Cosmos DB queries to ensure patient-scoped retrieval."
       isCorrect: false
       explanation: "Parameterized filters are necessary but not sufficient. If the session context contains an incorrect or manipulated patient ID, the filter still executes with that wrong ID. The middleware validator must verify the patient ID in the session context before the filter is applied."
