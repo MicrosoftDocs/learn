@@ -1,7 +1,7 @@
 > [!IMPORTANT]
-> To complete this exercise, you need an active Azure Subscription, as well as an active GitHub Copilot paid subscription (**Free plan won't work**).  
+> To complete this exercise, you need an active Azure subscription and a GitHub Copilot subscription. We recommend a paid Copilot plan, because the usage limits of the Free plan might not be enough to complete the exercise.
 
-This exercise scenario demonstrates the full transitioning from traditional Azure Cloud Operations into agentic automation:
+This exercise scenario demonstrates the full transition from traditional Azure Cloud Operations into agentic automation:
 
 **Workspace in VS Code → Create Agents → Add Skills → Generate Bicep → Run Deployment → Validate**
 
