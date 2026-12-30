@@ -2,9 +2,9 @@
 uid: learn.wwl.migrate-consolidating-secure-artifacts.knowledge-check
 title: Module assessment
 metadata:
-  title: Module assessment
+  title: Module Assessment
   description: "Test your understanding of artifact migration, consolidation, security roles, permissions, and authentication mechanisms in Azure Artifacts."
-  ms.date: 10/13/2025
+  ms.date: 12/30/2026
   author: petender
   ms.author: petender
   ms.topic: unit
@@ -32,21 +32,21 @@ quiz:
       choices:
         - content: "Owner."
           isCorrect: false
-          explanation: "Incorrect. When creating an Azure Artifacts feed, the Project Collection Build Service is given contributor rights by default. This organization-wide build identity in Azure Pipelines can access the feeds it needs when running tasks."
+          explanation: "Incorrect. By default, the Project Collection Build Service is given the Collaborator role when you create an Azure Artifacts feed. This role lets the organization-wide build identity in Azure Pipelines access the feeds and save packages from upstream sources."
         - content: "Reader."
           isCorrect: false
-          explanation: "Incorrect. When creating an Azure Artifacts feed, the Project Collection Build Service is given contributor rights by default. This organization-wide build identity in Azure Pipelines can access the feeds it needs when running tasks."
-        - content: "Contributor."
+          explanation: "Incorrect. By default, the Project Collection Build Service is given the Collaborator role when you create an Azure Artifacts feed. This role lets the organization-wide build identity in Azure Pipelines access the feeds and save packages from upstream sources."
+        - content: "Collaborator."
           isCorrect: true
-          explanation: "Correct. When creating an Azure Artifacts feed, the Project Collection Build Service is given contributor rights by default. This organization-wide build identity in Azure Pipelines can access the feeds it needs when running tasks."
-    - content: "Which of the following choices is a recommended place to store binaries?"
+          explanation: "Correct. By default, the Project Collection Build Service is given the Collaborator role when you create an Azure Artifacts feed. This role lets the organization-wide build identity in Azure Pipelines access the feeds and save packages from upstream sources."
+    - content: "Which of the following choices is the recommended place to store build outputs and binary dependencies instead of source control?"
       choices:
         - content: "Universal Packages."
           isCorrect: true
-          explanation: "Correct. You can store them directly using universal packages. This is also a great way to protect your packages."
+          explanation: "Correct. Universal Packages in Azure Artifacts store build outputs and binary dependencies as versioned packages, and you control access with feed permissions."
         - content: "Git."
           isCorrect: false
-          explanation: "Incorrect. You can store them directly using universal packages. This is also a great way to protect your packages."
+          explanation: "Incorrect. Git and Team Foundation Version Control are source control systems. Store build outputs and binary dependencies as Universal Packages in Azure Artifacts instead."
         - content: "Team Foundation Version Control."
           isCorrect: false
-          explanation: "Incorrect. You can store them directly using universal packages. This is also a great way to protect your packages."
+          explanation: "Incorrect. Git and Team Foundation Version Control are source control systems. Store build outputs and binary dependencies as Universal Packages in Azure Artifacts instead."
