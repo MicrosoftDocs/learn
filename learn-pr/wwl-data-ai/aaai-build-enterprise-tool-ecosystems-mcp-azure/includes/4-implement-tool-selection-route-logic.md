@@ -9,7 +9,7 @@
 
 ::: zone pivot="text"
 
-When MCP servers run as multiple instances across Azure regions or deployment slots, Application Insights provides the performance telemetry that drives intelligent routing decisions. You implement dynamic tool registries that select the best-performing instance at runtime based on health status, latency metrics, and configurable traffic weights.
+When MCP servers run as multiple instances across Azure regions or deployment slots, Application Insights can collect performance telemetry for an application-owned registry. A separately implemented component can aggregate that telemetry and update the registry, which custom routing logic can use to select an instance based on health, latency, and configured traffic weights.
 
 | Routing Strategy | Decision Criteria | Use Case |
 |-----------------|-------------------|----------|
@@ -106,7 +106,7 @@ registry.register_instance(
 )
 ```
 
-Registry updates flow from health check polling and telemetry ingestion. Every 30 seconds, a background process queries each tool instance's `/health` endpoint and updates the health_status field. Every 60 seconds, Application Insights exports P50 and P95 latency metrics to the registry. This continuous updating ensures routing decisions reflect current conditions rather than stale configuration.
+To keep an application-owned registry current, implement a background process that queries each tool instance's `/health` endpoint and aggregates latency measurements from telemetry. Application Insights doesn't automatically export P50 and P95 metrics to this registry. Choose polling and aggregation intervals for the workload so that routing decisions use sufficiently current data.
 
 ## Implement latency-based routing selection
 
@@ -202,9 +202,9 @@ Capability-based routing extends this pattern for tools with feature variations.
 
 ## Implement weighted routing for canary deployments
 
-Weighted routing distributes traffic across tool instances according to configured percentages, enabling gradual rollout of new versions. Northwind Health deploys drug interaction tool version 1.1 as a canary serving 5% of requests while version 1.0 handles 95%. After monitoring error rates and latency for 24 hours without issues, increase the canary weight to 25%, then 50%, then 100% over a week.
+Weighted routing distributes traffic across tool instances according to configured percentages, enabling gradual rollout of new versions. Register both instances as healthy before assigning weights. Northwind Health configures the registered drug interaction tool version 1.0 instance to receive 95% of requests and the registered version 1.1 canary to receive 5%. After monitoring error rates and latency for a defined observation period without issues, gradually increase the canary weight.
 
-Assign each instance a weight representing its traffic share. Generate a random number between 0 and 100 for each request, then select the instance whose cumulative weight range contains the random number. With weights [95, 5] for [v1.0, v1.1], numbers 0-94 route to v1.0 and 95-99 route to v1.1, achieving the 95/5 split.
+Assign each registered instance a weight representing its traffic share. Generate a random number from 0 up to (but not including) 100 for each request, then select the registered healthy instance whose cumulative weight range contains the number. With weights [95, 5] for [v1.0, v1.1], values below 95 route to v1.0 and values from 95 up to (but not including) 100 route to v1.1, achieving the configured 95/5 split.
 
 ```python
 import random
@@ -253,7 +253,7 @@ class WeightedRouter(ToolRouter):
                 cumulative += weight
         
         # Select based on random number
-        selection = random.uniform(0, 100)
+        selection = random.random() * 100
         for start, end, endpoint in cumulative_ranges:
             if start <= selection < end:
                 logger.info(json.dumps({
@@ -269,6 +269,13 @@ class WeightedRouter(ToolRouter):
         return healthy_instances[0].endpoint
 
 # Configure canary deployment for drug interaction tool
+registry.register_instance(
+    "lookup_drug_interaction",
+    "https://drugs-canary.northwind.health",
+    "1.1.0",
+    "healthy"
+)
+
 weighted_router = WeightedRouter(registry)
 weighted_router.set_weights("lookup_drug_interaction", {
     "https://drugs-east.northwind.health": 95.0,  # v1.0 stable
@@ -286,7 +293,7 @@ Now that you understand how to route tool invocations dynamically across instanc
 
 - **Tool registries** provide runtime indirection from tool names to instance endpoints, enabling zero-downtime instance replacement by maintaining health status, version, and rolling latency metrics per instance
 - **Latency-based routing** selects the instance with the best recent P95 latency after filtering out unhealthy instances, adapting to changing performance conditions without manual intervention
-- **Weighted routing** distributes traffic by configured percentages for canary deployments—start at 5% canary weight, monitor error rates and latency for 24 hours, then gradually increase to 100%
+- **Weighted routing** distributes traffic by configured percentages for canary deployments—start with a small canary weight, monitor error rates and latency, then gradually increase traffic
 - **Capability-based routing** extends latency selection by filtering instances by minimum version, ensuring requests requiring new features only reach instances that support them
 - **Automated weight adjustment** closes the optimization loop—background processes compare rolling metrics across instances and shift traffic toward better-performing instances continuously
 

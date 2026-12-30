@@ -5,7 +5,7 @@ metadata:
   zone_pivot_groups: video-or-text
   title: Build MCP Servers with Error Handling and Fallback
   description: "Build MCP servers with error handling and fallback."
-  ms.date: 7/31/2026
+  ms.date: 12/30/2026
   author: petender
   ms.author: petender
   ms.topic: unit

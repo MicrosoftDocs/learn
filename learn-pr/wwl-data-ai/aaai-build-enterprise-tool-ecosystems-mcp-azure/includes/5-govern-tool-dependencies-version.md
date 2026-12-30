@@ -9,7 +9,7 @@
 
 ::: zone pivot="text"
 
-GitHub Actions validates tool compatibility during CI/CD pipelines, and Azure API Center provides a managed registry for governed tool discovery. Together, they support semantic versioning rules, compatibility checks, and deprecation workflows that prevent breaking changes from disrupting agents in production.
+A CI/CD pipeline can be configured to validate tool compatibility, and Azure API Center can provide a managed registry for tool discovery. In this unit, you build a custom registry and governance workflow for versioning, compatibility checks, and deprecation.
 
 | Lifecycle Stage | Registry State | Agent Impact |
 |----------------|----------------|--------------|
@@ -24,8 +24,9 @@ The tool registry serves as more than a routing database—it's the authoritativ
 Expand registry entries to include lifecycle status (active, deprecated, retired), compatibility requirements expressed as minimum agent SDK version, deprecation announcement date and sunset date for retired tools, and dependency graph showing which agents invoke each tool. This metadata transforms the registry from a passive directory into an active governance system that prevents breaking changes from deploying.
 
 ```python
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta
 from enum import Enum
-from datetime import datetime, date
 from typing import List, Optional
 
 class ToolLifecycleStatus(Enum):
@@ -99,25 +100,25 @@ class EnterpriseToolRegistry(ToolRegistry):
         ]
 ```
 
-When an agent invokes a tool, the MCP server extracts the agent's identity from the Azure AD token and records the dependency in the registry. Over time, the registry builds a complete dependency graph showing that 15 agents invoke drug_interaction v1.0, 3 agents invoke v1.1, and 0 agents invoke the retired v0.9. This visibility makes deprecation decisions data-driven rather than guesswork.
+When an agent invokes a tool, the application can record a dependency if it has a verified identifier for the caller or agent. The `record_agent_dependency` method accepts an `agent_id` argument; this sample doesn't extract an agent ID from a token. Pass an identifier only when the configured authentication flow provides a verified way to associate it with an agent. Otherwise, record the available caller identity or omit the agent ID. Over time, the registry can build a dependency graph showing which agents invoke each tool version. This visibility helps inform deprecation decisions.
 
 > **Azure API Center as a managed tool registry:** The custom `EnterpriseToolRegistry` class you build here models the governance concepts that Azure API Center provides as a managed service. When you register MCP servers in Azure API Center, it stores version metadata, authentication configuration, and lifecycle status—and exposes registered servers as private tool catalogs directly discoverable in the Foundry portal (this private tool catalog feature is currently in public preview). For production Foundry agent deployments, Azure API Center handles the discovery layer so agent teams can find and add governed tools without knowing endpoint URLs. The `EnterpriseToolRegistry` approach you develop in this unit remains the appropriate pattern for production workloads until the managed service reaches general availability.
 
 ## Apply semantic versioning for tool changes
 
-Semantic versioning communicates the impact of changes through version numbers. A MAJOR version increment (1.0 → 2.0) signals breaking changes that require agent updates. A MINOR version increment (1.0 → 1.1) adds backward-compatible functionality that agents can optionally adopt. A PATCH version increment (1.0.0 → 1.0.1) fixes bugs without changing behavior.
+Semantic versioning communicates the compatibility impact of changes through version numbers. A MAJOR version increment (1.0 → 2.0) signals an incompatible change; affected agents might need updates. A MINOR version increment (1.0 → 1.1) adds backward-compatible functionality that agents can optionally adopt. A PATCH version increment (1.0.0 → 1.0.1) fixes bugs without changing behavior.
 
-Breaking changes for MCP tools include removing a required parameter from the schema, changing a parameter's type (string → integer), removing a response field agents expect, or changing response structure fundamentally. When Northwind Health restructures the drug interaction response from `{"severity": "moderate"}` to `{"severity": {"level": "moderate", "score": 5}}`, this breaks agents parsing `response["severity"]` directly and requires MAJOR version 2.0.0.
+Changes that alter a contract element consumers rely on can be breaking. Examples include removing a required parameter from the schema, changing a parameter's type (string → integer), removing a response field an agent uses, or changing the response structure. When Northwind Health restructures the drug interaction response from `{"severity": "moderate"}` to `{"severity": {"level": "moderate", "score": 5}}`, agents that parse `response["severity"]` as a string need to be updated. Use a major version for this incompatible change.
 
 | Change Type | Version Increment | Example |
 |-------------|-------------------|---------|
 | Remove required parameter | MAJOR | `lookup_drug_interaction(drug_a, drug_b)` → `(drugs: list)` |
 | Add optional parameter | MINOR | Add `patient_age: int = None` parameter |
 | Fix bug in logic | PATCH | Correct interaction severity calculation |
-| Change response structure | MAJOR | Nested severity object instead of flat string |
+| Replace a response field with an incompatible type | MAJOR | Nested severity object instead of flat string |
 | Add response field | MINOR | Add `clinical_guidance` field to response |
 
-Document what constitutes a breaking change in the tool governance policy. Northwind Health's policy states: parameter removal, type changes, and response field removal are breaking. Adding optional parameters, adding response fields, and changing error messages are non-breaking. This clarity prevents debates during code review about whether a change requires major version increment.
+Document what constitutes a breaking change in the tool governance policy. For example, parameter removal, type changes, and removal of response fields that consumers use can be breaking. Adding optional parameters or response fields is generally backward compatible when existing consumers can ignore them. Whether a change to error messages is compatible depends on whether consumers rely on the message text. This clarity helps reviewers determine whether a change requires a major version increment.
 
 ## Implement compatibility validation in CI/CD
 
@@ -171,9 +172,9 @@ The validation script implements semantic version comparison. It parses the depl
 
 ## Design tool deprecation workflows
 
-Tool deprecation follows a phased approach that gives agent teams time to migrate. When Northwind Health decides to retire drug interaction tool v1.0 in favor of v2.0's improved accuracy, announce the deprecation with a 90-day sunset period. Update the tool's lifecycle status in the registry to DEPRECATED, set the sunset date, and begin logging warnings on every v1.0 invocation.
+Tool deprecation follows a phased approach that gives agent teams time to migrate. When Northwind Health decides to retire drug interaction tool v1.0 in favor of v2.0's improved accuracy, announce the deprecation and define a migration period for affected agent teams. Update the tool's lifecycle status in the registry to DEPRECATED, set the sunset date according to that policy, and begin logging warnings on every v1.0 invocation.
 
-The deprecation workflow includes: registry update to `lifecycle_status: deprecated` with sunset date, implementation of warning responses on deprecated tool invocations, weekly reports to agent teams showing their remaining deprecation dependencies, and sunset enforcement that returns errors instead of results after the sunset date.
+The deprecation workflow includes: registry update to `lifecycle_status: deprecated` with sunset date, implementation of warning responses on deprecated tool invocations, periodic reports to agent teams showing their remaining deprecation dependencies, and sunset enforcement that returns errors instead of results after the sunset date.
 
 ```python
 def check_deprecation_status(tool_name: str, tool_version: str) -> Optional[dict]:
@@ -226,7 +227,7 @@ async def lookup_drug_interaction(drug_a: str, drug_b: str, _agent_id: str = Non
     return result
 ```
 
-Track deprecation dependencies through registry queries. Generate weekly reports showing each agent team the deprecated tool versions they still invoke, the sunset date, and migration guidance. For Northwind Health, the report shows how many times each agent invoked a deprecated tool that week, how many days remain until sunset, and a link to the migration guide. These reports keep deprecation visible across teams and give engineering leads the data they need to prioritize migration work.
+Track deprecation dependencies through registry queries. Generate periodic reports showing each agent team the deprecated tool versions they still invoke, the sunset date, and migration guidance. For Northwind Health, the report shows how many times each agent invoked a deprecated tool during the reporting period, how much time remains until sunset, and a link to the migration guide. These reports keep deprecation visible across teams and give engineering leads the data they need to prioritize migration work.
 
 After the sunset date, the tool stops performing work and returns structured error responses with migration guidance. The error response includes the retired status, the sunset date, a link to migration documentation, and the recommended replacement version. Agents log these errors prominently, creating production incidents that prompt engineering teams to complete the migration.
 
@@ -235,9 +236,9 @@ These governance workflows transform tool evolution from an ad-hoc process into 
 ## Unit summary
 
 - **Tool registry as source of truth** tracks lifecycle status, compatibility requirements, deprecation dates, and agent dependency graphs—enabling data-driven governance rather than guesswork
-- **Semantic versioning** communicates change impact—MAJOR for breaking changes (parameter removal, response restructuring), MINOR for backward-compatible additions, PATCH for bug fixes
-- **CI/CD compatibility validation** prevents deploying tool versions that break production agents by checking the deploying version against all registered agent dependency ranges before deployment proceeds
-- **Phased deprecation workflows** give agent teams 90-day migration windows with progressive enforcement—warnings during invocation, weekly dependency reports, and hard errors after the sunset date
-- **Dependency tracking** records which agents invoke which tool versions via Azure AD identity extraction, building a real-time dependency graph that makes deprecation impact assessment concrete
+- **Semantic versioning** communicates compatibility impact—MAJOR for incompatible changes, MINOR for backward-compatible additions, PATCH for bug fixes
+- **A custom CI/CD compatibility check** can help detect incompatible deployments by comparing a version with registered agent dependency ranges
+- **Phased deprecation workflows** give agent teams a defined migration period with progressive enforcement—warnings during invocation, dependency reports, and errors after the sunset date
+- **Dependency tracking** records verified caller or agent identifiers with tool versions, building a dependency graph that helps assess deprecation impact
 
 ::: zone-end
