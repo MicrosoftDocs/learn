@@ -11,7 +11,7 @@
 
 Unit 2 covered the Agents v1 run lifecycle in depth—eight status values, polling loops, tool output submission. That model works well, but the Foundry Agents v2 Responses API is a different design with a simpler execution model and a modernized SDK. Before applying production patterns in Units 4–6, you need to understand how the v2 model maps to what you already know.
 
-## Map agents v2 runtime components to agents v1 concepts
+## Map Agents v2 runtime components to Agents v1 concepts
 
 Agents v2 uses three runtime components: **agents**, **conversations**, and **responses**. Each maps directly to a v1 concept, but with meaningful behavioral differences.
 
@@ -19,10 +19,10 @@ Agents v2 uses three runtime components: **agents**, **conversations**, and **re
 |-----------|-----------|----------------|
 | Assistant / agent (GUID-based) | Agent (name + version) | Agents are now named, versioned assets stored in Foundry—not ephemeral GUIDs |
 | Thread (messages only) | Conversation (items) | Conversations store messages, tool calls, tool outputs, and other data as typed items |
-| Run (async, polled) | Response (synchronous or background) | Responses return output items directly—no status enum to poll |
+| Run (async, polled) | Response (synchronous or background) | Synchronous responses return without v1 polling; response status can be `completed`, `failed`, or `incomplete`. Background responses have an asynchronous status lifecycle. |
 | Message | Item | Items are typed: message, function_call, function_call_output, and others |
 
-The most significant conceptual shift is the run → response change. In v1, you create a run and poll its status until it reaches `completed`, `requires_action`, or a terminal state. In v2, a `responses.create()` call either succeeds and returns output items, or fails with an exception. There's no status loop to write for the common case.
+The most significant conceptual shift is the run → response change. In v1, you create a run and poll its status until it reaches `completed`, `requires_action`, or a terminal state. A Responses API object has its own status: a synchronous call can return `completed`, `failed`, or `incomplete`, so inspect the status rather than assuming every unsuccessful result raises an exception. Synchronous calls don't use the v1 polling loop. Background responses are asynchronous and can remain `queued` or `in_progress` before reaching a terminal status.
 
 ## Initialize the split client architecture
 
@@ -47,7 +47,7 @@ openai = project.get_openai_client()
 ```
 
 > [!IMPORTANT]
-> In v2, conversations and responses always use the `openai` client, not the `project` client. Using the project client for `responses.create()` is the most common migration mistake and produces a runtime error.
+> In Python, use the OpenAI client returned by `project.get_openai_client()` for conversations and responses. The migration guide documents an `AttributeError` when `conversations.create()` is called on the project client; use the OpenAI client for that call.
 
 ## Implement the v2 core agent loop
 
@@ -99,7 +99,6 @@ In v1, when an agent needed a tool, the run entered `requires_action` and you su
 
 ```python
 import json
-from openai.types.responses.response_input_param import FunctionCallOutput
 
 def run_agent_with_tools(conversation_id, user_input, agent_name):
     """Run one agent turn, handling any function calls in the response."""
@@ -122,19 +121,17 @@ def run_agent_with_tools(conversation_id, user_input, agent_name):
                 item.name,
                 json.loads(item.arguments)
             )
-            function_outputs.append(
-                FunctionCallOutput(
-                    type="function_call_output",
-                    call_id=item.call_id,
-                    output=result,
-                )
-            )
+            function_outputs.append({
+                "type": "function_call_output",
+                "call_id": item.call_id,
+                "output": json.dumps(result),
+            })
 
     # If there were function calls, submit results and get the final response
     if function_outputs:
         response = openai.responses.create(
             input=function_outputs,
-            conversation=conversation_id,
+            previous_response_id=response.id,
             extra_body={
                 "agent_reference": {
                     "name": agent_name,
@@ -146,13 +143,13 @@ def run_agent_with_tools(conversation_id, user_input, agent_name):
     return response
 ```
 
-The key difference from v1: there's no status polling. The response object is always the final output or a set of tool calls to execute—never an intermediate state.
+The key difference from v1 is that synchronous responses don't use a run-status polling loop. Check the response status and process output items when the response is `completed`; handle `failed` or `incomplete` results separately. Background responses have a status lifecycle that you can retrieve and track.
 
 ## Choose a context management strategy
 
 Agents v2 provides three context management strategies, each suited to different scenarios.
 
-**Conversation-based (server-managed history):** The service stores all items in the conversation object. Reference the same `conversation.id` across response calls—the agent sees full history automatically. This scenario is the closest equivalent to v1 threads.
+**Conversation-based (server-managed history):** The service stores items in the conversation object. Reference the same `conversation.id` across response calls to provide conversation history for later responses. If the history exceeds the model's supported context size, the service can truncate the input, so the model might not receive every stored item. This scenario is the closest equivalent to v1 threads.
 
 ```python
 # All responses use the same conversation_id—history is managed server-side
@@ -172,20 +169,20 @@ response2 = openai.responses.create(
 )
 ```
 
-**`store=False` (zero-data-retention):** The service doesn't persist the response. You must carry forward the conversation context yourself by passing previous output items as input to the next request. Use this for compliance scenarios where no data may be stored server-side.
+**`store=False` (don't store the response):** This setting prevents the response from being stored for later retrieval. It doesn't by itself guarantee zero data retention. You must carry forward the conversation context yourself by passing previous output items as input to the next request. Review the service's current data-retention terms for your requirements.
 
 | Strategy | Server stores history | Control over what's retained | Use when |
 |---|---|---|---|
 | Conversation | Yes | Service manages | Long-lived sessions, debugging, cross-session continuity |
 | `previous_response_id` | Yes (per response) | You control the chain | Stateless flows, flexible branching |
-| `store=False` | No | Full control | Zero-data-retention environments |
+| `store=False` | Response isn't stored for later retrieval | Full control | Requests that manage context explicitly, subject to applicable data-retention requirements |
 
 > [!NOTE]
-> If a conversation exceeds the model's context window, the service auto-truncates input—the conversation itself isn't modified. For high-value content that must always be retained, use the custom persistence patterns from Unit 5.
+> If a conversation exceeds the model's context window, the service can truncate input for a response without modifying the conversation itself. For high-value content that must remain available, store it as application data and reintroduce it when appropriate.
 
 ## Apply streaming and background execution modes
 
-Agents v2 supports the same streaming and polling modes as v1, plus a new **background mode** for long-running tasks.
+Agents v2 supports streaming and a **background mode** for long-running tasks. Responses are synchronous by default; background responses run asynchronously and have a status lifecycle.
 
 **Background mode** runs the agent asynchronously and returns immediately. Use it for tasks that may take minutes, such as image generation, deep research, or complex code execution. Poll the response status by ID until it completes.
 
@@ -203,11 +200,16 @@ response = openai.responses.create(
     },
 )
 
-# response.status is "in_progress"—poll until complete
+# Poll until the response reaches a documented terminal status
 import time
-while response.status == "in_progress":
+terminal_statuses = ("completed", "failed", "cancelled", "incomplete")
+while response.status not in terminal_statuses:
     time.sleep(2)
     response = openai.responses.retrieve(response.id)
+
+# Handle terminal results instead of treating every stopped poll as success
+if response.status != "completed":
+    raise RuntimeError(f"Background response ended with status {response.status}")
 
 # Read final output
 for item in response.output:
@@ -229,10 +231,10 @@ Background mode also supports disconnect/reconnect: store the `response.id` and 
 
 ## Summary
 
-- **Three runtime components** map v1 to v2: agents (name + version) replace GUID-based agents; conversations (typed items) replace threads (messages only); responses replace runs with direct output item returns.
+- **Three runtime components** map v1 to v2: agents (name + version) replace GUID-based agents; conversations (typed items) replace threads (messages only); synchronous responses replace the v1 polling loop while their status still needs checking.
 - **Split client architecture** is the first code change in any v2 migration—use `AIProjectClient` for agent admin and `project.get_openai_client()` for all conversations and responses.
 - **Tool call handling** moves from a `requires_action` polling loop to explicit output item iteration—find `function_call` items in `response.output`, execute locally, and submit results as `function_call_output` items to the next response call.
-- **Context management** offers three strategies: conversation-based (server-managed history), `previous_response_id` chaining (stateless, flexible), and `store=False` (zero-data-retention compliance).
-- **Background mode** enables long-running agent tasks with disconnect/reconnect support—launch with `background=True`, store the response ID, and poll until completion.
+- **Context management** offers three strategies: conversation-based (server-managed history), `previous_response_id` chaining (flexible response history), and `store=False` (the response isn't stored for later retrieval, but this setting alone doesn't guarantee zero data retention).
+- **Background mode** enables long-running agent tasks with disconnect/reconnect support—launch with `background=True`, store the response ID, poll while its status is `queued` or `in_progress`, and handle the terminal status.
 
 ::: zone-end

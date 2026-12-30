@@ -1,19 +1,19 @@
-Production agent systems require session state that survives process restarts, scales across distributed instances, and supports long-lived workflows spanning hours or days. Microsoft Foundry Agent Service threads provide in-service message history, but threads alone don't meet these persistence requirements. You need external state management.
+Production agent systems require a plan for session history, application metadata, and long-lived workflows. Microsoft Foundry Agent Service stores thread message history in the service. That history can remain available across application process restarts while the thread is available, but the application must retain the thread ID and any workflow metadata it needs. External storage is useful when the application needs its own metadata, indexing, analytics, or audit records.
 
 ## Understand thread limitations and session requirements
 
-In Microsoft Foundry Agent Service, a **thread** is the session—it holds all message history. As long as the thread exists in the service, message history persists. But threads are ephemeral within the service lifetime. If your application process crashes, the thread ID is all you have. Without external state, you lose the ability to resume.
+In Microsoft Foundry Agent Service, a **thread** holds message history in service-managed storage. An application can continue using that history after a process restart if it has retained the thread ID and still has access to the thread. A thread doesn't automatically store application-owned workflow metadata or provide a custom index, analytics store, or business audit record.
 
 **Session requirements** exceed what service threads provide:
 
 | Requirement | Service Thread Alone | With External Persistence |
 |-------------|---------------------|---------------------------|
-| Survive app restart | No | Yes |
-| Cross-instance sharing | No (thread ID required) | Yes (query by session metadata) |
-| Historical audit trail | Limited (thread may be deleted) | Yes (permanent record) |
-| Analytics on agent interactions | No | Yes (queryable state store) |
+| Resume after app restart | Yes, if the app retained the thread ID and still has access | Store thread IDs with application metadata for lookup |
+| Find sessions by app metadata | No custom application index | Query application-owned session metadata |
+| Keep a business audit record | Not a substitute for an application audit record | Store the records required by your application |
+| Analyze interactions with custom queries | No custom analytics store | Query application-owned analytics data |
 
-The solution: persist thread state externally at strategic checkpoints. The thread remains the active session container during execution. External storage provides durability, queryability, and analytics support.
+Use service-managed thread history for conversation continuity. Persist application-owned state externally when your workflow needs additional metadata, indexing, analytics, or audit capabilities.
 
 ## Design state persistence tiers
 
@@ -22,7 +22,7 @@ The solution: persist thread state externally at strategic checkpoints. The thre
 
 Three persistence tiers trade off complexity against durability and query capabilities:
 
-**In-memory / service thread only** suits short-lived interactions within a single process lifetime. The thread ID lives in application memory or a simple key-value cache. This approach works for stateless request-response agents where each interaction is independent. Risk: no recovery if the process crashes mid-conversation. For simple market quote lookups in the Contoso Capital scenario, this tier is sufficient—if the process fails, the user simply retries.
+**In-memory application state with service-managed thread history** can suit short-lived interactions. The application can keep the thread ID in memory while it runs, but it needs a durable way to retain or rediscover that ID if users must resume after a process restart. For independent market quote lookups in the Contoso Capital scenario, the user can start a new interaction if the application doesn't need to resume the earlier one.
 
 **Azure Cosmos DB persistence** provides durable, queryable state storage for long-lived workflows. The service supports two approaches:
 
@@ -91,17 +91,17 @@ def restore_thread_from_state(thread_id):
 
 This pattern enables session resumption after arbitrary delays. An analyst starts investment research Monday, persists state to Cosmos DB, and resumes Tuesday by restoring the thread. The agent sees complete conversation history.
 
-**Azure Cache for Redis** adds low-latency session lookups for high-throughput systems. Redis stores thread ID → session metadata mappings. Cosmos DB remains the durable store. When a request arrives, look up metadata in Redis (sub-millisecond), load full thread state from Cosmos DB only if needed (5-10ms). This two-tier approach scales to thousands of concurrent sessions without Cosmos DB becoming a bottleneck.
+**Azure Managed Redis** can cache thread ID and session metadata lookups for workloads that benefit from a cache. Keep data that must persist in a durable store such as Cosmos DB, and design and measure the read path for your workload. Azure Cache for Redis has an announced retirement; [Microsoft recommends migrating to Azure Managed Redis](/azure/azure-cache-for-redis/cache-migration-guide).
 
 ## Manage context window pressure
 
-As threads grow, costs increase and you approach the model's context limit. A thread with 100 messages containing detailed market data can exceed 100K tokens. Every run re-processes this entire context.
+As thread history grows, token use and processing time can increase, subject to the selected model's context limit and service behavior. If the conversation exceeds the model's supported context window, the service can truncate input for a response.
 
-**Context window pressure** manifests in three ways:
+**Context window pressure** can manifest in three ways:
 
 - **Cost escalation**: Token consumption grows linearly with message count
 - **Latency increase**: Longer contexts take longer to process
-- **Context overflow**: Threads eventually exceed model limits (typically 128K tokens)
+- **Context overflow**: A conversation can exceed the selected model's supported context window, which varies by model
 
 Track context size proactively:
 
@@ -207,28 +207,28 @@ The session state patterns in this unit—custom Cosmos DB persistence, Redis ca
 
 - **Conversation-based (server-managed history):** Create a conversation with `openai.conversations.create()` and pass `conversation.id` to each response call. The service stores all items automatically—the v2 equivalent of v1 thread persistence. See Unit 3 for code examples.
 - **`previous_response_id` chaining:** Chain responses by reference without a conversation object. You control context depth on each call—the v2 equivalent of sliding window retention. See Unit 3 for code examples.
-- **`store=False` (zero-data-retention):** The service doesn't persist the response. Manage your own message buffer and pass prior context explicitly in every request. Use for compliance scenarios where no data may be stored server-side.
+- **`store=False` (don't store the response):** The response isn't stored for later retrieval. Manage the context yourself and pass prior context explicitly in each request. This setting alone doesn't guarantee zero data retention; review the service's current data-retention terms for your requirements.
 
 ### When custom Cosmos DB is still needed in v2
 
 Agents v2 managed history reduces the need for custom persistence, but some scenarios still require it:
 
-| Scenario | v2 managed history enough? | Custom Cosmos DB needed? |
+| Scenario | v2 managed history enough? | When external storage might help |
 |---|---|---|
-| Multi-turn conversational agent | Yes—use conversation-based | No |
-| Cross-session memory (user preferences, past decisions) | No—conversations don't persist across explicit deletion | Yes—store key facts and inject as system context |
-| Audit trail with custom metadata | Partial—conversation items exist but aren't queryable | Yes—store conversation/response IDs with business metadata |
-| `store=False` compliance workflow | No—you manage everything | Yes—your own secure store |
-| Long-running research with >128K context | No—auto-truncation applies | Consider—store key facts externally and reinject |
+| Multi-turn conversational agent | Often—use a conversation for service-managed history | If the application needs its own session index or metadata |
+| Cross-session memory (user preferences, past decisions) | Evaluate Foundry Memory (preview) for managed memory needs | If the application needs its own memory schema or controls |
+| Audit trail with custom metadata | Conversation items don't replace an application audit record | Store conversation or response IDs with required business metadata |
+| `store=False` workflow | The response isn't stored for later retrieval; this setting isn't a zero-data-retention guarantee | If the application needs to manage context or records itself |
+| Research near a model's context limit | The service can truncate input for a response | Store and reintroduce key facts when the application requires them |
 
 > [!NOTE]
-> The v2 service auto-truncates conversation input when it exceeds the model's context window. The conversation itself isn't modified—only the input window is trimmed. For high-value facts that must never be dropped (established risk thresholds, user preferences, earlier commitments), store them in Cosmos DB and inject them explicitly as system context at the start of each session.
+> The v2 service can truncate conversation input when it exceeds the model's context window. The conversation itself isn't modified—only the input for a response is trimmed. If your application needs specific facts to remain available, store them and reintroduce them as context when appropriate.
 
 ## Summary
 
-- **Thread limitations** require external persistence—service threads don't survive app restarts, support cross-instance sharing, or enable historical audit trails without Cosmos DB or similar durable storage.
-- **Three persistence tiers** trade complexity for durability—in-memory for stateless lookups, Cosmos DB for long-lived resumable workflows, and Redis as a low-latency caching layer for high-throughput systems.
+- **Thread history** is managed by the service and can be used after an app restart when the application retains the thread ID and access. External storage is for application-owned metadata, indexing, analytics, or audit needs.
+- **Persistence tiers** trade complexity for durability—in-memory application state may suit independent interactions, Cosmos DB can store application-managed workflow data, and Azure Managed Redis can cache data alongside a durable store.
 - **Context window pressure** manifests as cost escalation, latency increase, and eventual context overflow—track token estimates proactively and trigger management strategies before hitting model limits.
 - **Context management strategies** include sliding window retention (keep recent messages), selective summarization (compress low-value messages), and importance-weighted pruning (score and remove by priority).
 - **Session scoping** is an architectural decision—task-scoped threads keep context focused and prevent pollution, while conversation-scoped threads enable carry-over context across multiple related tasks.
-- **Agents v2 server-managed history** reduces custom persistence needs for most scenarios—use Cosmos DB for cross-session memory, queryable audit trails, or `store=False` compliance workflows where the service stores nothing.
+- **Agents v2 history and memory** can reduce custom persistence needs for some scenarios—evaluate conversations and preview Memory, and use external storage when application-owned records or controls are required. `store=False` doesn't guarantee zero data retention.

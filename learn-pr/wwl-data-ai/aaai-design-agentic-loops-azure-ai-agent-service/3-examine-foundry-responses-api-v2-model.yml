@@ -4,8 +4,8 @@ title: Examine the Foundry responses API and agents v2 model
 metadata:
   zone_pivot_groups: video-or-text
   title: Examine the Foundry Responses API and Agents v2 Model
-  description: "Examine the Agents v2 runtime model including agents, conversations, responses, and items. Understand the split client architecture, implement the v2 core agent loop, handle tool call output items, and choose between context management strategies."
-  ms.date: 7/27/2026
+  description: "Examine the Agents v2 runtime model, including agents, conversations, and responses, and explain how items represent conversation input and output. Understand the split client architecture, implement the v2 core agent loop, handle tool call output items, and choose between context management strategies."
+  ms.date: 12/30/2026
   author: petender
   ms.author: petender
   ms.topic: unit

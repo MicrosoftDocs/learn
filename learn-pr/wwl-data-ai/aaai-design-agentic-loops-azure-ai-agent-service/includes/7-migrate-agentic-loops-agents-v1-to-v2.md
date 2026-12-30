@@ -42,12 +42,12 @@ pip install azure-identity
 
 **After (Agents v2):**
 ```bash
-pip install "azure-ai-projects>=2.0.0"
+pip install "azure-ai-projects>=2.3.0"
 pip install azure-identity
 ```
 
 > [!IMPORTANT]
-> `azure-ai-projects` 2.x is incompatible with 1.x. Update all imports across your codebase at the same time as the package upgrade.
+> The current migration guide uses `azure-ai-projects>=2.3.0` for this migration. Check the supported version for your project, then update the affected package, imports, and API calls as needed.
 
 ### Client initialization
 
@@ -115,7 +115,7 @@ In production, call `create_version()` during deployment, not on every request. 
 
 This section covers the most significant code changes: thread creation, message injection, run creation, and the polling loop.
 
-### Thread creation → conversation creation
+### Thread creation to conversation creation
 
 **Before (Agents v1):**
 ```python
@@ -144,9 +144,9 @@ openai.conversations.items.create(
 )
 ```
 
-### Run creation and polling → response creation
+### Run creation and polling to response creation
 
-The v1 polling loop—the most complex code in any v1 agent—is replaced by a single synchronous call.
+The v1 polling loop is replaced by a synchronous response call for the common request path.
 
 **Before (Agents v1):**
 ```python
@@ -180,7 +180,10 @@ response = openai.responses.create(
     },
 )
 
-# No polling loop—response is synchronous
+# Inspect the response status; synchronous calls don't use the v1 polling loop
+if response.status in ("failed", "incomplete"):
+    raise RuntimeError(f"Response ended with status {response.status}")
+
 for item in response.output:
     if item.type == "message":
         for part in item.content:
@@ -188,11 +191,11 @@ for item in response.output:
                 result = part.text
 ```
 
-The `AgentRunStatus` taxonomy (`queued`, `in_progress`, `completed`, `requires_action`, `failed`, `expired`, `cancelled`, `cancelling`) doesn't exist in v2. The response either succeeds or raises an exception—handle failures with standard Python `try/except`.
+The v1 `RunStatus` taxonomy doesn't define the Responses API. A response has its own `status`, which can be `completed`, `failed`, `in_progress`, `cancelled`, `queued`, or `incomplete`. Synchronous calls don't use a v1 polling loop, but inspect the returned status and handle `failed` or `incomplete` responses as well as request exceptions. For background responses, poll while the status is `queued` or `in_progress` and handle the terminal status.
 
 ## Migrate tool handling
 
-### `requires_action` Loop → output item iteration
+### Handle requires_action loops with output items
 
 The v1 tool submission pattern—polling for `requires_action`, calling `submit_tool_outputs_and_poll()`—is replaced by iterating output items.
 
@@ -224,23 +227,23 @@ def run_with_tools(conversation_id, user_input, agent_name):
         extra_body={"agent_reference": {"name": agent_name, "type": "agent_reference"}},
     )
 
-    tool_results = []
+    tool_outputs = []
     for item in response.output:
-        if item.type == "tool_call" and item.tool_type == "function":
+        if item.type == "function_call":
             result = execute_tool(
-                item.function.name,
-                json.loads(item.function.arguments),
+                item.name,
+                json.loads(item.arguments),
             )
-            tool_results.append({
-                "type": "tool_result",
-                "tool_call_id": item.id,
-                "output": result,
+            tool_outputs.append({
+                "type": "function_call_output",
+                "call_id": item.call_id,
+                "output": json.dumps(result),
             })
 
-    if tool_results:
+    if tool_outputs:
         response = openai.responses.create(
-            input=tool_results,
-            conversation=conversation_id,
+            input=tool_outputs,
+            previous_response_id=response.id,
             extra_body={"agent_reference": {"name": agent_name, "type": "agent_reference"}},
         )
 
@@ -260,16 +263,16 @@ Several tools changed availability between v1 and v2. Review this table before m
 | Grounding with Bing Search | GA | GA |
 | MCP | Preview | **GA** |
 | OpenAPI | GA | GA |
-| **Azure Functions** | **GA** | **Removed**—use Function tool via MCP |
+| **Azure Functions** | **GA** | **GA** |
 | **Web Search** | Not available | **GA** |
-| **Image Generation** | Not available | **Preview** |
-| **Agent to Agent (A2A)** | Not available | **Preview** |
+| **Image Generation** | Not available | **Public preview** |
+| **Agent to Agent (A2A)** | Not available | **GA** (`a2a_preview` remains in preview) |
 | Connected Agents | Preview | Removed—use Workflow and A2A tool |
 | Browser Automation | Preview | Preview |
 | Computer Use | Preview | Preview |
 
 > [!IMPORTANT]
-> If your v1 agents use **Azure Functions tool**, you must migrate to the **Function tool** (via MCP or OpenAPI) before upgrading to v2. There is no direct equivalent—plan this change as part of your migration scope.
+> Azure Functions is available in the new Agent Service. If your v1 agents use Azure Functions, review and update the integration and calling configuration for the new experience. See the [Azure Functions integration](/azure/foundry/agents/how-to/tools/azure-functions) and the [migration guide](/azure/foundry/agents/how-to/migrate).
 
 ## Verify the migration
 
@@ -287,18 +290,18 @@ After updating your code, run through this verification checklist before promoti
 
 | Mistake | Symptom | Fix |
 |---|---|---|
-| Using project client for responses | `AttributeError` on `project.responses` | Use `openai.responses.create()` |
+| Calling `conversations.create()` on the project client | `AttributeError: 'AIProjectClient' has no attribute 'conversations'` | Use `project.get_openai_client().conversations.create()` |
 | Writing a `requires_action` polling loop | Loop never triggers | Remove the loop—v2 has no `requires_action` |
 | Passing GUID `agent_id` where name is expected | `404 Not Found` | Pass `agent.name` string, not `agent.id` |
-| Not iterating `response.output` for tool calls | Tools appear to do nothing | Check for `tool_call` items in `response.output` |
-| Expecting `run.last_error` on failure | `AttributeError` | Catch exceptions with `try/except` |
+| Not iterating `response.output` for function calls | Tools appear to do nothing | Check for `function_call` items and submit `function_call_output` items |
+| Treating every unsuccessful response as an exception | Failed or incomplete response status | Inspect `response.status` and handle noncompleted results |
 
 ## Summary
 
-- **SDK and client changes** are the first migration step—replace `azure-ai-agents` with `azure-ai-projects>=2.0.0`, and replace single `AgentsClient` with `AIProjectClient` (admin) + `project.get_openai_client()` (runtime).
+- **SDK and client changes** are the first migration step—use the package version specified in the migration guide for your project, and replace the single `AgentsClient` with `AIProjectClient` (admin) plus `project.get_openai_client()` (runtime).
 - **Agent creation** moves from GUID-based `create_agent()` to named, versioned `create_version()`—agents become durable Foundry assets, not per-request objects.
-- **The polling loop is eliminated**—replace `run.status` polling and `AgentRunStatus` checks with a single synchronous `responses.create()` call; handle failures with standard exception handling.
+- **Synchronous responses don't use the v1 polling loop**—inspect the Responses API status and handle `failed` or `incomplete` results; background responses still have a status lifecycle.
 - **Tool handling** moves from `requires_action` + `submit_tool_outputs_and_poll()` to iterating `response.output` for `function_call` items and passing `function_call_output` results as input to the next response.
-- **Tool availability changes require architectural decisions**—Azure Functions tool is removed in v2 (migrate to Function tool via MCP), while Web Search, Image Generation, and A2A are new additions exclusive to v2.
+- **Tool availability changes require migration checks**—Azure Functions is available in the new Agent Service; Web Search and A2A are GA, Image Generation is in public preview, and `a2a_preview` remains in preview.
 
 ::: zone-end

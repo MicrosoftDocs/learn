@@ -28,7 +28,7 @@ In the Contoso Capital scenario, after collecting market data and performing bas
 
 ## Implement fork-based sessions with checkpointing
 
-The implementation uses thread message serialization. At the fork point, serialize the thread state to durable storage. To create a fork, restore that checkpoint into a new thread, add the branch-specific instruction, and run:
+This text-only example serializes the first text part of each message to durable storage. It doesn't preserve additional text parts, image or file content, or other supported message content. Use it only for histories with that text-only shape, or extend serialization and replay to preserve the supported content your application uses before describing the checkpoint as a full thread-state restore.
 
 ```python
 def create_checkpoint(thread_id, checkpoint_name, metadata=None):
@@ -115,7 +115,7 @@ bear_thread, bear_metadata = fork_from_checkpoint(
     "Analyze this data assuming 5% annual decline scenario. Provide bear-case recommendation."
 )
 
-# Phase 3: Run both forks independently (can parallelize)
+# Phase 3: Run the forks independently; choose concurrency in the application
 bull_run = agents_client.runs.create_and_process(thread_id=bull_thread.id, agent_id=analyst_agent.id)
 bear_run = agents_client.runs.create_and_process(thread_id=bear_thread.id, agent_id=analyst_agent.id)
 
@@ -131,7 +131,7 @@ Data collection runs once, and both scenario analyses reuse that context. Withou
 
 ## Support conversation resumption
 
-Fork-based patterns also enable **conversation resumption**—allowing users to interrupt long workflows and resume later. The pattern is identical: serialize thread state when the user pauses, restore it when they return.
+Fork-based patterns also enable **conversation resumption**—allowing users to interrupt long workflows and resume later. The following example serializes and restores only the first text part of each message. It doesn't restore full thread state when a history contains additional text parts or non-text content; extend serialization and replay to preserve the supported content your application uses before relying on a full-context restore.
 
 A Contoso Capital analyst starts research at 2 PM on Friday, completes 60% of the workflow, then leaves for the weekend. The application persists the thread state to Cosmos DB. Monday morning, the analyst resumes by restoring the checkpoint into a new thread and continuing:
 
@@ -158,7 +158,7 @@ def resume_session(checkpoint_id):
     return resumed_thread
 ```
 
-Resumption works because threads are message histories—replaying messages reconstructs the agent's context. This pattern handles not just intentional pauses but also failure recovery. If an agent run fails mid-workflow, checkpoint the state before the failure, diagnose the issue, then resume from the checkpoint with a corrected prompt or fixed tool configuration.
+Replaying the stored text messages reconstructs only that text context. This pattern can handle intentional pauses or failure recovery when the checkpoint preserves the content the workflow needs. If an agent run fails mid-workflow, checkpoint the state before the failure, diagnose the issue, then resume from the checkpoint with a corrected prompt or fixed tool configuration.
 
 ## Manage forked thread lifecycles
 
@@ -166,7 +166,7 @@ Forked threads accumulate quickly. An analyst running 10 research requests with 
 
 **Thread lifecycle policies** govern when to archive or delete threads:
 
-- **Time-based expiration**: Delete threads older than 30 days unless tagged as "archived"
+- **Time-based expiration**: Delete threads after the retention period configured for your application unless tagged as "archived"
 - **Status-based cleanup**: Delete threads with status "abandoned" or "completed" after results are extracted
 - **Fork pruning**: When a fork completes, extract the final result to permanent storage, then delete the thread
 - **Parent-child cleanup**: When all child forks complete, delete the parent checkpoint
@@ -194,7 +194,7 @@ def archive_completed_fork(thread_id, thread_metadata):
     # Thread can now be deleted (messages are preserved in archive)
     # Note: Microsoft Foundry Agent Service threads may have automatic lifecycle policies
 
-def cleanup_old_checkpoints(days_threshold=30):
+def cleanup_old_checkpoints(days_threshold):
     """Delete checkpoints older than threshold"""
     cutoff_date = datetime.utcnow() - timedelta(days=days_threshold)
     
@@ -209,7 +209,7 @@ def cleanup_old_checkpoints(days_threshold=30):
         checkpoint_container.delete_item(item=item["id"], partition_key=item["id"])
 ```
 
-Lifecycle management prevents runaway storage costs. A busy system can create hundreds or thousands of threads per day, and retaining all of them indefinitely adds up. A cleanup policy (for example, deleting non-archived threads after seven days) keeps storage costs predictable.
+Lifecycle management helps control storage use. A busy system can create many threads, and retaining all of them indefinitely can increase storage needs. Configure a cleanup policy that matches your application's data-retention requirements.
 
 ## Understand when not to fork
 
@@ -227,7 +227,7 @@ Forking adds operational complexity—multiple threads to track, lifecycle polic
 
 In the Contoso Capital scenario, forking makes sense for scenario analysis where shared data collection is expensive, but not for sequential stock screening where each stock is independent with no shared context worth preserving.
 
-## Fork sessions using the responses API (v2)
+## Fork sessions using the Responses API (v2)
 
 The v1 fork pattern uses Cosmos DB serialization: serialize thread messages, create a new thread per branch, deserialize into each thread. In Agents v2, two simpler approaches eliminate the serialization step.
 
@@ -285,12 +285,12 @@ bull_response = openai.responses.create(
 )
 ```
 
-### Background mode for parallel branches
+### Use background mode for asynchronous branches
 
-Run multiple fork branches concurrently using background mode. Each branch launches immediately and the results are retrieved when all are complete.
+Submit each independent branch as a background response and track its response ID. Background mode supports asynchronous work, but it doesn't guarantee that the service schedules branches in parallel.
 
 ```python
-# Launch both branches in background mode—they run in parallel
+# Submit each branch separately in background mode
 bull_job = openai.responses.create(
     input="Develop a bull-case thesis.",
     previous_response_id=base_response.id,
@@ -305,32 +305,37 @@ bear_job = openai.responses.create(
     extra_body={"agent_reference": {"name": "investment-analyst", "type": "agent_reference"}},
 )
 
-# Store job IDs—poll both until complete
+# Store the response IDs and retrieve each response while it is queued or running
 import time
 jobs = {"bull": bull_job.id, "bear": bear_job.id}
 results = {}
+failures = {}
+terminal_statuses = ("completed", "failed", "cancelled", "incomplete")
 
 while jobs:
     for name, response_id in list(jobs.items()):
         job = openai.responses.retrieve(response_id)
-        if job.status != "in_progress":
-            results[name] = job
+        if job.status in terminal_statuses:
+            if job.status == "completed":
+                results[name] = job
+            else:
+                failures[name] = job.status
             del jobs[name]
     if jobs:
         time.sleep(2)
 ```
 
 > [!NOTE]
-> The `previous_response_id` fork approach (first pattern) is simpler and doesn't require conversation management for short-to-medium depth branches. Use conversation duplication when branches will accumulate many turns over time. Background mode is the right complement for any parallel branch pattern—it lets both branches execute concurrently rather than sequentially.
+> The `previous_response_id` fork approach (first pattern) doesn't require conversation duplication for branches that use response chaining. Use conversation duplication when you want each branch to accumulate its own conversation history. Background mode lets your application track responses asynchronously; it doesn't guarantee parallel scheduling.
 
 ## Summary
 
 - **Fork-based sessions** solve the alternative hypothesis exploration problem by checkpointing thread state and spawning independent branches that diverge from a common starting context.
-- **Checkpoint-and-restore** serializes thread messages to Cosmos DB at strategic points, enabling both scenario branching (bull/bear case analysis) and conversation resumption after interruptions or failures.
+- **Checkpoint-and-restore** can serialize text-only thread histories to Cosmos DB for scenario branching and resumption; preserve all supported message content when a workflow depends on more than the first text part of each message.
 - **Efficiency gains** come from avoiding redundant computation—expensive data collection runs once, and all forked branches reuse that context rather than starting from scratch.
 - **Thread lifecycle management** is essential to prevent unbounded storage growth—implement time-based expiration, status-based cleanup, fork pruning after result extraction, and parent-child cascade deletion.
 - **Fork selectively**—only use forking when shared setup is expensive and parallel exploration adds value; for independent tasks with no shared context, separate threads from the start are simpler.
 - **Agents v2 eliminates fork serialization overhead**—fork by pointing multiple `responses.create()` calls at the same `previous_response_id`, with no thread creation or Cosmos DB serialization required.
-- **Background mode enables parallel branch execution in v2**—launch both branches with `background=True`, store the response IDs, and poll for completion concurrently.
+- **Background mode supports asynchronous branch tracking in v2**—submit each branch with `background=True`, store its response ID, and retrieve it to check status. The service doesn't guarantee that branches are scheduled in parallel.
 
 ::: zone-end
