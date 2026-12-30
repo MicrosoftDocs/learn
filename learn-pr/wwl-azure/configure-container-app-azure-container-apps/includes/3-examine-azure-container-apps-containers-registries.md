@@ -1,6 +1,6 @@
 Azure Container Apps manages the details of Kubernetes and container orchestration for you. Containers in Azure Container Apps can use the runtime, programming language, or development stack of your choice.
 
-![Screenshot showing how containers for container app instances are grouped together in pods inside revision snapshots.](../media/azure-container-apps-containers.png)
+![Diagram showing how containers for container app instances are grouped in pods inside revision snapshots.](../media/azure-container-apps-containers.png)
 
 Azure Container Apps supports:
 
@@ -16,7 +16,7 @@ Features also include:
 
 - If a container crashes, it automatically restarts.
 
-Jobs features include:
+Job features include:
 
 - Job executions use the template configuration section to define the container image and other settings when each execution starts.
 
@@ -98,24 +98,24 @@ The following code is an example of the containers array in the properties.templ
             }
           ]
         }
+      ],
+      "initContainers": [
+        {
+          "name": "init",
+          "image": "[parameters('init_container_image')]",
+          "resources": {
+            "cpu": 0.25,
+            "memory": "0.5Gi"
+          },
+          "volumeMounts": [
+            {
+              "mountPath": "/appsettings",
+              "volumeName": "appsettings-volume"
+            }
+          ]
+        }
       ]
-    },
-    "initContainers": [
-      {
-        "name": "init",
-        "image": "[parameters('init_container_image')]",
-        "resources": {
-          "cpu": 0.25,
-          "memory": "0.5Gi"
-        },
-        "volumeMounts": [
-          {
-            "mountPath": "/appsettings",
-            "volumeName": "appsettings-volume"
-          }
-        ]
-      }
-    ]
+    }
     ...
   }
   ...
@@ -127,10 +127,10 @@ The following code is an example of the containers array in the properties.templ
 | image | The container image name for your container app. | This value takes the form of `repository/<IMAGE_NAME>:<TAG>`. |
 | name | Friendly name of the container. | Used for reporting and identification. |
 | command | The container's startup command. | Equivalent to Docker's entrypoint field. |
-| args | Start up command arguments. | Entries in the array are joined together to create a parameter list to pass to the startup command. |
+| args | Startup command arguments. | Entries in the array are joined to create a parameter list to pass to the startup command. |
 | env | An array of key/value pairs that define environment variables. | Use secretRef instead of the value field to refer to a secret. |
-| resources.cpu | The number of CPUs allocated to the container. | With the Consumption plan, values must adhere to the following rules:<br><br>• greater than zero<br>• less than or equal to 2<br>• can be any decimal number (with a max of two decimal places)<br><br>For example, `1.25` is valid, but `1.555` is invalid.<br>The default is 0.25 CPUs per container.<br><br>When you use the Consumption workload profile on the Dedicated plan, the same rules apply, except CPUs must be less than or equal to 4.<br><br>When you use the Dedicated plan, the maximum CPUs must be less than or equal to the number of cores available in the profile where the container app is running. |
-| resources.memory | The amount of RAM allocated to the container. | With the Consumption plan, values must adhere to the following rules:<br><br>• greater than zero<br>• less than or equal to `4Gi`<br>• can be any decimal number (with a max of two decimal places)<br><br>For example, `1.25Gi` is valid, but `1.555Gi` is invalid.<br>The default is `0.5Gi` per container.<br><br>When you use the the Consumption workload on the Dedicated plan, the same rules apply except memory must be less than or equal to `8Gi`.<br><br>When you use the Dedicated plan, the maximum memory must be less than or equal to the amount of memory available in the profile where the container app is running. |
+| resources.cpu | The number of CPUs allocated to the container. | With the Consumption plan, the total CPU and memory allocated to all containers in a container app must add up to a supported combination, from 0.25 vCPUs and `0.5Gi` to 4.0 vCPUs and `8.0Gi`, in steps of 0.25 vCPUs and `0.5Gi`.<br><br>In a Consumption only environment, apps are limited to a maximum of 2 vCPUs.<br><br>When you use a Dedicated workload profile, the number of CPUs must be less than or equal to the number of cores available in the profile where the container app is running. |
+| resources.memory | The amount of RAM allocated to the container. | With the Consumption plan, total memory must pair with total CPU in a supported combination, which is `2Gi` for each vCPU. For example, 1.25 vCPUs pair with `2.5Gi`, and the maximum is `8Gi`.<br><br>In a Consumption only environment, apps are limited to a maximum of `4Gi`.<br><br>When you use a Dedicated workload profile, memory must be less than or equal to the amount of memory available in the profile where the container app is running. |
 | volumeMounts | An array of volume mount definitions. | You can define a temporary volume or multiple permanent storage volumes for your container. |
 | probes | An array of health probes enabled in the container. | This feature is based on Kubernetes health probes. |
 
@@ -140,7 +140,7 @@ In advanced scenarios, you can run multiple containers in a single container app
 
 For most microservice scenarios, the best practice is to deploy each service as a separate container app.
 
-The multiple containers in the same container app share hard disk and network resources and experience the same application lifecycle.
+Multiple containers in the same container app share hard disk and network resources and experience the same application lifecycle.
 
 There are two ways to run multiple containers in a container app: sidecar containers and init containers.
 
@@ -154,9 +154,9 @@ Examples of sidecar containers include:
 
 - A background process that refreshes a cache used by the primary app container in a shared volume.
 
-These scenarios are examples, and don't represent the only ways you can implement a sidecar.
+These scenarios are examples and don't represent the only ways you can implement a sidecar.
 
-To run multiple containers in a container app, add more than one container in the containers array of the container app template.
+To run multiple containers in a container app, add more than one container to the containers array of the container app template.
 
 ### Init containers
 
@@ -165,13 +165,13 @@ You can define one or more init containers in a container app. Init containers r
 Init containers are defined in the initContainers array of the container app template. The containers run in the order they're defined in the array and must complete successfully before the primary app container starts.
 
 > [!NOTE]
-> Init containers support image pulls using managed identities, but processes running in init containers don't have access to managed identities.
+> Init containers support image pulls using managed identities. In apps that use the Dedicated plan or run in a Consumption only environment, processes in init containers can't access managed identity at run time. In a Consumption workload profile environment, init containers can use managed identity by default.
 
 ## Container registries
 
 You can deploy images hosted on private registries by providing credentials in the Container Apps configuration.
 
-To use a container registry, you define the required fields in registries array in the properties.configuration section of the container app resource template. The passwordSecretRef field identifies the name of the secret in the secrets array name where you defined the password.
+To use a container registry, you define the required fields in the registries array in the properties.configuration section of the container app resource template. The passwordSecretRef field identifies the name of the secret in the secrets array where you defined the password.
 
 ```json
 {
@@ -211,4 +211,4 @@ The following example shows how to configure Azure Container Registry credential
 ```
 
 > [!NOTE]
-> Docker Hub limits the number of Docker image downloads. When the limit is reached, containers in your app will fail to start. Use a registry with sufficient limits, such as Azure Container Registry to avoid this problem.
+> Docker Hub limits the number of Docker image downloads. When the limit is reached, containers in your app will fail to start. Use a registry with sufficient limits, such as Azure Container Registry, to avoid this problem.

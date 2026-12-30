@@ -7,7 +7,7 @@ Imagine you're a DevOps engineer or developer who needs to deploy a microservice
 ## Table of contents
 
 - Review the Azure Container Apps service
-- Examine Azure Container Apps containers and containers registries
+- Examine Azure Container Apps containers and container registries
 - Create a container app and container app environment
 - Examine managed identities in Azure Container Apps
 - Examine ingress in Azure Container Apps
