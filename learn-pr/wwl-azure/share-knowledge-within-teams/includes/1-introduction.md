@@ -79,7 +79,7 @@ After completing this module, you'll be able to:
 
 ## Prerequisites
 
-To get the most from this module, you should have:
+This module has no required prerequisites. To get the most from it, the following background is helpful:
 
 - **DevOps fundamentals:** Basic understanding of software development and operations practices
 - **Azure DevOps or GitHub experience:** Familiarity with repositories, work items, or issues

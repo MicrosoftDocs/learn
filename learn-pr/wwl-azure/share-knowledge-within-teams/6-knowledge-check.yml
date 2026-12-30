@@ -4,7 +4,7 @@ title: Module assessment
 metadata:
   title: Module Assessment
   description: "Test your knowledge of sharing knowledge within teams, Azure DevOps Wikis, Markdown documentation, Mermaid diagrams, and Microsoft Teams integration with GitHub and Azure DevOps for effective collaboration and knowledge preservation."
-  ms.date: 10/21/2025
+  ms.date: 12/30/2026
   author: petender
   ms.author: petender
   ms.topic: unit
@@ -39,12 +39,12 @@ quiz:
           explanation: "Incorrect. Work item integration functionality allows you to easily create work items in Azure DevOps that have relevant Application Insights data embedded in them."
     - content: "Which of the following commands can you perform with the Azure Pipelines with Microsoft Teams integration?"
       choices:
-        - content: "Subscribe."
-          isCorrect: true
-          explanation: "Correct. You can run the @azure pipelines subscribe [pipeline url] command to subscribe to an Azure Pipeline. Create and Unlink only works with the Azure Boards integration."
         - content: "Create."
           isCorrect: false
-          explanation: "Incorrect. You can use Create with the Azure Boards integration to create a work item."
+          explanation: "Incorrect. Work items are created with the Azure Boards integration by using a message action or the compose extension, not with an Azure Pipelines command."
         - content: "Unlink."
           isCorrect: false
           explanation: "Incorrect. You can use Unlink with the Azure Boards integration to unlink a project from the channel."
+        - content: "Subscribe."
+          isCorrect: true
+          explanation: "Correct. You can run the @azure pipelines subscribe command to subscribe to an Azure Pipeline. Unlink is an Azure Boards command, and work items are created in Azure Boards by using a message action or the compose extension."

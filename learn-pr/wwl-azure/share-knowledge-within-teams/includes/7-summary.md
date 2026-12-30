@@ -16,7 +16,7 @@ Throughout this module, you gained hands-on understanding of knowledge sharing a
 **Azure DevOps Wikis:**
 
 - **Wiki types:** Project wikis (dedicated repository for project documentation) vs. published wikis (existing code folder published as documentation)
-- **Permission model:** Create Repository permission for wiki creation, Contributors group for editing, stakeholders for viewing
+- **Permission model:** Project administrator access for creating project wikis, Contributors group (or Contribute permission on the wiki repository) for editing and publishing code as wiki, and Read permission for viewing, with Stakeholder access limited to project wikis in private projects
 - **Git-backed storage:** Wikis stored in Git repositories providing version control, branching, and merge capabilities
 - **When to use each type:** Project wikis for cross-cutting documentation, published wikis for code-related documentation versioned with software
 
@@ -38,7 +38,7 @@ Throughout this module, you gained hands-on understanding of knowledge sharing a
 
 - **GitHub with Teams:** Notifications for pull requests and issues, subscriptions with filters, workflow approvals, issue creation from conversations, link previews, pull request reminders
 - **Azure Boards with Teams:** Work item creation and monitoring, subscriptions for area paths, threaded notifications, compose extension for search
-- **Azure Repos with Teams:** Repository monitoring, pull request notifications, subscription management, threaded discussions
+- **Azure Repos with Teams:** Repository monitoring, pull request notifications, subscription management, threaded notifications
 - **Azure Pipelines with Teams:** Pipeline monitoring, deployment approvals from Teams, customizable subscriptions, run notifications, compose extension
 
 ## Additional resources
@@ -48,8 +48,9 @@ Throughout this module, you gained hands-on understanding of knowledge sharing a
 - [Create a project wiki to share information - Azure DevOps | Microsoft Learn](/azure/devops/project/wiki/wiki-create-repo)
 - [Publish a Git repository to a wiki - Azure DevOps | Microsoft Learn](/azure/devops/project/wiki/publish-repo-to-wiki)
 - [Markdown syntax for wikis - Azure DevOps | Microsoft Learn](/azure/devops/project/wiki/markdown-guidance)
-- [Overview of extensions for Azure Boards - Azure DevOps | Microsoft Learn](/azure/devops/boards/extensions/)
-- [Azure Pipelines with Microsoft Teams - Azure DevOps | Microsoft Learn](/azure/devops/pipelines/integrations/microsoft-teams)
+- [Use Azure Boards in Microsoft Teams - Azure DevOps | Microsoft Learn](/azure/devops/boards/integrations/boards-teams)
+- [Use Azure Repos with Microsoft Teams - Azure DevOps | Microsoft Learn](/azure/devops/repos/integrations/repos-teams)
+- [Azure DevOps integration with Microsoft Teams - Azure DevOps | Microsoft Learn](/azure/devops/service-hooks/services/teams)
 
 **GitHub resources:**
 
