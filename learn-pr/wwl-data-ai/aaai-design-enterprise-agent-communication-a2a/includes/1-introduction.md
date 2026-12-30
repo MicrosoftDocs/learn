@@ -21,7 +21,7 @@ In this module, you learn to design enterprise-grade A2A agent ecosystems that s
 - Architecting context isolation strategies for multitenant agent deployments
 - Building conflict detection and resolution mechanisms for contradictory agent outputs
 
-These patterns transform prototype agent systems into scalable, enterprise-grade architectures built for hundreds of agents and thousands of concurrent client contexts. A2A integration with Azure AI Foundry Agent Service is currently in preview—validate feature availability and GA status before committing these patterns to production deployments. You start by examining how discovery registries eliminate hardcoded agent dependencies.
+These patterns transform prototype agent systems into scalable, enterprise-grade architectures built for hundreds of agents and thousands of concurrent client contexts. Microsoft Foundry Agent Service supports generally available A2A protocol version 1.0. Version 0.3 and some capabilities, such as A2A passthrough for hosted agents, remain in preview, so check the status of the features you use before production deployment. You start by examining how discovery registries eliminate hardcoded agent dependencies.
 
 ::: zone-end
 

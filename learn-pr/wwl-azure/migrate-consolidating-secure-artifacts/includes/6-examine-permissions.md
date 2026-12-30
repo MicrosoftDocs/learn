@@ -8,7 +8,7 @@ The feeds in Azure Artifacts require **permission** to the various features it o
 
 The list of privileges is as follows:
 
-:::image type="content" source="../media/2-2-permissions-roles-matrix-a7c8db4f.png" alt-text="Screenshot of Permissions Roles matrix.":::
+:::image type="content" source="../media/2-2-permissions-roles-matrix-a7c8db4f.png" alt-text="Screenshot of the permissions matrix showing which actions the Reader, Collaborator, Contributor, and Owner roles can perform.":::
 
 **Permission categories:**
 
@@ -41,7 +41,9 @@ Once an account has access to the feed from the permission to list and restore p
 - **Access scope:** Can view and consume packages from the feed.
 - **Visibility:** Shown in the feed permissions list.
 
-:::image type="content" source="../media/2-2-feed-permissions-d556816e.png" alt-text="Screenshot of Feed Permissions.":::
+The following example shows the **Permissions** tab in feed settings. The screenshot is from an older feed and shows customized or earlier role assignments, such as the Project Collection Build Service with the Contributor role. Current default role assignments differ, so check the **Permissions** tab of your own feed to see its actual assignments.
+
+:::image type="content" source="../media/2-2-feed-permissions-d556816e.png" alt-text="Screenshot of the Permissions tab in feed settings listing users and groups together with their assigned roles.":::
 
 ## View-level permissions
 
@@ -49,7 +51,7 @@ Like permissions and roles for the feed itself, there are extra **permissions** 
 
 ### Default views
 
-Any **feed user** has access to all the views, whether the default views of **@Local**, **@Release**, **@Prerelease** or newly created ones.
+**Feed users** can access the feed's views, whether the default views of **@Local**, **@Release**, **@Prerelease**, or newly created ones. You can also limit who can see a view.
 
 **View types:**
 
@@ -59,8 +61,8 @@ Any **feed user** has access to all the views, whether the default views of **@L
 
 **View access:**
 
-- **Automatic access:** Feed users automatically have access to all views.
-- **No view-specific permissions:** Views don't have separate permission settings.
+- **Access:** Anyone with access to the feed can use its views.
+- **View-specific visibility:** Set a view's visibility to **Specific people** in **Feed settings** > **Views** to control who can see it. Anyone who can access a view can download its packages, even without access to the feed. If you specify no people, the view uses the feed's permissions.
 - **Promotion control:** Use roles to control who can promote packages between views.
 
 ### Custom views
@@ -75,27 +77,24 @@ Any **feed user** has access to all the views, whether the default views of **@L
 
 When creating a feed, you can choose whether the feed is **visible** to people in your Azure DevOps organization or only specific people.
 
-:::image type="content" source="../media/2-2-feed-visibility-653a1c98.png" alt-text="Screenshot of Feed visibility.":::
+:::image type="content" source="../media/2-2-feed-visibility-653a1c98.png" alt-text="Screenshot of the feed visibility options: People in your organization, or Specific people.":::
 
-### Visibility options
+### Visibility and scope options
 
-**Organization visibility:**
+**People in your organization:**
 
-- **Description:** Feed is visible to everyone in your Azure DevOps organization.
-- **Discovery:** Users can see the feed exists, even if they don't have access to packages.
+- **Description:** Members of your organization can view the packages in the feed.
 - **Use case:** Internal shared libraries used across multiple projects.
 
-**Project visibility:**
+**Specific people:**
 
-- **Description:** Feed is visible only to members of a specific project.
-- **Scope:** Limited to project team members.
-- **Use case:** Project-specific packages not relevant to other teams.
-
-**Private visibility:**
-
-- **Description:** Feed is visible only to users, teams, and groups explicitly granted permissions.
-- **Restricted discovery:** Users outside the permission list can't see the feed exists.
+- **Description:** Only people you give access to can view the feed.
 - **Use case:** Sensitive or proprietary packages requiring strict access control.
+
+**Scope:**
+
+- **Description:** Independently of visibility, a feed is scoped to either a project or the organization.
+- **Use case:** Choose project scope for project-specific packages, and organization scope for packages shared across projects.
 
 ## Granular permission operations
 
@@ -131,19 +130,17 @@ When creating a feed, you can choose whether the feed is **visible** to people i
 - **Promote packages:** Move packages between views (@Prerelease → @Release).
 - **Deprecate packages:** Mark packages as deprecated.
 
-### Delete/unpublish packages
+### Delete packages
 
-**Permission:** Contributor role and above (may be restricted by feed settings).
+**Permission:** Owner role only.
 
 **Operations:**
 
-- **Delete packages:** Permanently remove package versions.
-- **Unpublish:** Remove packages from the feed entirely.
-- **Recycle bin:** Deleted packages may be recoverable for a period.
+- **Delete versions:** Move package versions to the recycle bin, where they stay for 30 days before they're permanently removed.
 
 **Best practice:**
 
-**Unlisting** is preferred over deletion to maintain version history and prevent breaking builds that reference specific versions.
+**Unlisting** is preferred over deletion to maintain version history and prevent breaking builds that reference specific versions. Contributors can unlist or deprecate packages.
 
 ### Edit feed
 
@@ -153,7 +150,7 @@ When creating a feed, you can choose whether the feed is **visible** to people i
 
 - **Change feed settings:** Modify retention policies, upstream sources, and views.
 - **Rename feed:** Change the feed name (affects package URLs).
-- **Delete feed:** Permanently remove the feed and all packages.
+- **Delete feed:** Delete the feed and its packages. A deleted feed can be restored for 30 days before it's permanently removed.
 - **Configure retention:** Set how long to keep old package versions.
 
 ### Administer permissions
@@ -165,7 +162,6 @@ When creating a feed, you can choose whether the feed is **visible** to people i
 - **Add users/teams/groups:** Grant access to the feed.
 - **Assign roles:** Set Reader, Collaborator, Contributor, or Owner roles.
 - **Remove access:** Revoke permissions from users or groups.
-- **View audit logs:** Review permission changes and access history.
 
 ## Permission best practices
 
@@ -189,17 +185,17 @@ When creating a feed, you can choose whether the feed is **visible** to people i
 
 **Service principals for CI/CD:**
 
-- **Build pipelines:** Use service principal with Contributor role to publish packages.
+- **Build pipelines:** Grant the Contributor role to the build service identity, or use a service principal with the Contributor role, to publish packages.
 - **Deployment pipelines:** Use service principal with Reader role to consume packages.
-- **Token management:** Rotate Personal Access Tokens regularly.
+- **Token management:** Prefer Microsoft Entra application identities, and rotate secrets, certificates, and Personal Access Tokens regularly.
 
-### Permission inheritance
+### Groups and default assignments
 
 **Leverage Azure DevOps groups:**
 
-- **Project contributors:** Automatically inherit Contributor role on project feeds.
-- **Administrators:** Automatically get Owner role.
-- **Override when needed:** Remove default assignments for more restrictive access.
+- **Groups:** Assign feed roles to Azure DevOps groups or Microsoft Entra groups rather than to individuals.
+- **Administrators:** Project Collection Administrators and Azure Artifacts Administrators are automatically Owners.
+- **Override when needed:** Review and adjust default role assignments for more restrictive access.
 
 ## Managing permissions
 
@@ -212,28 +208,17 @@ When creating a feed, you can choose whether the feed is **visible** to people i
 5.  **Select role:** Choose the appropriate role from the dropdown.
 6.  **Save changes:** Confirm the permission assignment.
 
-### Using Azure CLI
-
-```bash
-# Grant user Contributor permission
-az artifacts feed permission add --feed <feed-name> --role contributor --user <user-email>
-
-# Remove user permission
-az artifacts feed permission remove --feed <feed-name> --user <user-email>
-
-# List all permissions
-az artifacts feed permission list --feed <feed-name>
-```
-
 ### Using REST API
 
 **Programmatic management:**
 
-Use the Azure DevOps REST API for automated permission management in large organizations.
+Use the [Feed Management - Set Feed Permissions](/rest/api/azure/devops/artifacts/feed-management/set-feed-permissions) REST API for automated permission management in large organizations. Omit `{project}` for organization-scoped feeds.
 
 ```http
-POST https://feeds.dev.azure.com/{organization}/_apis/packaging/Feeds/{feedId}/permissions?api-version=7.0
+PATCH https://feeds.dev.azure.com/{organization}/{project}/_apis/packaging/Feeds/{feedId}/permissions?api-version=7.1
 ```
+
+The `az artifacts` commands cover Universal Packages only. Manage feed permissions in the web portal or by using the REST API.
 
 ## Monitoring and auditing
 
@@ -241,7 +226,7 @@ POST https://feeds.dev.azure.com/{organization}/_apis/packaging/Feeds/{feedId}/p
 
 **Track modifications:**
 
-- **Audit logs:** Azure DevOps logs all permission changes.
+- **Audit logs:** When auditing is enabled for your Microsoft Entra-backed organization, Azure DevOps logs feed permission changes, such as `Artifacts.Feed.Project.Modify.Permissions`.
 - **Change notifications:** Configure alerts for permission modifications.
 - **Compliance reports:** Generate reports for security audits.
 

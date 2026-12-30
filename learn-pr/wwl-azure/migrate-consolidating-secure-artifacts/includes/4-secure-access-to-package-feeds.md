@@ -59,7 +59,7 @@ Additionally, consumers of packages can use similar tooling to do the scans them
 
 Another aspect of security for package feeds is about the **public or private availability** of the packages.
 
-### Public versus private feeds
+### Public vs. private feeds
 
 **Public feeds:**
 
@@ -73,13 +73,12 @@ Another aspect of security for package feeds is about the **public or private av
 - **Authentication required:** Users must authenticate to access.
 - **Controlled visibility:** Only authorized users can see packages exist.
 
-### Feed visibility in Azure Artifacts
+### Feed visibility and scope in Azure Artifacts
 
-When creating a feed in Azure Artifacts, you can choose the **visibility**:
+When you create a feed in Azure Artifacts, you set its **visibility** and its **scope**:
 
-- **Organization:** Visible to everyone in your Azure DevOps organization.
-- **Project:** Visible only to members of specific project.
-- **Private:** Visible only to users, teams, and groups you explicitly grant access.
+- **Visibility:** Who can view the packages. Choose **People in your organization** (members of your organization can view the packages) or **Specific people** (only people you give access to).
+- **Scope:** Whether the feed belongs to a **project** or to the **organization**. Private feeds can be either.
 
 ## Access control requirements
 
@@ -109,8 +108,6 @@ Only those allowed access will consume the packages from the feed.
 **Secure access is required to restrict who can publish so feeds and unauthorized or untrusted persons and accounts can't modify their packages.**
 
 **Why restrict publishing:**
-
-**Implementation:**
 
 - **Quality control:** Ensure only tested, approved packages are published.
 - **Security:** Prevent injection of malicious packages.
@@ -159,14 +156,14 @@ Only those allowed access will consume the packages from the feed.
 
 ### Network security
 
-**Private endpoints:**
+**Network access:**
 
-- **VNet integration:** Use Azure Private Link for Azure Artifacts in private networks.
+- **Allow lists:** If your organization uses a firewall or proxy, allow the Azure Artifacts domain URLs and IP addresses listed in [Allowed IP addresses and domain URLs](/azure/devops/organizations/security/allow-list-ip-url#azure-artifacts).
 - **Firewall rules:** Configure firewall rules to restrict access.
 
 **TLS/SSL:**
 
-- **Encryption in transit:** All communication uses HTTPS.
+- **Encryption in transit:** Use HTTPS feed URLs, such as `https://pkgs.dev.azure.com/{organization}/_packaging/{feed}/nuget/v3/index.json`. Recent NuGet versions block HTTP sources unless you explicitly allow them.
 - **Certificate validation:** Verify SSL certificates.
 
 ## Monitoring and auditing

@@ -7,7 +7,7 @@ You learned how to describe the benefits and usage of:
 ### Implementing a versioning strategy
 
 - **Version importance:** Recognize why proper versioning is critical for dependency management and software stability.
-- **Immutable packages:** Understand that published packages cannot be changed; only new versions can be released.
+- **Immutable packages:** Understand that published packages can't be changed; only new versions can be released.
 - **Version types:** Understand major, minor, and patch version increments and when to use each.
 - **Package-specific versioning:** Implement versioning for different package types (NuGet, npm, Maven, Python, Universal Packages).
 
@@ -23,9 +23,9 @@ You learned how to describe the benefits and usage of:
 ### Using Azure Artifacts views
 
 - **Three default views:** Leverage @Local, @Prerelease, and @Release views.
-- **@Local view:** Contains all packages including those from upstream sources.
-- **@Prerelease view:** Filters to packages with prerelease labels.
-- **@Release view:** Shows only production-ready packages.
+- **@Local view:** Contains packages published to the feed and packages saved from upstream sources.
+- **@Prerelease view:** Contains versions promoted for early testing.
+- **@Release view:** Contains versions promoted as ready for broad use.
 - **View-specific URIs:** Configure package consumers to use specific views.
 - **Custom views:** Create additional views for finer-grained quality levels.
 
@@ -33,9 +33,9 @@ You learned how to describe the benefits and usage of:
 
 - **Quality gates:** Use promotion to move packages through quality levels.
 - **Promotion workflow:** Implement @Local → @Prerelease → @Release progression.
-- **Automated promotion:** Use Azure Pipelines tasks to automate promotion based on test results.
+- **Automated promotion:** Call the REST API from a pipeline to promote packages based on test results.
 - **Manual promotion:** Apply manual approval gates for critical packages.
-- **Retention protection:** Understand that promoted packages are protected from deletion.
+- **Retention protection:** Promoted packages are exempt from retention policies, but feed owners can still delete them.
 - **Upstream packages:** Manage promotion of cached upstream packages.
 
 ### Pushing packages from pipelines
@@ -51,37 +51,37 @@ You learned how to describe the benefits and usage of:
 - **SemVer adoption:** Standardize on Semantic Versioning 2.0.
 - **Single feed per repo:** Configure each repository to reference only one feed.
 - **Automated publishing:** Publish packages automatically on creation.
-- **Test before promote:** Always test packages before promoting to higher views.
-- **Team alignment:** Integrate versioning into Definition of Done.
+- **Test before promoting:** Always test packages before promoting to higher views.
+- **Team alignment:** Integrate versioning into the definition of done.
 
 ## Key concepts summary
 
 ### Version immutability
 
 - **Never change published versions:** Published packages are immutable.
-- **Always create new versions:** Any change requires a new version number.
+- **Always create new versions:** Any change to a published package requires a new version number.
 - **Trust and reliability:** Consumers trust that versions don't change.
 
 ### Semantic versioning principles
 
 - **Major.Minor.Patch:** Three-part version number.
-- **Clear communication:** Version number indicates scope of changes.
-- **Backward compatibility:** Minor and patch maintain compatibility.
+- **Clear communication:** The version number indicates the scope of changes.
+- **Backward compatibility:** Minor and patch versions maintain compatibility.
 - **Prerelease labels:** Indicate quality level with labels.
 
 ### Azure Artifacts views
 
 - **Quality indicators:** Views separate packages by quality level.
 - **Promotion workflow:** Explicit promotion moves packages through views.
-- **Consumer choice:** Consumers select view based on risk tolerance.
-- **Retention protection:** Promoted packages protected from deletion.
+- **Consumer choice:** Consumers select a view based on risk tolerance.
+- **Retention protection:** Promoted packages are exempt from retention policies, but feed owners can still delete them.
 
 ### Automation benefits
 
 - **Consistency:** Automated processes reduce human error.
 - **Speed:** Faster release cycles with automation.
 - **Quality gates:** Automated testing before promotion.
-- **Traceability:** Every build produces trackable artifact.
+- **Traceability:** Every build produces a trackable artifact.
 
 ## Next steps
 
@@ -110,7 +110,7 @@ You learned how to describe the benefits and usage of:
 3.  **Configure feeds and views:** Set up @Local, @Prerelease, and @Release views.
 4.  **Automate versioning:** Implement automated version generation in build pipelines.
 5.  **Set up promotion workflows:** Define and automate package promotion.
-6.  **Train your team:** Ensure everyone understands and follows versioning strategy.
+6.  **Train your team:** Ensure everyone understands and follows the versioning strategy.
 
 ### Integration with DevOps practices
 
@@ -126,8 +126,8 @@ You learned how to describe the benefits and usage of:
 ### Official documentation
 
 - [Key concepts for Azure Artifacts](/azure/devops/artifacts/artifacts-key-concepts#immutability) - Comprehensive guide to Azure Artifacts concepts including package immutability.
-- [Publish and download universal packages - Azure Artifacts \| Microsoft Learn](/azure/devops/artifacts/quickstarts/universal-packages) - Quick start guide for Universal Packages in Azure Artifacts.
-- [Get started with NuGet packages - Azure Artifacts \| Microsoft Learn](/azure/devops/artifacts/get-started-nuget) - Complete guide to NuGet package management in Azure Artifacts.
+- [Publish and download universal packages](/azure/devops/artifacts/quickstarts/universal-packages) - Quick start guide for Universal Packages in Azure Artifacts.
+- [Get started with NuGet packages](/azure/devops/artifacts/get-started-nuget) - Complete guide to NuGet package management in Azure Artifacts.
 
 ### Additional resources
 
@@ -154,5 +154,5 @@ You learned how to describe the benefits and usage of:
 
 - **Azure DevOps Documentation:** Explore comprehensive guides and tutorials.
 - **Microsoft Q&A:** Ask questions and get answers from the community.
-- **Azure DevOps Blog:** Stay updated with latest features and best practices.
+- **Azure DevOps Blog:** Stay updated with the latest features and best practices.
 - **GitHub samples:** Explore example pipelines and configurations.

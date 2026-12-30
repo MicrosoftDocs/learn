@@ -4,7 +4,7 @@ title: Migrate and integrate artifact repositories
 metadata:
   title: Migrate and Integrate Artifact Repositories
   description: "Explore migration strategies and integration approaches for consolidating artifact repositories into Azure Artifacts, including upstream sources and gradual migration patterns."
-  ms.date: 10/13/2025
+  ms.date: 12/30/2026
   author: petender
   ms.author: petender
   ms.topic: unit

@@ -12,23 +12,23 @@ It offers different **views** on the list of packages and their versions, separa
 
 **The challenge:**
 
-- **Version first:** Package must have version before testing.
+- **Version first:** A package must have a version before testing.
 - **Quality unknown:** Quality is determined after testing.
-- **Immutability:** Can't change version after publishing.
-- **Solution:** Use views to indicate quality without changing version.
+- **Immutability:** Can't change the version after publishing.
+- **Solution:** Use views to indicate quality without changing the version.
 
 ### Views as quality descriptors
 
-It fits well with the use of **semantic versioning** of the packages for predictability of the intent of a particular version.
+Views complement **semantic versioning**: the version number communicates the intent of a change, and a view communicates quality.
 
-Still, its extra metadata from the **Azure Artifacts feed** is called a **descriptor**.
+The extra metadata that the **Azure Artifacts feed** adds to indicate this quality is called a **descriptor**.
 
 **Views provide:**
 
 - **Quality indicator:** Separate packages by maturity level.
-- **Consumer choice:** Allow consumers to choose quality level.
+- **Consumer choice:** Allow consumers to choose a quality level.
 - **Promotion workflow:** Move packages through quality gates.
-- **Immutability maintained:** Package version doesn't change.
+- **Immutability maintained:** The package version doesn't change.
 
 ## Default feed views
 
@@ -36,7 +36,7 @@ Still, its extra metadata from the **Azure Artifacts feed** is called a **descri
 
 ### The three default views
 
-#### 1. @Local view
+#### 1. The @Local view
 
 **The `@Local` view contains all release and prerelease packages and the packages downloaded from upstream sources.**
 
@@ -49,17 +49,17 @@ Still, its extra metadata from the **Azure Artifacts feed** is called a **descri
 
 **Use cases:**
 
-- **Development builds:** Developers testing latest packages.
+- **Development builds:** Developers testing the latest packages.
 - **CI builds:** Build pipelines that need all package versions.
 - **Package discovery:** Finding all available packages.
 
-#### 2. @Prerelease view
+#### 2. The @Prerelease view
 
-**The `@Prerelease` view contains all packages that have a label in their version number.**
+**The `@Prerelease` view contains the package versions that you promote to it.**
 
 **Characteristics:**
 
-- **Labeled versions only:** Only shows versions with prerelease labels (e.g., `1.0.0-beta`).
+- **Promoted versions only:** A prerelease label (for example, `1.0.0-beta`) alone doesn't add a version to this view.
 - **Quality gate:** Packages promoted here have passed initial quality checks.
 - **Testing phase:** Indicates packages ready for broader testing.
 - **Not production-ready:** Not recommended for production use.
@@ -70,16 +70,16 @@ Still, its extra metadata from the **Azure Artifacts feed** is called a **descri
 - **Beta testing:** Early adopters testing new features.
 - **Integration testing:** Testing integration with other systems.
 
-#### 3. @Release view
+#### 3. The @Release view
 
-**The `@Release` view contains all packages that are considered official releases.**
+**The `@Release` view contains the package versions that you promote to it.**
 
 **Characteristics:**
 
-- **Production-ready:** Only contains packages approved for production.
-- **No labels:** Typically contains only versions without prerelease labels.
-- **Stable versions:** Highest quality level.
-- **Supported:** Packages in this view are officially supported.
+- **Production-ready:** Intended for packages approved for production.
+- **No labels:** By team convention, usually only versions without prerelease labels are promoted here.
+- **Stable versions:** The highest quality level.
+- **Supported:** Your team can treat packages in this view as officially supported.
 
 **Use cases:**
 
@@ -89,9 +89,9 @@ Still, its extra metadata from the **Azure Artifacts feed** is called a **descri
 
 ## Using views
 
-You can use **views** to offer help consumers of a package feed filter between released and unreleased versions of packages.
+You can use **views** to help consumers of a package feed filter between released and unreleased versions of packages.
 
-Essentially, it allows a consumer to make a **conscious decision** to choose from released packages or opt-in to prereleases of a certain quality level.
+Essentially, it allows a consumer to make a **conscious decision** to choose released packages or opt in to prereleases of a certain quality level.
 
 ### Default view URI format
 
@@ -105,7 +105,7 @@ https://pkgs.dev.azure.com/{organization}/_packaging/{feedname}/nuget/v3/index.j
 
 - **{organization}:** Your Azure DevOps organization name.
 - **{feedname}:** The name of your feed.
-- **No view specified:** Defaults to @Local view.
+- **No view specified:** Defaults to the @Local view.
 
 **Example:**
 
@@ -115,7 +115,7 @@ https://pkgs.dev.azure.com/contoso/_packaging/MyFeed/nuget/v3/index.json
 
 ### View-specific URI format
 
-When consuming a package feed by its **URI endpoint**, the address can have the requested **view** included. For a specific view, the URI includes the name of the view, which changes to be:
+When consuming a package feed by its **URI endpoint**, the address can have the requested **view** included. For a specific view, the URI includes the name of the view:
 
 ```
 https://pkgs.dev.azure.com/{organization}/_packaging/{feedname}@{Viewname}/nuget/v3/index.json
@@ -148,7 +148,7 @@ The **tooling** will show and use the packages from the specified view automatic
 
 **Views work consistently across all package types:**
 
-### NuGet
+### .NET (NuGet)
 
 ```
 # Default (Local)
@@ -158,7 +158,7 @@ https://pkgs.dev.azure.com/contoso/_packaging/MyFeed/nuget/v3/index.json
 https://pkgs.dev.azure.com/contoso/_packaging/MyFeed@Release/nuget/v3/index.json
 ```
 
-### npm
+### JavaScript (npm)
 
 ```
 # Default (Local)
@@ -168,7 +168,7 @@ https://pkgs.dev.azure.com/contoso/_packaging/MyFeed/npm/registry/
 https://pkgs.dev.azure.com/contoso/_packaging/MyFeed@Release/npm/registry/
 ```
 
-### Maven
+### Java (Maven)
 
 ```
 # Default (Local)
@@ -178,7 +178,7 @@ https://pkgs.dev.azure.com/contoso/_packaging/MyFeed/maven/v1
 https://pkgs.dev.azure.com/contoso/_packaging/MyFeed@Release/maven/v1
 ```
 
-### Python
+### Python (pip)
 
 ```
 # Default (Local)
@@ -188,13 +188,13 @@ https://pkgs.dev.azure.com/contoso/_packaging/MyFeed/pypi/simple/
 https://pkgs.dev.azure.com/contoso/_packaging/MyFeed@Release/pypi/simple/
 ```
 
-## Prerelease label versus view
+## Prerelease label vs. view
 
-**Tooling** may offer an option to select prerelease versions, such as shown in this Visual Studio 2017 NuGet dialog.
+**Tooling** might offer an option to include prerelease versions.
 
 **Important distinction:**
 
-It **doesn't relate or refer** to the `@Prerelease` view of a feed. Instead, it relies on the presence of **prerelease labels** of semantic versioning to include or exclude packages in the search results.
+This option **doesn't relate** to the `@Prerelease` view of a feed. Instead, it relies on the presence of **prerelease labels** of semantic versioning to include or exclude packages in the search results.
 
 **Two separate concepts:**
 
@@ -212,7 +212,7 @@ It **doesn't relate or refer** to the `@Prerelease` view of a feed. Instead, it 
 1.0.0          ← Stable version
 ```
 
-### @Prerelease view (Azure Artifacts)
+### The @Prerelease view (Azure Artifacts)
 
 - **Feed metadata:** Azure Artifacts-specific quality indicator.
 - **Promotion-based:** Packages promoted to this view.
@@ -222,14 +222,14 @@ It **doesn't relate or refer** to the `@Prerelease` view of a feed. Instead, it 
 **How they work together:**
 
 - **Complementary:** Both help manage package quality.
-- **Independent:** A package can have a label but not be in @Prerelease view.
-- **Workflow:** Typically, labeled versions are promoted to @Prerelease view.
+- **Independent:** A package can have a label but not be in the @Prerelease view.
+- **Workflow:** Typically, labeled versions are promoted to the @Prerelease view.
 
 ## Configuring package consumers
 
 ### Development configuration
 
-**Use @Local view for active development:**
+**Use the @Local view for active development:**
 
 ```bash
 # NuGet - Add source with Local view
@@ -239,9 +239,9 @@ dotnet nuget add source "https://pkgs.dev.azure.com/contoso/_packaging/MyFeed/nu
 registry=https://pkgs.dev.azure.com/contoso/_packaging/MyFeed/npm/registry/
 ```
 
-### QA/Testing configuration
+### QA/testing configuration
 
-**Use @Prerelease view for testing:**
+**Use the @Prerelease view for testing:**
 
 ```bash
 # NuGet - Add source with Prerelease view
@@ -250,7 +250,7 @@ dotnet nuget add source "https://pkgs.dev.azure.com/contoso/_packaging/MyFeed@Pr
 
 ### Production configuration
 
-**Use @Release view for production:**
+**Use the @Release view for production:**
 
 ```bash
 # NuGet - Add source with Release view
@@ -276,7 +276,7 @@ Beyond the three default views, you can create **custom views** for finer-graine
 1.  **Navigate to feed settings:** Go to your feed in Azure Artifacts.
 2.  **Views tab:** Select the Views section.
 3.  **Add view:** Select "Add view" and provide a name.
-4.  **Configure:** Set visibility and promotion rules.
+4.  **Configure:** Set the view's access permissions, and then save the view.
 
 ## View benefits
 

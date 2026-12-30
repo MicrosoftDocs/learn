@@ -20,13 +20,13 @@ You learned how to describe the benefits and usage of:
 
 - **Feed as trusted source:** Recognize package feeds as critical components of your software supply chain requiring protection.
 - **Access control:** Implement restricted access for both consumption and publishing to prevent malicious packages.
-- **Visibility options:** Configure feed visibility (Organization, Project, Private) based on security requirements.
+- **Visibility options:** Configure feed visibility (people in your organization or specific people) and scope (project or organization) based on security requirements.
 - **Security best practices:** Apply vulnerability scanning, package signing, and monitoring to maintain feed integrity.
 
 ### Understanding roles
 
 - **Four-role hierarchy:** Master the Reader, Collaborator, Contributor, and Owner roles with their incremental permissions.
-- **Role assignments:** Understand default role assignments for build services, project contributors, and administrators.
+- **Role assignments:** Understand default role assignments for build services, the project team, and administrators.
 - **Least privilege:** Apply principle of least privilege by starting with minimal permissions and elevating as needed.
 - **Team-based management:** Use teams instead of individual users for scalable permission management.
 
@@ -40,10 +40,10 @@ You learned how to describe the benefits and usage of:
 ### Implementing authentication
 
 - **Microsoft Entra ID:** Leverage transparent authentication for Azure DevOps users.
-- **Pipeline authentication:** Use build identity for automatic authentication in Azure Pipelines.
+- **Pipeline authentication:** Use the build service identity and an authenticate task to access feeds in the same organization.
 - **Personal Access Tokens:** Create and manage PATs for external tools and scripts.
 - **Credential providers:** Install and configure credential providers for seamless authentication.
-- **Service principals:** Use service principals for automated systems and long-lived services.
+- **Service principals:** Use service principals for automated systems and unattended automation.
 
 ## Key concepts summary
 
@@ -57,7 +57,7 @@ You learned how to describe the benefits and usage of:
 
 - **Authentication:** Identity verification through Microsoft Entra ID, PATs, or service principals.
 - **Authorization:** Role-based access control with four hierarchical roles.
-- **Visibility:** Feed-level visibility control (Organization, Project, Private).
+- **Visibility:** Feed-level visibility control (people in your organization or specific people) with project or organization scope.
 - **Auditing:** Comprehensive logging and monitoring of feed activities.
 
 ### Best practices
@@ -82,7 +82,7 @@ You learned how to describe the benefits and usage of:
 **Explore advanced scenarios:**
 
 - **Multi-organization feeds:** Share packages across Azure DevOps organizations.
-- **Private endpoint integration:** Use Azure Private Link for enhanced security.
+- **Network allow lists:** Allow the Azure Artifacts domain URLs and IP addresses in your firewall.
 - **Package badges:** Display package status badges in documentation.
 - **Semantic versioning:** Implement versioning strategies for package releases.
 
@@ -108,7 +108,7 @@ You learned how to describe the benefits and usage of:
 
 - [Secure and share packages using feed permissions](/azure/devops/artifacts/feeds/feed-permissions) - Deep dive into permission management and security.
 - [Upstream sources in Azure Artifacts](/azure/devops/artifacts/concepts/upstream-sources) - Guidance on configuring and using upstream sources.
-- [Azure Artifacts credential provider](/azure/devops/artifacts/npm/npmrc) - Setup and configuration for credential providers.
+- [Connect to an Azure Artifacts feed - npm](/azure/devops/artifacts/npm/npmrc) - Setup and configuration for npm credential providers.
 - [Package retention and deletion](/azure/devops/artifacts/how-to/delete-and-recover-packages) - Managing package lifecycle and storage.
 - [Azure Artifacts REST API](/rest/api/azure/devops/artifacts/artifact-details) - Programmatic access to Azure Artifacts features.
 

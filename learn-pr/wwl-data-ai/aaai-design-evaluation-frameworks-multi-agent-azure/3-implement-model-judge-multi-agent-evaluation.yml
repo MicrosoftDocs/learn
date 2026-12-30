@@ -5,7 +5,7 @@ metadata:
   zone_pivot_groups: video-or-text
   title: Implement LLM-as-Judge Evaluation for Multi-Agent Systems
   description: "Implement LLM-as-judge evaluation for multi-agent systems."
-  ms.date: 8/5/2026
+  ms.date: 12/29/2026
   author: petender
   ms.author: petender
   ms.topic: unit

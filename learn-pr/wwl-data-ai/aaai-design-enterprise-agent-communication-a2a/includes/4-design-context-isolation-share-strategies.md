@@ -9,7 +9,7 @@
 
 ::: zone pivot="text"
 
-Azure Cosmos DB partition keys and Azure Managed Redis namespace prefixes provide storage-layer isolation for multitenant agent deployments. Azure AI Foundry Agent Service runs shared agent pools efficiently across hundreds of clients while these patterns ensure each client's data stays physically and logically separate.
+Azure Cosmos DB partition keys and Azure Managed Redis key prefixes help organize and scope tenant data in shared storage. They don't enforce tenant isolation by themselves; your application must authorize every request and scope every data operation. You can host shared agents in Microsoft Foundry Agent Service to serve many clients, while your application enforces client-level data isolation.
 
 | Architecture | Isolation Strength | Resource Efficiency | Use Case |
 |--------------|-------------------|---------------------|----------|
@@ -33,7 +33,7 @@ Production systems typically adopt a hybrid approach that shares general-purpose
 
 Context propagation ensures every agent invocation carries tenant identity throughout its execution. The orchestrator initiates a workflow on behalf of client "Acme Retirement Fund" by generating a context object containing `clientId: "acme-retirement"`, `portfolioId: "arf-conservative"`, and `regulatoryJurisdiction: "SEC-US"`. This context object flows through every subsequent agent call in the workflow.
 
-When the orchestrator invokes the market analysis agent via A2A, it includes the context in the request metadata. The market agent receives the context, validates it, and stores it in thread-local storage accessible throughout its execution. Every database query the market agent makes gets automatically scoped to `clientId: "acme-retirement"`. Every state document it writes includes the tenant identifier. Every response it generates gets tagged with the client ID for audit logging.
+When the orchestrator invokes the market analysis agent via A2A, it includes the context in the request metadata. The market agent receives the context, validates it, and stores it in context-local storage accessible throughout its execution. Derive tenant context from the authenticated identity or trusted application state, and don't trust client-supplied A2A metadata alone. Every database query the market agent makes gets automatically scoped to `clientId: "acme-retirement"`. Every state document it writes includes the tenant identifier. Every response it generates gets tagged with the client ID for audit logging.
 
 Context objects follow a hierarchical structure reflecting organizational relationships. Contoso Capital's clients have multiple portfolios—Acme Retirement Fund manages a conservative portfolio, a growth portfolio, and a high-risk allocation portfolio. The context hierarchy represents this:
 
@@ -52,7 +52,7 @@ from functools import wraps
 from typing import Any
 import json
 
-# Thread-safe context storage
+# Context-local storage
 tenant_context: ContextVar[dict | None] = ContextVar("tenant_context", default=None)
 
 class TenantContext:
@@ -72,9 +72,7 @@ class TenantContext:
         }
     
     def get_partition_key(self) -> str:
-        """Generate partition key for data scoping."""
-        if self.portfolio_id:
-            return f"{self.client_id}#{self.portfolio_id}"
+        """Return the tenant partition key; filter by portfolio in the query."""
         return self.client_id
 
 def require_tenant_context(func):
@@ -103,7 +101,8 @@ def require_tenant_context(func):
 def read_portfolio_holdings(symbol: str) -> dict:
     """Read holdings for current tenant context."""
     
-    context_obj = TenantContext(**tenant_context.get())
+    ctx = tenant_context.get()
+    context_obj = TenantContext(ctx["clientId"], ctx.get("portfolioId"), ctx["jurisdiction"])
     partition_key = context_obj.get_partition_key()
     
     # Query scoped to tenant partition
@@ -114,9 +113,13 @@ def read_portfolio_holdings(symbol: str) -> dict:
         AND c.symbol = @symbol
     """
     
-    # Database client automatically applies partition key scope
-    # This prevents reading data from other tenants
-    return execute_scoped_query(query, partition_key, {"symbol": symbol})
+    # execute_scoped_query is an application helper (not shown) that
+    # passes the tenant partition key with every query
+    return execute_scoped_query(
+        query,
+        partition_key,
+        {"portfolioId": context_obj.portfolio_id, "symbol": symbol}
+    )
 
 # Agent initialization sets context for entire request lifecycle
 def init_agent_request(client_id: str, portfolio_id: str):
@@ -138,11 +141,11 @@ The `require_tenant_context` decorator ensures no agent operation executes witho
 
 The most serious security failure in multitenant agent systems occurs when data from one tenant appears in another tenant's results. Cross-tenant leakage happens through four primary vectors—each requiring specific mitigation.
 
-**Agent response caching** stores completed agent outputs for reuse when identical requests arrive. If the market analysis agent analyzes Microsoft's Q2 earnings, caching that analysis avoids redundant work when another client requests Microsoft analysis. However, naive caching can serve client A's cached analysis to client B, leaking proprietary insights. Mitigation requires including tenant identifier in cache keys—`cache:market-analysis:MSFT:acme-retirement` differs from `cache:market-analysis:MSFT:other-client`, preventing cross-tenant cache hits.
+**Agent response caching** stores completed agent outputs for reuse when identical requests arrive. If the market analysis agent analyzes Microsoft's Q2 earnings, caching that analysis avoids redundant work when another client requests Microsoft analysis. However, naive caching can serve client A's cached analysis to client B, leaking proprietary insights. Mitigation requires including the tenant identifier in cache keys—`cache:market-analysis:MSFT:acme-retirement` differs from `cache:market-analysis:MSFT:other-client`, preventing cross-tenant cache hits.
 
 **Prompt context injection** builds large language model (LLM) prompts by retrieving relevant background information from agent memory or state stores. If the market agent's prompt builder retrieves "recent portfolio trades" without tenant scoping, it might inject client A's trades into client B's prompt context. Mitigation requires validating that every document retrieved for prompt building matches the current tenant context before injection.
 
-**Shared state documents** enable agent collaboration but create leakage risk if not properly partitioned. If two market analysis agents from different tenants both write to state document `task:latest-tech-sector-analysis`, their findings mix. Mitigation requires embedding tenant identifier in all state document keys—`task:acme-retirement:tech-analysis` and `task:other-client:tech-analysis` remain isolated.
+**Shared state documents** enable agent collaboration but create leakage risk if not properly partitioned. If two market analysis agents from different tenants both write to state document `task:latest-tech-sector-analysis`, their findings mix. Mitigation requires tenant-scoping shared state, for example with a tenant partition key in Azure Cosmos DB or tenant-prefixed keys such as `task:acme-retirement:tech-analysis` in Redis, plus application authorization.
 
 **Error messages and logs** can inadvertently reveal information across tenant boundaries. An error message "Failed to analyze 'MSFT' because client acme-retirement already has maximum concentration in technology sector" reveals client A's portfolio composition to any user who triggers that error. Mitigation requires sanitizing error messages to remove tenant-specific details before display and logging full context only to secure audit systems.
 
@@ -150,19 +153,23 @@ The principle behind all leakage prevention measures: every data access must val
 
 ## Implement tenant isolation in shared storage
 
-Azure Cosmos DB's partition key feature provides physical data isolation boundaries that support multitenant architectures. When you create a container with partition key set to `tenantId`, Cosmos DB physically separates documents by that field—client A's data lives in different storage partitions than client B's data. Queries that specify the partition key can only access documents within that partition, preventing cross-tenant reads even if query logic is incorrect.
+With `tenantId` as the partition key, Azure Cosmos DB groups each client's items in a logical partition. This is logical isolation: logical partitions can share physical partitions, and access permissions aren't limited by the partition key in your query. Your application must derive the tenant ID from the authenticated identity and pass it on every operation.
 
-For Contoso Capital's research task state, using `clientId` as the partition key ensures each client's tasks remain isolated. When the market analysis agent queries for client "acme-retirement"'s pending tasks, Cosmos DB only searches that client's partition. A malicious or buggy query can't accidentally return tasks from other clients.
+For Contoso Capital's research task state, `tenantId` holds the client ID. When the market analysis agent queries for client "acme-retirement"'s pending tasks and passes that partition key, the query is scoped to that client's logical partition. If you also need to partition by task, use [hierarchical partition keys](/azure/cosmos-db/hierarchical-partition-keys) with the tenant ID first and the task ID second.
 
 ```python
-# Tenant-isolated state access pattern
+from azure.cosmos import exceptions
+from datetime import datetime
+
+# Tenant-scoped state access pattern
 def write_tenant_state(cosmos_container, client_id: str, task_id: str, data: dict):
     """Write state document with tenant isolation."""
     
     document = {
         "id": f"{client_id}:{task_id}",  # Include tenant in document ID
-        "tenantId": client_id,  # Partition key for physical isolation
+        "tenantId": client_id,  # Partition key scopes data to one tenant
         "taskId": task_id,
+        "status": data.get("status", "pending"),
         "data": data,
         "timestamp": datetime.utcnow().isoformat()
     }
@@ -183,6 +190,9 @@ def read_tenant_state(cosmos_container, client_id: str, task_id: str) -> dict:
 def query_tenant_tasks(cosmos_container, client_id: str, status: str) -> list[dict]:
     """Query tasks scoped to one tenant partition."""
     
+    if not client_id:
+        raise ValueError("client_id is required")
+
     query = """
         SELECT c.taskId, c.data, c.timestamp
         FROM c
@@ -193,20 +203,19 @@ def query_tenant_tasks(cosmos_container, client_id: str, status: str) -> list[di
     results = cosmos_container.query_items(
         query=query,
         parameters=[{"name": "@status", "value": status}],
-        partition_key=client_id,  # Critical: always specify partition key
-        enable_cross_partition_query=False  # Explicitly disable cross-partition
+        partition_key=client_id  # Critical: always specify partition key
     )
     
     return list(results)
 ```
 
-Setting `enable_cross_partition_query=False` provides defense-in-depth—if code mistakenly omits the partition key parameter, the query fails immediately rather than scanning all tenants' data. This fail-safe prevents the worst-case scenario where a missing tenant scope turns into a mass data leak.
+Omitting the partition key can produce a cross-partition query that returns other clients' data. Validate the tenant ID and always pass `partition_key`.
 
-Azure Managed Redis requires manual tenant scoping because it has no built-in partition key concept. All Redis keys must include tenant identifier as a prefix—`acme-retirement:portfolio:holdings`, `other-client:portfolio:holdings`. Agents must construct these prefixed keys programmatically using the current tenant context.
+Azure Managed Redis has no partition-key concept for tenants. In a shared instance, a common approach is to prefix keys with the tenant identifier, such as `acme-retirement:portfolio:holdings` and `other-client:portfolio:holdings`. Agents construct these prefixed keys programmatically by using the current tenant context. A prefix isn't a security boundary, so your application must enforce tenant access. Use separate instances when you need stronger isolation.
 
 ## Audit context access patterns
 
-Even with robust isolation controls, monitoring actual access patterns provides essential security validation. Audit logging captures every tenant context access with metadata identifying which agent performed what operation on which tenant's data at what time. This audit trail serves two purposes—regulatory compliance evidence and anomaly detection.
+Even with robust isolation controls, monitoring actual access patterns provides essential security validation. Design audit logging to record tenant data access, with metadata identifying which agent performed what operation on which tenant's data at what time. This audit trail serves two purposes—regulatory compliance evidence and anomaly detection.
 
 Contoso Capital's audit log schema captures:
 
@@ -222,7 +231,7 @@ Contoso Capital's audit log schema captures:
 
 Anomaly detection analyzes audit logs to identify suspicious patterns. An agent that reads holdings from multiple different clients within a single 60-second window triggers an alert—legitimate operations should stay within one client context per request. An agent whose queries suddenly start failing partition key validation suggests degraded tenant context propagation.
 
-These audit logs provide evidence for regulatory compliance reviews. When financial auditors ask "prove that client A's portfolio data never leaked to client B," Contoso Capital can query the audit log to show no operation ever accessed both clients' data within the same context or agent session.
+These audit logs provide evidence for regulatory compliance reviews. When financial auditors ask "prove that client A's portfolio data never leaked to client B," Contoso Capital can review the logged operations for cross-client access within the same context or agent session. The evidence is only as complete as the logging.
 
 With context isolation preventing data leakage, the final challenge emerges: agents sometimes produce contradictory conclusions about the same entity. When the market agent says "growth opportunity" and the risk agent says "avoid exposure," the system needs automated conflict detection and resolution rather than surfacing inconsistent recommendations to clients.
 
@@ -230,7 +239,7 @@ With context isolation preventing data leakage, the final challenge emerges: age
 
 - **The isolation-sharing spectrum** ranges from full isolation (maximum security, highest cost) to full sharing (maximum efficiency, highest leakage risk)—most production systems use selective sharing with explicit access controls.
 - **Context propagation architecture** ensures tenant identity flows through every agent-to-agent call, preventing context-free operations that could cross tenant boundaries.
-- **Partition-key-based isolation** in Cosmos DB and namespace-scoped keys in Redis physically prevent cross-tenant data access at the storage layer.
-- **Audit trails** for context access provide regulatory evidence that client data boundaries were never breached.
+- **Partition-key scoping** in Cosmos DB and tenant-prefixed keys in Redis support tenant isolation, which your application must enforce.
+- **Audit trails** for context access provide evidence to support compliance reviews.
 
 ::: zone-end

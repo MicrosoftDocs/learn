@@ -9,7 +9,7 @@
 
 ::: zone pivot="text"
 
-Microsoft Foundry's `azure-ai-inference` SDK provides the model access needed to generate synthetic test interactions at scale, giving you privacy-safe datasets with systematic scenario coverage. Real customer interactions contain personally identifiable information (PII) and are difficult to use repeatedly for testing—regulations restrict storage and sharing of customer data.
+Call models deployed in Microsoft Foundry with the OpenAI SDK to generate synthetic test interactions at scale and build privacy-safe datasets with systematic scenario coverage. Real customer interactions contain personally identifiable information (PII) and are difficult to use repeatedly for testing—regulations restrict storage and sharing of customer data.
 
 ## Build a scenario taxonomy
 
@@ -33,24 +33,26 @@ Target coverage: 20 base scenarios × 5 complexity variants × 2 customer person
 For Adventure Works, the product search category includes these scenarios:
 
 - Simple product search: "chocolate truffles" (baseline)
-- Multi-attribute search: "sugar-free dark chocolate under $20" (complexity variant)
+- Multi-attribute search: "affordable sugar-free dark chocolate" (complexity variant)
 - Vague search: "something sweet for a gift" (adversarial: vague)
 - Contradictory search: "cheap luxury chocolates" (adversarial: contradictory requirements)
 
-Each scenario generates with both a regular customer persona and a premium tier persona, testing whether agents provide appropriate service level differentiation.
+Each scenario is generated with both a regular customer persona and a premium-tier persona, testing whether agents provide appropriate service-level differentiation.
 
 ## Generate synthetic interactions with an LLM
 
 Use a powerful LLM to generate realistic synthetic customer interactions based on scenario specifications. The generation prompt specifies the customer persona, the starting request, required conversation characteristics, and expected ground truth resolution.
 
 ```python
-from azure.ai.inference import ChatCompletionsClient
-from azure.identity import DefaultAzureCredential
+from openai import OpenAI
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 import json, os
 
-chat_client = ChatCompletionsClient(
-    endpoint=os.environ["AZURE_AI_SERVICES_ENDPOINT"],
-    credential=DefaultAzureCredential(),
+chat_client = OpenAI(
+    base_url=os.environ["AZURE_AI_SERVICES_ENDPOINT"],  # https://<resource>.openai.azure.com/openai/v1/
+    api_key=get_bearer_token_provider(
+        DefaultAzureCredential(), "https://ai.azure.com/.default"
+    ),
 )
 
 def generate_synthetic_interaction(scenario: dict, persona: dict, 
@@ -94,7 +96,7 @@ OUTPUT FORMAT (JSON):
 }}
 """
     
-    response = chat_client.complete(
+    response = chat_client.chat.completions.create(
         model=os.environ["MODEL_DEPLOYMENT_NAME"],
         messages=[{"role": "user", "content": generation_prompt}],
         temperature=0.8  # Higher temperature for variation
@@ -249,13 +251,13 @@ with open("synthetic_returns_test_suite.json", "w") as f:
 
 ## Maintain dataset freshness
 
-Synthetic datasets go stale when product catalogs, policies, or agent capabilities change. A test case expecting a 30-day return window fails incorrectly if Adventure Works updates its policy to 45 days. Design a quarterly review process to prevent dataset drift.
+Synthetic datasets go stale when product catalogs, policies, or agent capabilities change. A test case based on the previous return window fails incorrectly after Adventure Works updates its return policy. Design a quarterly review process to prevent dataset drift.
 
 **Review trigger conditions**: product catalog updates (new products, discontinued SKUs, pricing changes), policy modifications (return windows, shipping costs, refund methods), and agent capability changes (new agents added, existing agents deprecated, routing logic updated).
 
 **Review process**: Run the test suite against a reference multi-agent system, identify cases where the "correct" ground truth answer changed due to business rule updates, update ground truth annotations to reflect new policies or capabilities, and regenerate synthetic requests if product references are no longer valid (discontinued SKUs).
 
-For Adventure Works, the Q1 2026 review identified 23 test cases requiring updates: 12 cases referenced discontinued seasonal products (updated to current catalog), 8 cases used the old 30-day return window (updated to new 45-day policy), and 3 cases expected routing to the promotions agent (removed after that agent was deprecated).
+For Adventure Works, the Q1 2026 review identified 23 test cases requiring updates: 12 cases referenced discontinued seasonal products (updated to current catalog), 8 cases used the old return window (updated to the new return policy), and 3 cases expected routing to the promotions agent (removed after that agent was deprecated).
 
 This maintenance prevents false failures: tests failing not because the agent system regressed but because the test expectations no longer match current business rules.
 

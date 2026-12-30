@@ -9,7 +9,7 @@
 
 ::: zone pivot="text"
 
-Azure AI Foundry Agent Service runs the specialized agents whose outputs sometimes conflict when each agent optimizes for a different objective—returns, risk, or compliance. Azure AI Inference services power the consistency judge that detects semantic contradictions between agent outputs automatically, before conflicting recommendations reach clients.
+Microsoft Foundry Agent Service runs the specialized agents whose outputs sometimes conflict when each agent optimizes for a different objective—returns, risk, or compliance. A model deployed in Microsoft Foundry can act as a consistency judge that helps detect contradictions between agent outputs before conflicting recommendations reach clients.
 
 | Conflict Type | Root Cause | Detection Method | Resolution Strategy |
 |---------------|-----------|------------------|---------------------|
@@ -35,15 +35,15 @@ For Contoso Capital's financial analysis workflows, output inconsistency conflic
 
 Identifying contradictory agent outputs requires comparing their semantic meaning, not just their data structures. Two agents might produce structurally identical JSON but with opposite recommendations in the text fields. Three detection methods provide increasing sophistication.
 
-**Semantic similarity scoring** embeds both outputs using a text embedding model and computes their cosine similarity. Outputs that should be consistent—two market analysts evaluating the same company—but produce similarity scores below 0.6 indicate potential conflicts. This approach catches obvious contradictions like "bullish outlook" versus "bearish outlook" but can miss subtle conflicts where text structure is similar even though conclusions differ.
+**Semantic similarity scoring** embeds both outputs using a text embedding model and computes their cosine similarity. For outputs that should be consistent, such as two market analysts evaluating the same company, similarity scores below a threshold that you calibrate on your own data (for example, 0.6) can flag outputs for review. Similarity measures relatedness, not agreement, so opposite conclusions such as "bullish outlook" and "bearish outlook" can still score high.
 
-**Large language model (LLM) based consistency judging** submits both outputs to a small language model specifically prompted to evaluate consistency. The judge model receives a prompt: "You are evaluating whether two financial analyses are consistent. Respond with: CONSISTENT if they agree on the main conclusion, INCONSISTENT if they contradict, or COMPLEMENTARY if they address different aspects." This approach understands nuanced contradictions that embedding similarity misses, like when one output recommends buying calls while another recommends selling puts on the same stock—superficially different language but contradictory strategies.
+**Large language model (LLM)-based consistency judging** submits both outputs to a small language model specifically prompted to evaluate consistency. The judge model receives a prompt: "You are evaluating whether two financial analyses are consistent. Respond with: CONSISTENT if they agree on the main conclusion, INCONSISTENT if they contradict, or COMPLEMENTARY if they address different aspects." This approach understands nuanced contradictions that embedding similarity misses, like when one output recommends buying calls while another recommends buying puts on the same stock—superficially different language but contradictory strategies.
 
 **Rule-based validation** for structured financial recommendations applies domain-specific logic. If one agent sets `recommendedAction: "increase"` and another sets `recommendedAction: "decrease"` for the same security identifier, flag as conflicting regardless of text content. If one agent calculates positive cash flow while another calculates negative for the same period, flag as contradictory data. Rule-based detection provides immediate conflict identification without inference uncertainty.
 
 ```python
-from azure.ai.inference import ChatCompletionsClient
-from azure.identity import DefaultAzureCredential
+from openai import OpenAI
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 import numpy as np
 import os
 
@@ -51,17 +51,21 @@ class AgentConflictDetector:
     """Detect contradictory outputs from collaborative agents."""
     
     def __init__(self):
-        credential = DefaultAzureCredential()
-        self.llm_client = ChatCompletionsClient(
-            endpoint=os.environ["AZURE_INFERENCE_ENDPOINT"],
-            credential=credential
+        token_provider = get_bearer_token_provider(
+            DefaultAzureCredential(), "https://ai.azure.com/.default"
+        )
+        self.llm_client = OpenAI(
+            base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT'].rstrip('/')}/openai/v1/",
+            api_key=token_provider
         )
     
     def detect_output_conflict(
         self,
         agent_a_id: str,
+        agent_a_type: str,
         agent_a_output: dict,
         agent_b_id: str,
+        agent_b_type: str,
         agent_b_output: dict
     ) -> dict:
         """Detect conflicts between two agent outputs using LLM judge."""
@@ -78,7 +82,9 @@ class AgentConflictDetector:
                 "conflictType": "rule-based",
                 "details": rule_conflict,
                 "agentA": agent_a_id,
-                "agentB": agent_b_id
+                "agentAType": agent_a_type,
+                "agentB": agent_b_id,
+                "agentBType": agent_b_type
             }
         
         # Use LLM judge for semantic consistency check
@@ -93,7 +99,9 @@ class AgentConflictDetector:
             "consistency": consistency_result["status"],
             "explanation": consistency_result["reasoning"],
             "agentA": agent_a_id,
+            "agentAType": agent_a_type,
             "agentB": agent_b_id,
+            "agentBType": agent_b_type,
             "confidenceScore": consistency_result["confidence"]
         }
 ```
@@ -116,7 +124,7 @@ The `_check_rule_based_conflicts` method applies domain-specific rules to catch 
         action_b = recommendation_b.get("action")
         symbol = recommendation_a.get("symbol")
         
-        if action_a and action_b and symbol:
+        if action_a and action_b and symbol and symbol == recommendation_b.get("symbol"):
             if action_a in ["increase", "buy"] and action_b in ["decrease", "sell"]:
                 return {
                     "reason": "contradictory-actions",
@@ -132,7 +140,7 @@ The `_check_rule_based_conflicts` method applies domain-specific rules to catch 
                     "actionB": action_b
                 }
         
-        # Check for contradictory metrics
+        # Check for contradictory metrics (assumes the same company and period)
         metrics_a = output_a.get("metrics", {})
         metrics_b = output_b.get("metrics", {})
         
@@ -177,13 +185,12 @@ Recommendation: {output_b.get('recommendation', {})}
 
 Are these outputs consistent?"""
         
-        response = self.llm_client.complete(
+        response = self.llm_client.chat.completions.create(
+            model=os.environ["JUDGE_DEPLOYMENT_NAME"],
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_message}
             ],
-            model="gpt-4o-mini",
-            temperature=0.0,
             response_format={"type": "json_object"}
         )
         
@@ -197,6 +204,6 @@ This detector combines fast rule-based checks for obvious conflicts with sophist
 
 - **Agent conflict types** fall into three categories: resource contention conflicts (concurrent writes to shared state), output inconsistency conflicts (divergent domain logic), and deadline conflicts (incompatible timing dependencies)—each requiring a different detection and resolution approach.
 - **Semantic analysis** combines three escalating methods—rule-based validation, semantic similarity scoring, and LLM consistency judging—to detect conflicts ranging from obvious field-level mismatches to subtle strategic contradictions.
-- **LLM judge confidence scores** indicate how certain the system is that a conflict exists, enabling automatic resolution of high-confidence conflicts and escalation to human review for ambiguous cases.
+- **LLM judge confidence scores** are the model's self-reported certainty, not calibrated probabilities. Validate them before you use them to decide which conflicts to escalate to human review.
 
 ::: zone-end

@@ -2,7 +2,7 @@ One of the predominant ways of versioning is the use of **Semantic Versioning** 
 
 **Semantic Versioning** isn't a standard but does offer a consistent way of expressing the **intent** and **semantics** of a particular version.
 
-It describes a version for its **backward compatibility** with previous versions.
+It describes a version in terms of its **backward compatibility** with previous versions.
 
 ## Semantic versioning format
 
@@ -10,7 +10,7 @@ It describes a version for its **backward compatibility** with previous versions
 
 ### Major.Minor.Patch format
 
-The version has the form of **Major.Minor.Patch** which corresponds to the three types of changes covered in the previous section.
+The version has the form of **Major.Minor.Patch**, which corresponds to the three types of changes covered in the previous section.
 
 **Version structure:**
 
@@ -30,7 +30,7 @@ These versions don't have any labels.
 
 **When to increment each number:**
 
-#### Increment Major (X.0.0)
+#### Increment major (X.0.0)
 
 - **Breaking changes:** Make incompatible API changes.
 - **Remove functionality:** Delete deprecated features.
@@ -40,7 +40,7 @@ These versions don't have any labels.
 
 - `1.5.3` → `2.0.0` when breaking changes are introduced
 
-#### Increment Minor (x.Y.0)
+#### Increment minor (x.Y.0)
 
 - **New features:** Add functionality in a backward-compatible manner.
 - **Deprecate functionality:** Mark features as deprecated (but still functional).
@@ -50,7 +50,7 @@ These versions don't have any labels.
 
 - `1.5.3` → `1.6.0` when adding new features
 
-#### Increment Patch (x.y.Z)
+#### Increment patch (x.y.Z)
 
 - **Bug fixes:** Make backward-compatible bug fixes.
 - **Security patches:** Fix security vulnerabilities.
@@ -130,8 +130,8 @@ Labels often include numbers for sequential prereleases:
 
 **Gradual rollout:**
 
-- **Staged release:** Release to small audience first.
-- **Risk mitigation:** Catch issues before wide release.
+- **Staged release:** Release to a small audience first.
+- **Risk mitigation:** Catch issues before a wide release.
 - **Confidence building:** Build confidence in stability.
 
 ### Prerelease cautions
@@ -147,12 +147,12 @@ Generally, **using a prerelease version of packages and their components for rel
 
 ### Testing prerelease versions
 
-**It's good to expect the impact of the new components by creating a separate branch in the codebase and using the prerelease version of the package.**
+**It's a good idea to assess the impact of new components by creating a separate branch in the codebase and using the prerelease version of the package.**
 
 **Best practices for testing prereleases:**
 
 - **Separate branch:** Create a feature branch for testing.
-- **Isolated environment:** Test in non-production environment.
+- **Isolated environment:** Test in a non-production environment.
 - **Monitor behavior:** Watch for unexpected behavior or performance issues.
 - **Document issues:** Track any problems found.
 
@@ -169,7 +169,7 @@ Generally, **using a prerelease version of packages and their components for rel
 **Build metadata:**
 
 - **Not considered in version precedence:** Two versions differing only in build metadata are considered equal.
-- **Information purposes:** Useful for tracking build numbers, commit hashes.
+- **Informational purposes:** Useful for tracking build numbers, commit hashes.
 - **Example:** `1.0.0+build.123` or `1.0.0-beta+exp.sha.5114f85`
 
 ## Version precedence
@@ -178,9 +178,9 @@ Generally, **using a prerelease version of packages and their components for rel
 
 ### Comparison rules
 
-1.  **Compare major, minor, patch:** In that order numerically.
-2.  **Prerelease versions:** Always have lower precedence than associated normal version.
-3.  **Label comparison:** Alphanumeric segments compared lexically, numeric segments compared numerically.
+1.  **Compare major, minor, patch:** Start here, numerically and in that order.
+2.  **Check for a prerelease label:** If those numbers match, a prerelease version has lower precedence than the associated normal version.
+3.  **Compare labels:** If both versions are prereleases, compare alphanumeric segments lexically and numeric segments numerically.
 
 **Examples in order (lowest to highest):**
 
@@ -202,8 +202,8 @@ Generally, **using a prerelease version of packages and their components for rel
 
 **Clear communication:**
 
-- **Intent:** Version number clearly communicates the nature of changes.
-- **Compatibility:** Easy to determine if update is safe.
+- **Intent:** The version number clearly communicates the nature of changes.
+- **Compatibility:** Easy to determine if an update is safe.
 - **Predictability:** Consistent versioning across packages.
 
 **Automated dependency management:**
@@ -218,28 +218,27 @@ Generally, **using a prerelease version of packages and their components for rel
 - **Tooling support:** Package managers understand SemVer.
 - **Community expectations:** Developers expect SemVer compliance.
 
-## Semantic versioning in Azure Artifacts
+## Versioning in Azure Artifacts
 
-**Azure Artifacts** supports **Semantic Versioning** across all package types:
+**Azure Artifacts** hosts several package types. Each follows its ecosystem's versioning rules:
 
-- **NuGet:** Native SemVer 2.0 support.
-- **npm:** SemVer is the standard.
-- **Maven:** Compatible with SemVer principles.
-- **Python:** PEP 440 is compatible with SemVer concepts.
-- **Universal Packages:** Uses SemVer 2.0.
+- **NuGet:** Supports SemVer 2.0.
+- **npm:** Uses SemVer.
+- **Maven:** Uses Maven version ordering, which can accommodate SemVer-style numbers.
+- **Python:** Uses PEP 440, which differs from SemVer.
+- **Universal Packages:** Use semantic versions in lowercase, without build metadata.
 
-**Feed views and SemVer:**
+**Feed views and versions:**
 
-- **@Prerelease view:** Automatically includes versions with labels.
-- **@Release view:** Only includes versions without labels.
-- **@Local view:** Shows all versions regardless of label.
+- **@Local view:** Contains packages published to the feed and packages saved from upstream sources.
+- **@Prerelease and @Release views:** Contain only the package versions promoted to them. A version label doesn't add a package to a view.
 
 ## Implementing semantic versioning
 
 **Manual versioning:**
 
-- **Update package files:** Manually update version in `package.json`, `.nuspec`, etc.
-- **Commit with tag:** Tag commit with version number.
+- **Update package files:** Manually update the version in `package.json`, `.nuspec`, etc.
+- **Commit with tag:** Tag the commit with the version number.
 
 **Automated versioning:**
 
@@ -255,17 +254,30 @@ npm version prerelease --preid=beta  # 1.0.0 -> 1.0.1-beta.0
 
 **In CI/CD pipelines:**
 
-```yaml
-# Azure Pipelines example
-- task: GitVersion@5
-  inputs:
-    runtime: "core"
-    configFilePath: "GitVersion.yml"
+The following Azure Pipelines example requires the third-party [GitTools extension](https://github.com/GitTools/actions):
 
-- script: |
-    echo "Semantic Version: $(GitVersion.SemVer)"
-    echo "NuGet Version: $(GitVersion.NuGetVersion)"
-  displayName: "Display version"
+```yaml
+steps:
+  - checkout: self
+    fetchDepth: 0
+    fetchTags: true
+
+  - task: UseDotNet@2
+    inputs:
+      packageType: sdk
+      version: "10.0.x"
+
+  - task: gitversion-setup@5.0.0
+    inputs:
+      versionSpec: "7.0.x"
+
+  - task: gitversion-execute@5.0.0
+    name: version_step
+    displayName: "Determine version"
+
+  - script: |
+      echo "Semantic version: $(GitVersion_SemVer)"
+    displayName: "Display version"
 ```
 
 See also [Semantic Versioning 2.0.0](https://semver.org/).

@@ -54,7 +54,7 @@ The feeds can also be consumed by any **Continuous Integration system** that sup
 
 ### 2. Gradual migration with upstream sources
 
-**Approach:** Use Azure Artifacts as primary feed with existing repository as upstream source.
+**Approach:** Use Azure Artifacts as primary feed with a supported upstream source, such as a public registry or another Azure Artifacts feed.
 
 **When to use:**
 
@@ -64,7 +64,7 @@ The feeds can also be consumed by any **Continuous Integration system** that sup
 
 **Steps:**
 
-1.  **Create Azure Artifacts feed** configured with **upstream sources** pointing to existing repository.
+1.  **Create Azure Artifacts feed** configured with **upstream sources**, such as public registries or other Azure Artifacts feeds. If your existing repository isn't a supported upstream source, use direct migration or parallel operation instead.
 2.  **Update consumers** to reference Azure Artifacts feed.
 3.  **Migrate new packages** directly to Azure Artifacts.
 4.  **Existing packages** are cached from upstream when requested.
@@ -113,14 +113,14 @@ The feeds can also be consumed by any **Continuous Integration system** that sup
 
 ## Migration by package type
 
-### NuGet packages
+### Migrate NuGet packages
 
 **Azure Artifacts** provides hosted **NuGet feeds** as a service.
 
 **Migration tools:**
 
 - **NuGet CLI:** Use `nuget push` to publish packages.
-- **Azure Artifacts CLI:** `az artifacts universal publish` for bulk operations.
+- **dotnet CLI:** Use `dotnet nuget push` to publish packages.
 - **PowerShell scripts:** Automate migration with scripts.
 
 **Configuration:**
@@ -131,7 +131,7 @@ The feeds can also be consumed by any **Continuous Integration system** that sup
 </packageSources>
 ```
 
-### npm packages
+### Migrate npm packages
 
 **Migration tools:**
 
@@ -144,7 +144,7 @@ The feeds can also be consumed by any **Continuous Integration system** that sup
 registry=https://pkgs.dev.azure.com/{organization}/_packaging/{feed}/npm/registry/
 ```
 
-### Maven packages
+### Migrate Maven packages
 
 **Migration tools:**
 
@@ -162,7 +162,7 @@ registry=https://pkgs.dev.azure.com/{organization}/_packaging/{feed}/npm/registr
 </distributionManagement>
 ```
 
-### Python packages
+### Migrate Python packages
 
 **Migration tools:**
 
@@ -175,9 +175,9 @@ registry=https://pkgs.dev.azure.com/{organization}/_packaging/{feed}/npm/registr
 pip install --index-url https://pkgs.dev.azure.com/{organization}/_packaging/{feed}/pypi/simple/ {package}
 ```
 
-### Universal Packages
+### Migrate binary files and build outputs
 
-**Use for:**
+**Use Universal Packages for:**
 
 - **Build artifacts:** Compiled applications.
 - **Binary files:** Any files previously in source control or file shares.

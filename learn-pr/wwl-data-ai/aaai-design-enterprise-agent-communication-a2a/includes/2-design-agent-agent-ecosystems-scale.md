@@ -9,7 +9,7 @@
 
 ::: zone pivot="text"
 
-Azure AI Foundry Agent Service hosts A2A agents as independently deployable services, each advertising its capabilities through an authenticated agent card at the `agentCard/v0.3` endpoint. Azure Cosmos DB provides the central discovery registry where agents register on startup and clients query at runtime—eliminating hardcoded endpoint dependencies and supporting ecosystems that scale to hundreds of agents across regions.
+Microsoft Foundry Agent Service hosts A2A agents as independently deployable services, each advertising its capabilities through an authenticated agent card at the `agentCard/v1.0` endpoint. Azure Cosmos DB provides the central discovery registry where agents register on startup and clients query at runtime—eliminating hardcoded endpoint dependencies and supporting ecosystems that scale to hundreds of agents across regions.
 
 | Challenge | Impact | Solution Pattern |
 |-----------|--------|------------------|
@@ -32,11 +32,11 @@ The registry document structure captures everything a routing client needs to se
 | `agentId` | Unique identifier (partition key) | `market-analysis-v2-eastus` |
 | `endpointUrl` | A2A agent server address | `https://market-agent.contoso.com` |
 | `capabilities` | Task types this agent handles | `["sector-analysis", "trend-forecasting"]` |
-| `healthStatus` | Current operational state | `healthy` / `degraded` / `offline` |
+| `healthStatus` | Current operational state | `healthy` / `degraded` / `draining` / `offline` |
 | `lastHeartbeat` | Timestamp of most recent health check | `2026-04-07T14:32:18Z` |
 | `version` | Agent implementation version | `2.3.1` |
 
-Agents register by POSTing their Agent Card data to the registry on startup. The registration operation includes time-to-live (TTL) so orphaned entries automatically expire if an agent crashes without de-registering.
+Agents register by POSTing their Agent Card data to the registry on startup. The registration operation includes time-to-live (TTL) so orphaned entries automatically expire if an agent crashes without de-registering. Per-item TTL takes effect only when TTL is enabled on the container, for example by setting the container's default TTL to `-1`.
 
 ```python
 from azure.cosmos import CosmosClient
@@ -57,12 +57,13 @@ def register_agent_in_cosmos_registry(agent_card: dict):
     database = cosmos_client.get_database_client("agent-registry")
     container = database.get_container_client("agents")
     
-    # Build registry document from agent card
+    # Build registry document from an A2A 1.0 agent card
+    # If you run multiple instances of an agent, use a unique instance ID instead of the name
     registry_entry = {
-        "id": agent_card["id"],
-        "agentId": agent_card["id"],
-        "endpointUrl": agent_card["endpoint"],
-        "capabilities": [skill["name"] for skill in agent_card["capabilities"]],
+        "id": agent_card["name"],
+        "agentId": agent_card["name"],
+        "endpointUrl": agent_card["supportedInterfaces"][0]["url"],
+        "capabilities": [skill["id"] for skill in agent_card["skills"]],
         "healthStatus": "healthy",
         "lastHeartbeat": datetime.utcnow().isoformat(),
         "version": agent_card.get("version", "1.0.0"),
@@ -70,7 +71,7 @@ def register_agent_in_cosmos_registry(agent_card: dict):
     }
     
     container.upsert_item(registry_entry)
-    print(f"Registered agent {agent_card['id']} in discovery registry")
+    print(f"Registered agent {agent_card['name']} in discovery registry")
 
 # Capability-based agent discovery
 def find_agents_by_capability(required_capability: str) -> list[dict]:
@@ -137,7 +138,7 @@ The routing service stores instance performance metrics in Azure Managed Redis f
 
 The discovery registry becomes a critical dependency once your ecosystem relies on it for all agent selection. If the registry becomes unavailable, no new agent invocations can start even though the agents themselves are healthy. Design for registry resilience requires two complementary strategies.
 
-**Multi-region active-active replication** ensures the registry remains accessible during regional outages. Azure Cosmos DB's multi-write regions enable agents in East US to register in the East US replica while clients in Europe query the Europe replica, with automatic conflict-free replication between regions. The routing service connects to the nearest Cosmos DB region and fails over to alternate regions if the primary becomes unreachable.
+**Multi-region active-active replication** ensures the registry remains accessible during regional outages. Azure Cosmos DB's multi-write regions enable agents in East US to register in the East US replica while clients in Europe query the Europe replica, with automatic replication between regions. Concurrent writes can still conflict; by default, Azure Cosmos DB resolves them with Last Write Wins. The routing service connects to the nearest Cosmos DB region and fails over to alternate regions if the primary becomes unreachable.
 
 **Client-side registry caching** provides continued operation during complete registry outages. Each routing service maintains an in-memory cache of the last successful registry query results, refreshed every 30 seconds under normal operation. If registry queries fail, the routing service continues using cached agent endpoints with gradually increasing staleness tolerance—fresh cache entries for 5 minutes, then stale entries for up to 15 minutes during extended outages. This trades potential routing to obsolete endpoints for continued system operation.
 
@@ -149,13 +150,13 @@ Agents join and leave the ecosystem dynamically as Contoso Capital scales their 
 
 The agent lifecycle pattern consists of four phases:
 
-**Startup registration**: When an agent container starts, its initialization code retrieves its Agent Card definition and posts a registration document to the Cosmos DB registry. The registration includes a TTL of 300 seconds, meaning it automatically expires 5 minutes after creation unless refreshed.
+**Startup registration**: When an agent container starts, its initialization code retrieves its Agent Card definition and posts a registration document to the Cosmos DB registry. The registration includes a TTL of 300 seconds. With TTL enabled on the container, the entry expires 5 minutes after its last write unless refreshed.
 
 **Heartbeat maintenance**: A background thread in each agent sends a heartbeat update every 60 seconds, which resets the TTL counter back to 300 seconds. The heartbeat includes current health metrics like queue depth and error rate, allowing the routing service to detect degraded agents before they fail completely.
 
 **Graceful shutdown**: When an agent receives a termination signal (SIGTERM), it updates its registry entry to `healthStatus: "draining"` and stops accepting new requests while completing in-flight work. After active requests complete, it sets `healthStatus: "offline"` and exits. The registry entry expires naturally after 5 minutes through TTL.
 
-**Orphan cleanup**: If an agent crashes without graceful shutdown, it leaves a stale registry entry. The TTL mechanism automatically removes these orphaned entries after 5 minutes without heartbeat updates. The routing service also actively excludes agents with `lastHeartbeat` older than 2 minutes from query results, ensuring crashed agents disappear from routing within the heartbeat interval.
+**Orphan cleanup**: If an agent crashes without graceful shutdown, it leaves a stale registry entry. The TTL mechanism automatically removes these orphaned entries after 5 minutes without heartbeat updates. The routing service also actively excludes agents with `lastHeartbeat` older than 2 minutes from query results, ensuring crashed agents disappear from routing after two missed heartbeats.
 
 This lifecycle pattern enables zero-downtime deployments. New agent versions register themselves and immediately begin receiving traffic through the routing service. Old versions drain their request queues and de-register. The routing service handles the transition automatically without configuration updates.
 
@@ -165,7 +166,7 @@ With a scalable discovery registry and capability-based routing in place, the ne
 
 - **Discovery registries** eliminate hardcoded agent endpoints by letting agents register their capabilities and be found dynamically at runtime.
 - **Capability-based routing** matches incoming tasks to agents by what they can do, not by their deployment address—enabling transparent scaling and failover.
-- **Load distribution** across equivalent agent instances uses round-robin, least-connections, or weighted routing to prevent hotspots.
+- **Load distribution** across equivalent agent instances uses round-robin, latency-based, or capability-weighted routing to prevent hotspots.
 - **Dynamic registration and deregistration** support zero-downtime deployments where new agent versions register, receive traffic, and old versions drain gracefully.
 
 ::: zone-end

@@ -9,7 +9,7 @@
 
 ::: zone pivot="text"
 
-The Microsoft Foundry Evaluation SDK integrates directly into continuous integration/continuous deployment (CI/CD) pipelines, letting you enforce automated quality gates that compare each new agent version against a gold baseline before deployment. Unlike traditional software where quality only changes with code modifications, AI agents drift without any code changes.
+The Microsoft Foundry Evaluation SDK integrates directly into continuous integration/continuous deployment (CI/CD) pipelines, letting you enforce automated quality gates that compare each new agent version against a gold baseline before deployment. Unlike traditional software, where quality only changes with code modifications, AI agents drift without any code changes.
 
 ## Design regression test suite composition
 
@@ -24,11 +24,11 @@ A new model deployment, a context window adjustment, or gradual training data dr
 
 A complete regression suite combines three test categories, each serving a distinct purpose. The **full synthetic dataset** provides comprehensive coverage—all 400 test cases spanning scenario types, complexity variants, customer personas, and adversarial conditions. This coverage ensures no capability gaps emerge in rarely exercised code paths.
 
-**Canary cases** are a subset of 20-30 high-confidence test cases that should always pass: baseline product search, simple order placement, straightforward returns processing. These cases test fundamental capabilities. If canaries start failing, something seriously broke. Canary failures trigger immediate investigation before checking detailed metrics.
+**Canary cases** are a subset of 20-30 high-confidence test cases that should always pass: baseline product search, simple order placement, straightforward returns processing. These cases test fundamental capabilities. If canaries start failing, something is seriously broken. Canary failures trigger immediate investigation before checking detailed metrics.
 
 **Historical failure probes** are test cases that previously caused failures and were fixed. These cases verify that fixes remain effective—regressions don't reintroduce old bugs. For Adventure Works, historical probes include: a multi-item modification edge case that caused refund miscalculation, an international shipping query that produced contradictory currency conversions, and a gift message handling bug that exposed PII in logs.
 
-The combined suite runs on every candidate deployment: canaries run first (5 minutes), full dataset runs if canaries pass (45 minutes), and historical probes run in parallel with full dataset. This sequencing provides fast feedback on critical failures while ensuring comprehensive validation.
+The combined suite runs on every candidate deployment: canaries run first (5 minutes), the full dataset runs if canaries pass (45 minutes), and historical probes run in parallel with the full dataset. This sequencing provides fast feedback on critical failures while ensuring comprehensive validation.
 
 ## Establish baseline and comparison runs
 
@@ -260,7 +260,7 @@ jobs:
       
       - name: Install dependencies
         run: |
-          pip install azure-ai-evaluation azure-ai-agents azure-identity
+          pip install azure-ai-evaluation "azure-ai-projects>=2.3.0" azure-identity openai
       
       - name: Run regression evaluation
         env:
@@ -279,7 +279,7 @@ jobs:
             --results evaluation/results/regression_report_${{ github.sha }}.json
       
       - name: Upload evaluation report
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: regression-report
           path: evaluation/results/regression_report_${{ github.sha }}.json
