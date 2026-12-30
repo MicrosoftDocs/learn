@@ -33,22 +33,22 @@ When you need to create a release, you must specify **which version of the artif
 
 ## Why consolidate to Azure Artifacts?
 
-**Azure Artifacts** are one of the services that's part of Azure DevOps. Using it can eliminate the need to manage file shares or host private package services.
+**Azure Artifacts** is a service in Azure DevOps. Using it can eliminate the need to manage file shares or host private package services.
 
 ### Benefits of Azure Artifacts
 
 **Centralized management:**
 
 - Store **Maven, npm, NuGet, Python, and Universal Packages** together in one place.
-- **Cloud-hosted:** No infrastructure to maintain.
+- **Hosted service:** With Azure DevOps Services, Microsoft hosts and maintains the infrastructure.
 - **Indexed and searchable:** Easily find packages.
 - **Integrated with Azure DevOps:** Seamless access from pipelines and projects.
 
-**Eliminate binary storage in source control:**
+**Reduce binary storage in source control:**
 
-Now, while we can do so, there's also **no need to store your binaries in Git**. You can keep them directly using **Universal Packages**. It's also a great way to protect your packages.
+Instead of committing build outputs and binary dependencies to Git, you can publish them as **Universal Packages** in Azure Artifacts and control access with feed permissions. Small binary files that rarely change can stay in Git, and large binary files that change often can use Git Large File Storage (LFS).
 
-**Why avoid binaries in source control:**
+**Why limit binaries in source control:**
 
 - **Repository bloat:** Large files make repositories slow to clone and pull.
 - **Version control overhead:** Git isn't optimized for binary files.
@@ -59,12 +59,12 @@ Now, while we can do so, there's also **no need to store your binaries in Git**.
 
 - **Versioned storage:** Store any file type with version tracking.
 - **Secure:** Control access with permissions.
-- **Efficient:** Optimized for binary storage.
+- **Efficient:** Store many file types in a package without growing your Git repository.
 - **Integrated:** Works seamlessly with Azure Pipelines.
 
 ### Comprehensive package management
 
-**Azure Artifacts** provide universal artifact management from Maven, npm, and NuGet, along with **Python and Universal Packages**.
+**Azure Artifacts** provides universal artifact management from Maven, npm, and NuGet, along with **Python and Universal Packages**.
 
 **Package types supported:**
 
@@ -76,7 +76,7 @@ Now, while we can do so, there's also **no need to store your binaries in Git**.
 
 **Integration benefits:**
 
-And sharing packages, you can easily access all of your artifacts in **builds and releases** because it integrates naturally with **Azure Pipelines** and its CI/CD tooling, along with **versioning and testing**.
+In addition to sharing packages, you can easily access all of your artifacts in **builds and releases** because Azure Artifacts integrates naturally with **Azure Pipelines** and its CI/CD tooling, along with **versioning and testing**.
 
 - **Build integration:** Reference packages during builds.
 - **Release integration:** Deploy packages as part of releases.

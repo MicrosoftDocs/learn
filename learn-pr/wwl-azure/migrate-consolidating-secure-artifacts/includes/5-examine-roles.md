@@ -41,7 +41,7 @@ The roles are in incremental order:
 
 **When to assign:**
 
-Assign the **Reader** role when users only need to consume packages, not modify them. This is the default role for most organization members.
+Assign the **Reader** role when users only need to consume packages, not modify them.
 
 ### Collaborator
 
@@ -73,7 +73,7 @@ Assign the **Collaborator** role when you use **upstream sources** and need user
 - **Push packages:** Publish new packages to the feed.
 - **Unlist packages:** Hide specific package versions from search results.
 - **Promote packages:** Move packages between views (e.g., from Prerelease to Release).
-- **Delete packages:** Remove packages from the feed (may be restricted by feed settings).
+- **Deprecate packages:** Mark package versions as deprecated.
 
 **Common use cases:**
 
@@ -88,7 +88,7 @@ Assign the **Contributor** role to users and service principals that need to pub
 **Security considerations:**
 
 - **Package integrity:** Contributors can publish packages, so ensure they're trusted.
-- **Version management:** Contributors can unlist but typically not delete packages.
+- **Version management:** Contributors can unlist or deprecate package versions but can't delete them. Only Owners can delete packages.
 - **Review workflows:** Consider implementing manual reviews before publishing to production feeds.
 
 ### Owner
@@ -97,7 +97,8 @@ Assign the **Contributor** role to users and service principals that need to pub
 
 **Specific permissions:**
 
-- **All Contributor permissions:** Can list, restore, save, push, and unlist packages.
+- **All Contributor permissions:** Can list, restore, save, push, unlist, and deprecate packages.
+- **Delete versions:** Move package versions to the recycle bin, where they stay for 30 days before they're permanently removed.
 - **Manage feed settings:** Configure feed settings, upstream sources, views, and retention policies.
 - **Manage permissions:** Add or remove users, assign roles, and modify access control.
 - **Delete feed:** Remove the entire feed.
@@ -125,7 +126,7 @@ When creating an **Azure Artifacts feed**, default roles are automatically assig
 
 ### Project Collection Build Service
 
-When creating an Azure Artifacts feed, the **Project Collection Build Service** is given **Contributor rights** by default.
+By default, the build service identities are given the **Collaborator** role: the **Project Collection Build Service** for organization-scoped feeds, and the project-level **Build Service** for project-scoped feeds. To let a pipeline publish packages, assign the **Contributor** role to the build service identities.
 
 **Build identity:**
 
@@ -137,27 +138,25 @@ If you changed the **build identity** to be at the **project level**, you need t
 
 **Best practice:**
 
-For publishing packages from builds, consider using a **service principal** or **Personal Access Token** with appropriate permissions rather than relying solely on the build service identity.
+For publishing packages from pipelines, grant the **Contributor** role to the build service identities that run the pipeline. For other automation, prefer a Microsoft Entra application identity (a service principal or managed identity) over a **Personal Access Token**.
 
-### Team project contributors
+### Project team
 
-Any **contributors** to the team project are also **contributors** to the feed.
+Don't assume that members of the **project team** can publish packages. Check the **Permissions** tab of your feed to see the role assigned to the project team, and assign the **Contributor** role explicitly to the people or groups that need to publish packages.
 
-**Automatic inheritance:**
+**Explicit assignment:**
 
-- **Project role mapping:** Project contributors automatically get Contributor role on feeds.
-- **Convenience:** Simplifies permission management for development teams.
-- **Override capability:** Can be changed if more restrictive access is needed.
+- **Publishers only:** Grant Contributor only to the people and groups that publish packages.
+- **Review defaults:** Check the Permissions tab after you create a feed to see the default assignments.
 
 ### Project Collection Administrators
 
-**Project Collection Administrators** and **administrators** of the team project, plus the **feed's creator**, are automatically made **owners** of the feed.
+**Project Collection Administrators** and **Azure Artifacts Administrators** are automatically made **owners** of all feeds.
 
 **Administrative access:**
 
 - **Full control:** Administrators have complete control over feed settings.
 - **Multiple owners:** Ensures administrative continuity.
-- **Feed creator:** The user who created the feed gets Owner role.
 
 ### Modifying default assignments
 
@@ -192,7 +191,7 @@ The roles for these users and groups can be **changed or removed**.
 
 **For automated systems:**
 
-- **Build pipelines:** Use service principals with **Contributor** role.
+- **Build pipelines:** Grant the **Contributor** role to the build service identity, or use a service principal with the **Contributor** role.
 - **Deployment pipelines:** Use service principals with **Reader** role.
 - **Upstream caching:** Use service principals with **Collaborator** role.
 
@@ -224,13 +223,8 @@ The roles for these users and groups can be **changed or removed**.
 5.  **Assign role:** Choose the appropriate role from the dropdown.
 6.  **Save:** Confirm the changes.
 
-### Using Azure CLI
-
-```bash
-# Add user to feed with Contributor role
-az artifacts feed permission add --feed <feed-name> --role contributor --user <user-email>
-```
-
 ### Using REST API
 
-Use the **Azure DevOps REST API** to programmatically manage role assignments for automation scenarios.
+Use the [Feed Management - Set Feed Permissions](/rest/api/azure/devops/artifacts/feed-management/set-feed-permissions) REST API to programmatically manage role assignments for automation scenarios.
+
+The `az artifacts` commands manage Universal Packages only. They don't manage feed permissions, so use the web portal or the REST API for role assignments.

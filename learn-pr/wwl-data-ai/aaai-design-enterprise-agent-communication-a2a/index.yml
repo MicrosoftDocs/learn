@@ -33,7 +33,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/aaai-design-enterprise-agent-communication-a2a/index.yml
   title: Design Enterprise-Scale Agent Communication with A2A in Azure
   description: "Design enterprise-scale agent communication architectures using the A2A protocol in Azure. Implement agent discovery registries with capability-based routing, design shared state management across distributed agent networks, configure context isolation for multitenant deployments, and build conflict detection and resolution mechanisms."
-  ms.date: 7/30/2026
+  ms.date: 12/29/2026
   author: petender
   ms.author: petender
   ms.topic: module-standard-task-based
@@ -51,7 +51,7 @@ prerequisites: |
   Before starting this module, you should have:
   - Experience with the A2A protocol for agent discovery and connection from the Discover Azure AI Agents with A2A module or equivalent
   - Familiarity with Azure Cosmos DB and Azure Managed Redis
-  - Experience building multi-agent solutions with Azure AI Foundry Agent Service
+  - Experience building multi-agent solutions with Microsoft Foundry Agent Service
   - Proficiency in Python
 iconUrl: /training/achievements/generic-badge.svg
 levels:

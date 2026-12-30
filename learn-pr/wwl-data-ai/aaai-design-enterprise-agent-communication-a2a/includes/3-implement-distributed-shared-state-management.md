@@ -23,6 +23,8 @@ The shift from local agent memory to distributed shared state introduces new cha
 
 Azure Cosmos DB provides the foundation for durable agent state that must survive process restarts and remain accessible across regions. Each research task maps to one Cosmos DB document identified by `taskId`, containing contributions from all participating agents. When the market analysis agent completes its work, it writes its findings to the task document. When the risk agent runs later, it reads the existing content, adds its risk metrics, and writes back the updated document.
 
+To keep the focus on concurrency, the code in this unit is a single-tenant sample that uses `taskId` as the partition key. In a multitenant deployment, partition by `tenantId`, or use [hierarchical partition keys](/azure/cosmos-db/hierarchical-partition-keys) with the tenant ID first and the task ID second. Also scope Redis keys to the tenant.
+
 Cosmos DB's document model naturally represents hierarchical agent state. A research task document contains nested objects for each analysis dimension—market trends, risk metrics, compliance findings, executive summary. Each agent owns one section of the document and updates only its own section, reducing the likelihood of write conflicts. The document schema grows organically as new agent types join the workflow without requiring schema migrations.
 
 The consistency model you choose for Cosmos DB profoundly affects concurrent agent behavior. **Strong consistency** guarantees that agents always read the most recent write, but this increases latency and reduces availability during network partitions. **Session consistency** provides read-your-writes guarantees for each agent's session while allowing other agents to momentarily see stale data. **Eventual consistency** maximizes availability and performance but requires explicit conflict handling when agents read stale state.
@@ -32,14 +34,17 @@ For Contoso Capital's financial research workflows, session consistency provides
 Azure Managed Redis complements Cosmos DB for hot state that agents access frequently within a single workflow execution. While Cosmos DB stores the authoritative version of each task document, Redis caches active task state for agents currently working on that task. This hybrid pattern reduces Cosmos DB read costs and latency while preserving durability through write-through updates.
 
 ```python
-from azure.cosmos import CosmosClient, PartitionKey
+from azure.core import MatchConditions
+from azure.cosmos import CosmosClient, PartitionKey, exceptions
 from azure.identity import DefaultAzureCredential
+from redis_entraid.cred_provider import create_from_default_azure_credential
+from datetime import datetime
 import redis
 import json
 import os
 
 class DistributedStateManager:
-    """Manage shared state for collaborative agent tasks with Cosmos DB and Redis."""
+    """Manage shared state for collaborative agent tasks (single-tenant sample)."""
     
     def __init__(self):
         credential = DefaultAzureCredential()
@@ -52,11 +57,14 @@ class DistributedStateManager:
         self.database = self.cosmos_client.get_database_client("agent-state")
         self.container = self.database.get_container_client("research-tasks")
         
-        # Hot state cache in Redis
+        # Hot state cache in Azure Managed Redis with Microsoft Entra ID authentication
+        credential_provider = create_from_default_azure_credential(
+            ("https://redis.azure.com/.default",),
+        )
         self.redis_client = redis.Redis(
             host=os.environ["REDIS_HOST"],
-            port=6380,
-            password=os.environ["REDIS_KEY"],
+            port=10000,
+            credential_provider=credential_provider,
             ssl=True,
             decode_responses=True
         )
@@ -94,7 +102,7 @@ The `read_task_state` method implements a cache-aside pattern. It checks Redis f
             return None
 ```
 
-The `update_task_state_optimistic` method uses Cosmos DB ETags for optimistic concurrency control. Each agent reads the current document with its version identifier, applies changes locally, and writes back conditionally. If another agent modified the document in the meantime, Cosmos DB rejects the write and the method retries up to three times.
+The `update_task_state_optimistic` method uses Cosmos DB ETags for optimistic concurrency control. Each agent reads the current document with its version identifier, applies changes locally, and writes back conditionally. If another agent modified the document in the meantime, Cosmos DB rejects the write, and the method makes up to three attempts.
 
 ```python
     def update_task_state_optimistic(
@@ -158,7 +166,7 @@ The `update_task_state_optimistic` method uses Cosmos DB ETags for optimistic co
 
 This implementation demonstrates the optimistic concurrency pattern that prevents lost updates when multiple agents modify shared state simultaneously. Each agent reads the current document and its ETag version identifier, applies its changes locally, and writes back with the ETag condition. If another agent modified the document since this agent's read, Cosmos DB rejects the write with a 412 status code. The agent retries—reading the updated document, re-applying its changes, and attempting the write again.
 
-## Apply optimistic versus pessimistic locking
+## Apply optimistic vs. pessimistic locking
 
 Two concurrency control strategies address conflicting agent updates—optimistic and pessimistic locking. Each strategy fits different conflict patterns in multi-agent systems.
 
@@ -259,7 +267,7 @@ The distributed state management patterns—durable storage in Cosmos DB, hot ca
 
 ## Key takeaways
 
-- **Durable state in Cosmos DB** persists shared data across agent restarts, with partition keys scoped to research tasks or client portfolios.
+- **Durable state in Cosmos DB** persists shared data across agent restarts, with partition keys scoped to tenants in multitenant deployments or to research tasks in single-tenant deployments.
 - **Hot caching in Redis** provides sub-millisecond reads for frequently accessed state, with TTL-based expiration to prevent stale data.
 - **Optimistic concurrency** with Cosmos DB ETags detects concurrent modifications and rejects conflicting writes rather than silently overwriting.
 - **Pub/sub cache invalidation** notifies agents when shared state changes, reducing polling overhead and ensuring sequential pipeline stages read current data.

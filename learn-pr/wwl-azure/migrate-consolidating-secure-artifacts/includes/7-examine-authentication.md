@@ -8,7 +8,7 @@ Azure DevOps users will authenticate against **Microsoft Entra ID** (formerly Az
 
 After being **successfully authenticated**, they won't have to provide any credentials to Azure Artifacts itself.
 
-**Authorization versus authentication:**
+**Authorization vs. authentication:**
 
 - **Authentication:** Verifies user identity through Microsoft Entra ID.
 - **Authorization:** The roles for the user, based on its identity, or team and group membership, are for authorization.
@@ -19,7 +19,7 @@ When access is allowed, the user can navigate to the **Azure Artifacts section**
 
 ## Azure Pipelines authentication
 
-The **authentication** from **Azure Pipelines** to Azure Artifacts feeds is taken care of **transparently**.
+The **authentication** from **Azure Pipelines** to Azure Artifacts feeds in the same organization is based on the build identity, so you don't provide credentials yourself.
 
 ### Build identity authentication
 
@@ -34,11 +34,11 @@ The previous section on **Roles** covered some details on the required roles for
 
 **Automatic authorization:**
 
-- **No credentials required:** Pipelines automatically authenticate using the build service identity.
+- **No credentials to manage:** Pipelines authenticate by using the build service identity.
 - **Role-based access:** Access is granted based on the build identity's assigned role.
-- **Seamless integration:** No configuration needed for feeds in the same organization.
+- **Seamless integration:** For feeds in the same organization, you don't need a service connection. Add an authenticate task, such as `NuGetAuthenticate@1` or `npmAuthenticate@0`, and make sure the build service identity has the needed feed role.
 
-## Internal versus external authentication
+## Internal vs. external authentication
 
 The authentication from inside Azure DevOps doesn't need any **credentials** for accessing feeds by itself.
 
@@ -66,7 +66,7 @@ For the **build tasks** in **Azure Pipelines**, you'll provide the credentials v
 - **npm service connection:** For external npm registries.
 - **Generic service connection:** For other feed types with basic authentication.
 
-## Personal Access Tokens (PATs)
+## Personal access tokens (PATs)
 
 **Personal Access Tokens** provide a secure way to authenticate when accessing Azure Artifacts from external tools and scripts.
 
@@ -112,7 +112,7 @@ nuget sources add -Name "MyFeed" -Source "https://pkgs.dev.azure.com/{organizati
 **Security:**
 
 - **Minimal scopes:** Grant only the scopes needed for the task.
-- **Short expiration:** Use short expiration periods (30-90 days).
+- **Short expiration:** Use short expiration periods.
 - **Rotate regularly:** Replace tokens before they expire.
 - **Secure storage:** Never commit PATs to source control.
 
@@ -132,16 +132,20 @@ echo $AZURE_ARTIFACTS_PAT | base64 | pbcopy
 
 **Credential providers** simplify authentication by automatically handling credentials for package managers.
 
-### Azure Artifacts Credential Provider
+### Credential provider for .NET and NuGet
 
 **Installation:**
 
-```bash
-# Install for .NET/NuGet
-iex "& { $(irm https://aka.ms/install-artifacts-credprovider.ps1) }"
+On Windows, run the following command in PowerShell:
 
-# Or using PowerShell
-wget -qO- https://aka.ms/install-artifacts-credprovider.ps1 | sh
+```powershell
+iex "& { $(irm https://aka.ms/install-artifacts-credprovider.ps1) }"
+```
+
+On Linux and macOS, run the following command in a shell:
+
+```bash
+wget -qO- https://aka.ms/install-artifacts-credprovider.sh | bash
 ```
 
 **How it works:**
@@ -157,7 +161,7 @@ wget -qO- https://aka.ms/install-artifacts-credprovider.ps1 | sh
 export VSS_NUGET_EXTERNAL_FEED_ENDPOINTS='{"endpointCredentials": [{"endpoint":"https://pkgs.dev.azure.com/{organization}/_packaging/{feed}/nuget/v3/index.json", "username":"optional", "password":"{PAT}"}]}'
 ```
 
-### npm credential provider
+### Credential provider for npm
 
 **Using vsts-npm-auth:**
 
@@ -169,9 +173,9 @@ npm install -g vsts-npm-auth
 vsts-npm-auth -config .npmrc
 ```
 
-**Automatic authentication:**
+**Token refresh:**
 
-The tool updates your `.npmrc` file with credentials that are automatically refreshed.
+The tool adds a token to your user-level `.npmrc` file. When the token expires, npm returns a **401 Unauthorized** error. Run `vsts-npm-auth -config .npmrc` again to refresh the token.
 
 ## Service principals
 
@@ -189,12 +193,15 @@ The tool updates your `.npmrc` file with credentials that are automatically refr
 
 **In CI/CD pipelines:**
 
+To authenticate with a service principal or managed identity, create an Azure DevOps service connection. Specify it in the `workloadIdentityServiceConnection` input of the NuGet Authenticate task, and set `feedUrl` to the feed's NuGet service index URL.
+
 ```yaml
-# Azure Pipelines - using service connection
+# Azure Pipelines - using a Microsoft Entra service connection
 steps:
   - task: NuGetAuthenticate@1
     inputs:
-      serviceConnection: "MyServiceConnection"
+      workloadIdentityServiceConnection: "MyServiceConnection"
+      feedUrl: "https://pkgs.dev.azure.com/{organization}/{project}/_packaging/{feed}/nuget/v3/index.json"
 
   - script: |
       dotnet pack
@@ -205,7 +212,7 @@ steps:
 **Benefits:**
 
 - **No user dependency:** Not tied to a specific user account.
-- **Long-lived:** Don't expire like user PATs.
+- **Short-lived tokens:** Applications authenticate with short-lived Microsoft Entra tokens. Store and rotate client secrets or certificates securely.
 - **Auditable:** Clear separation between user and service accounts.
 
 ## Authentication for different scenarios
@@ -222,9 +229,9 @@ steps:
 
 **Automated authentication:**
 
-- **Build service identity:** Automatic for feeds in the same organization.
+- **Build service identity:** Used for feeds in the same organization, together with an authenticate task.
 - **Service connections:** For external feeds and cross-organization access.
-- **Service principals:** For production deployments and long-lived automation.
+- **Service principals:** For production deployments and unattended automation.
 
 ### External tools and scripts
 
@@ -240,19 +247,21 @@ steps:
 
 **401 Unauthorized:**
 
-- **Check credentials:** Verify PAT is correct and not expired.
+- **Check credentials:** Verify that the PAT is correct and not expired.
 - **Check scopes:** Ensure PAT has appropriate scopes for the operation.
-- **Check permissions:** Verify user/service has correct role on the feed.
+- **Check permissions:** Verify that the user or service has the correct role on the feed.
+- **Refresh npm tokens:** If you use `vsts-npm-auth`, run `vsts-npm-auth -config .npmrc` again after the token expires.
 
 **403 Forbidden:**
 
-- **Check permissions:** User is authenticated but doesn't have required role.
-- **Check feed visibility:** Ensure user has access to the feed.
+- **Check permissions:** The user or service is authenticated but doesn't have the required role. To publish, the account needs the Feed Publisher (Contributor) role or higher.
+- **Check the package version:** A published version number is reserved, even if you delete the package version. Increment the version and publish again.
+- **Check the feed URL:** Verify that the target URL points to the expected project-scoped or organization-scoped feed.
 
 **Credential caching issues:**
 
 - **Clear credentials:** Remove cached credentials and re-authenticate.
-- **Update credential provider:** Ensure using the latest version.
+- **Update credential provider:** Ensure that you use the latest version.
 
 ### Diagnostic commands
 

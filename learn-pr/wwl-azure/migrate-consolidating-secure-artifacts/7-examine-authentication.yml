@@ -4,7 +4,7 @@ title: Examine authentication
 metadata:
   title: Examine Authentication
   description: "Learn authentication mechanisms for Azure Artifacts including Personal Access Tokens, credential providers, service principals, and managed identities."
-  ms.date: 10/13/2025
+  ms.date: 12/30/2026
   author: petender
   ms.author: petender
   ms.topic: unit

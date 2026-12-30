@@ -15,7 +15,7 @@ Software changes over time. The **requirements** for the software don't stay the
 
 Since the software you build takes **dependencies** on other components, the same holds for the components and packages you build or use while building your software.
 
-Correct **versioning** becomes essential to maintaining a codebase to keep track of which piece of software is currently being used.
+Correct **versioning** is essential to maintaining a codebase and keeping track of which software is currently in use.
 
 ## Versioning and dependency management
 
@@ -23,10 +23,10 @@ Correct **versioning** becomes essential to maintaining a codebase to keep track
 
 **Tracking dependencies:**
 
-Each **dependency** is identified by its **name** and **version**. It allows keeping track of the exact packages being used.
+Each **dependency** is identified by its **name** and **version**, which lets you keep track of the exact packages being used.
 
-- **Unique identification:** Name + version uniquely identifies a package.
-- **Independent lifecycle:** Each of the packages has its lifecycle and rate of change.
+- **Unique identification:** Name and version together uniquely identify a package.
+- **Independent lifecycle:** Each package has its own lifecycle and rate of change.
 - **Version control:** Enables precise control over which package versions are used.
 
 **Benefits of proper versioning:**
@@ -46,7 +46,7 @@ It does so by specifying the **specific version** of the package it requires. Th
 
 **Why immutability matters:**
 
-Whenever a package is **published** to a feed, it shouldn't be allowed to change anymore. If changed, it would be at the risk of introducing potential **breaking changes** to the code.
+Whenever a package is **published** to a feed, it shouldn't be allowed to change anymore. A change would risk introducing **breaking changes** to the code.
 
 **Core principle:**
 
@@ -67,7 +67,7 @@ In essence, a published package is **immutable**.
 
 Regardless of the size of the change, a package can only be updated by **introducing a new version**.
 
-**The new version should indicate the type of change and impact it might have.**
+**The new version should indicate the type of change and the impact it might have.**
 
 **Version numbering communicates:**
 
@@ -103,9 +103,8 @@ After completing this module, students and professionals can:
 
 ## Prerequisites
 
-- **DevOps understanding:** Basic understanding of what DevOps is and its concepts.
+- **DevOps understanding:** A basic understanding of DevOps and its concepts.
 - **Version control knowledge:** Familiarity with version control principles is helpful but isn't necessary.
-- **Software delivery experience:** Beneficial to have experience in an organization that delivers software.
-- **Azure DevOps access:** You need to create an Azure DevOps Organization and a Team Project for some exercises. If you don't have it yet, see:
-  - [Create an organization - Azure DevOps](/azure/devops/organizations/accounts/create-organization).
-- **Package management basics:** Understanding of packages, feeds, and dependency management from previous modules.
+- **Software delivery experience:** It's beneficial to have experience in an organization that delivers software.
+- **Azure DevOps familiarity:** An Azure DevOps organization and project are useful if you want to try the examples. See [Create an organization](/azure/devops/organizations/accounts/create-organization).
+- **Package management basics:** An understanding of packages, feeds, and dependency management from previous modules.
