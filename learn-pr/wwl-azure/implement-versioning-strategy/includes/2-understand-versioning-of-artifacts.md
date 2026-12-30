@@ -1,14 +1,14 @@
-**Proper software development practice** requires indicating changes to code with the introduction of an **increased version number**. Understanding how to version artifacts correctly is essential for maintaining stable and predictable software systems.
+**Proper software development practice** requires indicating published changes to code with an **increased version number**. Understanding how to version artifacts correctly is essential for maintaining stable and predictable software systems.
 
 ## Version increment principles
 
-However small or large a change, it **requires a new version**. A component and its package can have **independent versions** and versioning schemes.
+Any change to a published package, however small, **requires a new package version**. A component and its package can have **independent versions** and versioning schemes.
 
 **Key versioning concepts:**
 
-- **Always increment:** Every change requires a new version number.
+- **Always increment:** Every change to a published package requires a new package version.
 - **Independent versioning:** Components can version separately from their packages.
-- **Immutability:** Published versions cannot be changed.
+- **Immutability:** Published versions can't be changed.
 - **Communication:** Version numbers communicate the nature of changes.
 
 ## Version numbering schemes
@@ -28,12 +28,12 @@ Most commonly, it involves **three types of changes**:
 - **Significant changes:** It often occurs at the introduction of a new version of the package.
 - **Redesign:** It can be a redesign of the component.
 - **Breaking changes:** Major changes aren't guaranteed to be compatible and usually have breaking changes from older versions.
-- **High effort:** Major changes might require a large amount of work to adopt the consuming codebase to the new version.
+- **High effort:** Major changes might require a large amount of work to adapt the consuming codebase to the new version.
 
 **When to use major versions:**
 
 - **API changes:** Breaking changes to public APIs.
-- **Removed features:** Functionality that was deprecated and now removed.
+- **Removed features:** Functionality that was deprecated and is now removed.
 - **Architectural changes:** Fundamental redesign of the component.
 - **Dependency updates:** Major version updates to critical dependencies.
 
@@ -48,7 +48,7 @@ Most commonly, it involves **three types of changes**:
 **Characteristics:**
 
 - **New features:** Addition of functionality without breaking existing code.
-- **Backward compatibility:** These changes can be backward compatible with the previous version, although they aren't guaranteed to be.
+- **Backward compatibility:** These changes are backward compatible with the previous version.
 - **Moderate effort:** Usually requires minimal changes to consuming code.
 - **Additive changes:** New methods, classes, or features added.
 
@@ -69,7 +69,7 @@ A **patch** or **revision** is used to indicate that a flaw, bug, or malfunction
 
 **Characteristics:**
 
-- **Bug fixes:** Usually, it's a backward-compatible version compared to the previous version.
+- **Bug fixes:** Usually, it's backward compatible with the previous version.
 - **No new features:** Only fixes to existing functionality.
 - **Low risk:** Minimal risk to consuming applications.
 - **Quick adoption:** Consumers can update with confidence.
@@ -95,7 +95,7 @@ How artifacts are **versioned technically** varies per package type. Each type h
 
 #### NuGet packages
 
-- **Metadata location:** Version stored in `.nuspec` file or project file.
+- **Metadata location:** Version stored in the `.nuspec` file or project file.
 - **Format:** Supports Semantic Versioning 2.0.
 - **Example:** `<version>1.2.3-beta1</version>`
 
@@ -111,7 +111,7 @@ How artifacts are **versioned technically** varies per package type. Each type h
 </package>
 ```
 
-#### npm packages
+#### JavaScript packages
 
 - **Metadata location:** Version in `package.json`.
 - **Format:** SemVer 2.0 compliant.
@@ -159,11 +159,13 @@ setup(
 )
 ```
 
-#### Universal Packages
+#### Packages for other file types
+
+Universal Packages in Azure Artifacts store many types of files beyond formats such as NuGet, npm, and Python.
 
 - **Metadata location:** Azure Artifacts Universal Package format.
-- **Format:** SemVer 2.0.
-- **Example:** Specified during publish with Azure CLI.
+- **Format:** Semantic versioning (`Major.Minor.Patch`, lowercase). Build metadata (`+`) isn't supported.
+- **Example:** `--version 1.2.3`, specified when you publish with the Azure CLI.
 
 ## Package manager interaction
 
@@ -194,7 +196,7 @@ pip index versions my-package
 
 ## Versioning conventions
 
-Additionally, a package type might have its **conventions** for versioning and a particular **versioning scheme**.
+Additionally, a package type might have its own **conventions** for versioning and a particular **versioning scheme**.
 
 **Common conventions by ecosystem:**
 
@@ -218,7 +220,7 @@ Additionally, a package type might have its **conventions** for versioning and a
 
 ### Python (pip)
 
-- **PEP 440:** Python Enhancement Proposal for versioning.
+- **PEP 440:** The Python Enhancement Proposal for versioning.
 - **Development releases:** `.dev0` suffix for development versions.
 - **Pre-releases:** `.a0` (alpha), `.b0` (beta), `.rc0` (release candidate).
 
@@ -228,7 +230,7 @@ Additionally, a package type might have its **conventions** for versioning and a
 
 - **Follow conventions:** Use the versioning convention for your package ecosystem.
 - **Be predictable:** Increment versions consistently and predictably.
-- **Communicate clearly:** Version numbers should clearly indicate change scope.
+- **Communicate clearly:** Version numbers should clearly indicate the scope of changes.
 
 **Automation:**
 

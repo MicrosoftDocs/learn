@@ -1,6 +1,6 @@
 **Azure Artifacts** has the notion of **promoting packages** to views to indicate that a version is of a certain **quality level**.
 
-By selectively promoting packages, you can plan when packages have a certain **quality** and are ready to be released and supported by the consumers.
+By selectively promoting packages, you can plan when packages have a certain **quality** and are ready to be released to consumers and supported.
 
 ## Package promotion fundamentals
 
@@ -10,12 +10,12 @@ You can **promote packages** to one of the available views as the **quality indi
 
 - **Quality gates:** Views represent different quality levels.
 - **Explicit action:** Promotion is an explicit decision.
-- **No version change:** Package version remains the same.
+- **No version change:** The package version remains the same.
 - **Metadata change:** Only the view association changes.
 
 ### Default views for promotion
 
-**Release** and **Prerelease's** two views might be sufficient, but you can create more views when you want finer-grained quality levels if necessary, such as `alpha` and `beta`.
+The **Release** and **Prerelease** views might be sufficient, but you can create more views, such as `alpha` and `beta`, when you want finer-grained quality levels.
 
 **Common promotion workflows:**
 
@@ -34,17 +34,17 @@ Depending on the **URL** used to connect to the feed, the available packages wil
 
 **Visibility matrix:**
 
-| Package State          | @Local | @Prerelease | @Release |
-| ---------------------- | ------ | ----------- | -------- |
-| Just published         | Yes    | No          | No       |
-| Promoted to Prerelease | Yes    | Yes         | No       |
-| Promoted to Release    | Yes    | Yes         | Yes      |
+| Package state                        | @Local | @Prerelease | @Release |
+| ------------------------------------ | ------ | ----------- | -------- |
+| Just published                       | Yes    | No          | No       |
+| Promoted to Prerelease               | Yes    | Yes         | No       |
+| Promoted to Prerelease, then Release | Yes    | Yes         | Yes      |
 
 **Key principles:**
 
 - **@Local always shows all:** Every package appears in @Local regardless of promotion.
 - **Other views require promotion:** Packages must be explicitly promoted to appear in other views.
-- **Cumulative visibility:** Promoting to @Release doesn't remove from @Prerelease.
+- **Cumulative visibility:** Promoting to @Release doesn't remove the package from @Prerelease.
 
 ## Upstream sources and views
 
@@ -52,15 +52,15 @@ Depending on the **URL** used to connect to the feed, the available packages wil
 
 ### Upstream package workflow
 
-After they've been downloaded and cached in the **@Local view**, you can see and resolve the packages in other views after being promoted to it.
+After packages are downloaded and cached in the **@Local view**, you can promote them and then resolve them from other views.
 
 **Upstream package lifecycle:**
 
-1.  **Request package:** Consumer requests package from @Local view.
-2.  **Upstream check:** Azure Artifacts checks upstream sources if not in feed.
-3.  **Download and cache:** Package downloaded from upstream and cached in @Local.
-4.  **Local only:** Package now available in @Local view.
-5.  **Promotion:** Package can be promoted to @Prerelease or @Release views.
+1.  **Request package:** A consumer requests a package from the @Local view.
+2.  **Upstream check:** Azure Artifacts checks upstream sources if the package isn't in the feed.
+3.  **Download and cache:** The package is downloaded from upstream and cached in @Local.
+4.  **Local only:** The package is now available in the @Local view.
+5.  **Promotion:** The package can be promoted to the @Prerelease or @Release views.
 
 **Example workflow:**
 
@@ -79,7 +79,7 @@ Promote to @Release for production use
 **Important notes:**
 
 - Upstream only with @Local: Other views don't trigger upstream source evaluation.
-- Cache first: Once cached, package is treated like any other feed package.
+- Cache first: Once cached, a package is treated like any other feed package.
 - Promotion control: Control which upstream packages are approved for production.
 
 ## Deciding when to promote
@@ -92,24 +92,24 @@ Promote to @Release for production use
 
 #### Promote to @Prerelease
 
-- **Build success:** Package built successfully in CI pipeline.
+- **Build success:** The package built successfully in the CI pipeline.
 - **Unit tests passed:** All unit tests pass.
-- **Code quality:** Code quality gates met (coverage, static analysis).
+- **Code quality:** Code quality gates are met (coverage, static analysis).
 - **Initial validation:** Basic smoke tests passed.
 
 #### Promote to @Release
 
 - **Integration tests:** Integration tests passed successfully.
-- **QA approval:** Quality assurance team approves.
-- **Security scan:** Security vulnerability scan passed.
+- **QA approval:** The quality assurance team approves.
+- **Security scan:** The security vulnerability scan passed.
 - **Performance validated:** Performance tests meet requirements.
-- **Documentation complete:** Release notes and documentation finalized.
+- **Documentation complete:** Release notes and documentation are finalized.
 
-### Manual versus automated promotion
+### Manual vs. automated promotion
 
 **Manual promotion:**
 
-- **Human judgment:** Requires human decision.
+- **Human judgment:** Requires a human decision.
 - **Complex criteria:** When criteria are difficult to automate.
 - **High-risk packages:** Critical packages requiring extra scrutiny.
 
@@ -121,43 +121,46 @@ Promote to @Release for production use
 
 ## Automating package promotion
 
-This process can be **automated** by using an **Azure Pipelines task** as part of the build pipeline.
+You can **automate** promotion by calling the [Azure Artifacts REST API](/azure/devops/artifacts/feeds/views#promote-a-package-using-the-rest-api) from a script step in your pipeline. The pipeline identity needs the **Feed Publisher (Contributor)** role or higher on the feed.
 
 ### Using Azure Pipelines for promotion
 
-**Azure Pipelines task for promotion:**
+The following example publishes a Universal Package to the feed and then promotes it to the Release view. In a real pipeline, run your tests between the two steps.
 
 ```yaml
-# Promote package to Prerelease view
-- task: UniversalPackages@0
-  inputs:
-    command: "publish"
-    publishDirectory: "$(Build.ArtifactStagingDirectory)"
-    feedsToUsePublish: "internal"
-    vstsFeedPublish: "MyFeed"
-    vstsFeedPackagePublish: "my-package"
-    packagePublishDescription: "Package from build $(Build.BuildNumber)"
+variables:
+  packageVersion: "1.0.0"
 
-# Promote to Release view after tests
-- task: AzureCLI@2
-  inputs:
-    azureSubscription: "Azure Subscription"
-    scriptType: "bash"
-    scriptLocation: "inlineScript"
-    inlineScript: |
-      az artifacts universal promote \
-        --organization https://dev.azure.com/MyOrg \
-        --feed MyFeed \
-        --name my-package \
-        --version $(packageVersion) \
-        --view Release
+steps:
+  # Publish the package to the feed (@Local view)
+  - task: UniversalPackages@1
+    inputs:
+      command: "publish"
+      feed: "MyFeed"
+      packageName: "my-package"
+      packageVersion: "$(packageVersion)"
+      directory: "$(Build.ArtifactStagingDirectory)"
+      packageDescription: "Package from build $(Build.BuildNumber)"
+
+  # Promote to the Release view after tests
+  - bash: |
+      curl --fail-with-body -sS -X PATCH \
+        -H "Authorization: Bearer $SYSTEM_ACCESSTOKEN" \
+        -H "Content-Type: application/json" \
+        -d '{"views":{"op":"add","path":"/views/-","value":"Release"}}' \
+        "https://pkgs.dev.azure.com/MyOrg/_apis/packaging/feeds/MyFeed/upack/packages/my-package/versions/$(packageVersion)?api-version=7.1-preview.1"
+    displayName: "Promote to Release"
+    env:
+      SYSTEM_ACCESSTOKEN: $(System.AccessToken)
 ```
 
 ### Multi-stage pipeline example
 
-**Complete pipeline with promotion gates:**
+The following pipeline with promotion gates uses an organization-scoped feed. For a project-scoped feed, add the project name after the organization name in each feed URL.
 
 ```yaml
+name: 1.0.$(Rev:r)
+
 trigger:
   - main
 
@@ -167,15 +170,13 @@ stages:
     jobs:
       - job: BuildPackage
         steps:
-          - script: dotnet pack -o $(Build.ArtifactStagingDirectory)
+          - script: dotnet pack -o $(Build.ArtifactStagingDirectory) /p:PackageVersion=$(Build.BuildNumber)
             displayName: "Build package"
 
-          - task: NuGetCommand@2
-            inputs:
-              command: "push"
-              packagesToPush: "$(Build.ArtifactStagingDirectory)/**/*.nupkg"
-              nuGetFeedType: "internal"
-              publishVstsFeed: "MyFeed"
+          - task: NuGetAuthenticate@1
+
+          - script: dotnet nuget push "$(Build.ArtifactStagingDirectory)/*.nupkg" --source "https://pkgs.dev.azure.com/MyOrg/_packaging/MyFeed/nuget/v3/index.json" --api-key az
+            displayName: "Publish package to feed"
 
   # Promote to Prerelease after unit tests
   - stage: PromoteToPrerelease
@@ -186,19 +187,15 @@ stages:
           - script: dotnet test
             displayName: "Run unit tests"
 
-          - task: AzureCLI@2
+          - bash: |
+              curl --fail-with-body -sS -X PATCH \
+                -H "Authorization: Bearer $SYSTEM_ACCESSTOKEN" \
+                -H "Content-Type: application/json" \
+                -d '{"views":{"op":"add","path":"/views/-","value":"Prerelease"}}' \
+                "https://pkgs.dev.azure.com/MyOrg/_apis/packaging/feeds/MyFeed/nuget/packages/MyPackage/versions/$(Build.BuildNumber)?api-version=7.1"
             displayName: "Promote to Prerelease"
-            inputs:
-              azureSubscription: "Azure Subscription"
-              scriptType: "bash"
-              scriptLocation: "inlineScript"
-              inlineScript: |
-                az artifacts universal promote \
-                  --organization https://dev.azure.com/MyOrg \
-                  --feed MyFeed \
-                  --name MyPackage \
-                  --version $(Build.BuildNumber) \
-                  --view Prerelease
+            env:
+              SYSTEM_ACCESSTOKEN: $(System.AccessToken)
 
   # Promote to Release after integration tests and approval
   - stage: PromoteToRelease
@@ -216,19 +213,15 @@ stages:
           runOnce:
             deploy:
               steps:
-                - task: AzureCLI@2
+                - bash: |
+                    curl --fail-with-body -sS -X PATCH \
+                      -H "Authorization: Bearer $SYSTEM_ACCESSTOKEN" \
+                      -H "Content-Type: application/json" \
+                      -d '{"views":{"op":"add","path":"/views/-","value":"Release"}}' \
+                      "https://pkgs.dev.azure.com/MyOrg/_apis/packaging/feeds/MyFeed/nuget/packages/MyPackage/versions/$(Build.BuildNumber)?api-version=7.1"
                   displayName: "Promote to Release"
-                  inputs:
-                    azureSubscription: "Azure Subscription"
-                    scriptType: "bash"
-                    scriptLocation: "inlineScript"
-                    inlineScript: |
-                      az artifacts universal promote \
-                        --organization https://dev.azure.com/MyOrg \
-                        --feed MyFeed \
-                        --name MyPackage \
-                        --version $(Build.BuildNumber) \
-                        --view Release
+                  env:
+                    SYSTEM_ACCESSTOKEN: $(System.AccessToken)
 ```
 
 ## Manual promotion via web interface
@@ -247,32 +240,31 @@ stages:
 
 **Packages that have been promoted to a view won't be deleted based on the retention policies.**
 
+Feed retention uses two settings: **Maximum number of versions per package** and **Days to keep recently downloaded packages**. A version is deleted only when the package reaches the version limit and that version hasn't been downloaded within the specified period.
+
 ### Retention protection
 
 **Promotion provides retention protection:**
 
-- **@Local packages:** Subject to retention policies.
-- **Promoted packages:** Protected from automatic deletion.
-- **Long-term storage:** Released packages kept indefinitely.
+- **Unpromoted packages:** Subject to retention policies.
+- **Promoted packages:** Exempt from retention policies.
+- **Manual deletion:** Feed owners can still delete promoted packages.
 
 **Retention policy behavior:**
 
-| View        | Retention Policy                   | Protected |
-| ----------- | ---------------------------------- | --------- |
-| @Local only | Applies                            | No        |
-| @Prerelease | Applies to @Local, not @Prerelease | Yes       |
-| @Release    | Applies to @Local, not @Release    | Yes       |
+| Package state        | Retention policy | Exempt |
+| -------------------- | ---------------- | ------ |
+| @Local only          | Applies          | No     |
+| Promoted to any view | Doesn't apply    | Yes    |
 
 **Example:**
 
 ```
-Feed retention policy: Keep only last 30 days in @Local
-
 Package version 1.0.0:
-- Published to @Local on Day 1
-- Promoted to @Release on Day 5
-- Day 31: Still available because promoted to @Release
-- Would be deleted if not promoted
+- Published to the feed (@Local)
+- Promoted to @Release
+- Retention cleanup runs: the version is kept because it's in a view
+- Without promotion, the version could be deleted when it meets the retention criteria
 ```
 
 ### Configuring retention policies
@@ -280,8 +272,8 @@ Package version 1.0.0:
 **Set retention policies per feed:**
 
 1.  **Feed settings:** Navigate to feed settings.
-2.  **Retention policies:** Select retention policy section.
-3.  **Configure:** Set maximum days to keep packages in @Local.
+2.  **Feed details:** Select **Enable package retention**.
+3.  **Configure:** Set the maximum number of versions per package and the days to keep recently downloaded packages.
 4.  **Save:** Apply the policy.
 
 **Best practices:**
@@ -296,7 +288,7 @@ Package version 1.0.0:
 
 - **Document promotion criteria:** Define what qualifies a package for each view.
 - **Consistent application:** Apply criteria consistently across all packages.
-- **Team alignment:** Ensure team understands promotion workflows.
+- **Team alignment:** Ensure the team understands promotion workflows.
 
 **Automation:**
 
@@ -307,7 +299,7 @@ Package version 1.0.0:
 **Communication:**
 
 - **Release notes:** Include release notes when promoting to @Release.
-- **Change logs:** Maintain changelog of what changed in each version.
+- **Change logs:** Maintain a changelog of what changed in each version.
 - **Notifications:** Notify consumers when packages are promoted to @Release.
 
 **Rollback strategy:**
@@ -318,13 +310,13 @@ Package version 1.0.0:
 
 ## Monitoring package promotions
 
-**Track promotion history:**
+**Track promotions:**
 
-- **Audit logs:** Azure DevOps logs all promotion activities.
-- **Package history:** View promotion history for each package.
-- **Reports:** Generate reports on promotion patterns.
+- **Pipeline logs:** Record each automated promotion in your pipeline run output.
+- **Package details:** Check which views a package version currently belongs to.
+- **Audit logs:** Use auditing for feed and view changes. It doesn't record package promotions.
 
-**Metrics to track:**
+**Metrics to track from data that your team records:**
 
 - **Time to promote:** How long from @Local to @Release.
 - **Promotion failures:** Packages that fail promotion criteria.
