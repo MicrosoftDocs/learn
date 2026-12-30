@@ -8,7 +8,7 @@ Azure DevOps provides integrated wiki functionality for creating and managing te
 
 **Markdown-based:** All wiki content uses Markdown syntax, making it easy to write, read, and merge like code.
 
-**Access control:** Wikis inherit Azure DevOps security model with role-based permissions for viewing and editing.
+**Access control:** Wikis inherit the Azure DevOps security model with role-based permissions for viewing and editing.
 
 **No automatic provisioning:** Unlike some project elements, wikis aren't created automatically—teams must explicitly create them when needed.
 
@@ -20,24 +20,26 @@ Azure DevOps Wikis use the same permission model as other project resources, all
 
 ### Permission levels
 
-**Create Repository permission:**
+**Project administrator access (creating a project wiki):**
 
-- **Required for:** Publishing code as wiki, creating new project wiki
-- **Default holders:** Project Administrators group
-- **Can be assigned to:** Other users or groups as needed
-- **Why restricted:** Creating wikis creates new Git repositories consuming project resources
+- **Required for:** Creating a new project wiki
+- **Default holders:** Project Administrators group, which also holds the Create Repository permission by default
+- **Why restricted:** Creating a project wiki creates a new Git repository in the project
 
 **Contributors group membership:**
 
-- **Required for:** Adding pages, editing content, uploading attachments
+- **Required for:** Publishing code as wiki, adding pages, editing content, uploading attachments
 - **Default holders:** Team members with write access to project
 - **Capabilities:** Full edit rights, page creation, content updates
+- **How it works:** Access follows Git repository permissions, so Contribute permission on the wiki repository allows creating and editing pages
 - **Best practice:** Most team members should have this level for collaborative documentation
 
 **Stakeholders and readers:**
 
 - **Permissions:** View wiki pages, search content, follow links
-- **Limitations:** Cannot edit, create pages, or upload files
+- **Limitations:** Read-only users can't edit, create pages, or upload files
+- **Private projects:** Stakeholders can read project wikis but can't create, edit, reorder, or revert pages, and can't read or edit published code wikis
+- **Public projects:** Stakeholders have full read and write access to all wiki types
 - **Use case:** External stakeholders, read-only team members, auditors
 
 **Managing permissions:**
@@ -53,9 +55,9 @@ Azure DevOps supports two approaches to creating wikis, each suited for differen
 
 **Project wiki (dedicated repository):**
 
-- **Purpose:** Create new wiki from scratch for project documentation
-- **How it works:** Creates dedicated Git repository named `<projectname>.wiki`
-- **Best for:** Documentation that doesn't belong in code repository, cross-cutting project information
+- **Purpose:** Create a new wiki from scratch for project documentation
+- **How it works:** Creates a dedicated Git repository named `<projectname>.wiki`
+- **Best for:** Documentation that doesn't belong in a code repository, cross-cutting project information
 - **Creation:**
   1. Navigate to Project → Overview → Wiki
   2. Select "Create project wiki"
@@ -64,8 +66,8 @@ Azure DevOps supports two approaches to creating wikis, each suited for differen
 
 **Published wiki (existing repository):**
 
-- **Purpose:** Publish existing folder from code repository as wiki
-- **How it works:** Designates specific folder in Git repository as wiki content
+- **Purpose:** Publish an existing folder from a code repository as a wiki
+- **How it works:** Designates a specific folder in a Git repository as wiki content
 - **Best for:** Documentation living with code, versioned alongside software releases
 - **Creation:**
   1. Create `/docs` or similar folder in code repository
@@ -78,7 +80,7 @@ Azure DevOps supports two approaches to creating wikis, each suited for differen
 
 - Use **project wiki** for documentation independent of code (architecture, processes, guides)
 - Use **published wiki** for documentation tied to code (API docs, component guides, versioned release notes)
-- Can have both types simultaneously in same project
+- Can have both types simultaneously in the same project
 
 **Reference:** Detailed instructions: [Create a Wiki for your project](/azure/devops/project/wiki/wiki-create-repo) and [Publish a Git repository to a wiki](/azure/devops/project/wiki/publish-repo-to-wiki).
 
@@ -151,7 +153,7 @@ Horizontal rule
 
 ## GitHub Flavored Markdown (GFM)
 
-GitHub Flavored Markdown (GFM) is a formal specification extending CommonMark (base Markdown standard) with practical features for software documentation. Azure DevOps Wikis render GFM, providing these additional capabilities beyond basic Markdown.
+GitHub Flavored Markdown (GFM) is a formal specification extending CommonMark (base Markdown standard) with practical features for software documentation. Azure DevOps supports common Markdown conventions and most GFM extensions, and support varies by surface, such as wiki pages and pull requests. Wiki pages provide these additional capabilities beyond basic Markdown.
 
 ### GFM extensions
 
@@ -199,7 +201,7 @@ print("Hello, world!")
 
 **Why GFM matters:**
 
-- **Consistency:** Same Markdown works across GitHub, Azure DevOps, and many documentation platforms
+- **Consistency:** Most of the same Markdown works across GitHub, Azure DevOps, and many documentation platforms, although support varies by surface
 - **Developer familiarity:** Developers already know GFM from README files and GitHub contributions
 - **Enhanced features:** Task lists and tables improve documentation structure
 - **Portability:** Documentation written in GFM migrates easily between platforms

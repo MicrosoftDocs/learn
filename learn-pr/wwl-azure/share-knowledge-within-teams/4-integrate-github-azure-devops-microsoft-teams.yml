@@ -4,7 +4,7 @@ title: Integrate GitHub and Azure DevOps with Microsoft Teams
 metadata:
   title: Integrate GitHub and Azure DevOps with Microsoft Teams
   description: "Learn to integrate GitHub and Azure DevOps with Microsoft Teams for real-time collaboration. Configure notifications for pull requests, issues, work items, builds, and deployments. Set up subscriptions with filters, manage workflow approvals, and use compose extensions for seamless DevOps communication within Teams channels."
-  ms.date: 10/21/2025
+  ms.date: 12/30/2026
   author: petender
   ms.author: petender
   ms.topic: unit
