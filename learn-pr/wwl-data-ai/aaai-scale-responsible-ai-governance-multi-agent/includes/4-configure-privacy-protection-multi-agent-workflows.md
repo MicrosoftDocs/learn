@@ -9,7 +9,7 @@
 
 ::: zone pivot="text"
 
-Fabrikam's multi-agent code review system processes proprietary enterprise source code containing business logic, security implementations, and integration patterns that represent significant competitive value. As code flows through eight specialized agents—from preprocessing to security analysis to quality assessment—each processing stage creates privacy exposure points. Multi-agent workflows amplify privacy risks because data crosses multiple model boundaries, storage stages, and processing contexts. Configuring comprehensive privacy protection requires detecting sensitive information before agent processing, minimizing data exposure at each stage, enforcing consent and purpose limitations, and controlling data residency throughout the workflow. The Azure AI Language Service detects and redacts sensitive information before it reaches the agent pipeline, while Microsoft Foundry project settings enforce consent boundaries and data residency requirements.
+Fabrikam's multi-agent code review system processes proprietary enterprise source code containing business logic, security implementations, and integration patterns that represent significant competitive value. As code flows through eight specialized agents—from preprocessing to security analysis to quality assessment—each processing stage creates privacy exposure points. Multi-agent workflows amplify privacy risks because data crosses multiple model boundaries, storage stages, and processing contexts. Configuring comprehensive privacy protection requires detecting sensitive information before agent processing, minimizing data exposure at each stage, enforcing consent and purpose limitations, and controlling data residency throughout the workflow. The Azure AI Language Service detects and redacts sensitive information before it reaches the agent pipeline, while orchestrator tenant configuration enforces consent boundaries and Microsoft Foundry deployment types and network isolation settings support data residency requirements.
 
 The following table illustrates how multi-agent workflows multiply privacy exposure points compared to single-agent processing:
 
@@ -148,7 +148,7 @@ Data minimization reduces privacy exposure—fewer agents processing PII means f
 
 Enterprise customers contract with Fabrikam for code review services. This contract establishes the legal basis and scope for processing their code. Using that code for other purposes—training future models, benchmarking against other customers, or incorporating code patterns into general knowledge—requires separate, explicit consent.
 
-You configure Microsoft Foundry project settings to opt out of training data collection for all enterprise tenant deployments. The `customerManagedKey` and `publicNetworkAccess: Disabled` settings ensure customer code stays within the contracted boundary and doesn't contribute to Microsoft's broader model training. This configuration is set at the Microsoft Foundry project level and applies to all model deployments within that project.
+Microsoft Foundry doesn't use prompts, completions, embeddings, or training data from Foundry Models sold by Azure to train foundation models, so no project setting is needed to opt out. Fabrikam's own purpose limits, such as no model training on customer code, are enforced by the orchestrator and recorded in each tenant's agreement. To protect customer code at the contracted boundary, you configure customer-managed keys to control encryption at rest and set `publicNetworkAccess` to `Disabled` with private endpoints on the Microsoft Foundry resource.
 
 Purpose limitation logging tracks how code is used. Every time code flows through an agent, the processing logs include the purpose: "code review - security analysis", "code review - quality assessment", "audit - compliance verification". When enterprise customers request data processing records, you provide a complete purpose log showing their code was processed only for the contracted code review service, never for other purposes.
 
@@ -158,18 +158,18 @@ Consent status is tracked per tenant. The data processing agreement with each en
 
 Enterprise customer source code is intellectual property protected by confidentiality agreements. Many contracts specify that code must remain in a particular Azure region to comply with data sovereignty requirements or corporate policy. For customers in Europe, EU data privacy requirements may require code to stay within EU data centers.
 
-You design data flow architecture that proves code never leaves the contracted region. All Microsoft Foundry resources—model deployments, vector stores, search indices, blob storage—are deployed in the same Azure region specified in the customer's contract. Network egress is locked down using private endpoints and VNet integration. The orchestrator coordinates agents using regional endpoints only, preventing code from being routed through global endpoints that might cross regions.
+You design data flow architecture that keeps code within the contracted region and Azure geography. You deploy the Microsoft Foundry resource, vector stores, search indices, and blob storage in the Azure region specified in the customer's contract, and you lock down network access by using private endpoints and virtual network integration. For model deployments, you choose the Standard or Regional Provisioned deployment type, which processes prompts and responses within the customer-specified Azure geography. Global and Data Zone deployment types can process data in other regions, and Standard and Regional Provisioned deployments might process data between regions within the geography for operational purposes, so confirm that geography-level processing meets the customer's residency terms. The orchestrator calls only these deployments, so code isn't routed through Global or Data Zone deployments.
 
 Data flow diagrams document the complete path code takes through the system. The diagram shows:
 
-1. Code submission arrives via API Management in the contracted region
-1. Code flows to storage account in the same region (with geo-replication disabled to prevent region copies)
-1. All agent processing occurs in compute resources within the region, reasoning traces and audit logs write to Log Analytics workspace in the region
+1. Code submission arrives via API Management in the contracted region.
+1. Code flows to a storage account in the same region (with geo-replication disabled to prevent region copies).
+1. Agent compute runs within the region, model inference follows the deployment type's processing location, and reasoning traces and audit logs write to a Log Analytics workspace in the region.
 1. Code review results return through the regional API gateway.
 
-Every component includes the region designation, making the diagram a compliance artifact for demonstrating data residency.
+Every component includes the region designation, and each model deployment includes its deployment type, making the diagram a compliance artifact for demonstrating data residency.
 
-For customers with different residency requirements, you maintain regional deployments. European customers' code processes through agents deployed in the West Europe region. US customers with FedRAMP requirements use agents in US Government regions. This regional separation is enforced at the Azure subscription level—different subscriptions for different compliance boundaries, preventing accidental cross-region data flow even during development or operations.
+For customers with different residency requirements, you maintain regional deployments. European customers' code processes through agents deployed in the West Europe region. US customers with FedRAMP requirements use agents in US Government regions. You enforce this regional separation by assigning the built-in Azure Policy "Allowed locations" definition to each customer's scope, which restricts the regions where resources can be deployed, even during development or operations. Because subscriptions aren't tied to a specific region, create separate subscriptions only when you have region-specific governance or management requirements, such as data sovereignty.
 
 > [!TIP]
 > A developer commits code containing a hardcoded API key inside a comment that also references a colleague by name. The code flows through your eight-agent review pipeline. How would you design the PII detection stage to handle both the credential and the personal reference without losing the code review's technical value?
