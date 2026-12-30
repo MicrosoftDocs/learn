@@ -26,9 +26,9 @@ Different clinical interactions have different context needs. A medication revie
 
 Simple queries like "What is the normal range for blood glucose?" need minimal memory—perhaps 2-3 relevant memories consuming 500 tokens. Complex queries like "Review this patient's diabetes management plan considering their history" need more memory—8-10 memories consuming 3,000+ tokens. You implement dynamic allocation that assigns more context budget to memories when the query indicates historical context is critical.
 
-Query complexity classification uses a similar approach to other routing classifiers in multi-agent systems. A fast LLM call or lightweight model categorizes queries as "simple factual," "patient-history dependent," or "complex multi-factor." Each category maps to a memory allocation target: simple queries get 5-10% of context for memories, patient-history queries get 20-30%, complex queries get 15-25%.
+Query complexity classification uses a similar approach to other routing classifiers in multi-agent systems. A fast LLM call or lightweight model categorizes queries as "simple factual," "patient-history dependent," or "complex multi-factor." Each category maps to a memory allocation target. For example, simple queries get 5-10% of context for memories, patient-history queries get 20-30%, and complex queries get 15-25%. Treat these percentages as starting points to tune for your model and workload.
 
-Document retrieval receives the largest allocation for knowledge-intensive queries. When the query requires clinical guidelines, drug information, or lab interpretation, you reserve 30-50% of the context window for retrieved documents. When the query primarily requires patient history, document allocation drops to 10-20% while memory allocation increases proportionally.
+Document retrieval receives the largest allocation for knowledge-intensive queries. When the query requires clinical guidelines, drug information, or lab interpretation, you might reserve 30-50% of the context window for retrieved documents. When the query primarily requires patient history, document allocation drops to 10-20% while memory allocation increases proportionally.
 
 ```python
 def allocate_context_budget(query: str, max_context_tokens: int = 100000) -> dict:
@@ -86,13 +86,17 @@ Summarization combines multiple related memories into a single concise statement
 Distillation removes linguistic hedging and extracts only factual content. A memory stating "During the March consultation, the patient expressed concerns about potential side effects and mentioned they had read online about possible fatigue" distills to "Patient concerned about fatigue side effect." This distillation preserves the key clinical fact while removing the surrounding narrative.
 
 ```python
-from azure.ai.inference import ChatCompletionsClient
-from azure.identity import DefaultAzureCredential
+from openai import OpenAI
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 import os
 
-chat_client = ChatCompletionsClient(
-    endpoint=os.environ["AZURE_AI_SERVICES_ENDPOINT"],
-    credential=DefaultAzureCredential(),
+token_provider = get_bearer_token_provider(
+    DefaultAzureCredential(), "https://ai.azure.com/.default"
+)
+
+openai_client = OpenAI(
+    base_url=os.environ["AZURE_OPENAI_BASE_URL"],
+    api_key=token_provider,
 )
 
 def compress_memories(memories: list[dict]) -> str:
@@ -130,7 +134,7 @@ Compress these memories:"""
     compressed_sections = []
     
     for mem_type, mem_list in grouped.items():
-        response = chat_client.complete(
+        response = openai_client.chat.completions.create(
             model="gpt-4o-mini",
             messages=[
                 {"role": "user", "content": compression_prompt.format(
@@ -203,7 +207,7 @@ print(f"Retrieved {len(retrieved_memories)} memories, selected top {len(selected
 
 Selecting only the highest-importance memories risks excluding all recent information when older memories have high importance scores. A hybrid approach ensures context includes both high-importance memories AND recent memories, even if some recent memories have lower overall scores.
 
-You allocate your memory budget into two pools: 70% for top-ranked memories by importance, 30% reserved for recent memories regardless of importance. This guarantees that the agent sees what happened in the most recent visit (helpful for continuity) while also getting critical historical context (necessary for clinical decisions).
+You allocate your memory budget into two pools, for example 70% for top-ranked memories by importance and 30% reserved for recent memories regardless of importance. This guarantees that the agent sees what happened in the most recent visit (helpful for continuity) while also getting critical historical context (necessary for clinical decisions).
 
 The hybrid approach prevents scenarios where a patient's medication change from last week doesn't appear in context because older, higher-importance memories about chronic conditions dominate the ranking. Recent information provides temporal continuity; important information provides clinical context. Both matter.
 
@@ -299,14 +303,14 @@ Now that you've optimized context window usage through budget allocation, compre
 
 ## Context-window failure mode vocabulary
 
-The JTA and production troubleshooting guides use specific vocabulary for context-window failures. The table below maps each named failure mode to the curriculum mechanism that addresses it and where it is taught.
+The [AI-500 exam study guide](/credentials/certifications/resources/study-guides/ai-500) lists four context-window issues: sliding-window amnesia, summary drift, vector-only recall, and entity continuity. The following table describes how each issue can appear in a clinical agent and one way to mitigate it.
 
-| JTA failure mode | What it means in production | Curriculum mechanism | Where taught |
-|---|---|---|---|
-| **Sliding-window amnesia** | The agent forgets events from early in a long conversation because a fixed sliding window drops them when the window slides forward | Sliding-window retention with importance pruning \u2014 critical memories (drug allergies, confirmed diagnoses) are exempt from the sliding window | This unit (importance-based ranking + budget allocation) |
-| **Summary drift** | Iterative summarization introduces factual errors \u2014 each summary of a summary diverges further from the original event | Contradiction detection in retention consolidation + importance decay that favors raw episodic memories over summaries when the episode was recent | LP3 M5 Unit 6 + LP1 M1 Unit 4 (reflection cycle quality checks) |
-| **Vector-only recall** | Vector similarity alone retrieves thematically related memories but misses exact-match facts (patient IDs, drug names, dosages) that embed similarly to other values | Hybrid search (vector + keyword) in retrieval + cross-encoder re-ranking to surface exact-match facts | LP2 M3 Units 2-3 (hybrid search and re-ranking) |
-| **Entity continuity** | The agent loses track of which entity (patient, drug, case) a memory belongs to across session boundaries | Episodic memory with entity resolution \u2014 memories tagged with entity IDs that survive session resets | LP3 M5 Unit 4 (semantic memory + entity-linked storage) |
+| Failure mode | What it means in production | Mitigation |
+|---|---|---|
+| **Sliding-window amnesia** | The agent forgets events from early in a long conversation because a fixed sliding window drops them when the window slides forward | Sliding-window retention with importance pruning—critical memories (drug allergies, confirmed diagnoses) are exempt from the sliding window |
+| **Summary drift** | Iterative summarization introduces factual errors—each summary of a summary diverges further from the original event | Contradiction detection in retention consolidation and importance decay that favors raw episodic memories over summaries when the episode was recent |
+| **Vector-only recall** | Vector similarity alone retrieves thematically related memories but misses exact-match facts (patient IDs, drug names, dosages) that embed similarly to other values | Hybrid search (vector and keyword) in retrieval, with re-ranking to surface exact-match facts |
+| **Entity continuity** | The agent loses track of which entity (patient, drug, case) a memory belongs to across session boundaries | Episodic memory with entity resolution—memories tagged with entity IDs that survive session resets |
 
 When troubleshooting context-window quality issues in production, use these diagnostic terms to identify the failure mode before choosing a mitigation. The mitigations are different: sliding-window amnesia requires importance-aware retention policy; summary drift requires better consolidation validation; vector-only recall requires hybrid retrieval; entity continuity requires entity-linked episodic storage.
 
