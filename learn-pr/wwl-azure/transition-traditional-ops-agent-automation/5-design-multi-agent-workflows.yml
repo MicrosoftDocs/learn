@@ -4,7 +4,7 @@ title: Design multi-agent workflows for infrastructure tasks
 metadata:
   title: Design Multi-Agent Workflows for Infrastructure Tasks
   description: "Design validated artifact contracts, bounded orchestration, safe retry decisions and repeatable multi-agent evaluation."
-  ms.date: 11/26/2026
+  ms.date: 12/30/2026
   ai-usage: ai-assisted
   zone_pivot_groups: video-or-text
   author: petender

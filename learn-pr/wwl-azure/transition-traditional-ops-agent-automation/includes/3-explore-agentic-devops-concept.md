@@ -15,7 +15,7 @@ In an agentic DevOps model, the AI isn't just a coding assistant. It's an active
 
 ## Single-agent vs. multi-agent patterns
 
-When you use an AI assistant to help with a single task, such as generating a Bicep template or writing a deployment script, you're working with a **single-agent pattern**. The agent has one job, one context, and one output. This works well for isolated tasks but breaks down when the workflow has several interconnected steps.
+When you use an AI assistant to help with a single task, such as generating a Bicep template or writing a deployment script, you're working with a **single-agent pattern**. The agent has one job, one context, and one output. A single agent with the right tools can also handle many multi-step tasks, and it's often the best place to start. Consider more agents when prompt complexity, tool overload, or security boundaries make a single agent unreliable.
 
 A **multi-agent pattern** distributes the workflow across several specialized agents, each focused on a specific domain:
 
@@ -42,16 +42,16 @@ The conductor doesn't perform the actual work. It orchestrates. Think of it as t
 
 Here's how a conductor orchestrates an infrastructure deployment workflow:
 
-![Diagram showing a conductor-agent orchestration pattern showing a top-level agent delegating tasks to specialized agents in sequence, with each agent's output becoming the next agent's input.](../media/conductor-orchestration.png)
+![Diagram of a conductor agent delegating tasks to specialized agents in sequence, with each output becoming the next agent's input.](../media/conductor-orchestration.png)
 
 ## Artifact-based communication
 
-Agents in a multi-agent system don't communicate directly through messages. Instead, they communicate through **artifacts**: files written to a shared location. Each agent reads the artifacts from previous stages and writes its own outputs for downstream agents to consume.
+Agents in a multi-agent system can communicate in several ways, such as direct messages, a shared conversation, or shared state. The workflow in this module uses **artifacts**: files written to a shared location. Each agent reads the artifacts from previous stages and writes its own outputs for downstream agents to consume.
 
 This approach has several advantages:
 
 - **Transparency**: Every intermediate result is a readable file that you can inspect, modify, or override.
-- **Reproducibility**: If a step fails, you can fix the artifact and rerun only the downstream agents.
+- **Recoverability**: If a step fails, you might be able to fix the artifact and rerun only the affected steps, after you check that earlier outputs and external changes are still valid.
 - **Version control**: Artifacts are regular files that work with Git, giving you full change history.
 - **Isolation**: Each agent runs in its own context window. It doesn't inherit accumulated errors or context drift from previous agents.
 
