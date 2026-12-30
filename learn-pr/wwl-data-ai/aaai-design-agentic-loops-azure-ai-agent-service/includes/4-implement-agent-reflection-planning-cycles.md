@@ -17,7 +17,9 @@ Reflection isn't retry-on-error. Retry handles transient failures. Reflection im
 
 The pattern mirrors human expertise. Senior analysts don't produce final reports in one draft—they write, review, revise. Reflection cycles bring that multi-pass discipline to agent workflows.
 
-| Pattern | When to Use | Typical Iterations |
+Treat the iteration counts in this table as examples, not recommended defaults. Choose a pattern and cycle limit based on task-specific evaluation.
+
+| Pattern | When to Use | Example Iterations |
 |---------|-------------|-------------------|
 | Plan-then-act | Task requires explicit decomposition | 1 planning + 1 execution |
 | Act-then-reflect | Quality improvement on complex outputs | 2-3 critique cycles |
@@ -93,7 +95,7 @@ The critique prompt controls what aspects get reviewed. Tailor it to your domain
 
 Iterative refinement runs N cycles of act → reflect → refine until output quality meets a threshold. This pattern handles uncertain solution spaces where the optimal answer emerges through exploration.
 
-Quality thresholds prevent infinite loops. Options include:
+Quality thresholds and cycle limits can help bound an application-designed loop. Options include:
 
 - **Confidence scoring**: The agent rates its own confidence 1-10, stop at 8+
 - **External validation**: A separate validator agent evaluates output quality, stop when passing
@@ -125,13 +127,13 @@ for cycle in range(MAX_REFLECTION_CYCLES):
     agents_client.messages.create(thread_id=thread.id, role="user", content=reflection_prompt)
 ```
 
-This approach has clear trade-offs. A low threshold (6) terminates early but risks shipping mediocre outputs. A high threshold (9) drives quality up but compounds costs. In practice, a threshold of 7-8 works for most scenarios—agents produce meaningfully better outputs without excessive iteration.
+This approach has trade-offs. A lower threshold (6) can terminate earlier, while a higher threshold (9) can lead to more cycles. These values are examples, not recommendations. A model's self-reported confidence doesn't establish that an answer is correct, so evaluate output against task-specific criteria.
 
 ## Balance reflection depth with reasoning budgets
 
-Reflection has real costs. Each cycle runs the model again, consuming tokens and adding latency. The relationship is non-linear—the first reflection cycle typically yields the most significant quality improvement, the second adds incremental value, and subsequent cycles show diminishing returns.
+Each reflection cycle runs the model again, consuming tokens and adding latency. Whether another cycle improves output quality depends on the task and should be measured rather than assumed.
 
-**Reasoning budget** constraints guide reflection depth:
+**Reasoning budget** constraints guide reflection depth. The following are illustrative application choices, not recommended defaults; select an approach using task-specific quality and latency goals:
 
 - **Latency-sensitive workflows** (customer-facing chat): Max 1 reflection cycle, 2-3 total runs
 - **Accuracy-critical workflows** (medical diagnostic support): 2-3 reflection cycles, validated by external checks
@@ -139,9 +141,9 @@ Reflection has real costs. Each cycle runs the model again, consuming tokens and
 
 Track cumulative token usage across cycles. If a single-pass analysis consumes 5K tokens, and each reflection cycle adds 4K tokens (re-processing context + new generation), three reflection cycles consume 17K tokens total—a 3.4x multiplier. Factor this into your cost modeling.
 
-## Capture structured reasoning traces
+## Capture structured output for review
 
-Reflection produces intermediate reasoning that has value beyond the final output. Capture it using structured output formats. Instead of plain text responses, use `json_schema` to extract reasoning steps, confidence levels, and revision rationale:
+Structured outputs can make requested information easier for an application to process. Use `json_schema` to request fields such as a recommendation, a rationale summary, confidence, and revision notes. These fields are generated output, not a record of the model's internal reasoning.
 
 ```python
 from azure.ai.agents.models import AgentsResponseFormat, ResponseFormatJsonSchemaType, ResponseFormatJsonSchema
@@ -150,10 +152,7 @@ reasoning_schema = {
     "type": "object",
     "properties": {
         "recommendation": {"type": "string"},
-        "reasoning_steps": {
-            "type": "array",
-            "items": {"type": "string"}
-        },
+        "rationale_summary": {"type": "string"},
         "confidence": {"type": "number"},
         "revision_notes": {"type": "string"}
     }
@@ -164,14 +163,14 @@ run = agents_client.runs.create_and_process(
     agent_id=analyst_agent.id,
     response_format=ResponseFormatJsonSchemaType(
         json_schema=ResponseFormatJsonSchema(
-            name="reasoning_output",
+            name="analysis_output",
             schema=reasoning_schema
         )
     )
 )
 ```
 
-These traces serve two purposes: they document the agent's decision path for audit and compliance, and they provide training data for future model improvements. In the Contoso Capital scenario, the compliance team reviews reasoning traces for regulatory reporting. The structured format makes automated auditing feasible.
+Structured output can help an application review or process the fields it requested. It doesn't by itself provide an audit record or training data, or establish the model's internal decision path. If your application retains outputs for review, define the appropriate access, retention, and compliance controls.
 
 > [!NOTE]
 > **Pause and reflect:** Your team is building a clinical report generator that needs high accuracy but also serves hundreds of requests per hour. How would you decide which reflection pattern (plan-then-act, act-then-reflect, or iterative refinement) to use, and what confidence threshold would you set given your cost and latency constraints?
@@ -262,9 +261,9 @@ The key differences from v1: `previous_response_id` replaces thread message inje
 
 - **Plan-then-act** separates decomposition from execution using structured JSON output, enabling different specialized agents for planning and execution within the same thread context.
 - **Act-then-reflect** injects critique prompts into thread history to drive iterative quality improvement—tailor the critique criteria to your domain (risk factors for finance, vulnerabilities for security).
-- **Quality thresholds** (confidence scoring, external validation, semantic convergence) prevent infinite reflection loops while ensuring output meets minimum standards before delivery.
-- **Reasoning budgets** should guide reflection depth—the first cycle yields the most significant improvement but subsequent cycles show diminishing returns, creating a token cost multiplier that must be factored into cost models.
-- **Structured reasoning traces** captured via `json_schema` response format serve dual purposes: audit trail for compliance and training data for future model improvements.
+- **Quality thresholds** (confidence scoring, external validation, semantic convergence) can help bound and evaluate application-designed reflection loops.
+- **Reasoning budgets** should guide reflection depth—each additional cycle adds model calls, token use, and latency, while quality effects depend on the task.
+- **Structured output** captured via `json_schema` can make requested fields easier to process, but it isn't an internal reasoning trace or an audit record by itself.
 - **Reflection in Agents v2** uses `previous_response_id` chaining in place of thread message injection—chain plan-then-act or act-then-reflect responses by reference, with no run polling required.
 
 ::: zone-end

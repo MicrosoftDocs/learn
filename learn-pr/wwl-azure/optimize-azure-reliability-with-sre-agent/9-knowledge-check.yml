@@ -1,10 +1,10 @@
 ### YamlMime:ModuleUnit
 uid: learn.wwl.optimize-azure-reliability-using-sre-agent.knowledge-check
-title: Knowledge check
+title: Module assessment
 metadata:
-  title: Knowledge check
+  title: Module Assessment
   description: Assess reliability targets, scoped agent access, governed remediation, recovery verification, and incident learning.
-  ms.date: 11/26/2026
+  ms.date: 12/30/2026
   author: petender
   ms.author: petender
   ms.topic: unit

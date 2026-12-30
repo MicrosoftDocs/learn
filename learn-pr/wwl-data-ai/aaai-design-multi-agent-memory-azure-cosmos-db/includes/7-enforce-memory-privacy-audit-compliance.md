@@ -9,11 +9,11 @@
 
 ::: zone pivot="text"
 
-Azure Cosmos DB's partition key design enforces patient data isolation at the storage level, preventing cross-patient memory access even when application code passes incorrect identifiers. This unit covers how to configure patient-scoped memory operations, implement session-bound access controls, and maintain the audit trail that HIPAA compliance requires.
+Azure Cosmos DB's partition key design lets you scope memory operations to one patient, while your application enforces who can access that patient's data. This unit covers how to configure patient-scoped memory operations, implement session-bound access controls, and maintain an audit trail that supports HIPAA compliance.
 
 ## Enforce patient data isolation and access controls
 
-Every memory query must be scoped to a single authorized patient. Azure Cosmos DB's partition key strategy enforces this isolation at the database level. By using patient_id as the partition key, queries physically cannot span patients without explicitly changing the partition key parameter.
+Every memory query must be scoped to a single authorized patient. By using `patient_id` as the partition key and supplying it with each query, you route the query to that patient's data. A partition key doesn't authenticate the caller or stop a client that has access to the container from querying other partitions, so your application must enforce authorization.
 
 You implement application-level access controls that validate the patient_id in every memory operation matches the patient_id in the authenticated session context. An agent session for patient-12345 cannot retrieve or modify memories for patient-67890, even if a bug passes the wrong patient_id to a query.
 
@@ -43,7 +43,6 @@ class PatientMemoryService:
         query = """
             SELECT * FROM c
             WHERE c.patient_id = @patient_id
-                AND VectorDistance(c.embedding, @embedding) > 0.7
             ORDER BY VectorDistance(c.embedding, @embedding) DESC
         """
         
@@ -53,7 +52,7 @@ class PatientMemoryService:
                 {"name": "@patient_id", "value": patient_id},
                 {"name": "@embedding", "value": query_embedding}
             ],
-            partition_key=patient_id  # Enforces isolation at database level
+            partition_key=patient_id  # Scopes the query to this patient's partition
         ))
     
     def store_memory(self, patient_id: str, memory_data: dict) -> None:
@@ -85,13 +84,13 @@ class PatientMemoryService:
 
 ## Audit memory access for regulatory compliance
 
-HIPAA and similar healthcare regulations require comprehensive audit trails of who accessed patient data, when, and for what purpose. Every memory retrieval, creation, update, or deletion must be logged with sufficient detail to reconstruct the event during compliance audits or privacy investigations.
+HIPAA requires [audit controls](/entra/standards/hipaa-audit-controls) that record and examine activity in systems that contain electronic protected health information. It doesn't prescribe specific log fields. A practical design logs every memory retrieval, creation, update, or deletion with sufficient detail to reconstruct the event during compliance audits or privacy investigations.
 
-Audit logs capture: timestamp, user/agent identifier, patient_id, operation type (read/write/delete), which memories were accessed (by ID), and the session context explaining why access occurred. These logs persist separately from the memories themselves with longer retention periods (typically 7-10 years vs. 6 years for clinical records).
+For example, audit logs can capture: timestamp, user/agent identifier, patient_id, operation type (read/write/delete), which memories were accessed (by ID), and the session context explaining why access occurred. Store these logs separately from the memories themselves, and set their retention period from your compliance requirements.
 
 During Northwind Health's annual HIPAA audit, the compliance team queries the audit container: "Show all memory retrievals for patient-12345 during Q1 2026." The audit trail reveals 47 memory retrievals across 12 clinical sessions, each logged with the clinician's identity, the session context, and which specific memories were accessed—demonstrating to auditors exactly who saw what patient data and why.
 
-You implement audit logging as middleware that intercepts all memory operations before executing them. The middleware writes audit entries to a dedicated Cosmos DB container configured with higher retention settings.
+One way to implement audit logging is as middleware that intercepts memory operations before executing them. The middleware writes audit entries to a dedicated Cosmos DB container configured with higher retention settings.
 
 ```python
 def audit_memory_access(
@@ -140,9 +139,9 @@ Now that you've designed comprehensive memory privacy controls and audit complia
 
 ## Key takeaways
 
-- **Patient data isolation** uses Cosmos DB's partition key strategy (`patient_id`) to physically prevent cross-patient queries, combined with application-level session-bound access validation.
-- **Right-to-deletion** support enables complete removal of a patient's memories with audit logging, satisfying HIPAA compliance requirements.
-- **Comprehensive audit trails** log every memory operation (retrieve, store, update, delete) with sufficient detail to reconstruct events during compliance investigations, persisting with 7-10 year retention.
-- **Audit middleware** intercepts all memory operations before execution, ensuring no access goes unlogged regardless of which code path triggered the operation.
+- **Patient data isolation** combines Cosmos DB's partition key strategy (`patient_id`), which scopes queries, with application-level session-bound access validation, which authorizes them.
+- **Deletion support** removes a patient's memories from the memory container and records the deletion. It doesn't by itself erase copies in other stores or establish regulatory compliance.
+- **Comprehensive audit trails** log every memory operation (retrieve, store, update, delete) with sufficient detail to reconstruct events during compliance investigations.
+- **Audit middleware** is one way to log memory operations consistently before they run.
 
 ::: zone-end

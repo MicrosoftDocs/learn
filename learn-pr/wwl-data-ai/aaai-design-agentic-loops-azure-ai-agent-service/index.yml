@@ -22,7 +22,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-data-ai/aaai-design-agentic-loops-azure-ai-agent-service/index.yml
   title: Design Stateful Agentic Loops with Microsoft Foundry Agent Service
   description: "Design production-grade stateful agentic loops with Microsoft Foundry Agent Service. Implement run-status handling and context accumulation, configure agent reflection and planning cycles, architect session state persistence, build fork-based session patterns, and migrate existing Agents v1 workloads to the Agents v2 Responses API."
-  ms.date: 7/27/2026
+  ms.date: 12/30/2026
   author: petender
   ms.author: petender
   ms.topic: module-standard-task-based
@@ -36,7 +36,7 @@ abstract: |
   - Implement agent reflection and planning cycles for multi-step reasoning
   - Architect session state management strategies for persistent multi-turn agent interactions
   - Build fork-based session patterns to support conversation branching and resumption
-  - Describe the Agents v2 runtime model including agents, conversations, responses, and items
+  - Describe the Agents v2 runtime model, including agents, conversations, and responses, and explain how items represent conversation input and output
   - Migrate stateful agentic loop code from Agents v1 to Agents v2 using the azure-ai-projects 2.x SDK
 prerequisites: |
   Before starting this module, you should have:

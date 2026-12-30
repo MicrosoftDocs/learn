@@ -1,9 +1,9 @@
 ### YamlMime:Module
 uid: learn.wwl.optimize-azure-reliability-using-sre-agent
 metadata:
-  title: Optimize Azure reliability by using Azure SRE Agent
+  title: Optimize Azure Reliability by Using Azure SRE Agent
   description: "Learn how to apply SRE (Site Reliability Engineering) principles and use Azure SRE Agent to improve incident response, reduce operational toil, and govern remediation workflows."
-  ms.date: 11/26/2026
+  ms.date: 12/30/2026
   author: petender
   ms.author: petender
   ms.topic: module

@@ -21,21 +21,21 @@ After the agent generates a response, you analyze it to determine if it contains
 The extraction prompt explicitly defines what constitutes a memorable observation. Rather than asking "What should be remembered?" you ask "What new information about the patient was revealed or discussed in this interaction?" This specificity produces focused memories that provide value in future sessions.
 
 > [!NOTE]
-> The `azure-ai-inference` package used in the code examples below is currently in public preview. Pin your package version in production deployments and check the release notes before upgrading.
+> The code examples use the OpenAI Python SDK (`openai`) with the Azure OpenAI v1 endpoint. Replace the model values with your deployment names, and pin your package version in production deployments.
 
 ```python
-from azure.ai.inference import ChatCompletionsClient, EmbeddingsClient
-from azure.identity import DefaultAzureCredential
+from openai import OpenAI
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 import os
 
-chat_client = ChatCompletionsClient(
-    endpoint=os.environ["AZURE_AI_SERVICES_ENDPOINT"],
-    credential=DefaultAzureCredential(),
+token_provider = get_bearer_token_provider(
+    DefaultAzureCredential(), "https://ai.azure.com/.default"
 )
 
-embed_client = EmbeddingsClient(
-    endpoint=os.environ["AZURE_AI_SERVICES_ENDPOINT"],
-    credential=DefaultAzureCredential(),
+openai_client = OpenAI(
+    # Format: https://<resource>.openai.azure.com/openai/v1/
+    base_url=os.environ["AZURE_OPENAI_BASE_URL"],
+    api_key=token_provider,
 )
 
 memory_extraction_prompt = """Analyze this conversation interaction and extract observations worth remembering for future sessions with this patient.
@@ -70,7 +70,7 @@ If nothing memorable was discussed, return: {{"observations": []}}"""
 def extract_memories(conversation_history: str, agent_response: str) -> list[dict]:
     """Extract memorable observations from an agent interaction."""
     
-    response = chat_client.complete(
+    response = openai_client.chat.completions.create(
         model="gpt-4o-mini",
         messages=[
             {"role": "user", "content": memory_extraction_prompt.format(
@@ -92,9 +92,9 @@ def extract_memories(conversation_history: str, agent_response: str) -> list[dic
 Each extracted observation becomes a memory document in Azure Cosmos DB. You store the memory text, metadata (patient ID, timestamp, importance score, memory type), and a vector embedding of the content. The embedding enables semantic similarity retrieval in future sessions.
 
 > [!IMPORTANT]
-> Before creating a container with vector search, you must first enable the Vector Search feature on your Azure Cosmos DB for NoSQL account. In the Azure portal, go to your Cosmos DB account → **Settings** → **Features** → **Vector Search for NoSQL API** → **Enable**. Alternatively, use the Azure CLI: `az cosmosdb update --resource-group <rg> --name <account> --capabilities EnableNoSQLVectorSearch`. Allow up to 15 minutes for the registration to take effect. Vector embedding policies and vector indexes can only be configured at container *creation* time—they cannot be added to existing containers.
+> Azure Cosmos DB for NoSQL enables vector indexing and search by default, so you don't need to register a feature or enable an account capability. Define a vector embedding policy on the container and, for efficient search, add a vector index to the indexing policy. Supported index types are `flat`, `quantizedFlat`, and `diskANN`. You can add or remove paths, but to change the settings of an existing policy or index, you drop it and add it back with the new configuration.
 
-Azure Cosmos DB for NoSQL supports vector search through the vector indexing and query capabilities. You create a container configured with vector indexing on the embedding field, then insert memory documents with both text content and embeddings. The patient ID serves as the partition key, ensuring queries remain isolated to authorized patients.
+Azure Cosmos DB for NoSQL supports vector search through the vector indexing and query capabilities. You create a container configured with vector indexing on the embedding field, then insert memory documents with both text content and embeddings. The patient ID serves as the partition key, which scopes each query to one patient. Your application must still verify that the caller is authorized for that patient.
 
 ```python
 from azure.cosmos import CosmosClient, PartitionKey
@@ -114,7 +114,7 @@ def store_memory(patient_id: str, observation: dict) -> None:
     """Store a memory observation in Cosmos DB with vector embedding."""
     
     # Generate embedding for the observation
-    embedding_response = embed_client.embed(
+    embedding_response = openai_client.embeddings.create(
         input=[observation["statement"]],
         model=os.environ["EMBEDDING_MODEL_DEPLOYMENT_NAME"]
     )
@@ -146,14 +146,14 @@ for obs in observations:
 
 When starting a new consultation session, you query Cosmos DB for memories semantically similar to the current context. You embed the initial query or session description, then use vector search to find memories with similar embeddings. This retrieval surfaces relevant past observations even when they use different terminology than the current session.
 
-Azure Cosmos DB's vector search uses the `VectorDistance` function in queries to calculate cosine similarity between the query embedding and stored memory embeddings. You specify a similarity threshold (typically 0.7 or higher) to filter for genuinely relevant memories, avoiding low-quality matches.
+Azure Cosmos DB's vector search uses the `VectorDistance` function in queries to calculate cosine similarity between the query embedding and stored memory embeddings. Similarity scores depend on the embedding model and your data, so rank the results and take the top matches. If you add a score threshold to filter out low-quality matches, derive it from testing on your own data.
 
 ```python
 def retrieve_relevant_memories(patient_id: str, session_context: str, top_k: int = 10) -> list[dict]:
     """Retrieve semantically similar memories for the current session."""
     
     # Generate embedding for session context
-    context_embedding = embed_client.embed(
+    context_embedding = openai_client.embeddings.create(
         input=[session_context],
         model=os.environ["EMBEDDING_MODEL_DEPLOYMENT_NAME"]
     ).data[0].embedding
@@ -170,7 +170,6 @@ def retrieve_relevant_memories(patient_id: str, session_context: str, top_k: int
             VectorDistance(c.embedding, @query_embedding) AS similarity_score
         FROM c
         WHERE c.patient_id = @patient_id
-            AND VectorDistance(c.embedding, @query_embedding) > 0.7
         ORDER BY VectorDistance(c.embedding, @query_embedding) DESC
     """
     
@@ -209,8 +208,8 @@ for mem in relevant_memories:
 ## Key takeaways
 
 - **Memory extraction** identifies memorable observations from agent responses—track patient preferences, clinical concerns, and behavioral patterns rather than storing every interaction verbatim.
-- **Vector storage in Cosmos DB** uses the `vector_embedding` container policy with HNSW indexing and cosine similarity to enable semantic retrieval of memories.
+- **Vector storage in Cosmos DB** uses a container vector policy and a vector index, such as `diskANN`, with cosine similarity to enable semantic retrieval of memories.
 - **Semantic retrieval** at session start finds relevant memories based on meaning, not keywords—a query about "blood sugar concerns" retrieves a memory about "glucose monitoring anxiety" even without shared terms.
-- **Patient-scoped partitioning** uses `patient_id` as the partition key, ensuring all memory queries are physically isolated to a single patient's data.
+- **Patient-scoped partitioning** uses `patient_id` as the partition key to scope memory queries to a single patient's data. Your application still enforces who is authorized to access that patient.
 
 ::: zone-end
