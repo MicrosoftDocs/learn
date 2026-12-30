@@ -1,11 +1,16 @@
 In this unit, learn how to configure Microsoft-hosted agents and agent pools in Azure DevOps, focusing on security best practices. Microsoft-hosted agents are virtual machines maintained by Microsoft, and agent pools enable you to organize and manage these agents efficiently.
 
-## Types of Azure DevOps Agents
+## Types of Azure Pipelines agents
 
-Azure DevOps provides two types of agents:
+Azure Pipelines provides several types of agents:
 
 - **Microsoft-hosted agents**: These are agents managed by Microsoft. They are pre-configured and ready to use, with various software already installed. Microsoft-hosted agents are updated regularly and provide a highly scalable option for running your pipelines.
 - **Self-hosted agents**: These are agents that you manage on your infrastructure. They provide more control over the environment and can be customized to your requirements. Self-hosted agents are ideal for scenarios where you need specific tools or configurations not available on Microsoft-hosted agents.
+- **GitHub-hosted agents**: These are agents managed by Microsoft that run on GitHub-hosted infrastructure.
+- **Managed DevOps Pools agents**: These agents run in a fully managed service. The virtual machines or containers that power the agents live in a Microsoft Azure subscription and not in your own Azure subscription.
+- **Azure Virtual Machine Scale Sets agents**: These agents are a form of self-hosted agents that use Azure Virtual Machine Scale Sets and can be autoscaled to meet demand.
+
+This module focuses on Microsoft-hosted and self-hosted agents.
 
 ## Agent pools
 
