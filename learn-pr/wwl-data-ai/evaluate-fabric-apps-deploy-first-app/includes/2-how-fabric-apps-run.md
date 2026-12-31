@@ -37,7 +37,7 @@ The Rayfin CLI and the SDK divide the work between development time and runtime.
 - **The SDK** runs in your application code. A typed client built from your data model reads and writes data, and it carries the signed-in session on each request.
 
 > [!NOTE]
-> In the scaffolding exercise, you create a project and install its dependencies, including the Rayfin CLI and SDK packages.
+> When you scaffold a project, the template installs its dependencies, including the Rayfin CLI and SDK packages. The exercise in this module lets you practice this.
 
 Your own code stays in TypeScript for data models and application logic. The frontend can use frameworks such as React, Vue, or Angular to communicate with the backend over HTTP.
 
@@ -78,10 +78,10 @@ The development loop runs the frontend on your machine while the backend runs in
 Fabric Apps and Rayfin 2.0 are generally available. Individual features carry their own status: for example, anonymous data access is Preview, and application telemetry is Experimental. The [Rayfin changelog](https://rayfin.ai/docs/reference/changelog) keeps a feature status table that you can use as the per-feature reference.
 
 > [!NOTE]
-> A separate, new tool named `rayfin-local` runs a Rayfin app on your machine without a Fabric workspace and uses SQLite instead of the Fabric database. This module uses `rayfin dev` against a Fabric-hosted backend, and the exercises don't require `rayfin-local`.
+> A separate, new tool named `rayfin-local` runs a Rayfin app on your machine without a Fabric workspace and uses SQLite instead of the Fabric database. This module uses `rayfin dev` against a Fabric-hosted backend, and the exercise doesn't require `rayfin-local`.
 
 ## Next step
 
-In the next unit, you evaluate whether Fabric Apps fits the Adventure Works dashboard scenario by comparing capabilities, constraints, licensing options, and capacity cost. Then you scaffold a project and identify these files in a real Universal App.
+In the next unit, you evaluate whether Fabric Apps fits the Adventure Works dashboard scenario by comparing capabilities, constraints, licensing options, and capacity cost. In the module's exercise, you scaffold a project and identify these files in a real Universal App.
 
 ::: zone-end

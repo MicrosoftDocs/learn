@@ -19,7 +19,7 @@ You evaluated whether Fabric Apps suits an application scenario and proved the a
 
 ## Clean up resources
 
-If you don't plan to reuse the prototype, delete the app item and any remaining child items from your workspace. Trial capacities allow only a limited number of SQL databases.
+If you didn't complete the clean-up steps in the exercise, delete the app item and any remaining child items from your workspace. Trial capacities allow only a limited number of SQL databases.
 
 ## Learn more
 
