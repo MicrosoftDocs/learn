@@ -23,7 +23,7 @@ You released a Fabric app through development and production workspaces, shared 
 
 ## Clean up resources
 
-Delete test app items and any workspaces that you created for this module. Remove GitHub environment secrets and the service principal secret that you no longer need.
+If you completed the exercise, follow its clean-up instructions to delete the workspaces, the GitHub repository with its secrets, and the service principal that you created for it.
 
 ## Learn more
 

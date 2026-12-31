@@ -6564,6 +6564,46 @@
       "redirect_url": "https://learn.microsoft.com/training/modules/perform-hyperparameter-tuning-azure-machine-learning-pipelines/"
     },
     {
+      "source_path_from_root": "/learn-pr/wwl-data-ai/release-operate-fabric-apps-environments/3-exercise-deploy-environments.yml",
+      "redirect_url": "/training/modules/release-operate-fabric-apps-environments/6-exercise-release-operate-environments/",
+      "redirect_document_id": false
+    },
+    {
+      "source_path_from_root": "/learn-pr/wwl-data-ai/release-operate-fabric-apps-environments/5-exercise-deployment-workflow.yml",
+      "redirect_url": "/training/modules/release-operate-fabric-apps-environments/6-exercise-release-operate-environments/",
+      "redirect_document_id": false
+    },
+    {
+      "source_path_from_root": "/learn-pr/wwl-data-ai/release-operate-fabric-apps-environments/8-exercise-monitor-release.yml",
+      "redirect_url": "/training/modules/release-operate-fabric-apps-environments/6-exercise-release-operate-environments/",
+      "redirect_document_id": false
+    },
+    {
+      "source_path_from_root": "/learn-pr/wwl-data-ai/release-operate-fabric-apps-environments/4-automate-deployment.yml",
+      "redirect_url": "/training/modules/release-operate-fabric-apps-environments/3-automate-deployment/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path_from_root": "/learn-pr/wwl-data-ai/release-operate-fabric-apps-environments/6-share-apps.yml",
+      "redirect_url": "/training/modules/release-operate-fabric-apps-environments/4-share-apps/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path_from_root": "/learn-pr/wwl-data-ai/release-operate-fabric-apps-environments/7-monitor-troubleshoot-apps.yml",
+      "redirect_url": "/training/modules/release-operate-fabric-apps-environments/5-monitor-troubleshoot-apps/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path_from_root": "/learn-pr/wwl-data-ai/release-operate-fabric-apps-environments/9-knowledge-check.yml",
+      "redirect_url": "/training/modules/release-operate-fabric-apps-environments/7-knowledge-check/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path_from_root": "/learn-pr/wwl-data-ai/release-operate-fabric-apps-environments/10-summary.yml",
+      "redirect_url": "/training/modules/release-operate-fabric-apps-environments/8-summary/",
+      "redirect_document_id": true
+    },
+    {
       "source_path_from_root": "/learn-pr/wwl-data-ai/tune-hyperparameters-with-azure-machine-learning/5-hyperdrive-experiment.md",
       "redirect_url": "https://learn.microsoft.com/training/modules/perform-hyperparameter-tuning-azure-machine-learning-pipelines/"
     },

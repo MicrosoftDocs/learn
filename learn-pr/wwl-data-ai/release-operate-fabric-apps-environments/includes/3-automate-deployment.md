@@ -126,6 +126,6 @@ Pass secrets to steps through `env`, not by interpolating them into the command,
 
 ## Next step
 
-In the next exercise, you build this workflow and review its target and sign-in configuration without exposing credentials.
+In the next unit, you learn how sharing separates access to the app from access to its data. In the exercise at the end of this module, you build this workflow and review its target and sign-in configuration without exposing credentials.
 
 ::: zone-end

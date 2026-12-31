@@ -63,6 +63,6 @@ Never fix a layer by weakening a lower one. For example, don't widen entity poli
 
 ## Next step
 
-In the final exercise, you generate app activity, read App Metrics, diagnose a supplied set of failures, and make a release decision with evidence.
+In the next unit, you practice in a hands-on exercise. You deploy an app to two workspaces, automate the deployment, generate app activity, read App Metrics, diagnose a supplied set of failures, and make a release decision with evidence.
 
 ::: zone-end

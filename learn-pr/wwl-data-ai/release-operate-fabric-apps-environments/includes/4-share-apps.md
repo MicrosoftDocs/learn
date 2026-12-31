@@ -56,14 +56,9 @@ A failed operation doesn't by itself prove an access problem. Reproduce the fail
 
 ## Review before you share
 
-In this guided task, you review what a share involves without sending a grant.
+Open the **Share** dialog for the app item and read it before you send anything. Confirm that the dialog grants **View and Execute** permissions by default, leave **Share** cleared, review any related items and the permissions offered for each, and close the dialog without selecting **Grant**. In the exercise at the end of this module, you practice this review on your own deployed app.
 
-1. Open your deployed app item in the Fabric portal, and select **Share**.
-1. Confirm that the dialog grants **View and Execute** permissions by default. Leave the optional **Share** checkbox cleared.
-1. If you have a test recipient in your organization, select them by name or email address. Review any related items and the permissions offered for each. Don't select **Grant**.
-1. Close the dialog without sending the share.
-
-Your starter app might not show any related items. When an app has delegated connections, users need access to those sources; application-authenticated sources aren't presented for per-user grants. Grant only the permissions a recipient needs, and leave **Share** cleared unless they need to share the app further.
+An app without connectors might not show any related items. When an app has delegated connections, users need access to those sources; application-authenticated sources aren't presented for per-user grants. Grant only the permissions a recipient needs, and leave **Share** cleared unless they need to share the app further.
 
 A Fabric administrator can also block an app. A blocked app can't be loaded by anyone except its owner, but blocking doesn't restrict the app's backend APIs.
 

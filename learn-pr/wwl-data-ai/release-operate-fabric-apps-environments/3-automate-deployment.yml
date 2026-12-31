@@ -5,10 +5,10 @@ metadata:
   zone_pivot_groups: video-or-text
   title: Automate protected deployments with GitHub Actions
   description: "Automate deployment with a GitHub Actions workflow that signs in with a service principal, previews changes, and protects production."
-  ms.date: 12/14/2026
+  ms.date: 12/31/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit
 durationInMinutes: 6
 content: |
-  [!include[](includes/4-automate-deployment.md)]
+  [!include[](includes/3-automate-deployment.md)]
