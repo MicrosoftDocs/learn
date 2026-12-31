@@ -22,7 +22,7 @@ Microsoft Foundry stores agent configurations—model deployments, system prompt
 
 Agent versioning differs fundamentally from software versioning because the "code" that determines agent behavior includes components that change at different rates and through different processes. The orchestrator code changes when you modify agent coordination logic—perhaps adding a new agent to the pipeline or changing how outputs aggregate. This code deploys through standard CI/CD pipelines with source control and code review.
 
-Model deployments change when Azure OpenAI releases new model versions or you switch between models for performance or cost reasons. Model version changes don't go through source control—they're configuration changes in Microsoft Foundry that point to different model endpoints. However, model changes significantly impact agent behavior. Upgrading from gpt-4.1 (2025-04-14) to gpt-5.1 (2025-11-13) changes response characteristics, latency, and token consumption even if the system prompt remains identical.
+Model deployments change when Azure OpenAI releases new model versions or you switch between models for performance or cost reasons. Model version changes don't necessarily go through source control. You make them by updating a model deployment or by pointing the agent to a different deployment name, while requests keep going to the same Foundry endpoint. However, model changes significantly impact agent behavior. Upgrading from gpt-4.1 (2025-04-14) to gpt-5.1 (2025-11-13) changes response characteristics, latency, and token consumption even if the system prompt remains identical.
 
 System prompts change when you refine agent instructions to improve accuracy, reduce bias, or add new capabilities. Prompt engineering is iterative—small wording changes can substantially alter outputs. A prompt change might say "identify potential security issues" versus "identify confirmed security vulnerabilities"—the second phrasing reduces false positives but might miss emerging threats. These changes require careful evaluation before production deployment.
 
@@ -32,7 +32,7 @@ All these components together define an agent's version. When any component chan
 
 ## Design comprehensive version manifests
 
-A version manifest captures the complete state of an agent at a specific version, enabling reproducibility and change tracking. The manifest is a YAML document stored in source control alongside the agent's code, creating a single source of truth for what constitutes version 2.3 of the security analyzer.
+A version manifest captures the complete state of an agent at a specific version, enabling reproducibility and change tracking. In this design, the manifest is your team's own YAML record, not a Foundry configuration file. You store it in source control alongside the agent's code as the single record of what constitutes version 2.3 of the security analyzer. Foundry saves each agent version as an immutable snapshot of its configuration, and your manifest adds details such as evaluation baselines and approvals.
 
 ```yaml
 agent_version_manifest:
@@ -102,7 +102,7 @@ Version manifests also enable rollback. If version 2.3 shows unexpected behavior
 
 Not all agent changes carry equal risk. Updating a dependency package version or adjusting temperature from 0.3 to 0.28 (minor tuning) represents low risk and can flow through automated approval gates. Replacing the model from gpt-4o to gpt-4.1 or rewriting the system prompt represents high risk and requires manual review before production deployment.
 
-You design tiered approval gates based on change risk assessment:
+You design tiered approval gates based on change risk assessment. The criteria that follow are Fabrikam's example policy, not platform defaults, so adjust them to your own risk tolerance.
 
 **Automated gates** verify objective quality criteria without human intervention. Every agent version must pass: unit tests verifying tool integrations work correctly, contract tests confirming the agent's output schema matches the orchestrator's expectations, evaluation benchmarks meeting or exceeding the baseline scores documented in the previous version's manifest, and security scans showing no credential leaks or vulnerable dependencies in the agent code.
 
@@ -128,6 +128,8 @@ The rollout schedule is enforced automatically by deployment configurations in A
 
 Some enterprise customers need temporary control over when updates occur. Version pinning allows a tenant to freeze on a specific agent version for a defined period, deferring updates while they complete their own testing or navigate busy periods where agent behavior changes could disrupt workflows.
 
+In this design, your deployment automation enforces tenant pins. Selecting a version on a Foundry agent endpoint only controls default routing, so callers with invoke access can still choose another available version. Where a pin must be enforced, route tenant requests through your own API layer instead of giving tenants direct access to the agent.
+
 The security analyzer version manifest includes a `pinning_policy` section:
 
 ```yaml
@@ -141,15 +143,15 @@ When an enterprise customer requests a version pin, they specify: which agent ve
 
 During the pin period, the tenant continues running the pinned version even as new versions roll out to other tenants. Telemetry and cost reporting continue, but version updates are deferred. When the pin expires, the tenant automatically receives the latest version appropriate for their rollout tier—not the immediate next version, but the current production version, potentially skipping several intermediate versions.
 
-**Security exceptions** override pins. The `force-upgrade-on-critical-cve` policy means that if a critical security vulnerability is discovered in the pinned version, the pin is automatically lifted and the tenant is upgraded to a patched version within 24 hours. This ensures security response isn't delayed by version pins. The tenant receives notification of the forced upgrade along with the CVE details justifying the override.
+**Security exceptions** override pins. Under the `force-upgrade-on-critical-cve` policy, if a critical security vulnerability is discovered in the pinned version, your automation lifts the pin and moves the tenant to a patched version, for example within 24 hours. Changing the pin doesn't remove access to the unsafe version, so also delete the affected version and rotate any exposed credentials. The tenant receives notification of the forced upgrade along with the CVE details justifying the override.
 
-## EU AI Act change-management obligations
+## EU AI Act change-management considerations
 
-For organizations deploying multi-agent AI systems in the European Union, the EU AI Act imposes change-management obligations that extend beyond the internal governance patterns covered in this unit. High-risk AI systems \u2014 a classification that may apply to agents involved in employment screening, credit scoring, or clinical decision support \u2014 must maintain a **technical file** documenting the system's design, capabilities, intended purpose, and evidence of conformity assessment.
+If your agents qualify as high-risk AI systems under the EU AI Act, for example because they're used for employment screening or credit scoring, the Act adds obligations beyond the internal governance patterns in this unit. These obligations apply from December 2027 for the use cases listed in Annex III of the Act, and from August 2028 for AI in regulated products listed in Annex I.
 
-Material changes to a high-risk AI system trigger reassessment obligations. A "material change" includes changes that affect the system's performance characteristics, intended purpose, or the risk profile established in the original conformity assessment \u2014 exactly the changes that your version manifests, approval gates, and rollout tiers govern. The practical implication: your version manifest (system prompt hash, model deployment, evaluation baselines) becomes the technical file artifact for each approved version. Your tiered approval gate for high-risk changes maps to the conformity reassessment trigger.
+Providers of high-risk systems must draw up technical documentation before the system is placed on the market or put into service, and keep it up to date. A substantial modification, meaning a change that wasn't planned in the initial conformity assessment and that affects compliance or the intended purpose, requires a new conformity assessment.
 
-Integrate EU AI Act documentation requirements into your version manifest schema: add an `eu_ai_act_risk_classification` field, a `material_change_assessment` boolean, and a `technical_file_reference` linking to the conformity documentation. This aligns governance tooling with regulatory obligations without creating a separate parallel process.
+Your version manifests and approval gates can support this process, but they don't replace the required documentation. For example, you might add `eu_ai_act_risk_classification`, `substantial_modification_assessment`, and `technical_documentation_reference` fields to your manifest schema. Confirm the classification and your obligations with your legal or compliance team.
 
 Version governance transforms what could be an unpredictable multi-agent environment into a controlled one: every running agent traces back to an approved manifest, every customer's risk tolerance is respected through rollout tiers and version pins, and every high-risk change passes through appropriate human review before reaching production. Fair resource allocation across those tenants is the next governance challenge.
 
@@ -159,6 +161,6 @@ Version governance transforms what could be an unpredictable multi-agent environ
 - **Tiered approval gates** route low-risk changes through automated validation and high-risk changes through manual review by product owners or the Responsible AI Officer.
 - **Rollout tiers** deploy approved versions to aggressive adopters immediately, standard adopters after 7 days, and conservative adopters after 30 days of production validation.
 - **Version pinning** lets enterprise customers freeze on a specific version for up to 90 days, with security exceptions that override pins for critical CVEs.
-- **EU AI Act obligations** require high-risk AI systems to maintain a technical file for each approved version; version manifests—with `eu_ai_act_risk_classification` and `material_change_assessment` fields added to the schema—serve as that artifact, aligning governance tooling with regulatory requirements.
+- **EU AI Act considerations** apply to high-risk AI systems, which need up-to-date technical documentation and a new conformity assessment after a substantial modification. Your version manifests can support that process.
 
 ::: zone-end

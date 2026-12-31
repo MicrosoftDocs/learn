@@ -5,7 +5,7 @@ metadata:
   zone_pivot_groups: video-or-text
   title: Design Fine-Tuning Strategy and Data Pipelines
   description: "Design fine-tuning strategy and data pipelines."
-  ms.date: 7/31/2026
+  ms.date: 12/30/2026
   author: petender
   ms.author: petender
   ms.topic: unit

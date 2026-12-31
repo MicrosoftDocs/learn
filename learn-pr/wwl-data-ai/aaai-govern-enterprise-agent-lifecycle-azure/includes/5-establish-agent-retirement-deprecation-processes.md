@@ -9,7 +9,7 @@
 
 ::: zone pivot="text"
 
-The Microsoft Foundry Control Plane gives you visibility into every deployed agent—its version, operational status, error rate, and monthly cost—making it the central tool for identifying and decommissioning agents that are no longer needed. In this unit, you use the Foundry portal alongside retirement checklists, graceful deprecation patterns, and governance processes to manage the full agent lifecycle through to safe decommissioning.
+Microsoft Foundry Control Plane gives you an inventory of the supported agents that you have access to, including their status, error incidents, and estimated cost. It helps you identify agents that are no longer needed. In this unit, you use the Foundry portal alongside retirement checklists, graceful deprecation patterns, and governance processes to manage the full agent lifecycle through to safe decommissioning.
 
 ## Recognize hidden costs of zombie agents
 
@@ -33,12 +33,12 @@ Preventing zombie agents requires proactive retirement processes that identify d
 
 ## Plan model deprecation and agent migration
 
-Model deprecation drives many agent retirements. Microsoft Foundry announces model retirement dates months in advance—for example, "gpt-4o version 2024-08-06 will retire no earlier than October 1, 2026. Migrate to gpt-5.1 by that date." When a model your agents depend on reaches retirement, you must migrate affected agents to supported models.
+Model deprecation drives many agent retirements. Microsoft Foundry publishes each model's retirement date and, where one exists, a suggested replacement in the [model retirement schedule](/azure/foundry/openai/concepts/model-retirement-schedule), and gives at least 60 days' notice before a generally available model retires. When a model your agents depend on reaches retirement, you must migrate affected agents to supported models.
 
 You implement a deprecation calendar tracking process that monitors Azure OpenAI product announcements and maps model versions to agent dependencies. When a deprecation announcement occurs, the process:
 
 1. **Identifies affected agents** by querying agent version manifests for dependencies on the deprecating model—"Which agents use GPT-4-0613?"
-2. **Assesses migration complexity** by determining whether agents can migrate to the replacement model (gpt-5.1) with minimal changes, or whether the model's different characteristics (longer context window, different token limits, updated training data) require prompt rewrites and reevaluation
+2. **Assesses migration complexity** by determining whether agents can migrate to the replacement model with minimal changes, or whether the model's different characteristics (longer context window, different token limits, updated training data) require prompt rewrites and reevaluation
 3. **Sets migration deadlines** at 90, 60, and 30 days before deprecation, creating time-bound milestones for testing, approval, and deployment
 4. **Creates migration tickets** in the development backlog for each affected agent, prioritized by criticality (customer-facing agents migrate before internal tooling)
 
@@ -50,21 +50,21 @@ For agents that can't easily migrate—perhaps the replacement model has differe
 
 Before retiring an agent, you verify that removing it won't break production systems or violate customer commitments. The retirement checklist ensures comprehensive dependency verification:
 
-**Check tenant version pins**. Query the tenant configuration database for any tenants that have pinned to a version of the agent being retired. If tenant "enterprise-fabrikam-eu" has pinned security-analyzer to version 1.8 with a pin expiring in 45 days, you can't retire version 1.8 until that pin expires or the tenant agrees to early migration. Contact affected tenants to discuss migration timing or wait for pins to expire naturally.
+**Check tenant version pins**. Query the tenant configuration database for any tenants that have pinned to a version of the agent being retired. If tenant "enterprise-fabrikam-eu" has pinned security-analyzer to version 1.8 with a pin expiring in 45 days, your retirement policy should keep version 1.8 until that pin expires or the tenant agrees to early migration. Foundry doesn't enforce tenant pins, so your process must. Contact affected tenants to discuss migration timing or wait for pins to expire naturally.
 
 **Verify orchestrator dependencies**. Review the orchestrator code to confirm all references to the retiring agent have been updated to call newer versions. If the orchestrator has hardcoded conditional logic like "if security-analyzer version < 2.0, use legacy output format", that code must be removed or updated before retirement. Automated tests should verify the orchestrator functions correctly without the deprecated agent.
 
 **Archive agent data**. The retiring agent might have created data that needs preservation for audit or compliance purposes. Security analysis results, reasoning traces logged to Application Insights, and agent-specific configuration files should be archived according to data retention policies before the agent is deleted. For enterprise customers with seven-year retention requirements, export relevant agent logs to long-term archive storage.
 
-**Disable agent managed identity**. The retiring agent authenticates to Azure resources using a managed identity with specific role assignments. Don't delete the identity immediately—audit logs reference it, and deleting the identity would make historical logs harder to interpret. Instead, disable the identity (preventing new authentications) but preserve the identity resource so audit queries can resolve the identity name. Schedule identity deletion for 90 days post-retirement after audit retention requirements are satisfied.
+**Remove the agent's access**. The retiring agent authenticates to Azure resources using a managed identity with specific role assignments. After the agent stops serving requests, remove those role assignments to end its access. If other workloads share the identity, keep the permissions they need and only detach the identity from the retiring agent. Keep the audit logs according to your retention policy, and record the identity's object ID so you can still interpret them. Delete the identity when nothing else depends on it. For a system-assigned identity, disabling it deletes it.
 
 **Update documentation and runbooks**. Operational documentation, troubleshooting runbooks, and architecture diagrams that reference the retiring agent need updates. If a runbook says "restart security-analyzer-1.8 if latency exceeds 5 seconds", update it to reference the current version. Outdated documentation creates operational confusion when teams troubleshoot issues referencing agents that no longer exist.
 
 ## Implement graceful deprecation with migration guidance
 
-Immediately deleting a deprecated agent creates abrupt failures for any remaining users. Graceful deprecation means the agent continues serving existing users during a migration window while rejecting new requests and guiding users to the replacement.
+Immediately deleting a deprecated agent creates abrupt failures for any remaining users. Graceful deprecation means pinned tenants keep using the agent during a migration window, while requests from other callers are rejected with guidance to the replacement.
 
-You implement graceful deprecation by modifying the deprecated agent's API endpoint to return a structured deprecation response for new invocations:
+You implement this behavior in your own API layer in front of the agent, because Foundry's version selection doesn't restrict which version callers can invoke. The API layer returns a structured deprecation response:
 
 ```python
 from flask import Flask, request, jsonify
@@ -75,14 +75,14 @@ app = Flask(__name__)
 # Configuration for deprecated agent
 DEPRECATION_DATE = datetime(2026, 5, 1, tzinfo=timezone.utc)
 MIGRATION_ENDPOINT = "https://api.fabrikam.com/agents/security-analyzer/v2"
-DELETION_DATE = datetime(2026, 6, 1, tzinfo=timezone.utc)
+DELETION_DATE = datetime(2026, 8, 1, tzinfo=timezone.utc)
 
 @app.route('/analyze', methods=['POST'])
 def analyze_code_deprecated():
     """
-    Deprecated agent endpoint returns 410 Gone with migration instructions.
+    Deprecated agent endpoint with migration instructions.
     
-    Serves pinned tenants during migration window, rejects new users.
+    Serves pinned tenants during migration window, rejects other callers.
     """
     tenant_id = request.headers.get('X-Tenant-ID')
     
@@ -106,10 +106,11 @@ def analyze_code_deprecated():
         return jsonify(result), 200
     
     else:
-        # Reject new requests with 410 Gone and migration instructions
+        # Reject other callers with migration instructions.
+        # Return 410 Gone only after the agent is deleted.
         return jsonify({
             'error': 'agent_deprecated',
-            'error_code': 'AGENT_RETIRED',
+            'error_code': 'AGENT_DEPRECATED',
             'message': f'Security Analyzer v1.8 was deprecated on {DEPRECATION_DATE.strftime("%Y-%m-%d")} '
                       f'and will be deleted on {DELETION_DATE.strftime("%Y-%m-%d")}.',
             'migration': {
@@ -126,7 +127,7 @@ def analyze_code_deprecated():
                 'deletion_date': DELETION_DATE.isoformat(),
                 'days_remaining': (DELETION_DATE - datetime.now(timezone.utc)).days
             }
-        }), 410  # 410 Gone: resource no longer available, permanently removed
+        }), 403  # 403 Forbidden: the agent still exists but this caller can't use it
 
 def check_tenant_version_pin(tenant_id: str, agent_version: str) -> bool:
     """Check if tenant has active version pin allowing deprecated version usage."""
@@ -161,7 +162,11 @@ The deprecation logging tracks migration progress. You monitor how many tenants 
 
 ## Govern retirement decision-making
 
-Before executing retirement, use the Microsoft Foundry Control Plane to identify aging agents and take initial action. The agent inventory view in the Foundry portal shows all running agents with their version, operational status, error rate, and estimated monthly cost—making zombie agents directly visible when you filter for low-run, high-cost deployments. For hosted agents, the Foundry portal and REST API support stop and start operations that deallocate compute while preserving the deployment record; for custom agents, block and unblock operations prevent new requests without deleting the agent. Use these platform controls to stop or block the retiring agent as soon as the retirement decision is made, preventing new workloads from reaching it while you work through the checklist below.
+Before executing retirement, use Microsoft Foundry Control Plane to identify aging agents. The agent inventory in the Foundry portal shows the agents you have access to with their status, invocations, error incidents, token usage, and estimated cost. These values help you spot low-use, high-cost agents.
+
+For Foundry agents, including hosted agents, you can disable an agent to take its endpoint offline without deleting it or its versions, and enable it again if needed. You don't start or stop hosted agent compute yourself. The platform provisions it on demand and releases it after an idle timeout. For agents you host yourself, such as on Azure Container Apps, control traffic at your API layer.
+
+Disabling an agent rejects all requests, including requests from pinned tenants. Disable it after those tenants migrate, or immediately if the agent is unsafe.
 
 Who decides when an agent is retired? Individual developers shouldn't unilaterally delete agents without verifying impacts. You establish a governance process with clear roles:
 
@@ -171,7 +176,7 @@ Who decides when an agent is retired? Individual developers shouldn't unilateral
 
 **Security team** confirms no active vulnerabilities require extended support. If the retiring agent is the only component that can detect a specific actively exploited vulnerability, retirement is deferred until the replacement agent implements equivalent detection. Security patches might extend an agent's lifespan beyond its planned retirement if replacement capabilities aren't ready.
 
-**Governance committee** (Responsible AI Officer, engineering leadership, product management) reviews the retirement proposal and makes the final decision. They assess: whether the migration timeline provides reasonable time for tenant migration (minimum 90 days from deprecation announcement to deletion), whether retirement risks are acceptable (known dependencies resolved, tenant impact minimal), and whether costs justify earlier or later retirement (high-cost zombie agents retire faster, low-cost agents might get longer migration windows).
+**Governance committee** (Responsible AI Officer, engineering leadership, product management) reviews the retirement proposal and makes the final decision. They assess: whether the migration timeline provides reasonable time for tenant migration (for example, a Fabrikam policy minimum of 90 days from deprecation announcement to deletion), whether retirement risks are acceptable (known dependencies resolved, tenant impact minimal), and whether costs justify earlier or later retirement (high-cost zombie agents retire faster, low-cost agents might get longer migration windows).
 
 Only after governance committee approval does retirement proceed. The decision is documented in the agent's version manifest with retirement metadata:
 
@@ -179,7 +184,7 @@ Only after governance committee approval does retirement proceed. The decision i
 retirement:
   status: deprecated
   deprecated_date: 2026-05-01
-  deletion_date: 2026-06-01
+  deletion_date: 2026-08-01
   replacement_agent: security-analyzer-v2
   justification: "Model dependency (gpt-4o 2024-08-06) retired. Migrated to gpt-4.1 (2025-04-14) in v2."
   approval:
@@ -193,8 +198,8 @@ A retirement decision is only as good as its execution. The governance framework
 
 - **Zombie agents** are deprecated versions that continue consuming compute, storage, and quota resources while creating security liabilities and output inconsistencies.
 - **Model deprecation planning** maps Azure OpenAI deprecation announcements to affected agents and sets 90/60/30-day migration milestones.
-- **Retirement checklists** verify tenant version pins, orchestrator dependencies, data archival, managed identity status, and documentation updates before decommissioning.
-- **Graceful deprecation** returns HTTP 410 with migration instructions for new users while continuing to serve pinned tenants during their migration window.
-- **Governance committees** make retirement decisions balancing operational efficiency against customer commitments, with minimum 90-day migration windows.
+- **Retirement checklists** verify tenant version pins, orchestrator dependencies, data archival, agent access removal, and documentation updates before decommissioning.
+- **Graceful deprecation** uses your API layer to reject other callers with migration instructions while continuing to serve pinned tenants during their migration window.
+- **Governance committees** make retirement decisions balancing operational efficiency against customer commitments, with migration windows that your policy defines.
 
 ::: zone-end

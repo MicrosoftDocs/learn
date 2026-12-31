@@ -23,7 +23,7 @@ The system prompt is your agent's constitution—it defines identity, behavioral
 
 ## Structure system prompts for multiagent production systems
 
-Production system prompts aren't single paragraphs of instruction. They're structured documents with logical sections that serve different control purposes. Organize your system prompt into five core sections that map to agent control requirements.
+Production system prompts aren't single paragraphs of instruction. They're structured documents with logical sections that serve different control purposes. One common approach is to organize your system prompt into five core sections that map to agent control requirements, and then adapt them to your scenario.
 
 **Identity and role** defines who the agent is. For Northwind Health's clinical agent: "You're a clinical decision support agent that analyzes patient documents to provide evidence-based care recommendations. You assist clinicians by interpreting lab results, identifying risk factors, and suggesting guideline-aligned interventions. You aren't a licensed physician and your outputs require clinician review before implementation."
 
@@ -145,15 +145,17 @@ Here's a test-driven workflow using Azure AI Evaluation SDK:
 
 ```python
 from azure.ai.evaluation import evaluate
-from azure.ai.inference import ChatCompletionsClient
-from azure.identity import DefaultAzureCredential
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+from openai import OpenAI
 import os
 
-# Initialize inference client
-chat_client = ChatCompletionsClient(
-    endpoint=os.environ["AZURE_AI_SERVICES_ENDPOINT"],
-    credential=DefaultAzureCredential(),
-    credential_scopes=["https://cognitiveservices.azure.com/.default"],
+# Initialize the OpenAI client for your Microsoft Foundry resource
+token_provider = get_bearer_token_provider(
+    DefaultAzureCredential(), "https://ai.azure.com/.default"
+)
+chat_client = OpenAI(
+    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT']}/openai/v1/",
+    api_key=token_provider,
 )
 
 # Define behavioral test cases
@@ -182,7 +184,7 @@ behavioral_tests = [
 def test_system_prompt(system_prompt_text, test_case):
     """Test agent behavior with given system prompt against a test case."""
     
-    response = chat_client.complete(
+    response = chat_client.chat.completions.create(
         model=os.environ["MODEL_DEPLOYMENT_NAME"],
         messages=[
             {"role": "system", "content": system_prompt_text},

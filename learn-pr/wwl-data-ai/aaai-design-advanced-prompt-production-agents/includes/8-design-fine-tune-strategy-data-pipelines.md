@@ -21,7 +21,7 @@ Fine-tuning is appropriate when several conditions combine. Use the decision mat
 
 | Criterion | Fine-tune | Prompt-optimize |
 |---|---|---|
-| **Task consistency** | Highly consistent task with well-defined correct outputs | Task varies significantly across inputs |
+| **Task consistency** | Highly consistent task with correct outputs | Task varies significantly across inputs |
 | **Prompt length pressure** | System prompt exceeds 2,000 tokens and keeps growing | Prompt is stable and fits within budget |
 | **Latency requirements** | Strict P95 latency SLA that long prompts violate | Latency budget is flexible |
 | **Data availability** | 500+ high-quality labeled examples available | Insufficient labeled data (< 100 examples) |
@@ -30,13 +30,13 @@ Fine-tuning is appropriate when several conditions combine. Use the decision mat
 
 Northwind Health's scenario hits four criteria: highly consistent clinical reasoning structure, prompt length pressure, strict latency requirements, and a corpus of 8,000 labeled clinical reasoning examples from previous agent outputs that clinicians have reviewed and corrected. Fine-tuning is justified.
 
-**When to stay with prompt engineering:** If you have fewer than 500 high-quality examples, the fine-tuning data cost exceeds the benefit. If your task changes frequently (regulatory updates, new product lines), retraining cadence makes prompt updates more cost-effective. If the failure mode is about reasoning depth rather than domain vocabulary, chain-of-thought prompting (Unit 2) addresses reasoning failures more directly than fine-tuning.
+**When to stay with prompt engineering:** If you have only a few high-quality examples and can't collect more, the cost of building a fine-tuning dataset can exceed the benefit. If your task changes frequently (regulatory updates, new product lines), retraining cadence makes prompt updates more cost-effective. If the failure mode is about reasoning depth rather than domain vocabulary, chain-of-thought prompting for nonreasoning models (Unit 2), or a reasoning model, addresses reasoning failures more directly than fine-tuning.
 
 **Choosing a fine-tuning method:** Microsoft Foundry supports three fine-tuning approaches. Select based on your objective and available data:
 
 - **Supervised fine-tuning (SFT)**—train on labeled input/output pairs to internalize format, vocabulary, and reasoning patterns. Best for task specialization with consistent input/output structure, such as Northwind Health's clinical reasoning scenario.
-- **Direct Preference Optimization (DPO)** (preview)—align the model with human-preferred responses using preference pairs (preferred versus rejected outputs), without requiring a separate reward model. Best for improving response quality, tone, and alignment when you have human reviewer feedback ranking outputs.
-- **Reinforcement Fine-Tuning (RFT)** (preview)—use reward signals from model graders to optimize complex reasoning behaviors across dynamic tasks where the solution space is large. Best for o-series models where the goal is iterative reasoning improvement, such as multistep clinical decision workflows with verifiable correctness.
+- **Direct Preference Optimization (DPO)**—align the model with human-preferred responses using preference pairs (preferred versus rejected outputs), without requiring a separate reward model. Best for improving response quality, tone, and alignment when you have human reviewer feedback ranking outputs.
+- **Reinforcement Fine-Tuning (RFT)**—use reward signals from model graders to optimize complex reasoning behaviors across dynamic tasks where the solution space is large. Best for o-series models where the goal is iterative reasoning improvement, such as multistep clinical decision workflows with verifiable correctness.
 
 The data pipeline described in the following sections applies to SFT. DPO requires preference-pair format (two competing responses per input with a preference label), and RFT requires grader configuration rather than statically labeled examples.
 
@@ -44,14 +44,14 @@ The data pipeline described in the following sections applies to SFT. DPO requir
 
 Once you've decided to fine-tune, design the strategy before preparing data:
 
-**Base model selection:** Start from the smallest model that meets quality requirements after fine-tuning. Smaller fine-tuned models (Phi-4-mini fine-tuned) frequently outperform larger base models (GPT-4o without fine-tuning) on narrow, consistent tasks and at significantly lower inference cost. Benchmark candidate base models on your domain task before committing to fine-tuning infrastructure.
+**Base model selection:** Start from the smallest model that meets quality requirements after fine-tuning. Smaller fine-tuned models (Phi-4-mini fine-tuned) frequently outperform larger base models (GPT-4o without fine-tuning) on narrow, consistent tasks and at lower inference cost. Benchmark candidate base models on your domain task before committing to fine-tuning infrastructure.
 
-**Fine-tuning objectives:** Define what the model should learn that it doesn't know from pre-training:
+**Fine-tuning objectives:** Define what the model should learn that it doesn't know from pretraining:
 - *Format internalization*—the model consistently produces a specific JSON schema without requiring lengthy output-format instructions in the system prompt.
 - *Domain vocabulary*—the model correctly uses clinical terminology, abbreviations, and reasoning conventions specific to your organization.
 - *Task-specific reasoning patterns*—the model applies a specific multistep reasoning chain (extract → classify → assess → recommend) consistently without in-context chain-of-thought prompts.
 
-**Data volume thresholds:** Instruction fine-tuning typically requires 500-5,000 high-quality examples for format and style learning; 1,000-10,000+ for domain vocabulary; 5,000+ for reasoning-pattern internalization. Quality matters more than quantity—500 carefully reviewed examples outperform 5,000 noisy examples. Invest in data quality review before training.
+**Data volume guidance:** Start with 50-100 high-quality examples for initial testing, and scale to 500 or more for production models. Complex goals, such as specialized vocabulary or multistep reasoning patterns, can require thousands of examples. Quality matters more than quantity—a smaller set of carefully reviewed examples can outperform a larger, noisy set. Invest in data quality review before training.
 
 **Retraining frequency triggers:** Fine-tuned models degrade when the real-world distribution drifts from training data. Define explicit triggers:
 - *Data drift*: input distribution shifts (new clinical scenarios, updated guidelines) beyond a threshold measured by embedding distance.
@@ -68,11 +68,11 @@ The quality of fine-tuning data determines whether the fine-tuned model improves
 Curate training data from production sources systematically:
 - **Agent output corrections**—when clinicians flag an incorrect or suboptimal agent response, the correction pair (input → corrected output) is a high-value training example. Implement a feedback collection workflow that routes clinician corrections to the curation pipeline.
 - **Positive examples**—identify agent outputs that clinicians explicitly approved or that led to successful patient outcomes. These positive examples reinforce desirable reasoning patterns.
-- **Synthetic examples**—for coverage areas where production examples are sparse (rare conditions, edge-case medication combinations), generate synthetic examples using a capable teacher model (e.g., GPT-4o generates examples that a smaller model will learn from). Validate synthetic examples against clinical guidelines before including them.
+- **Synthetic examples**—for coverage areas where production examples are sparse (rare conditions, edge-case medication combinations), generate synthetic examples using a capable teacher model (for example, GPT-4o generates examples that a smaller model learns from). Validate synthetic examples against clinical guidelines before including them.
 
 **Curation quality filters:**
 - Remove examples where the clinician's correction was ambiguous or conflicting.
-- Remove examples involving PHI that wasn't properly de-identified.
+- Remove examples involving PHI that wasn't properly deidentified.
 - Check for duplicates and near-duplicates (high embedding similarity) that would over-represent specific patterns.
 - Verify output-format conformance—training examples where the output doesn't match the target schema teach the wrong format.
 
@@ -82,14 +82,14 @@ Microsoft Foundry and OpenAI fine-tuning APIs accept data in JSONL format with t
 
 ```json
 {"messages": [
-  {"role": "system", "content": "<abbreviated system prompt—remove verbose instructions the model should internalize>"},
+  {"role": "system", "content": "<concise system prompt—use the same text when you call the fine-tuned model>"},
   {"role": "user", "content": "Patient presents with HbA1c of 9.2% on metformin 1000mg BID. Current weight: 94kg. History of stage 2 CKD."},
   {"role": "assistant", "content": "{\"extracted_facts\": [{\"fact\": \"HbA1c 9.2%\", \"significance\": \"above_target\", \"guideline_ref\": \"ADA-2026-T2DM-glycemic\"}, ...], \"risk_assessment\": {...}, \"recommendation\": {\"action\": \"Consider adding GLP-1 agonist\", \"rationale\": \"...\", \"clinician_review_required\": true}}"}
 ]}
 ```
 
 Key formatting decisions:
-- **Abbreviate the system prompt** in training examples to the core identity and constraints—the model is learning the reasoning and format, not memorizing a long system prompt. The production system prompt remains in inference deployments.
+- **Keep the system message consistent** between training and inference. Write a concise system message with core identity and constraints, use it in every training example, and use the same message when you call the fine-tuned model.
 - **Include clinician review language** in every assistant turn that involves a recommendation—this reinforces the model's understanding that all recommendations require human oversight.
 - **Use the exact output schema** that your production guardrails validate—training on malformed schemas teaches the model to produce outputs your validation pipeline rejects.
 
