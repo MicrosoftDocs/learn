@@ -6,14 +6,13 @@ GitHub Dependabot consists of three main features that work together to secure d
 
 ### Dependabot alerts
 
-**Dependabot alerts** notify repository maintainers when vulnerable dependencies are detected. GitHub continuously monitors the GitHub Advisory Database and other vulnerability sources, comparing them against dependencies used in repositories.
+**Dependabot alerts** notify repository maintainers when vulnerable dependencies are detected. GitHub continuously monitors the GitHub Advisory Database, comparing it against dependencies used in repositories.
 
 **Alert triggers:**
 
 - **New vulnerability disclosures:** Alerts are created when new vulnerabilities are added to the GitHub Advisory Database.
 - **Advisory updates:** Existing alerts are updated when vulnerability information changes (severity, affected versions, patches).
 - **Dependency graph changes:** New alerts are generated when code changes introduce vulnerable dependencies.
-- **Mend vulnerability data:** Additional vulnerability intelligence from Mend (formerly WhiteSource) supplements the GitHub Advisory Database.
 
 **Alert information includes:**
 
