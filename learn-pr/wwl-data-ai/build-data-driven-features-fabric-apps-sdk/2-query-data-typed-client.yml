@@ -5,7 +5,7 @@ metadata:
   zone_pivot_groups: video-or-text
   title: Query data with the typed client
   description: "Compose the Rayfin client and use select, where, orderBy, and relationship paths to read exactly the data you need."
-  ms.date: 12/14/2026
+  ms.date: 12/31/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit

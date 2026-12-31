@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.integrate-fabric-data-fabric-apps-connectors.exercise-integrate-fabric-data-connectors
+title: Exercise - Integrate Fabric data using connectors
+metadata:
+  title: Exercise - integrate Fabric data using connectors
+  description: "Add warehouse and semantic model connectors to a Fabric app with explicit identities, and build and deploy an inventory view and a sales view."
+  ms.date: 12/31/2026
+  author: weslbo
+  ms.author: wedebols
+  ms.topic: unit
+durationInMinutes: 38
+content: |
+  [!include[](includes/3-exercise-integrate-fabric-data-connectors.md)]

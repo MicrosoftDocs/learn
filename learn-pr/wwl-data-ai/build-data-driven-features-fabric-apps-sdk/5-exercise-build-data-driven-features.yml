@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.build-data-driven-features-fabric-apps-sdk.exercise-build-data-driven-features
+title: Exercise - Build data-driven features
+metadata:
+  title: Exercise - build data-driven features
+  description: "Build an issue tracker that lists, pages, and summarizes data with the typed client, and uploads, shows, and deletes file attachments."
+  ms.date: 12/31/2026
+  author: weslbo
+  ms.author: wedebols
+  ms.topic: unit
+durationInMinutes: 31
+content: |
+  [!include[](includes/5-exercise-build-data-driven-features.md)]

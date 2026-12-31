@@ -3,7 +3,7 @@ uid: learn.wwl.build-review-fabric-apps-ai-coding-agents
 metadata:
   title: Build and Review Fabric Apps Using AI Coding Agents
   description: "Use a coding agent to scaffold, change, and deploy a Fabric app, and learn to review its work before it reaches production."
-  ms.date: 12/14/2026
+  ms.date: 12/31/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: module
@@ -21,7 +21,7 @@ prerequisites: |
   - Experience using an AI coding agent in an editor, such as GitHub Copilot in agent mode.
   - Ability to read entity definitions, permission decorators, and `rayfin.yml` service settings.
   - Familiarity with reviewing a source control diff.
-  - A Fabric Apps project that signs in and deploys, in a workspace on a Fabric trial or paid capacity.
+  - A workspace on a Fabric trial or paid capacity where you can create a Fabric app, with Fabric Apps enabled by your administrator.
 iconUrl: /training/achievements/generic-badge.svg
 levels:
 - intermediate
@@ -34,12 +34,9 @@ subjects:
 units:
 - learn.wwl.build-review-fabric-apps-ai-coding-agents.introduction
 - learn.wwl.build-review-fabric-apps-ai-coding-agents.direct-coding-agents
-- learn.wwl.build-review-fabric-apps-ai-coding-agents.exercise-direct-agent
 - learn.wwl.build-review-fabric-apps-ai-coding-agents.review-agent-changes
-- learn.wwl.build-review-fabric-apps-ai-coding-agents.exercise-review-seeded-patch
 - learn.wwl.build-review-fabric-apps-ai-coding-agents.verify-agent-work
-- learn.wwl.build-review-fabric-apps-ai-coding-agents.exercise-verify-deploy
-- learn.wwl.build-review-fabric-apps-ai-coding-agents.exercise-challenge
+- learn.wwl.build-review-fabric-apps-ai-coding-agents.exercise-direct-review-ai-coding-agents
 - learn.wwl.build-review-fabric-apps-ai-coding-agents.knowledge-check
 - learn.wwl.build-review-fabric-apps-ai-coding-agents.summary
 badge:

@@ -7,7 +7,7 @@ The DevOps culture creates a collaborative, transparent, and continuously improv
 
 ## What are the key elements of DevOps culture?
 
-:::image type="content" source="../media/3-devops-culture.png" alt-text="Diagram showing the key elements of DevOps culture.":::
+:::image type="content" source="../media/3-devops-culture.png" alt-text="Cycle diagram: collaboration, transparency, shared responsibility, learning, outcomes, customer focus, agility, automation, security integration.":::
 
 The key elements of DevOps culture can be summarized as follows:
 
@@ -15,8 +15,8 @@ The key elements of DevOps culture can be summarized as follows:
 - **Transparency:** Openness and visibility into development and operations processes enhance understanding and decision-making.
 - **Shared responsibility:** DevOps emphasizes collective efforts and continuous improvements, replacing blame with collaboration.
 - **Continuous learning:** The DevOps culture promotes regular process reviews, identifying areas for improvement and enhancing efficiency.
-- **Measurable outcomes:** DevOps relies on the use of metrics and key performance indicators (KPIs) to validate successful deliveries as well as to identify the need for innovations and enhancements. Measurable outcomes  serve as an essential component of data-driven decision making and continuous learning.
+- **Measurable outcomes:** DevOps relies on the use of metrics and key performance indicators (KPIs) to validate successful deliveries as well as to identify the need for innovations and enhancements. Measurable outcomes serve as an essential component of data-driven decision making and continuous learning.
 - **Customer-centric focus:** DevOps values the customer's experience and emphasizes accelerated and reliable software delivery.
 - **Agility:** DevOps organizations are adaptable and responsive to change, embracing an agile mindset.
 - **Automation:** Automation increases efficiency, reduces errors, and accelerates development and deployment processes in DevOps.
-- **Security Integration:** Security is an essential part of DevOps, permeating throughout each stage, which hints for the reason behind coining the term DevSecOps. DevSecOps is an extension of DevOps, with the focus on integrating security practices into the DevOps processes.
+- **Security integration:** Security is an essential part of DevOps, permeating throughout each stage, which hints at the reason behind coining the term DevSecOps. DevSecOps is an extension of DevOps, with the focus on integrating security practices into the DevOps processes.

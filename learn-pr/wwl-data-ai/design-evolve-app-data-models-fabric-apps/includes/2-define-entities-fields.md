@@ -17,7 +17,7 @@ In Fabric Apps, you describe data as TypeScript classes. Each class marked with 
 
 Because the code is the source of truth, you change the model in code and then apply the change. You never change the database directly through the Fabric portal or SQL tools. A change made outside the model leaves the database out of step with the code that the platform reads.
 
-The following example shows the shape of an entity. The permission decorator states who can reach the entity, each property decorator declares a field type, and an options object sets modifiers. You don't need to add this code or make any changes to your app yet. In the next exercise, you define the `Issue` entity yourself.
+The following example shows the shape of an entity. The permission decorator states who can reach the entity, each property decorator declares a field type, and an options object sets modifiers. The exercise later in this module has you define the `Issue` entity yourself.
 
 ```typescript
 @entity()
@@ -115,10 +115,10 @@ In the Adventure Works tool, each staff member reports issues and sees their own
 
 ## Where entity files live
 
-In the next exercise, you enable the data service in the default Universal App with `npm run pack:add -- data-modeling`, create the `Issue` entity in `packages/data/src/`, register it in `packages/data/src/index.ts`, and add its client-facing record type in `packages/shared/src/index.ts`. You don't need to run the command or edit these files yet.
+In the Universal App, you enable the data service with `npm run pack:add -- data-modeling`, create the `Issue` entity in `packages/data/src/`, register it in `packages/data/src/index.ts`, and add its client-facing record type in `packages/shared/src/index.ts`. The exercise later in this module walks through these steps.
 
 Relative imports between entity files must end in `.js`, even though the source files end in `.ts`, because the CLI compiles the files as ES modules. An import such as `./Store` without the extension fails with a `TS2835` error. When you add Rayfin to an existing project that isn't an ES module, the CLI adds a `rayfin/package.json` file that sets `"type": "module"`. Keep that file.
 
-You now have the vocabulary to describe a single entity: a class with `@entity()`, typed fields, bounded text, and a permission decorator. In the next unit, you apply it by defining the `Issue` entity in a Fabric Apps project.
+You now have the vocabulary to describe a single entity: a class with `@entity()`, typed fields, bounded text, and a permission decorator. The next unit shows how to relate entities and apply them to the database.
 
 ::: zone-end

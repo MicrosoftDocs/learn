@@ -60,7 +60,7 @@ A Fabric trial helps you evaluate at no cost, with limits:
 
 - It lasts 60 days and isn't for production.
 - The number of trial capacities per tenant is limited, and an administrator can turn trials off.
-- A trial capacity allows up to three SQL databases. Each Fabric app creates a SQL database child item, so reuse the same app throughout this module and delete test apps you no longer need.
+- A trial capacity allows up to three SQL databases. Each Fabric app creates a SQL database child item, so delete test apps you no longer need.
 
 ## Evaluate the Adventure Works scenario
 
@@ -72,10 +72,10 @@ Apply the criteria to your own tenant and write down an answer to each question.
 - Does the workspace have a trial or capacity in a region where Fabric Apps is available, with the tenant setting enabled?
 - Can you accept that consumption depends on your capacity and usage?
 
-When a check fails, note which one. You use that note in the final exercise to revisit the decision with evidence from a deployed prototype.
+When a check fails, note which one. You can revisit the decision with evidence from a deployed prototype.
 
 ## Next step
 
-In the next exercise, you confirm that your environment is ready, scaffold the Adventure Works dashboard app, and identify its key files. You then run and deploy the app to test these assumptions against a Fabric-hosted backend.
+In the exercise that follows the concept units, you confirm that your environment is ready, scaffold the Adventure Works dashboard app, run it, and deploy it to test these assumptions against a Fabric-hosted backend.
 
 ::: zone-end
