@@ -23,7 +23,7 @@ metadata:
   gs-source.content: https://github.com/MicrosoftDocs/learn-pr/blob/main/learn-pr/wwl-azure/plan-fostering-inner-source/index.yml
   title: Plan to foster inner source
   description: "Learn how to use Git to foster inner source development across your organization and implement fork workflows."
-  ms.date: 09/10/2025
+  ms.date: 12/31/2026
   author: petender
   ms.author: petender
   ms.topic: module
@@ -75,8 +75,8 @@ subjects:
 units:
   - learn.wwl.plan-foster-inner-source.introduction
   - learn.wwl.plan-foster-inner-source.explore-foster-inner-source
-  - learn.wwl.plan-foster-inner-source.implement-fork-workflow
   - learn.wwl.plan-foster-inner-source.describe-forks
+  - learn.wwl.plan-foster-inner-source.implement-fork-workflow
   - learn.wwl.plan-foster-inner-source.knowledge-check
   - learn.wwl.plan-foster-inner-source.summary
 badge:

@@ -1,10 +1,4 @@
-A fork is a copy of a repository. Forking a repository allows you to experiment with changes freely without affecting the original project.
-
-Most commonly, forks are used to propose changes to someone else's project or use someone else's project as a starting point for your idea.
-
-A fork is a complete copy of a repository, including all files, commits, and (optionally) branches.
-
-Forks are a great way to support an Inner Source workflow: you can create a fork to suggest changes when you don't have permission to write to the original project directly. Once you're ready to share those changes, it's easy to contribute them back using pull requests.
+A fork is a complete copy of a repository, including all files, commits, and (optionally) branches. This unit shows you how to work with forks in Azure Repos.
 
 ## What's in a fork?
 
@@ -46,12 +40,12 @@ Here are the basic steps for the forking workflow:
 
 ## Step 1: Create the fork
 
-1. Navigate to the repository you want to fork and choose "Fork".
+1. Navigate to the repository you want to fork, and then choose **Fork** from the ellipsis menu.
 1. Specify a name and choose the project where you want the fork to be created.
 1. If the repository contains many topic branches, we recommend you fork only the default branch.
-1. Choose the ellipsis, then "Fork" to create the fork.
+1. Choose **Fork** to create the fork.
 
-:::image type="content" source="../media/fork-fabrikam-83eccc3a.png" alt-text="Diagram showing Create the fork.":::
+:::image type="content" source="../media/fork-fabrikam-83eccc3a.png" alt-text="Screenshot of the Fork menu option and the dialog to name the fork, choose a project, and select branches.":::
 
 > [!NOTE]
 > You must have the Create Repository permission in your chosen project to create a fork. We recommend you create a dedicated project for forks where all contributors have the Create Repository permission.
@@ -60,13 +54,15 @@ Here are the basic steps for the forking workflow:
 
 Once your fork is ready, clone it using the command line or an IDE like Visual Studio. The fork will be your origin remote.
 
-````bash
+```bash
 git clone {your_fork_url}
+```
+
 For convenience, after cloning, you'll want to add the upstream repository (where you forked from) as a remote named upstream:
 
 ```bash
 git remote add upstream {upstream_url}
-````
+```
 
 ## Step 3: Make and push changes
 
@@ -81,7 +77,7 @@ Make and commit your changes as you normally would. When you're done with the ch
 
 Open a pull request from your fork to the upstream repository. All the policies, required reviewers, and builds will be applied in the upstream repo. Once all policies are satisfied, the pull request can be completed, and the changes become a permanent part of the upstream repo.
 
-:::image type="content" source="../media/create-complete-pull-request-6e1a93dd.png" alt-text="Diagram showing Create and complete a PR.":::
+:::image type="content" source="../media/create-complete-pull-request-6e1a93dd.png" alt-text="Screenshot of the New Pull Request page in Azure Repos, from a branch in a fork into the upstream repository.":::
 
 > [!IMPORTANT]
 > Anyone with Read permission can open a pull request to upstream. If a pull request build pipeline is configured, the build will run against the code introduced in the fork.
@@ -97,14 +93,3 @@ git fetch upstream main
 git rebase upstream/main
 git push origin
 ```
-
-## Benefits of fork workflow
-
-The forking workflow lets you isolate changes from the main repository until you're ready to integrate them. When you're ready, integrating code is as easy as completing a pull request.
-
-This approach provides:
-
-- **Safety**: Changes are isolated until reviewed.
-- **Collaboration**: Multiple people can work on different features simultaneously.
-- **Quality**: All changes go through the same review process.
-- **Flexibility**: Contributors don't need write access to the main repository.
