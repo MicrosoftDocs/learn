@@ -63,8 +63,8 @@ An agent can run commands that change your Fabric workspace. Decide which action
 
 The review unit that follows describes what to look for at each gate.
 
-## Next step
+## Practice in the exercise
 
-In the next exercise, you install the agent files and direct GitHub Copilot in agent mode to add a vendor entity and its UI.
+In this module's exercise, you check the managed agent files and direct GitHub Copilot in agent mode to add a vendor entity and its UI.
 
 ::: zone-end

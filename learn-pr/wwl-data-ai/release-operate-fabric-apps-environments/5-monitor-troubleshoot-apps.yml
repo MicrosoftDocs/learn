@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.release-operate-fabric-apps-environments.monitor-troubleshoot-apps
+title: Monitor a Fabric app and diagnose failures by layer
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Monitor a Fabric app and diagnose failures by layer
+  description: "Monitor an app with App Metrics and diagnose deployment, authentication, schema, and secret failures by layer."
+  ms.date: 12/31/2026
+  author: weslbo
+  ms.author: wedebols
+  ms.topic: unit
+durationInMinutes: 7
+content: |
+  [!include[](includes/5-monitor-troubleshoot-apps.md)]

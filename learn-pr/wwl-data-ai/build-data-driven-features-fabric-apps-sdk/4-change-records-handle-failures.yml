@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.build-data-driven-features-fabric-apps-sdk.change-records-handle-failures
+title: Change records and handle failures
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Change records and handle failures
+  description: "Create, update, delete, and upsert records through the typed client, surface failures, and store files in Storage folders under folder permissions."
+  ms.date: 12/31/2026
+  author: weslbo
+  ms.author: wedebols
+  ms.topic: unit
+durationInMinutes: 8
+content: |
+  [!include[](includes/4-change-records-handle-failures.md)]

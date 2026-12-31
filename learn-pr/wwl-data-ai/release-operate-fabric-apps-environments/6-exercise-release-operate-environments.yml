@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.release-operate-fabric-apps-environments.exercise-release-operate-environments
+title: Exercise - Release and operate a Fabric app across environments
+metadata:
+  title: Exercise - release and operate a Fabric app across environments
+  description: "Deploy an app to development and production workspaces, automate deployment with a protected GitHub Actions workflow, review sharing, and monitor and diagnose the app."
+  ms.date: 12/31/2026
+  author: weslbo
+  ms.author: wedebols
+  ms.topic: unit
+durationInMinutes: 28
+content: |
+  [!include[](includes/6-exercise-release-operate-environments.md)]

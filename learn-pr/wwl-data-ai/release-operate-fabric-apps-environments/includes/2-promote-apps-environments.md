@@ -63,10 +63,10 @@ Promotion copies definitions, not everything the app holds:
 - Connector workspace and item IDs, and any absolute redirect URIs, need review in each stage.
 - Importing a definition applies database schema changes to the target, so review removals or changes to entities and fields before you deploy.
 
-In this module, the CLI and GitHub Actions paths are the hands-on labs. Treat Git integration and deployment pipelines as options to compare, not additions to the CLI path, and pick one lifecycle per app so that stages don't conflict.
+In this module's exercise, you practice the CLI and GitHub Actions paths. Treat Git integration and deployment pipelines as options to compare, not additions to the CLI path, and pick one lifecycle per app so that stages don't conflict.
 
 ## Next step
 
-In the next exercise, you deploy to a development workspace, preview and deploy to production, and compare the CLI path with promotion by deployment pipelines.
+In the next unit, you learn how to automate this path with a protected GitHub Actions workflow. In the exercise at the end of this module, you practice it by deploying to a development workspace, previewing and deploying to production, and verifying the active target.
 
 ::: zone-end

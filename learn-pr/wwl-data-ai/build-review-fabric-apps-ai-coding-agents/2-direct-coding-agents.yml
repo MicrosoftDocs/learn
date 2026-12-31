@@ -5,7 +5,7 @@ metadata:
   zone_pivot_groups: video-or-text
   title: Direct a coding agent with project context and prompts
   description: "Prepare a project for coding agents with managed agent files and write prompts that run commands and set approval gates."
-  ms.date: 12/14/2026
+  ms.date: 12/31/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit

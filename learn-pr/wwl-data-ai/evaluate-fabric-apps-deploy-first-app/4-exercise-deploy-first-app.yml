@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.evaluate-fabric-apps-deploy-first-app.exercise-deploy-first-app
+title: Exercise - Deploy a first Fabric app
+metadata:
+  title: Exercise - deploy a first Fabric app
+  description: "Scaffold a Fabric app with the Rayfin CLI, run it against a Fabric-hosted backend, deploy it to Microsoft Fabric, and verify the deployment."
+  ms.date: 12/31/2026
+  author: weslbo
+  ms.author: wedebols
+  ms.topic: unit
+durationInMinutes: 26
+content: |
+  [!include[](includes/4-exercise-deploy-first-app.md)]

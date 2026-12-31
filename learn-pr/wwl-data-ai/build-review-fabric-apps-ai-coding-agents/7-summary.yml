@@ -1,0 +1,14 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.build-review-fabric-apps-ai-coding-agents.summary
+title: Summary
+metadata:
+  zone_pivot_groups: video-or-text
+  title: Summary
+  description: "This unit summarizes the key takeaways from the module on building and reviewing Fabric apps with AI coding agents."
+  ms.date: 12/31/2026
+  author: weslbo
+  ms.author: wedebols
+  ms.topic: unit
+durationInMinutes: 1
+content: |
+  [!include[](includes/7-summary.md)]

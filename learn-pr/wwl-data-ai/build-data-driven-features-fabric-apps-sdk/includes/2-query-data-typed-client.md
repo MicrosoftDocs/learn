@@ -9,7 +9,7 @@
 
 ::: zone pivot="text"
 
-The Adventure Works Cycles managers need an issue list that shows the right fields in the right order. This unit explains client composition and typed queries through code examples; you apply these concepts in the next exercise.
+The Adventure Works Cycles managers need an issue list that shows the right fields in the right order. This unit explains client composition and typed queries through code examples.
 
 ## Client composition
 
@@ -92,6 +92,6 @@ A coding agent can also generate queries from a description of the selected fiel
 
 ## Next step
 
-In the next exercise, you define the entities for the issue tracker and build a list screen with an explicit field selection, a filter, and ordering.
+The module exercise lets you practice these concepts. You define the entities for the issue tracker and build a list screen with an explicit field selection, a filter, and ordering.
 
 ::: zone-end

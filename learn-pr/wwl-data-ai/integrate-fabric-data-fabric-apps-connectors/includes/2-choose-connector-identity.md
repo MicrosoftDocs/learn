@@ -64,4 +64,38 @@ The CLI rejects an identity that the type doesn't allow before it writes anythin
 
 Schema discovery during `connector add` runs under your developer identity, so you need SQL endpoint permissions on the source. Runtime queries then use the configured `auth.type`. For a semantic model, direct CLI invocation calls Power BI under your identity and needs Read and Build permissions on the model.
 
+## Verify and query through connectors
+
+`connector search` finds a source, `add` declares it in `rayfin/rayfin.yml`, and `inspect` and `invoke` prove access from the command line before you build a user interface. Those commands run under your developer identity, so they prove that you can reach the source. They don't prove what the deployed connector can do for each user.
+
+Connectors don't run under `rayfin dev`, which reads the `connectors:` block but doesn't wire it. Test connector calls in a deployed app.
+
+For tabular sources, `connector add` generates `schema.ts` and `metadata.json`, but you write one entity file for each table by using `metadata.json` as the source of truth for keys and column types. A typed query chain that uses `where`, `orderBy`, or `first` needs an explicit `select([...])`, or it throws `SELECTION_REQUIRED`.
+
+A semantic model connector runs DAX through `executeQuery`. Check `result.status` before reading the table. A failed query returns an error with a category such as `api`, `query`, or `overflow`, and `resultSetRowCountLimit` bounds the response size.
+
+## Limit what a connector can do
+
+TypeScript types describe the shape of data and don't decide who can see it, so they aren't an authorization boundary. Combine these controls:
+
+- **Limit operations.** Use `--operations read` when you add the connector, or edit the `operations` list. You can narrow the catalog defaults but not widen them.
+- **Add entity roles.** Use `@authenticated`, `@anonymous`, or `@role` with actions that are a subset of the connector's `operations`.
+- **Add row policies or field rules.** With delegated access, `claims` represents the real caller. With application access, `claims` doesn't distinguish users in the source query.
+- **Choose the identity deliberately.** With application access, enforce per-user access through app and entity permissions. With delegated access, also verify each user's source access.
+
+## Sharing an app doesn't share its data
+
+App access and data access aren't the same. The sharing experience reviews the app's lineage to find the underlying Fabric items, and each connector's identity mode decides what it presents.
+
+| Identity mode | What sharing presents | Who needs source access |
+|:--------------|:----------------------|:------------------------|
+| Application | Items accessed with application authentication aren't presented for per-user grants. | The app identity needs source permissions. Users don't need their own grants. |
+| Delegated | Related items accessed on behalf of the signed-in user are presented for review. | Each user needs access and the permissions that the operation requires. |
+
+Completing the share doesn't prove that every feature works. A recipient who lacks access to an unshared related item can open the app and still fail on features that depend on it. Direct access isn't scoped to one app, so removing a user's direct grant can remove access that another report or app relies on. For delegated access through a lakehouse SQL analytics endpoint, sharing the app grants permissions on the endpoint but not Read permission on the parent lakehouse.
+
+## Practice in the lab
+
+The lab in the next unit lets you add a warehouse connector and a semantic model connector with explicit identities, build and deploy both views, and test the sharing scenario.
+
 ::: zone-end
