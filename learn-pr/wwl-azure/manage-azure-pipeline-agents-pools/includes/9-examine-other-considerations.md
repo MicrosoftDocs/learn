@@ -4,7 +4,13 @@ You must also be a local administrator on the server to configure the agent.
 
 ### Authentication methods
 
-**Personal Access Token (PAT):** Generate and use a PAT to connect an agent with Azure Pipelines. This is the only authentication method that works with Azure Pipelines. The PAT is only used during agent registration, not for subsequent communication.
+You can register a self-hosted agent with Azure Pipelines by using one of these methods:
+
+- **Personal access token (PAT):** Use a token that has the **Agent Pools (read, manage)** scope
+- **Service principal:** Use a Microsoft Entra service principal to authenticate the registration
+- **Device code flow:** Sign in with your Microsoft Entra identity by entering a code in a browser
+
+These authentication methods are used only during agent registration, not for subsequent communication. For more information, see [Self-hosted agent authentication options](/azure/devops/pipelines/agents/agent-authentication-options).
 
 ## Agent execution modes
 
