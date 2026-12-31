@@ -12,7 +12,7 @@ You build a shared tool for store staff at Adventure Works Cycles to report prod
 
 :::image type="content" source="../media/store-quality-issue-diagram.png" alt-text="Diagram of one store related to many product-quality issues, with schema changes that preserve data or risk data loss.":::
 
-In this module, you explore how decorators describe tables and columns, and how platform constraints shape a design before you write any code. You learn how to relate entities, register them, and apply schema changes. Short hands-on exercises in your own Fabric workspace follow each idea: you define entities, relate them, evolve the schema, and see how the CLI protects existing data. You build on the same app throughout, so each exercise starts from the previous result.
+In this module, you explore how decorators describe tables and columns, and how platform constraints shape a design before you write any code. You learn how to relate entities, register them, and apply schema changes. A hands-on exercise in your own Fabric workspace lets you practice: you define entities, relate them, evolve the schema, and see how the CLI protects existing data. The exercise is self-contained and doesn't depend on any other exercise or module.
 
 By the end of this module, you're able to design an app's data model with TypeScript decorators and apply schema changes without losing data.
 

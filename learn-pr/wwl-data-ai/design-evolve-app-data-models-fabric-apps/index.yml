@@ -3,7 +3,7 @@ uid: learn.wwl.design-evolve-app-data-models-fabric-apps
 metadata:
   title: Design and evolve app data models using Fabric Apps
   description: "Define entities and relationships in TypeScript for a Fabric app, apply schema changes, and evolve the model without losing data."
-  ms.date: 12/14/2026
+  ms.date: 12/31/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: module
@@ -34,12 +34,9 @@ subjects:
 units:
 - learn.wwl.design-evolve-app-data-models-fabric-apps.introduction
 - learn.wwl.design-evolve-app-data-models-fabric-apps.define-entities-fields
-- learn.wwl.design-evolve-app-data-models-fabric-apps.exercise-define-issue-entity
 - learn.wwl.design-evolve-app-data-models-fabric-apps.model-relationships-apply-schema
-- learn.wwl.design-evolve-app-data-models-fabric-apps.exercise-relate-issues-stores
 - learn.wwl.design-evolve-app-data-models-fabric-apps.evaluate-schema-changes
-- learn.wwl.design-evolve-app-data-models-fabric-apps.exercise-evolve-schema
-- learn.wwl.design-evolve-app-data-models-fabric-apps.exercise-extend-model
+- learn.wwl.design-evolve-app-data-models-fabric-apps.exercise-design-evolve-data-model
 - learn.wwl.design-evolve-app-data-models-fabric-apps.knowledge-check
 - learn.wwl.design-evolve-app-data-models-fabric-apps.summary
 badge:

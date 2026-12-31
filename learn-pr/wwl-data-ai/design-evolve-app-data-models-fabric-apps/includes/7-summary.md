@@ -20,7 +20,7 @@ You designed a Fabric app's data model with TypeScript decorators and applied sc
 
 ## Clean up resources
 
-If you don't plan to reuse the project, delete the app item and any remaining child items from your Fabric workspace. A trial capacity allows only a limited number of SQL databases. If you reuse the project, delete the test records and replace the lab-only `Store` permission.
+If you completed the exercise and didn't clean up, delete the app item and any remaining child items from your Fabric workspace. A trial capacity allows only a limited number of SQL databases. Deleting the app also removes its test records and the lab-only `Store` permission.
 
 ## Learn more
 

@@ -62,6 +62,6 @@ The database that Fabric Apps creates belongs to the app, and the code defines i
 
 ## Next step
 
-In the next exercise, you add an optional field, verify that existing records remain, and then see the CLI block a destructive change.
+In the exercise that follows, you add an optional field, verify that existing records remain, and see the CLI block a destructive change.
 
 ::: zone-end

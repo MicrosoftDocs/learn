@@ -5,10 +5,10 @@ metadata:
   zone_pivot_groups: video-or-text
   title: Summary
   description: "This unit summarizes the key takeaways from the module on designing and evolving app data models."
-  ms.date: 12/14/2026
+  ms.date: 12/31/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit
 durationInMinutes: 1
 content: |
-  [!include[](includes/10-summary.md)]
+  [!include[](includes/7-summary.md)]

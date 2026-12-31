@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.design-evolve-app-data-models-fabric-apps.exercise-design-evolve-data-model
+title: Exercise - Design and evolve an app data model
+metadata:
+  title: Exercise - Design and evolve an app data model
+  description: "Define Issue and Store entities in a Fabric app, apply the schema, add an optional field, and stop at the CLI data-loss warning for a rename."
+  ms.date: 12/31/2026
+  author: weslbo
+  ms.author: wedebols
+  ms.topic: unit
+durationInMinutes: 29
+content: |
+  [!include[](includes/5-exercise-design-evolve-data-model.md)]

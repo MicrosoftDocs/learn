@@ -13,7 +13,7 @@ The Adventure Works Cycles issue tracker needs more than one entity, because eac
 
 ## Model one-to-many relationships
 
-The code and commands in this unit illustrate the concepts. You don't need to edit your app or run any commands yet. In the next exercise, you add the `Store` entity, relate it to `Issue`, and apply the schema.
+The code and commands in this unit illustrate the concepts. The exercise later in this module has you add the `Store` entity, relate it to `Issue`, and apply the schema.
 
 Fabric Apps supports one-to-many and many-to-one relationships with two decorators:
 
@@ -103,6 +103,6 @@ A deployment that reports success doesn't guarantee that you can read a new enti
 
 ## Next step
 
-In the next exercise, you add the `Store` entity, relate issues to stores, apply the schema, and display seeded records.
+The next unit explains how to evaluate a schema change before you apply it. The exercise later in this module lets you practice applying and verifying a schema.
 
 ::: zone-end

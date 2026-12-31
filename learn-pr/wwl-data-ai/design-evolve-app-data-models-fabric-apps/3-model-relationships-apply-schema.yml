@@ -5,10 +5,10 @@ metadata:
   zone_pivot_groups: video-or-text
   title: Model relationships and apply the schema
   description: "Model one-to-many relationships, work around many-to-many with a join entity, register entities, and apply and verify schema changes."
-  ms.date: 12/14/2026
+  ms.date: 12/31/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit
 durationInMinutes: 7
 content: |
-  [!include[](includes/4-model-relationships-apply-schema.md)]
+  [!include[](includes/3-model-relationships-apply-schema.md)]
