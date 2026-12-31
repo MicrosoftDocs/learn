@@ -9,7 +9,7 @@
 
 ::: zone pivot="text"
 
-You reviewed the diff for the Adventure Works Cycles app and fixed the findings. Review isn't enough on its own, because it can't prove how the deployed app behaves. This unit describes the evidence to gather before you approve a release, and what each piece of evidence doesn't prove.
+Suppose you reviewed the diff for the Adventure Works Cycles app and fixed the findings. Review isn't enough on its own, because it can't prove how the deployed app behaves. This unit describes the evidence to gather before you approve a release, and what each piece of evidence doesn't prove.
 
 ## Layer the evidence
 
@@ -42,8 +42,8 @@ A passing build doesn't prove that the permissions are correct. Run two checks a
 
 Client-side tests that stub `fetch` or the client verify your client code, such as stamping `user_id` from the session. They don't verify backend enforcement. Link them to the part of the diff they cover, and don't count them as permission proof.
 
-## Next step
+## Practice in the exercise
 
-In the next exercise, you run the checks, approve a deployment, and verify the deployed app with an owner-only check and an unauthenticated request.
+In this module's exercise, you run the checks, approve a deployment, and verify the deployed app with an owner-only check and an unauthenticated request.
 
 ::: zone-end

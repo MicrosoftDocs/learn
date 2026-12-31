@@ -5778,6 +5778,46 @@
       "redirect_url": "/training/browse/"
     },
     {
+      "source_path_from_root": "/learn-pr/wwl-data-ai/build-review-fabric-apps-ai-coding-agents/3-exercise-direct-agent.yml",
+      "redirect_url": "/training/modules/build-review-fabric-apps-ai-coding-agents/5-exercise-direct-review-ai-coding-agents/",
+      "redirect_document_id": false
+    },
+    {
+      "source_path_from_root": "/learn-pr/wwl-data-ai/build-review-fabric-apps-ai-coding-agents/5-exercise-review-seeded-patch.yml",
+      "redirect_url": "/training/modules/build-review-fabric-apps-ai-coding-agents/5-exercise-direct-review-ai-coding-agents/",
+      "redirect_document_id": false
+    },
+    {
+      "source_path_from_root": "/learn-pr/wwl-data-ai/build-review-fabric-apps-ai-coding-agents/7-exercise-verify-deploy.yml",
+      "redirect_url": "/training/modules/build-review-fabric-apps-ai-coding-agents/5-exercise-direct-review-ai-coding-agents/",
+      "redirect_document_id": false
+    },
+    {
+      "source_path_from_root": "/learn-pr/wwl-data-ai/build-review-fabric-apps-ai-coding-agents/8-exercise-challenge.yml",
+      "redirect_url": "/training/modules/build-review-fabric-apps-ai-coding-agents/5-exercise-direct-review-ai-coding-agents/",
+      "redirect_document_id": false
+    },
+    {
+      "source_path_from_root": "/learn-pr/wwl-data-ai/build-review-fabric-apps-ai-coding-agents/4-review-agent-changes.yml",
+      "redirect_url": "/training/modules/build-review-fabric-apps-ai-coding-agents/3-review-agent-changes/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path_from_root": "/learn-pr/wwl-data-ai/build-review-fabric-apps-ai-coding-agents/6-verify-agent-work.yml",
+      "redirect_url": "/training/modules/build-review-fabric-apps-ai-coding-agents/4-verify-agent-work/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path_from_root": "/learn-pr/wwl-data-ai/build-review-fabric-apps-ai-coding-agents/9-knowledge-check.yml",
+      "redirect_url": "/training/modules/build-review-fabric-apps-ai-coding-agents/6-knowledge-check/",
+      "redirect_document_id": true
+    },
+    {
+      "source_path_from_root": "/learn-pr/wwl-data-ai/build-review-fabric-apps-ai-coding-agents/10-summary.yml",
+      "redirect_url": "/training/modules/build-review-fabric-apps-ai-coding-agents/7-summary/",
+      "redirect_document_id": true
+    },
+    {
       "source_path_from_root": "/learn-pr/wwl-data-ai/receive-data-with-azure-data-share-transforming-with-azure-data-factory/13-summary.md",
       "redirect_url": "/training/browse/"
     },

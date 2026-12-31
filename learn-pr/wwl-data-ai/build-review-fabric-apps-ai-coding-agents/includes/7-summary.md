@@ -23,7 +23,7 @@ You directed a coding agent to build and deploy a Fabric app, and you reviewed w
 
 ## Clean up resources
 
-Delete lab-only entities such as `VendorProbe` and its test component, and discard test records. If you don't plan to reuse the project, delete the app item and any remaining child items from your Fabric workspace.
+If you completed the exercise, delete the app item and any remaining child items from your Fabric workspace. Deleting the app also removes lab-only entities such as `VendorProbe` and the test records. Then delete the local project folder.
 
 ## Learn more
 

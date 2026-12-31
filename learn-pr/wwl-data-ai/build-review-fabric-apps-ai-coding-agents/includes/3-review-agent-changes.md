@@ -66,8 +66,8 @@ The agent rules list mistakes that agents repeat. Look for the left column and e
 
 For each finding, decide to fix it, send it back to the agent with a precise instruction, or stop the release. Fix permission gaps yourself instead of asking the agent to guess. After you fix a problem, check whether the same pattern appears in other files.
 
-## Next step
+## Practice in the exercise
 
-In the next exercise, you review a supplied patch that has seeded defects, and you fix the permission gap.
+In this module's exercise, you review a supplied patch that has seeded defects, and you fix the permission gap.
 
 ::: zone-end
