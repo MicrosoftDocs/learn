@@ -79,16 +79,18 @@ The following code runs both prompt variants through an identical evaluation pip
 
 ```python
 from azure.ai.evaluation import evaluate, GroundednessEvaluator, CoherenceEvaluator, RelevanceEvaluator
-from azure.ai.inference import ChatCompletionsClient
-from azure.identity import DefaultAzureCredential
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
+from openai import OpenAI
 import os
 import pandas as pd
 
-# Initialize inference client
-chat_client = ChatCompletionsClient(
-    endpoint=os.environ["AZURE_AI_SERVICES_ENDPOINT"],
-    credential=DefaultAzureCredential(),
-    credential_scopes=["https://cognitiveservices.azure.com/.default"],
+# Initialize the OpenAI client for your Microsoft Foundry resource
+token_provider = get_bearer_token_provider(
+    DefaultAzureCredential(), "https://ai.azure.com/.default"
+)
+chat_client = OpenAI(
+    base_url=f"{os.environ['AZURE_OPENAI_ENDPOINT']}/openai/v1/",
+    api_key=token_provider,
 )
 
 # Configure model for evaluators
@@ -106,7 +108,7 @@ eval_data = pd.read_json("tests/clinical_accuracy_tests.json")
 
 def run_agent_with_prompt(system_prompt, user_input):
     """Execute agent with given system prompt."""
-    response = chat_client.complete(
+    response = chat_client.chat.completions.create(
         model=os.environ["MODEL_DEPLOYMENT_NAME"],
         messages=[
             {"role": "system", "content": system_prompt},
@@ -116,7 +118,7 @@ def run_agent_with_prompt(system_prompt, user_input):
     return response.choices[0].message.content
 ```
 
-The setup phase initializes the Azure AI Evaluation SDK with the inference client, evaluator model configuration, and both prompt versions. The helper function wraps the completion call so each prompt variant can be tested against the same evaluation dataset.
+The setup phase initializes the OpenAI client, the evaluator model configuration, and both prompt versions. The helper function wraps the completion call so each prompt variant can be tested against the same evaluation dataset.
 
 ```python
 # Run evaluation for variant A (baseline)
@@ -127,13 +129,6 @@ eval_results_v1 = evaluate(
         "groundedness": GroundednessEvaluator(model_config=model_config),
         "coherence": CoherenceEvaluator(model_config=model_config),
         "relevance": RelevanceEvaluator(model_config=model_config)
-    },
-    evaluator_config={
-        "default": {
-            "model_config": {
-                "azure_deployment": "gpt-4o-eval"
-            }
-        }
     },
     output_path="./eval_results_v1"
 )
@@ -146,13 +141,6 @@ eval_results_v2 = evaluate(
         "groundedness": GroundednessEvaluator(model_config=model_config),
         "coherence": CoherenceEvaluator(model_config=model_config),
         "relevance": RelevanceEvaluator(model_config=model_config)
-    },
-    evaluator_config={
-        "default": {
-            "model_config": {
-                "azure_deployment": "gpt-4o-eval"
-            }
-        }
     },
     output_path="./eval_results_v2"
 )
@@ -196,15 +184,15 @@ A/B testing removes guesswork from prompt optimization. You don't deploy changes
 
 ## Evaluate agent-specific behavior with agentic evaluators
 
-The quality evaluators used in A/B testing—groundedness, coherence, relevance—measure response content as if the agent were a static text generator. Production agents have additional failure modes these evaluators don't capture: failing to understand what the user actually needed, calling the wrong tool, or ignoring the constraints defined in their system prompt. The Azure AI Evaluation SDK includes a dedicated agentic evaluator category that targets these agent-specific behaviors.
+The quality evaluators used in A/B testing—groundedness, coherence, relevance—measure response content as if the agent were a static text generator. Production agents have extra failure modes these evaluators don't capture: failing to understand what the user needed, calling the wrong tool, or ignoring the constraints defined in their system prompt. The Azure AI Evaluation SDK includes a dedicated agentic evaluator category that targets these agent-specific behaviors.
 
 Three agentic evaluators are directly relevant to Northwind Health's clinical agent:
 
-**`IntentResolutionEvaluator`** measures whether the agent correctly identified and addressed what the user actually needed. A response can be coherent and grounded yet still answer the wrong question—particularly in multiturn conversations where a patient's real concern surfaces gradually. Intent resolution catches cases where the agent produced a technically accurate response that missed the user's intent.
+**`IntentResolutionEvaluator`** measures whether the agent correctly identified and addressed what the user needed. A response can be coherent and grounded yet still answer the wrong question—particularly in multiturn conversations where a patient's real concern surfaces gradually. Intent resolution catches cases where the agent produced a technically accurate response that missed the user's intent.
 
-**`TaskAdherenceEvaluator`** measures whether the agent followed the rules and constraints defined in its system prompt—the same constraints you built in Unit 4. An agent might produce a well-grounded response while silently violating a constraint such as "always require clinician review for medication changes", and no groundedness or coherence metric will flag it. Task adherence is the evaluation counterpart to the system prompt frameworks you design.
+**`TaskAdherenceEvaluator`** measures whether the agent followed the rules and constraints defined in its system prompt—the same constraints you built in Unit 4. An agent might produce a well-grounded response while silently violating a constraint such as "always require clinician review for medication changes", and no groundedness or coherence metric flags it. Task adherence is the evaluation counterpart to the system prompt frameworks you design.
 
-**`ToolCallAccuracyEvaluator`** measures whether the agent selected and invoked the correct tools. For a clinical agent that calls drug interaction checkers, dosing calculators, and lab value interpreters, tool selection errors produce confidently wrong recommendations that output-quality evaluators won't detect—because the downstream reasoning looks sound even when it's built on the wrong tool result.
+**`ToolCallAccuracyEvaluator`** measures whether the agent selected and invoked the correct tools. For a clinical agent that uses drug interaction checkers, dosing calculators, and lab interpreters, wrong tool selections can lead to confident but incorrect recommendations that output evaluators miss.
 
 Add agentic evaluators alongside quality evaluators in your evaluation runs to cover both dimensions:
 

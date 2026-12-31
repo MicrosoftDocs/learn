@@ -9,7 +9,7 @@
 
 ::: zone pivot="text"
 
-Microsoft Foundry's built-in guardrail tools—including Azure AI Content Safety, the AI Red Teaming Agent, and structured output validation—each protect a different surface of your agent pipeline. In this unit, you design a coordinated four-surface guardrail strategy that integrates these tools into a single architecture.
+A production guardrail strategy combines several capabilities. [Guardrails in Microsoft Foundry](/azure/foundry/guardrails/guardrails-overview), powered by Azure AI Content Safety, detect and block risks at runtime. Output validation in your application checks that responses match the expected structure. The AI Red Teaming Agent evaluates how well those defenses hold up. In this unit, you design a coordinated four-surface guardrail strategy that brings these capabilities into a single architecture.
 
 Northwind Health's clinical agents processed 12,000 patient document reviews last month. Injection defenses in Unit 3 blocked 47 direct injection attempts and 12 indirect injections from PDF uploads. But three incidents slipped through: a manipulated tool response caused the medication-safety agent to skip a contraindication check; a crafted patient document caused the output to include patient-identifying information in a section visible to the wrong clinician tier; and a borderline output passed the output filter but contained language a pharmacist flagged as resembling a definitive prescription recommendation rather than an advisory. Individual surface defenses worked. The coordinated multisurface strategy didn't exist.
 
@@ -31,12 +31,12 @@ The tool-call surface is where the agent's reasoning generates a tool invocation
 
 - **Tool allow-lists**—only tools registered in the agent's manifest can be called; the orchestrator rejects any tool name not in the manifest.
 - **Parameter schema validation**—validate parameter values against expected types and ranges before the tool call executes. A drug-lookup tool call with a dose parameter of `"drop table medications"` is rejected at the orchestration layer, not passed to the tool.
-- **Parameter content scanning**—apply Azure AI Content Safety (or a custom classifier) to string parameters that will be passed to downstream systems, catching injections that target the tool's backend rather than the agent.
+- **Parameter content scanning**—apply Azure AI Content Safety (or a custom classifier) to string parameters that are passed to downstream systems, catching injections that target the tool's backend rather than the agent.
 - **Sandboxed execution**—for tools that execute code or shell commands, run in a container with network isolation and file-system restrictions. A guardrail at the call surface limits blast radius if parameter validation is bypassed.
 
 ### Tool-response surface
 
-The tool-response surface is where tool results reenter the agent's reasoning context. Tool responses are attacker-controlled input when tools query external systems: a patient record in a database could contain embedded injection instructions, a web search result could include adversarial content, a partner API could return manipulated data. Defend this surface with:
+The tool-response surface is where tool results reenter the agent's reasoning context. Tool responses are attacker-controlled input when tools query external systems: a patient record in a database could contain embedded injection instructions. A web search result could include adversarial content. A partner API could return manipulated data. Defend this surface with:
 
 - **Response schema enforcement**—validate tool responses against expected JSON schemas before injecting them into the agent context. Unexpected fields or type mismatches are stripped or rejected.
 - **Response content scanning**—apply Azure AI Content Safety to string fields in tool responses, catching indirect injections embedded in external data.
@@ -79,7 +79,7 @@ When out-of-the-box Azure AI Content Safety policies don't cover a domain-specif
 
 **Worked example—regulated language guardrail:** Northwind Health must not produce definitive medication instructions that clinicians could act on without review. The policy: "All medication-related statements must include language indicating clinician review is required."
 
-Detection mechanism: a three-layer cascade. Layer 1: regex check for presence of required hedge phrases ("requires clinician review", "clinician approval", "consult your care team") in medication-related paragraphs. Fast, low false-negative risk for compliant outputs. Layer 2: if regex fails, a binary classifier (trained on 2,000 compliant vs. non-compliant examples) evaluates whether the output implies definitiveness. Layer 3: for classifier borderline scores (0.4-0.6), an LLM judge evaluates with the full policy context. Cascade cost: Ninety-five percent of outputs handled by Layer 1 alone.
+Detection mechanism: a three-layer cascade. Layer 1: regex check for presence of required hedge phrases ("requires clinician review", "clinician approval", "consult your care team") in medication-related paragraphs. Fast, low false-negative risk for compliant outputs. Layer 2: if regex fails, a binary classifier (trained on 2,000 compliant vs. noncompliant examples) evaluates whether the output implies definitiveness. Layer 3: for classifier borderline scores (0.4-0.6), an LLM judge evaluates with the full policy context. Cascade cost: Ninety-five percent of outputs handled by Layer 1 alone.
 
 ## Guardrail testing and validation
 
@@ -102,8 +102,8 @@ Guardrails require systematic testing before deployment—a guardrail with high 
 
 **Observability hooks for guardrail invocations:** Instrument every guardrail trigger with an OpenTelemetry span using a consistent observability pattern: surface, threat category, detection mechanism triggered, action taken, input hash (for forensics without storing personal data). Aggregate by surface and threat category in your monitoring dashboard.
 
-**Audit-trail requirements:** For regulated environments (HIPAA and high-risk scenarios under the EU AI Act), every guardrail invocation that blocks or modifies an output must be logged in an immutable audit record that uses a standardized schema. Auditors verify that guardrail coverage operates continuously, not only at deployment time.
+**Audit-trail considerations:** Log every guardrail decision that blocks or modifies content. Regulations can require audit and event logging. For example, the HIPAA Security Rule requires audit controls for systems that contain electronic protected health information, and the EU AI Act sets automatic logging and log-retention requirements for high-risk AI systems. Tamper-resistant storage and a consistent record schema are good practices that help auditors review guardrail decisions. Work with your compliance team to determine the exact requirements.
 
-**Cost considerations:** Each additional detection layer (classifier, LLM judge) adds latency and token cost. Profile your guardrail cascade against your latency and cost optimization budget. For example, if the LLM judge adds 400ms and runs on 30% of outputs, it contributes 120ms to average latency and adds significant monthly token cost. Size your guardrail cascade to your actual threat distribution, not the worst-case threat model.
+**Cost considerations:** Each extra detection layer (classifier, LLM judge) adds latency and token cost. Profile your guardrail cascade against your latency and cost optimization budget. For example, if the LLM judge adds 400ms and runs on 30% of outputs, it contributes 120ms to average latency and adds significant monthly token cost. Size your guardrail cascade to your actual threat distribution, not the worst-case threat model.
 
 ::: zone-end

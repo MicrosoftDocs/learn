@@ -130,9 +130,9 @@ The quota counters are scoped per tenant—each tenant's token consumption incre
 
 Fair doesn't always mean equal. Premium tier customers paying higher subscription fees expect better service quality than Developer tier users. You implement priority-based quota allocation where premium customers get preferential access to capacity during high-demand periods.
 
-The priority allocation works through reserved capacity and dynamic allocation. Premium tier customers have reserved capacity: sixty percent of total model quota is reserved exclusively for premium tenants. Standard tier customers have thirty percent reserved capacity. Developer tier gets ten percent reserved capacity. During normal operation when demand is below capacity, all tiers access the full quota pool—a Developer tier tenant can use more than ten percent of the available quota if it's available.
+The priority allocation works through reserved capacity and dynamic allocation. Premium tier customers have reserved capacity: 60 percent of total model quota is reserved exclusively for premium tenants. Standard tier customers have 30 percent reserved capacity. Developer tier gets 10 percent reserved capacity. During normal operation when demand is below capacity, all tiers access the full quota pool—a Developer tier tenant can use more than 10 percent of the available quota if it's available.
 
-When total demand exceeds capacity—approaching the model deployment's TPM limit—the reservation enforcement activates. Premium requests are prioritized in the queue. Standard tier requests may experience throttling to stay within their thirty percent allocation. Developer tier requests are most aggressively throttled to ensure they don't exceed ten percent of capacity.
+When total demand exceeds capacity—approaching the model deployment's TPM limit—the reservation enforcement activates. Premium requests are prioritized in the queue. Standard tier requests may experience throttling to stay within their 30 percent allocation. Developer tier requests are most aggressively throttled to ensure they don't exceed 10 percent of capacity.
 
 This dynamic allocation is implemented through weighted rate limiting in APIM combined with Azure OpenAI's automatic throttling. You configure priority headers in agent requests that Azure OpenAI consults during high-load periods:
 
@@ -254,12 +254,12 @@ class QuotaAwareAgentClient:
             span.set_attribute("agent_endpoint", self.agent_endpoint)
 ```
 
-The exponential backoff prevents the "thundering herd" problem where all throttled requests retry simultaneously, creating another quota surge. By adding jitter—randomizing the delay between fifty and one hundred percent of the calculated backoff—requests spread out over time. When 100 requests hit quota limits simultaneously, they retry at staggered intervals rather than all retrying at exactly the same moment.
+The exponential backoff prevents the "thundering herd" problem where all throttled requests retry simultaneously, creating another quota surge. By adding jitter—randomizing the delay between 50 and 100 percent of the calculated backoff—requests spread out over time. When 100 requests hit quota limits simultaneously, they retry at staggered intervals rather than all retrying at exactly the same moment.
 
 The structured error response ensures quota failures are visible to the orchestrator. If an agent can't complete after max retries, the orchestrator can make routing decisions: queue the code review for later processing when quota availability improves, notify the tenant that their quota is exhausted with options to upgrade their subscription tier, or route to a fallback agent using a different model deployment with available quota.
 
 > [!NOTE]
-> **Pause and reflect:** A premium-tier customer submits a 500-file batch review at the same time a standard-tier customer submits a single urgent security scan. Your shared Azure OpenAI deployment is at eighty-five percent TPM capacity. How would you configure your quota architecture to ensure both customers get acceptable service?
+> **Pause and reflect:** A premium-tier customer submits a 500-file batch review at the same time a standard-tier customer submits a single urgent security scan. Your shared Azure OpenAI deployment is at 85 percent TPM capacity. How would you configure your quota architecture to ensure both customers get acceptable service?
 
 Quota governance makes shared Azure OpenAI deployments viable at scale. When each tenant's usage is bounded—by workload-isolated model deployments, per-tenant token limits enforced at the API gateway, and priority-tier allocation that reserves capacity for premium customers—the platform can serve dozens of enterprise customers from the same infrastructure without any one of them degrading the others' experience. Making those bounded costs visible and attributable to individual teams is the next governance challenge.
 
@@ -268,7 +268,7 @@ Quota governance makes shared Azure OpenAI deployments viable at scale. When eac
 - **Quota storms** occur when one tenant's batch processing exhausts shared Azure OpenAI TPM capacity, causing cascading 429 errors for all tenants.
 - **Multi-level architecture** separates model API quotas, agent-level rate limits, and tenant-level consumption caps to isolate overload to individual consumers.
 - **APIM rate limiting** applies tenant-specific token quotas using the `llm-token-limit` policy that enforces tier-based tokens-per-minute rates and monthly token ceilings at the API gateway.
-- **Priority-tier allocation** reserves capacity proportionally—sixty percent for premium, thirty percent for standard, ten percent for developer—with dynamic enforcement during high-demand periods.
+- **Priority-tier allocation** reserves capacity proportionally—60 percent for premium, 30 percent for standard, 10 percent for developer—with dynamic enforcement during high-demand periods.
 - **Exponential backoff with jitter** prevents thundering herd retries when quota is exceeded, spreading retry attempts over time to avoid amplifying load spikes.
 
 ::: zone-end
