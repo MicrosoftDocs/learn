@@ -21,7 +21,7 @@ You secured a Fabric app by choosing a sign-in path and enforcing data permissio
 
 ## Clean up resources
 
-Remove the `LabIssueReport` entity, and apply the change with `npx rayfin up db apply --force` after you review the operations that the CLI lists. Also remove the `PermissionLab` component from the app. If you don't plan to reuse the project, delete the app item and any remaining child items from your Fabric workspace.
+The exercise's clean up steps remove the lab-only `LabIssueReport` entity and the app that the exercise created. Before you reuse any app that has a lab-only create rule, remove the rule and apply the change with `npx rayfin up db apply --force` after you review the operations that the CLI lists.
 
 ## Learn more
 

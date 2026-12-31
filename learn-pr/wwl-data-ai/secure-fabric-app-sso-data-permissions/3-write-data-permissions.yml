@@ -5,10 +5,10 @@ metadata:
   zone_pivot_groups: video-or-text
   title: Write server-enforced data permissions
   description: "Write role-based permissions with row-level policies, field-level rules, and action-specific rules that the server enforces."
-  ms.date: 12/14/2026
+  ms.date: 12/31/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit
 durationInMinutes: 7
 content: |
-  [!include[](includes/4-write-data-permissions.md)]
+  [!include[](includes/3-write-data-permissions.md)]

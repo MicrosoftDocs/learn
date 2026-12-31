@@ -89,6 +89,6 @@ Because the server enforces permissions, a denied request returns an error to yo
 > [!IMPORTANT]
 > Never treat the UI as a security boundary. Protected static hosting controls who can load your frontend files. It doesn't replace authorization on the data API.
 
-In the next exercise, you write owner-only rules for a lab entity, create a record owned by someone else, and watch the server refuse to show or change it.
+In the exercise later in this module, you practice this by writing owner-only rules for a lab entity, creating a record owned by someone else, and watching the server refuse to show or change it.
 
 ::: zone-end

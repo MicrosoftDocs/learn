@@ -65,6 +65,6 @@ A permission you haven't tested is an assumption. Test operations directly again
 
 You don't need a second user for these checks. They prove that row policies run on the server and that authentication is required.
 
-In the next exercise, you check hosting and anonymous access settings without enabling anonymous access, and you confirm that an unauthenticated request is denied.
+In the exercise later in this module, you practice this by checking hosting and anonymous access settings without enabling anonymous access, and confirming that an unauthenticated request is denied.
 
 ::: zone-end

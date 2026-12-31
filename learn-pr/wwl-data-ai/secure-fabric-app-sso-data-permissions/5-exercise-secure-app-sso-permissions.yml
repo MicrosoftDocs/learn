@@ -1,0 +1,13 @@
+### YamlMime:ModuleUnit
+uid: learn.wwl.secure-fabric-app-sso-data-permissions.exercise-secure-app-sso-permissions
+title: Exercise - Secure an app with Fabric SSO and data permissions
+metadata:
+  title: Exercise - Secure an app with Fabric SSO and data permissions
+  description: "Add Fabric SSO sign-in and sign-out, enforce owner-only data permissions, and verify that unauthenticated requests are denied."
+  ms.date: 12/31/2026
+  author: weslbo
+  ms.author: wedebols
+  ms.topic: unit
+durationInMinutes: 27
+content: |
+  [!include[](includes/5-exercise-secure-app-sso-permissions.md)]
