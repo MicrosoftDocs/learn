@@ -1,10 +1,10 @@
 ### YamlMime:ModuleUnit
 uid: learn.wwl.implement-desired-state-configuration-dsc.explore-azure-automation
-title: Explore Azure Automation State Configuration (DSC)
+title: Explore DSC in Azure Automation
 metadata:
-  title: Explore Azure Automation State Configuration (DSC)
+  title: Explore DSC in Azure Automation
   description: "Learn about Azure Automation State Configuration service, including node management, configuration compilation, and monitoring capabilities."
-  ms.date: 12/02/2026
+  ms.date: 12/31/2026
   author: petender
   ms.author: petender
   ms.topic: unit
