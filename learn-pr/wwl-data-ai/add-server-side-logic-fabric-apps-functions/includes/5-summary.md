@@ -20,7 +20,7 @@ You moved sensitive and external work to server-side functions that call service
 
 ## Clean up resources
 
-Remove test secrets with `npx rayfin secret delete <NAME>`, and remove test functions that you don't need. If you don't plan to reuse the project, delete the app item and any remaining child items from your Fabric workspace. Trial capacities allow only a limited number of SQL databases.
+If you completed the lab, its clean-up section removes what you created. Otherwise, remove test secrets with `npx rayfin secret delete <NAME>`, and remove test functions that you don't need. If you don't plan to reuse the project, delete the app item and any remaining child items from your Fabric workspace. Trial capacities allow only a limited number of SQL databases.
 
 ## Learn more
 
