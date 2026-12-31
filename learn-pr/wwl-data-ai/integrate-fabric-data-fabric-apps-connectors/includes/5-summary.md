@@ -21,7 +21,7 @@ You brought existing Fabric data into an app and chose the identity that accesse
 
 ## Clean up resources
 
-Remove connectors that you no longer need and delete leftover connector folders. If you don't plan to reuse the project, delete the app item and any remaining child items from your Fabric workspace.
+If you completed the lab, follow its **Clean up** section to remove the app, warehouse, semantic model, and local project. Otherwise, remove connectors that you no longer need, and delete the app item and any remaining child items from your Fabric workspace.
 
 ## Learn more
 

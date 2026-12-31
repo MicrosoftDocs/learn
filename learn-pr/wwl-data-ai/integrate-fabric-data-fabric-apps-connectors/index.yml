@@ -3,7 +3,7 @@ uid: learn.wwl.integrate-fabric-data-fabric-apps-connectors
 metadata:
   title: Integrate existing Fabric data using Fabric Apps connectors
   description: "Connect a Fabric app to a warehouse, lakehouse, SQL database, or semantic model, choose whether the app or each user accesses the data, and verify the result."
-  ms.date: 12/14/2026
+  ms.date: 12/31/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: module
@@ -24,7 +24,7 @@ prerequisites: |
   - Understanding of Fabric workspace and item permissions.
   - Working knowledge of TypeScript and a frontend framework such as React.
   - A Fabric workspace on a trial or paid capacity where Fabric Apps is enabled and you have Contributor or Admin permissions.
-  - Access to a workspace that contains a warehouse or SQL database and a semantic model, with Build and Read permissions on the model, and the Semantic Model Execute Queries REST API tenant setting enabled by an administrator.
+  - Permission to create a warehouse and a semantic model in the workspace (the lab creates both and gives you Build and Read permissions on the model), and the Semantic Model Execute Queries REST API tenant setting enabled by an administrator.
   - Node.js 24 installed locally.
 iconUrl: /training/achievements/generic-badge.svg
 levels:
@@ -38,10 +38,7 @@ subjects:
 units:
 - learn.wwl.integrate-fabric-data-fabric-apps-connectors.introduction
 - learn.wwl.integrate-fabric-data-fabric-apps-connectors.choose-connector-identity
-- learn.wwl.integrate-fabric-data-fabric-apps-connectors.exercise-add-connectors
-- learn.wwl.integrate-fabric-data-fabric-apps-connectors.exercise-define-entity-connectors
-- learn.wwl.integrate-fabric-data-fabric-apps-connectors.exercise-query-semantic-model
-- learn.wwl.integrate-fabric-data-fabric-apps-connectors.exercise-access-challenge
+- learn.wwl.integrate-fabric-data-fabric-apps-connectors.exercise-integrate-fabric-data-connectors
 - learn.wwl.integrate-fabric-data-fabric-apps-connectors.knowledge-check
 - learn.wwl.integrate-fabric-data-fabric-apps-connectors.summary
 badge:
