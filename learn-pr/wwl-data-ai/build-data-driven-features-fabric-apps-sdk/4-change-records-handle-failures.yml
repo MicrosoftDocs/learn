@@ -4,11 +4,11 @@ title: Change records and handle failures
 metadata:
   zone_pivot_groups: video-or-text
   title: Change records and handle failures
-  description: "Create, update, delete, and upsert records through the typed client, understand what each returns, and surface failures."
-  ms.date: 12/14/2026
+  description: "Create, update, delete, and upsert records through the typed client, surface failures, and store files in Storage folders under folder permissions."
+  ms.date: 12/31/2026
   author: weslbo
   ms.author: wedebols
   ms.topic: unit
 durationInMinutes: 8
 content: |
-  [!include[](includes/6-change-records-handle-failures.md)]
+  [!include[](includes/4-change-records-handle-failures.md)]

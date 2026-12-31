@@ -20,7 +20,7 @@ You built app features that read, change, and store data through the typed Fabri
 
 ## Clean up resources
 
-Delete test files from the Storage folder. If you don't plan to reuse the project, delete the app item and any remaining child items from your Fabric workspace.
+Delete test files from the Storage folder. If you completed the exercise, delete the app item and any remaining child items from your Fabric workspace, and delete the local project folder.
 
 ## Learn more
 

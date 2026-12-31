@@ -9,7 +9,7 @@
 
 ::: zone pivot="text"
 
-As the Adventure Works Cycles issue list grows, managers need to browse multiple pages and see a summary of issues by status. This unit explains pagination and aggregation through code examples, which you apply in the next exercise.
+As the Adventure Works Cycles issue list grows, managers need to browse multiple pages and see a summary of issues by status. This unit explains pagination and aggregation through code examples.
 
 ## Single-page query results
 
@@ -78,6 +78,6 @@ A coding agent can also generate a paged list or a summary. The same rules apply
 
 ## Next step
 
-In the next exercise, you generate more than 100 issues, compare single-page results with cursor pagination, and add a status summary.
+The module exercise lets you practice these concepts. You generate more than 100 issues, compare single-page results with cursor pagination, and add a status summary.
 
 ::: zone-end
